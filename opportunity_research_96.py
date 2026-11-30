@@ -1,0 +1,345 @@
+"""Independent, bounded global leads and forward calendars. Never places orders.
+
+Clinical trial completion estimates are research milestones, not readout dates or
+FDA decisions. Unconfirmed headline dates remain leads outside the calendar.
+"""
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone, date
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from urllib.parse import urlencode, urlparse
+
+import requests
+from bs4 import BeautifulSoup
+from championship_90 import read, write, number, evidence_record
+
+ROOT = Path(__file__).resolve().parent
+REGIONS = {
+    'Americas': 'biotech FDA PDUFA earnings catalyst US Canada TSX',
+    'Europe': 'London Europe biotech semiconductor earnings contract',
+    'Asia_Pacific': 'ASX Japan Hong Kong Singapore India earnings contract biotech',
+}
+FDA = 'https://www.fda.gov/advisory-committees/advisory-committee-calendar'
+TRIALS = 'https://clinicaltrials.gov/api/v2/studies'
+
+
+def timestamp(value):
+    try:
+        d = datetime.fromisoformat(str(value).replace('Z', '+00:00'))
+        return d.replace(tzinfo=timezone.utc) if d.tzinfo is None else d.astimezone(timezone.utc)
+    except (ValueError, TypeError):
+        return None
+
+
+def trial_events(payload, now):
+    events = []
+    for study in payload.get('studies', []):
+        p = study.get('protocolSection', {})
+        identity = p.get('identificationModule', {})
+        status = p.get('statusModule', {})
+        completion = status.get('primaryCompletionDateStruct', {})
+        value = completion.get('date', '')
+        # Month-only dates cannot be assigned an invented day.
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+            continue
+        try:
+            day = date.fromisoformat(value)
+        except ValueError:
+            continue
+        if not now.date() <= day <= now.date() + timedelta(days=30):
+            continue
+        nct = identity.get('nctId', '')
+        if not re.fullmatch(r'NCT\d{8}', nct):
+            continue
+        events.append({'event_id': nct, 'event_date': value,
+            'event_type': 'TRIAL_PRIMARY_COMPLETION_ESTIMATE',
+            'title': identity.get('briefTitle'), 'ticker': None,
+            'issuer': p.get('sponsorCollaboratorsModule', {}).get('leadSponsor', {}).get('name'),
+            'source_url': 'https://clinicaltrials.gov/study/' + nct,
+            'source_updated_at': status.get('lastUpdatePostDateStruct', {}).get('date'),
+            'date_status': completion.get('type'),
+            'date_is_readout_or_fda_decision': False,
+            'validation_status': 'REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT',
+            'binary_event_risk': True})
+    return events
+
+
+def fda_events(html, now):
+    """Only explicit day dates in FDA calendar rows; no guessed PDUFA dates."""
+    soup = BeautifulSoup(html, 'html.parser')
+    events = []
+    for row in soup.select('tr, .views-row'):
+        text = ' '.join(row.stripped_strings)
+        # Numeric calendar dates and explicit month/day/year are accepted.
+        candidates = re.findall(r'\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2},? 20\d{2}\b|\b\d{1,2}/\d{1,2}/20\d{2}\b', text)
+        days = []
+        for value in candidates:
+            for fmt in ('%B %d, %Y', '%B %d %Y', '%m/%d/%Y'):
+                try:
+                    days.append(datetime.strptime(value, fmt).date())
+                    break
+                except ValueError:
+                    pass
+        for day in sorted(set(days)):
+            if now.date() <= day <= now.date() + timedelta(days=30):
+                events.append({'event_id': hashlib.sha256((text + str(day)).encode()).hexdigest()[:20],
+                    'event_date': day.isoformat(), 'event_type': 'FDA_ADVISORY_COMMITTEE_CALENDAR',
+                    'title': text[:1200], 'ticker': None, 'issuer': None,
+                    'source_url': FDA, 'date_status': 'OFFICIAL_CALENDAR_LISTING',
+                    'validation_status': 'MEETING_DATE_NOT_APPROVAL_OR_PDUFA',
+                    'binary_event_risk': True})
+    return events
+
+
+def rss_leads(xml, region, provider, now):
+    tree = ET.fromstring(xml)
+    leads = []
+    for item in tree.findall('.//item')[:30]:
+        title = item.findtext('title', '')
+        url = item.findtext('link', '')
+        try:
+            published = parsedate_to_datetime(item.findtext('pubDate', '')).astimezone(timezone.utc)
+        except (ValueError, TypeError, AttributeError):
+            continue
+        if not now - timedelta(days=7) <= published <= now:
+            continue
+        if urlparse(url).scheme != 'https':
+            continue
+        # Explicit ticker strings are pointers only; entity identity still needs review.
+        matches = re.findall(r'\b(?:NASDAQ|NYSE|ASX|TSX|LSE|HKEX)\s*:\s*([A-Z0-9.\-]{1,12})\b', title)
+        leads.append({'lead_id': hashlib.sha256(url.encode()).hexdigest()[:20],
+            'title': title, 'source_url': url, 'published_at_utc': published.isoformat(),
+            'first_observed_at_utc': now.isoformat(), 'region': region,
+            'provider': provider, 'ticker_pointers': matches,
+            'validation_status': 'SECONDARY_LEAD_PRIMARY_ISSUER_CONFIRMATION_REQUIRED',
+            'valuation_required_for_discovery': False, 'buy_signal': False})
+    return leads
+
+
+def collect(now, fetch=None):
+    def default_fetch(url, params=None):
+        r = requests.get(url, params=params, timeout=18,
+            headers={'User-Agent': 'ChampionshipResearch/9.6', 'Accept': '*/*'})
+        r.raise_for_status()
+        return r.text
+    fetch = fetch or default_fetch
+    health = {}; events = []; leads = []
+    jobs = []
+    for region, query in REGIONS.items():
+        jobs.append((region, query))
+
+    def region_job(item):
+        region, query = item
+        results = []; statuses = {}
+        # Independent provider fallback; a failure is never interpreted as no news.
+        for provider, url, params in (
+            ('google', 'https://news.google.com/rss/search', {'q': query + ' when:7d', 'hl':'en-AU', 'gl':'AU', 'ceid':'AU:en'}),
+            ('bing', 'https://www.bing.com/news/search', {'q': query, 'format':'rss'})):
+            try:
+                found = rss_leads(fetch(url, params), region, provider, now)
+                statuses[provider] = {'status':'OK' if found else 'EMPTY_VALID_FEED', 'count':len(found)}
+                results.extend(found)
+                if found:
+                    break
+            except Exception as exc:
+                statuses[provider] = {'status':'UNAVAILABLE', 'error':type(exc).__name__}
+        return region, results, statuses
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for region, found, statuses in pool.map(region_job, jobs):
+            leads.extend(found); health[region] = statuses
+    if not leads:
+        url='https://www.globenewswire.com/rssfeed'
+        try:
+            body=fetch(url,None)
+            found=rss_leads(body,'GLOBAL_ISSUER_DISTRIBUTION','globenewswire',now)
+            leads.extend(found)
+            health['global_newswire_fallback']={'status':'OK' if found else 'EMPTY_VALID_FEED','count':len(found),'source_url':url,
+                'coverage':'Direct issuer distribution leads; identity and statement contents require primary reconciliation'}
+        except Exception as exc:
+            health['global_newswire_fallback']={'status':'UNAVAILABLE','error':type(exc).__name__,'source_url':url}
+    for name, url, params, parser in (
+        ('fda_calendar', FDA, None, fda_events),
+        ('clinicaltrials_phase3', TRIALS, {'format':'json', 'pageSize':100,
+            'query.term':'AREA[Phase]PHASE3 AND AREA[PrimaryCompletionDate]RANGE[' + now.date().isoformat() + ',' + (now.date()+timedelta(days=30)).isoformat() + ']'},
+            lambda body, clock: trial_events(json.loads(body), clock))):
+        try:
+            body = fetch(url, params)
+            found = parser(body, now)
+            events.extend(found)
+            health[name] = {'status':'OK' if found else 'NO_PARSED_EVENTS_REVIEW_COVERAGE',
+                'count':len(found), 'source_url':url,
+                'response_sha256':hashlib.sha256(body.encode()).hexdigest(),
+                'coverage':'Bounded first page; not exhaustive; zero parsed events does not establish no events'}
+        except Exception as exc:
+            health[name] = {'status':'UNAVAILABLE', 'source_url':url, 'error':type(exc).__name__}
+    return events, leads, health
+
+
+def calendar(events, days, now):
+    return sorted([dict(e, days_ahead=(date.fromisoformat(e['event_date'])-now.date()).days)
+        for e in events if now.date() <= date.fromisoformat(e['event_date']) <= now.date()+timedelta(days=days)],
+        key=lambda e:(e['event_date'],e['event_id']))
+
+
+def fast_entry(candidate, packet, now):
+    """A separate research gate. No complete 200-stock valuation dependency."""
+    missing = []
+    facts = packet.get('facts', {}) if packet else {}
+    if not evidence_record(packet, now, 30):
+        missing.append('RECENT_RECONCILED_PRIMARY_RESEARCH_PACKET')
+    if facts.get('ticker') != candidate.get('ticker'):
+        missing.append('LISTED_ISSUER_IDENTITY')
+    for key in ('cash_runway_months', 'dilution_reviewed', 'catalyst_confirmed', 'downside_reviewed'):
+        value = facts.get(key)
+        if key == 'cash_runway_months':
+            if number(value) is None or value < 12:
+                missing.append('CASH_RUNWAY_OR_FINANCING_PLAN')
+        elif value is not True:
+            missing.append(key.upper())
+    quote = candidate.get('quote', {}) or {}
+    stamp = timestamp(quote.get('as_of_utc'))
+    if not stamp or not timedelta(0) <= now-stamp <= timedelta(minutes=15):
+        missing.append('FRESH_TIMESTAMPED_QUOTE')
+    for key in ('price', 'median_daily_dollar_volume'):
+        if number(quote.get(key)) is None or quote[key] <= 0:
+            missing.append(key.upper())
+    spread = number(quote.get('spread_pct'))
+    if spread is None or not 0 <= spread <= 1:
+        missing.append('EXECUTABLE_SPREAD_REVIEW')
+    return {'ticker':candidate.get('ticker'), 'status':'READY_FOR_HUMAN_RESEARCH_REVIEW' if not missing else 'RESEARCH_REQUIRED',
+        'missing_inputs':missing, 'comprehensive_valuation_dependency':False,
+        'valuation':None, 'entry_limit':None, 'buy_signal':False, 'orders_enabled':False}
+
+
+def point_in_time(ticker, snapshots, cutoff):
+    eligible = [s for s in snapshots if s.get('ticker') == ticker and timestamp(s.get('observed_at_utc'))
+        and timestamp(s['observed_at_utc']) <= cutoff
+        and (timestamp(s.get('archived_at_utc')) or timestamp(s['observed_at_utc'])) <= cutoff]
+    eligible.sort(key=lambda s:s['observed_at_utc'])
+    return {'ticker':ticker, 'cutoff_utc':cutoff.isoformat(),
+        'snapshot_count_before_cutoff':len(eligible), 'latest_pre_cutoff_snapshot':eligible[-1] if eligible else None,
+        'status':'PRE_MOVE_RECORDS_RECOVERED_REVIEW_REQUIRED' if eligible else 'POINT_IN_TIME_EVIDENCE_GAP',
+        'missed_executable_buy_verified':False,
+        'missing_evidence':['Contemporaneous issuer catalyst publication and first detection',
+            'Pre-move bid/ask spread, liquidity and order feasibility',
+            'Contemporaneous entry decision and downside assessment'],
+        'hindsight_prices_used_as_entry':False}
+
+
+def archived_snapshots(root, ticker):
+    """Read actual Git blobs, retaining commit + report timestamps and hashes."""
+    command = ['git', 'log', '-80', '--format=%H', '--', 'reports/dynamic_earnings_92_latest.json']
+    r = subprocess.run(command, cwd=root, capture_output=True, text=True)
+    snapshots = []
+    for commit in r.stdout.splitlines():
+        path = 'reports/dynamic_earnings_92_latest.json'
+        blob = subprocess.run(['git','show',commit+':'+path], cwd=root, capture_output=True, text=True)
+        try:
+            obj = json.loads(blob.stdout)
+        except ValueError:
+            continue
+        row = next((x for x in obj.get('companies',[]) if x.get('ticker')==ticker), None)
+        if row:
+            snapshots.append({'ticker':ticker, 'observed_at_utc':obj.get('published_at_utc'),
+                'archived_at_utc':subprocess.run(['git','show','-s','--format=%cI',commit],cwd=root,capture_output=True,text=True).stdout.strip(),
+                'commit':commit, 'path':path, 'sha256':hashlib.sha256(blob.stdout.encode()).hexdigest(),
+                'price':row.get('price'), 'quote_date':row.get('quote_date'),
+                'forward':row.get('forward'), 'forward_missing_inputs':row.get('forward_missing_inputs'),
+                'credible_forward_candidate':row.get('credible_forward_candidate')})
+    return snapshots
+
+
+def run(root=ROOT, now=None, offline=False):
+    now = now or datetime.now(timezone.utc)
+    events, leads, health = ([],[],{'all':{'status':'OFFLINE'}}) if offline else collect(now)
+    base = {'schema_version':'9.6-independent-research-1', 'published_at_utc':now.isoformat(),
+        'orders_enabled':False,'orders_generated':0,'source_health':health,
+        'valuation_completion_required':False}
+    out = root/'reports'/'opportunities'
+    out.mkdir(parents=True,exist_ok=True)
+    for days in (14,30):
+        write(out/f'catalysts_{days}d.json', dict(base, horizon_days=days, events=calendar(events,days,now),
+            coverage='Official FDA meetings and registered phase 3 completion estimates; issuer dates only when reviewed. Not all PDUFA or readout dates are publicly announced.'))
+    # Reviewed issuer events can supply PDUFA, earnings, investor days and trial
+    # readouts with primary provenance. No dates are inferred from price moves.
+    reviewed = read(root/'settings/catalyst_events_96.json',{}).get('events',[])
+    valid = []
+    for record in reviewed:
+        if not evidence_record(record,now,180):
+            continue
+        e = record['facts']
+        try:
+            date.fromisoformat(e['event_date'])
+        except (KeyError,ValueError,TypeError):
+            continue
+        if e.get('event_id') and e.get('event_type') and e.get('title'):
+            valid.append(dict(e,source_url=record['source_url'],validation_status='REVIEWED_PRIMARY_EVENT'))
+    for days in (14,30):
+        path=out/f'catalysts_{days}d.json';obj=read(path,{})
+        obj['events']=calendar(events+valid,days,now);write(path,obj)
+    unique = {x['lead_id']:x for x in leads}
+    write(out/'global_discovery.json',dict(base,leads=list(unique.values()),
+        scope='Global regional queries independent of the fixed 200; ticker pointers require issuer identity review'))
+    registry = read(root/'reports/discovery_watchlist.json',{}).get('candidates',{})
+    packets = read(root/'settings/fast_entry_packets_96.json',{}).get('companies',{})
+    candidates = list(registry.values())
+    # Unmapped global leads and registry studies stay visible in the fast queue.
+    queue = [fast_entry(c,packets.get(c.get('ticker')),now) for c in candidates]
+    queue += [{'lead_id':x['lead_id'],'ticker':None,'status':'ISSUER_IDENTITY_RESEARCH',
+        'source_url':x['source_url'],'missing_inputs':['PRIMARY_ISSUER_AND_LISTING_CONFIRMATION'],
+        'comprehensive_valuation_dependency':False,'entry_limit':None,'buy_signal':False,'orders_enabled':False} for x in unique.values()]
+    write(out/'fast_entry_research.json',dict(base,candidates=queue))
+    from sector_models_96 import assess_registry
+    write(out/'sector_research.json',dict(base,companies=assess_registry(root,now)))
+    audits=[]
+    for ticker in ('SMMT','NVDA'):
+        snapshots=archived_snapshots(root,ticker)
+        config=read(root/'settings/missed_events_96.json',{}).get('companies',{}).get(ticker,{})
+        cutoff=timestamp(config.get('conservative_pre_event_cutoff_utc'))
+        audit=point_in_time(ticker,snapshots,cutoff) if cutoff else point_in_time(ticker,snapshots,now-timedelta(days=1))
+        audit.update(event_context=config,archived_snapshot_count=len(snapshots),
+            primary_evidence_retrieved_after_event=True,
+            contemporaneous_detection_proven=False,
+            classification='RETROSPECTIVE_PROCESS_AUDIT_WITH_EXPLICIT_EVIDENCE_GAPS',
+            original_watchlist_member=any(line.split(',')[0]==ticker for line in (root/'watchlist.csv').read_text().splitlines()),
+            current_discovery_registry_member=ticker in registry,
+            corrective_action='Independent catalyst/issuer research queue bypasses comprehensive valuation completion; binary event risk and executable quotes still require review')
+        audits.append(audit)
+    write(out/'missed_opportunity_audits.json',dict(base,audits=audits))
+    files=[]
+    # Bounded indexed chunks keep every discovery lead retrievable via Contents API.
+    for path in sorted(out.glob('*.json')):
+        if path.name=='manifest.json' or '.part' in path.name:
+            continue
+        body=path.read_bytes()
+        if len(body)>=100000:
+            obj=json.loads(body);key=next(k for k in ('events','leads','candidates','companies','audits') if isinstance(obj.get(k),list))
+            rows=obj.pop(key);parts=[];batch=[]
+            for row in rows:
+                trial=dict(obj,**{key:batch+[row]})
+                if len(json.dumps(trial).encode())>85000 and batch:
+                    part=path.stem+f'.part{len(parts):03}.json';write(out/part,dict(obj,**{key:batch}));parts.append(part);batch=[]
+                batch.append(row)
+            if batch:
+                part=path.stem+f'.part{len(parts):03}.json';write(out/part,dict(obj,**{key:batch}));parts.append(part)
+            write(path,dict(obj,parts=parts,record_count=len(rows)))
+        files.append(path.name)
+    for path in out.glob('*.json'):
+        if path.name!='manifest.json':
+            assert path.stat().st_size<100000, path
+    write(out/'manifest.json',dict(base,files=[{'path':'reports/opportunities/'+p.name,
+        'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+        for p in sorted(out.glob('*.json')) if p.name!='manifest.json']))
+    return {'events':len(events)+len(valid),'global_leads':len(unique),'fast_research_candidates':len(queue),'source_health':health}
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--offline',action='store_true');parser.add_argument('--root',type=Path,default=ROOT)
+    args=parser.parse_args();print(json.dumps(run(args.root,offline=args.offline),indent=2))

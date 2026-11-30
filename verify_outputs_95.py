@@ -1,9 +1,31 @@
 """Inspect actual financial/session outputs and publish a reproducible comparison."""
 import argparse,json,hashlib,math
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime,timezone
 from collections import Counter
 from evidence_recovery_91 import write
+
+def validate_forward(root, dynamic, now):
+ from dynamic_earnings_92 import forward,load_guidance,load_periods,guidance_state
+ from background_evidence_93 import merge_adapters
+ from championship_90 import read
+ guidance=load_guidance(root,now);periods=load_periods(root,now)
+ adapters=merge_adapters(merge_adapters(read(root/'settings/primary_adapters_90.json',{}),read(root/'reports/issuer_form_recovery_95.json',{})),read(root/'reports/background_evidence_93.json',{}))
+ policy=read(root/'settings/dynamic_earnings_92.json',{})
+ checks={};states={}
+ for row in dynamic['companies']:
+  ticker=row['ticker'];g=guidance.get(ticker);state=guidance_state(g,now);states[ticker]=state
+  expected,missing=forward(g,row,periods.get(ticker,{}),policy,adapters,now)
+  actual=row['forward']
+  assert bool(actual)==bool(expected), f'{ticker}: active eligible guidance/model mismatch: {missing}'
+  assert row.get('guidance_status')==state, f'{ticker}: guidance expiry flag missing or incorrect'
+  if actual:
+   for field in ('scenarios','eps_range','currency','earnings_currency','eps_basis','guidance_source','assumptions'):
+    assert actual[field]==expected[field], f'{ticker}: forward {field} reconciliation failed'
+   assert all(isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) and v>0 for v in actual['scenarios'].values())
+   checks[ticker]={'forward_scenarios':actual['scenarios'],'target_period_end':state['target_period_end'],'guidance_status':state['status']}
+ return checks,states
+
 
 def check(root,mode='scan'):
  suffix='weekly' if mode=='weekly' else 'latest';p=root/'reports';baseline=json.loads((root/'settings/recovery_baseline_95.json').read_text());historical=json.loads((p/f'valuation_90_{suffix}.json').read_text());dynamic=json.loads((p/f'dynamic_earnings_92_{suffix}.json').read_text());sessions=json.loads((p/f'session_quotes_95_{suffix}.json').read_text())
@@ -26,12 +48,9 @@ def check(root,mode='scan'):
   assert rows[t]['assumptions']['issued_share_count_primary']==shares
   financial_checks[t]={'owner_cash_flow_conservative':ocf-spending,'shares_net_of_trust':shares,'currency':'AUD'}
  fixed={r['ticker']:r for r in dynamic['companies'] if r['universe']=='ORIGINAL_200'}
- for t,low,high in [('ADBE',18.12,18.17),('DELL',28.24,28.24),('UNH',19.5,19.5)]:
-  f=fixed[t]['forward'];assert f and f['eps_range']=={'low':low,'high':high}
-  m=f['assumptions']['policy']['earnings_multiples'];eps={'bear':low,'base':(low+high)/2,'bull':high}
-  for k in eps:assert abs(f['scenarios'][k]-eps[k]*m[k])<.00011
-  financial_checks[t]={'forward_scenarios':f['scenarios'],'target_period_end':f['guidance_source']['facts']['target_period_end'],'guidance_shape':f['guidance_source']['facts']['guidance_shape']}
- assert sum(bool(r['forward']) for r in fixed.values())>=4
+ evaluation_time=datetime.fromisoformat(dynamic['published_at_utc'])
+ forward_checks,guidance_states=validate_forward(root,dynamic,evaluation_time)
+ financial_checks.update(forward_checks)
  for record in sessions['companies'].values():
   observed=datetime.fromisoformat(record['retrieved_at_utc']) if record.get('retrieved_at_utc') else None
   for label,sample in record['sessions'].items():
@@ -40,7 +59,7 @@ def check(root,mode='scan'):
    assert datetime.fromisoformat(sample['session_start_utc'])<=stamp<datetime.fromisoformat(sample['session_end_utc'])
    assert sample['session']==label.upper() and sample['price']>0 and math.isfinite(sample['price'])
  for obj in (historical,dynamic,sessions):assert obj['orders_enabled'] is False and obj['orders_generated']==0
- result={'baseline_historical_supported':98,'historical_supported_after':len(supported),'new_historical_supported':sorted(supported-set(baseline['supported_tickers'])),'lost_historical_supported':[],'still_unsupported':200-len(supported),'baseline_forward_supported':1,'forward_supported_after':sum(bool(r['forward']) for r in fixed.values()),'session_sample_counts':sessions['sample_counts'],'financial_checks':financial_checks,'remaining_work':dict(Counter(b for t,r in rows.items() if t not in supported for b in r['missing_inputs'])),'scope':'All 200 assessed. Source collection and workflow success are not financial validation. Remaining engineering work is not described as an external blocker.','orders_enabled':False,'orders_generated':0}
+ result={'baseline_historical_supported':98,'historical_supported_after':len(supported),'new_historical_supported':sorted(supported-set(baseline['supported_tickers'])),'lost_historical_supported':[],'still_unsupported':200-len(supported),'baseline_forward_supported':1,'forward_supported_after':sum(bool(r['forward']) for r in fixed.values()),'guidance_status':guidance_states,'expired_guidance':sorted(t for t,g in guidance_states.items() if g['status']=='EXPIRED'),'forward_coverage_policy':'Eligible active primary guidance only; no fixed count floor','session_sample_counts':sessions['sample_counts'],'financial_checks':financial_checks,'remaining_work':dict(Counter(b for t,r in rows.items() if t not in supported for b in r['missing_inputs'])),'scope':'All 200 assessed. Source collection and workflow success are not financial validation. Remaining engineering work is not described as an external blocker.','orders_enabled':False,'orders_generated':0}
  write(p/f'recovery_95_{suffix}.json',result);print(json.dumps(result,indent=2));return result
 if __name__=='__main__':
  a=argparse.ArgumentParser();a.add_argument('--root',type=Path,default=Path(__file__).resolve().parent);a.add_argument('--mode',choices=['scan','weekly'],default='scan');opts=a.parse_args();check(opts.root,opts.mode)

@@ -232,6 +232,28 @@ def forward(guidance, row, periods, policy, adapters, now):
             'multiple_status':'RESEARCH_ASSUMPTIONS_NOT_VERIFIED_INTRINSIC_VALUES','direct_diluted_eps_not_rescaled_by_issued_shares':kind=='GAAP_DILUTED_EPS'},
             'status':'PRIMARY_GUIDANCE_BACKED_MODEL_FORECASTS_HYPOTHETICAL'},[]
 
+def guidance_state(guidance, now):
+    if not guidance:
+        return {'status':'MISSING','target_period_end':None}
+    target=guidance.get('facts',{}).get('target_period_end')
+    try:
+        ended=date.fromisoformat(target)<now.date()
+    except (ValueError,TypeError):
+        return {'status':'INVALID_TARGET_DATE','target_period_end':target}
+    return {'status':'EXPIRED' if ended else 'ACTIVE', 'target_period_end':target,
+            'evaluated_at_utc':now.isoformat(), 'source_url':guidance.get('source_url'),
+            'expired_guidance_is_not_forward_coverage':True}
+
+
+def load_guidance(root, now):
+    guidance=(read(root/'reports/dynamic_guidance_92.json',{}) or {}).get('companies',{})
+    extra_guidance={**(read(root/'reports/reviewed_guidance_95.json',{}) or {}).get('companies',{}),**(read(root/'reports/background_evidence_93.json',{}) or {}).get('guidance',{})}
+    for ticker,g in extra_guidance.items():
+        if evidence_record(g,now,400) and g.get('published_at','')>guidance.get(ticker,{}).get('published_at',''):
+            guidance[ticker]=g
+    return guidance
+
+
 def build(root, mode='scan', now=None):
     now=now or datetime.now(timezone.utc)
     suffix='weekly' if mode=='weekly' else 'latest'
@@ -240,11 +262,7 @@ def build(root, mode='scan', now=None):
     policy=read(root/'settings/dynamic_earnings_92.json',{})
     from background_evidence_93 import merge_adapters
     adapters=merge_adapters(merge_adapters(read(root/'settings/primary_adapters_90.json',{}),read(root/'reports/issuer_form_recovery_95.json',{})),read(root/'reports/background_evidence_93.json',{}))
-    guidance=(read(root/'reports/dynamic_guidance_92.json',{}) or {}).get('companies',{})
-    extra_guidance={**(read(root/'reports/reviewed_guidance_95.json',{}) or {}).get('companies',{}),**(read(root/'reports/background_evidence_93.json',{}) or {}).get('guidance',{})}
-    for ticker,g in extra_guidance.items():
-        if evidence_record(g,now,400) and g.get('published_at','')>guidance.get(ticker,{}).get('published_at',''):
-            guidance[ticker]=g
+    guidance=load_guidance(root,now)
     audit_name='dynamic_source_recovery_92_weekly.json' if mode=='weekly' else 'dynamic_source_recovery_92_scan.json'
     source_audit=(read(root/'reports'/audit_name,None) or read(root/'reports/dynamic_source_recovery_92.json',{}) or {}).get('companies',{})
     records=load_periods(root,now);rows=[]
@@ -299,7 +317,7 @@ def build(root, mode='scan', now=None):
             'price_source':old.get('price_source'),
             'historical':{'scenarios':old.get('scenarios'),'assumptions':old.get('assumptions'),'missing_inputs':old.get('missing_inputs'),
                           'status':old['assessment_status'],'report':f'reports/valuation_90_{suffix}.json'},
-            'forward':vals,'provisional_forward':provisional,'forward_missing_inputs':missing,'forward_base_upside_pct':round(upside,2) if upside is not None else None,
+            'forward':vals,'guidance_status':guidance_state(guidance.get(ticker),now),'provisional_forward':provisional,'forward_missing_inputs':missing,'forward_base_upside_pct':round(upside,2) if upside is not None else None,
             'financial_currency':currency,'latest_primary_metrics':metrics,'cash_flow':cash,
             'quarterly_revenue':acceleration(record,'revenue',currency,now),'quarterly_earnings':acceleration(record,'net_income',currency,now),
             'ttm_net_income':ttm(record,'net_income',currency,now),'issued_share_change_pct':share_change,

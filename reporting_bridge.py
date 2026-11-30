@@ -81,6 +81,7 @@ def publish(root=ROOT, mode='scan'):
         row={'ticker':t,'currency':v.get('currency'),'price':price,'quote_date':v.get('quote_date'),
              'price_session':'DAILY_CLOSE','price_source':v.get('price_source'),
              'historical':{'scenarios':v.get('scenarios'),'status':v.get('assessment_status')},
+             'guidance_status':d.get('guidance_status'),
              'forward':{'scenarios':f.get('scenarios'),'status':f.get('status'),
                         'source_url':(f.get('guidance_source') or {}).get('source_url')},
              'entry_limit':selected,'entry_status':e.get('validation_status','MISSING'),
