@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
-from global_expansion_97 import valid_quote, select, indexed
+from global_expansion_97 import valid_quote, select, indexed, quotes
 from opportunity_research_96 import calendar, trial_events
 
 class ExpansionTests(unittest.TestCase):
@@ -29,6 +29,22 @@ class ExpansionTests(unittest.TestCase):
                 self.assertLess((out/part).stat().st_size,100000)
                 recovered.extend(json.loads((out/part).read_text())['rows'])
             self.assertEqual(rows,recovered)
+    def test_batch_failure_uses_chart_fallback_and_retains_missing(self):
+        now=datetime.now(timezone.utc)
+        calls=[]
+        class FakeClient:
+            def get(self,url,ttl):
+                calls.append(url)
+                if 'query2' in url and '/GOOD?' in url:
+                    return json.dumps({'chart':{'result':[{'meta':{'regularMarketPrice':10,'regularMarketTime':now.timestamp(),'currency':'USD'}}]}})
+                raise RuntimeError('provider unavailable')
+        result,attempts=quotes(FakeClient(),[{'ticker':'GOOD'},{'ticker':'MISSING'}],now)
+        self.assertEqual(result['GOOD']['price'],10)
+        self.assertEqual(result['GOOD']['source'],'query2.finance.yahoo.com')
+        self.assertIsNone(result['MISSING']['price'])
+        self.assertEqual(attempts['spark_batch_failures'],1)
+        self.assertTrue(any('stooq.com' in call for call in calls))
+
     def test_independent_horizons(self):
         now=datetime(2026,12,1,tzinfo=timezone.utc)
         events=[dict(event_id='a',event_date='2026-12-10'),dict(event_id='b',event_date='2027-01-20')]

@@ -124,9 +124,9 @@ def valid_quote(price, stamp, now):
 def quotes(client, selected, now):
     result={}; attempts=Counter()
     # Spark is batched separately from chart fallback; failures do not mean zero prices.
-    for offset in range(0,len(selected),20):
-        tickers=[x['ticker'] for x in selected[offset:offset+20]]
-        url='https://query1.finance.yahoo.com/v7/finance/spark?range=5d&interval=1d&symbols='+','.join(tickers)
+    def batch_job(batch):
+        found={}
+        url='https://query1.finance.yahoo.com/v7/finance/spark?range=5d&interval=1d&symbols='+','.join(x['ticker'] for x in batch)
         try:
             obj=json.loads(client.get(url,300))
             for item in obj.get('spark',{}).get('result',[]):
@@ -135,8 +135,13 @@ def quotes(client, selected, now):
                 if q:
                     previous=meta.get('chartPreviousClose')
                     move=(q['price']/previous-1)*100 if isinstance(previous,(int,float)) and previous>0 else None
-                    result[item['symbol']]=dict(q,source='yahoo_spark',source_url=url,currency=meta.get('currency'),change_from_range_start_pct=move,volume=meta.get('regularMarketVolume'))
-        except Exception: attempts['spark_batch_failures']+=1
+                    found[item['symbol']]=dict(q,source='yahoo_spark',source_url=url,currency=meta.get('currency'),change_from_range_start_pct=move,volume=meta.get('regularMarketVolume'))
+            return found,False
+        except Exception: return found,True
+    batches=[selected[offset:offset+20] for offset in range(0,len(selected),20)]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for found,failed in pool.map(batch_job,batches):
+            result.update(found);attempts['spark_batch_failures']+=failed
     def fallback(row):
         ticker=row['ticker']
         for host in ('query1.finance.yahoo.com','query2.finance.yahoo.com'):
