@@ -154,7 +154,7 @@ def collect(now, fetch=None):
     with ThreadPoolExecutor(max_workers=3) as pool:
         for region, found, statuses in pool.map(region_job, jobs):
             leads.extend(found); health[region] = statuses
-    if not leads:
+    if any(not any(p.get('count',0)>0 for p in health.get(region,{}).values()) for region in REGIONS):
         url='https://www.globenewswire.com/rssfeed'
         try:
             body=fetch(url,None)
@@ -210,6 +210,8 @@ def fast_entry(candidate, packet, now):
     for key in ('price', 'median_daily_dollar_volume'):
         if number(quote.get(key)) is None or quote[key] <= 0:
             missing.append(key.upper())
+    if number(quote.get('median_daily_dollar_volume')) is not None and quote['median_daily_dollar_volume'] < 150000:
+        missing.append('INSUFFICIENT_DAILY_DOLLAR_LIQUIDITY')
     spread = number(quote.get('spread_pct'))
     if spread is None or not 0 <= spread <= 1:
         missing.append('EXECUTABLE_SPREAD_REVIEW')
@@ -264,6 +266,8 @@ def run(root=ROOT, now=None, offline=False):
         'valuation_completion_required':False}
     out = root/'reports'/'opportunities'
     out.mkdir(parents=True,exist_ok=True)
+    for obsolete in out.glob('*.part*.json'):
+        obsolete.unlink()
     for days in (14,30):
         write(out/f'catalysts_{days}d.json', dict(base, horizon_days=days, events=calendar(events,days,now),
             coverage='Official FDA meetings and registered phase 3 completion estimates; issuer dates only when reviewed. Not all PDUFA or readout dates are publicly announced.'))
@@ -290,8 +294,13 @@ def run(root=ROOT, now=None, offline=False):
     registry = read(root/'reports/discovery_watchlist.json',{}).get('candidates',{})
     packets = read(root/'settings/fast_entry_packets_96.json',{}).get('companies',{})
     candidates = list(registry.values())
+    known={c.get('ticker') for c in candidates}
+    for event in valid:
+        ticker=event.get('ticker')
+        if ticker and ticker not in known and now.date() <= date.fromisoformat(event['event_date']) <= now.date()+timedelta(days=30):
+            candidates.insert(0,{'ticker':ticker,'catalyst':event,'quote':{}});known.add(ticker)
     # Unmapped global leads and registry studies stay visible in the fast queue.
-    queue = [fast_entry(c,packets.get(c.get('ticker')),now) for c in candidates]
+    queue = [dict(fast_entry(c,packets.get(c.get('ticker')),now),catalyst=c.get('catalyst')) for c in candidates]
     queue += [{'lead_id':x['lead_id'],'ticker':None,'status':'ISSUER_IDENTITY_RESEARCH',
         'source_url':x['source_url'],'missing_inputs':['PRIMARY_ISSUER_AND_LISTING_CONFIRMATION'],
         'comprehensive_valuation_dependency':False,'entry_limit':None,'buy_signal':False,'orders_enabled':False} for x in unique.values()]
