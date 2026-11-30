@@ -23,6 +23,20 @@ def validate_forward(root, dynamic, now):
    for field in ('scenarios','eps_range','currency','earnings_currency','eps_basis','guidance_source','assumptions'):
     assert actual[field]==expected[field], f'{ticker}: forward {field} reconciliation failed'
    assert all(isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) and v>0 for v in actual['scenarios'].values())
+   # Keep an independent arithmetic check; matching the model builder alone
+   # cannot detect a shared formula regression in that builder.
+   facts=g['facts'];lo=actual['eps_range']['low'];hi=actual['eps_range']['high']
+   if facts['metric']=='GAAP_DILUTED_EPS':
+    assert (lo,hi)==(facts['low'],facts['high']), f'{ticker}: primary EPS range mismatch'
+   rate=1.;ratio=1.
+   if facts['currency']!=row['currency']:
+    rate=adapters[ticker]['fx']['rate']
+    if facts['metric']!='GAAP_DILUTED_EPS':ratio=adapters[ticker]['share_basis']['facts']['ordinary_shares_per_receipt']
+   stress=policy['future_issuance_stress'] if facts['metric']=='PRETAX_PROFIT_POINT' else dict.fromkeys(('bear','base','bull'),0)
+   multiples=policy['sector_policies'][row['sector_method']]['earnings_multiples']
+   for scenario,eps in {'bear':lo,'base':(lo+hi)/2,'bull':hi}.items():
+    independent=eps*multiples[scenario]*rate*ratio/(1+stress[scenario])
+    assert abs(actual['scenarios'][scenario]-independent)<.00011, f'{ticker}: independent forward arithmetic failed'
    checks[ticker]={'forward_scenarios':actual['scenarios'],'target_period_end':state['target_period_end'],'guidance_status':state['status']}
  return checks,states
 
