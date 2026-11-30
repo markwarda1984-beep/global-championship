@@ -131,7 +131,7 @@ def quotes(client, selected, now):
             obj=json.loads(client.get(url,300))
             for item in obj.get('spark',{}).get('result',[]):
                 response=item['response'][0];meta=response['meta']
-                q=valid_quote(meta.get('regularMarketPrice'),meta.get('regularMarketTime'),now)
+                q=valid_quote(meta.get('regularMarketPrice'),meta.get('regularMarketTime'),NOW())
                 if q:
                     previous=meta.get('chartPreviousClose')
                     move=(q['price']/previous-1)*100 if isinstance(previous,(int,float)) and previous>0 else None
@@ -143,7 +143,7 @@ def quotes(client, selected, now):
             url=f'https://{host}/v8/finance/chart/{ticker}?range=5d&interval=1d'
             try:
                 meta=json.loads(client.get(url,300))['chart']['result'][0]['meta']
-                q=valid_quote(meta.get('regularMarketPrice'),meta.get('regularMarketTime'),now)
+                q=valid_quote(meta.get('regularMarketPrice'),meta.get('regularMarketTime'),NOW())
                 if q: return ticker,dict(q,source=host,source_url=url,currency=meta.get('currency'))
             except Exception: pass
         # Stooq fallback has a day, not an intraday timestamp. Never label it fresh.
@@ -235,7 +235,7 @@ def run(root=ROOT, screen_count=2000,budget=900):
     out=root/'reports/global';out.mkdir(parents=True,exist_ok=True)
     for name in ('universe','screen','valuation_500'):
         for old in out.glob(name+'.[0-9][0-9][0-9].json'): old.unlink()
-    base=dict(schema_version='9.7',published_at_utc=now.isoformat(),orders_enabled=False,orders_generated=0)
+    base=dict(schema_version='9.7',run_started_at_utc=now.isoformat(),published_at_utc=NOW().isoformat(),orders_enabled=False,orders_generated=0)
     for name,data in [('universe',rows),('screen',screened),('valuation_500',detailed)]: indexed(out,name,data,base)
     coverage={}
     for dimension in ('country','exchange','sector'):
