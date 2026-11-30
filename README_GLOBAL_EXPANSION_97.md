@@ -12,8 +12,9 @@ ETFs; active selection excludes directory-identified ETFs. A directory name is n
 of microcap status, liquidity or investability. Free Nasdaq screener metadata supplies country, industry and market-cap pointers where available; its untimestamped last-sale fields never count as fresh quotes. Unknown sectors and issuer domiciles
 remain UNKNOWN. Exchange and domicile must not be conflated.
 
-Quotes use batched Yahoo Spark, two Yahoo chart hosts and an independent Stooq daily
-fallback. Persisted caches, four-worker concurrency, bounded runtime and HTTP 403/429
+Quotes use batched Yahoo Spark, two Yahoo chart hosts an independent Stooq daily
+fallback and a final Nasdaq screener last-sale snapshot fallback. Untimestamped snapshots
+count as prices available, never as timestamped or fresh quotes; these counts are separate. Persisted caches, four-worker concurrency, bounded runtime and HTTP 403/429
 cooldowns limit pressure on free providers. Retry-After is respected when numeric.
 Directory cache fallback is counted; daily fallback dates are never invented into
 intraday timestamps. Quote success and literal 24-hour freshness have separate

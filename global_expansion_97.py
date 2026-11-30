@@ -96,8 +96,8 @@ def universe(client, original):
                 count+=1
             health[name]={'status':'PARSED_SEE_PROVIDER_CACHE_AGE','parsed_records':count,'source_url':url}
         except Exception as exc: health[name]={'status':'UNAVAILABLE','error':str(exc)[:160],'source_url':url}
-    # Independently sourced classification; last-sale fields lack a price timestamp
-    # and therefore are deliberately excluded from quote/freshness numerators.
+    # Independently sourced classification. Untimestamped last-sale snapshots
+    # are a last-resort price fallback; they NEVER count as timestamped freshness.
     url='https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=0&download=true'
     try:
         payload=json.loads(client.get(url,86400));data=payload.get('data') or {}
@@ -110,6 +110,9 @@ def universe(client, original):
             try: cap=float(m.get('marketCap') or 0)
             except (ValueError,TypeError): cap=0
             r['market_cap_provider_snapshot']=cap if cap>0 else None
+            try: last_sale=float((m.get('lastsale') or '').replace('$','').replace(',',''))
+            except (ValueError,TypeError): last_sale=0
+            r['untimestamped_last_sale_snapshot']=last_sale if math.isfinite(last_sale) and last_sale>0 else None
             r['microcap_provider_classification']=0<cap<300000000
             r['biotechnology_industry_pointer']='biotech' in (m.get('industry') or '').lower()
             r['emerging_industry_pointer']=any(word in (m.get('industry') or '').lower() for word in ('semiconductor','electric vehicle','renewable','aerospace','quantum'))
@@ -165,6 +168,12 @@ def quotes(client, selected, now):
             if math.isfinite(p) and p>0 and day<=now.date():
                 return ticker,dict(price=p,quote_date=str(day),as_of_utc=None,fresh_24h=False,recent_96h=False,source='stooq',source_url=url,session='DAILY_DATE_ONLY_FRESHNESS_UNVERIFIED',currency=None)
         except Exception: pass
+        snapshot=row.get('untimestamped_last_sale_snapshot')
+        if snapshot:
+            return ticker,dict(price=snapshot,as_of_utc=None,fresh_24h=False,recent_96h=False,
+                source='nasdaq_screener_untimestamped_snapshot',source_url=row['metadata_source'],
+                session='PROVIDER_LAST_SALE_SNAPSHOT_MARKET_TIMESTAMP_UNAVAILABLE',currency=None,
+                missing_inputs=['MARKET_TIMESTAMP','EXECUTABLE_QUOTE_CONFIRMATION'])
         return ticker,{'price':None,'as_of_utc':None,'fresh_24h':False,'recent_96h':False,'source':None,'missing_reason':'ALL_FREE_PROVIDERS_UNAVAILABLE_OR_BUDGET_EXHAUSTED'}
     with ThreadPoolExecutor(max_workers=4) as pool:
         for t,q in pool.map(fallback,[r for r in selected if r['ticker'] not in result]): result[t]=q
@@ -268,7 +277,7 @@ def run(root=ROOT, screen_count=2000,budget=900):
             key=r.get(dimension) or 'UNKNOWN';c=coverage[dimension].setdefault(key,Counter())
             c['screened']+=1;c['retrieved']+=bool(r['quote'].get('price'));c['fresh_24h']+=bool(r['quote'].get('fresh_24h'))
     retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
-    metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=0,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=0,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
     dump(out/'coverage.json',metrics)
     files=[{'path':'reports/global/'+p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.glob('*.json')) if p.name!='manifest.json']
     dump(out/'manifest.json',dict(base,files=files))

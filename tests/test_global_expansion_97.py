@@ -45,6 +45,16 @@ class ExpansionTests(unittest.TestCase):
         self.assertEqual(attempts['spark_batch_failures'],1)
         self.assertTrue(any('stooq.com' in call for call in calls))
 
+    def test_untimestamped_snapshot_cannot_become_fresh_quote(self):
+        class FailedClient:
+            def get(self,url,ttl): raise RuntimeError('unavailable')
+        rows=[dict(ticker='TEST',untimestamped_last_sale_snapshot=7.5,metadata_source='https://api.nasdaq.com/api/screener/stocks')]
+        result,_=quotes(FailedClient(),rows,datetime.now(timezone.utc))
+        self.assertEqual(result['TEST']['price'],7.5)
+        self.assertFalse(result['TEST']['fresh_24h'])
+        self.assertIsNone(result['TEST']['as_of_utc'])
+        self.assertIn('MARKET_TIMESTAMP',result['TEST']['missing_inputs'])
+
     def test_independent_horizons(self):
         now=datetime(2026,12,1,tzinfo=timezone.utc)
         events=[dict(event_id='a',event_date='2026-12-10'),dict(event_id='b',event_date='2027-01-20')]
