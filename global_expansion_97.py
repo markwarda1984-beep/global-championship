@@ -10,7 +10,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from threading import Lock
+from threading import Lock, get_ident
 
 import requests
 
@@ -46,7 +46,9 @@ class Client:
                 except ValueError: delay=60
                 with self.lock: self.cooldowns[host]=time.monotonic()+delay
             r.raise_for_status()
-            path.parent.mkdir(parents=True,exist_ok=True); path.write_text(r.text)
+            path.parent.mkdir(parents=True,exist_ok=True)
+            temporary=path.with_name(path.name+f'.{get_ident()}.tmp')
+            temporary.write_text(r.text);temporary.replace(path)
             with self.lock: h['successes']+=1; h['response_bytes']+=len(r.content)
             return r.text
         except Exception:
@@ -85,7 +87,8 @@ def universe(client, original):
                 if not t or len(t)>20: continue
                 # Preserve original metadata and thresholds; registry adds identity only.
                 if t in rows:
-                    for k in ('exchange','source','country','security_type'): rows[t][k]=row[k]
+                    for k in ('exchange','source','country'): rows[t][k]=row[k]
+                    if rows[t].get('security_type')!='ETF': rows[t]['security_type']=row['security_type']
                     if row.get('cik'): rows[t]['cik']=row['cik']
                 else: rows[t]=row
                 count+=1
@@ -196,6 +199,17 @@ def detailed_evidence(root, rows, existing, now, budget=240):
     """Fetch primary statements separately; no vendor fields become supported values."""
     from championship_60 import primary_series
     client=Client(root,budget)
+    prior={}
+    index=root/'reports/global/valuation_500.json'
+    if index.exists():
+        try:
+            for part in json.loads(index.read_text()).get('parts',[]):
+                for item in json.loads((index.parent/part).read_text()).get('rows',[]):
+                    record=item.get('primary_research') or {}
+                    if record.get('series'): prior[item['ticker']]=record
+        except (ValueError,OSError,KeyError):
+            # Existing files are untouched until a complete replacement is built.
+            prior={}
     def research(row):
         if row['ticker'] in existing:
             return dict(ticker=row['ticker'],status='EXISTING_RESEARCH_PRESERVED')
@@ -209,6 +223,9 @@ def detailed_evidence(root, rows, existing, now, budget=240):
                 series=series,source_url=url,response_sha256=hashlib.sha256(body.encode()).hexdigest(),
                 scenarios=None,entry_limit=None,counts_toward_supported_coverage=False)
         except Exception as exc:
+            if row['ticker'] in prior:
+                return dict(prior[row['ticker']],status='PRIOR_PRIMARY_SERIES_RETAINED_CURRENT_FETCH_FAILED',
+                    current_fetch_error=str(exc)[:180],prior_observed_utc=prior[row['ticker']]['series'].get('observed_utc'))
             return dict(ticker=row['ticker'],status='PRIMARY_PROVIDER_UNAVAILABLE_OR_BUDGET_LIMIT',
                 source_url=url,error=str(exc)[:180],scenarios=None,entry_limit=None)
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -249,7 +266,7 @@ def run(root=ROOT, screen_count=2000,budget=900):
             key=r.get(dimension) or 'UNKNOWN';c=coverage[dimension].setdefault(key,Counter())
             c['screened']+=1;c['retrieved']+=bool(r['quote'].get('price'));c['fresh_24h']+=bool(r['quote'].get('fresh_24h'))
     retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
-    metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),new_supported_valuations=0,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,new_primary_series_retrieved=sum('series' in r for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),new_supported_valuations=0,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
     dump(out/'coverage.json',metrics)
     files=[{'path':'reports/global/'+p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.glob('*.json')) if p.name!='manifest.json']
     dump(out/'manifest.json',dict(base,files=files))

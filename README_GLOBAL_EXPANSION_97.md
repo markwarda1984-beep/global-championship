@@ -7,9 +7,9 @@ No orders or paid subscriptions are introduced.
 `python global_expansion_97.py --budget-seconds 900` reads real Nasdaq Trader,
 SEC exchange and ASX directories. It selects 2,000 equities, preserving the original
 200, prioritising existing discovery candidates and biotechnology/emerging-industry
-research pointers, and rotating across listing exchanges. Directory securities include
+research pointers, provider-classified biotechnology and microcap quotas, and rotating across listing exchanges. Directory securities include
 ETFs; active selection excludes directory-identified ETFs. A directory name is not proof
-of microcap status, liquidity or investability. Unknown sectors and issuer domiciles
+of microcap status, liquidity or investability. Free Nasdaq screener metadata supplies country, industry and market-cap pointers where available; its untimestamped last-sale fields never count as fresh quotes. Unknown sectors and issuer domiciles
 remain UNKNOWN. Exchange and domicile must not be conflated.
 
 Quotes use batched Yahoo Spark, two Yahoo chart hosts and an independent Stooq daily
@@ -26,8 +26,8 @@ A bounded local capacity test and a full 900-second Actions test can differ by h
 provider limits and market session. Inspect each run's actual metrics.
 
 The 500-company detailed research view includes all original 200 and preserves their
-existing financial models. New rows receive explicit financial triage with missing
-inputs. A larger research scope does not create supported valuations. Primary issuer
+existing financial models. New rows receive explicit financial triage and bounded SEC primary-statement retrieval with missing
+inputs. Previously retrieved primary series survive provider failures with their original observation timestamps. A larger research scope does not create supported valuations. Primary issuer
 statements, reconciled shares/currency and sector-specific inputs are still required.
 The report separately counts existing research and newly supported valuations.
 
