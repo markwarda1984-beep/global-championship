@@ -40,7 +40,7 @@ class Client:
                 h['budget_or_cooldown_skips']+=1; raise RuntimeError('BUDGET_OR_RATE_LIMIT_COOLDOWN')
             h['requests']+=1
         try:
-            r=requests.get(url, timeout=12, headers={'User-Agent':'GlobalChampionshipResearch/9.7'})
+            r=requests.get(url, timeout=12, headers={'User-Agent':'Mozilla/5.0 GlobalChampionshipResearch/9.7','Accept':'application/json,text/plain,*/*'})
             if r.status_code in (429,403):
                 try: delay=max(60,min(3600,int(r.headers.get('Retry-After',60))))
                 except ValueError: delay=60
@@ -70,10 +70,10 @@ def universe(client, original):
             if name=='sec':
                 obj=json.loads(body)
                 records=[dict(zip(obj['fields'],r)) for r in obj['data']]
-                records=[dict(ticker=r['ticker'].replace('.','-'),name=r['name'],exchange=r.get('exchange') or 'UNKNOWN',country='UNKNOWN',sector='UNKNOWN',security_type='EQUITY',source=url) for r in records]
+                records=[dict(ticker=r['ticker'].replace('.','-'),name=r['name'],exchange={'Nasdaq':'NASDAQ','NYSE':'NYSE','NYSE American':'NYSE_AMERICAN'}.get(r.get('exchange'),r.get('exchange') or 'UNKNOWN'),country='UNKNOWN',sector='UNKNOWN',security_type='EQUITY',source=url) for r in records]
             elif name=='asx':
                 lines=body.splitlines(); start=next(i for i,l in enumerate(lines) if 'ASX code' in l)
-                records=[dict(ticker=r['ASX code']+'.AX',name=r['Company name'],sector=r.get('GICS industry group','UNKNOWN'),country='AU',exchange='ASX',security_type='EQUITY',source=url) for r in csv.DictReader(lines[start:])]
+                records=[dict(ticker=r['ASX code']+'.AX',name=r['Company name'],sector=r.get('GICS industry group','UNKNOWN'),country='UNKNOWN',exchange='ASX',security_type='EQUITY',source=url) for r in csv.DictReader(lines[start:])]
             else:
                 records=[]
                 for r in csv.DictReader(io.StringIO(body),delimiter='|'):
@@ -90,6 +90,26 @@ def universe(client, original):
                 count+=1
             health[name]={'status':'PARSED_SEE_PROVIDER_CACHE_AGE','parsed_records':count,'source_url':url}
         except Exception as exc: health[name]={'status':'UNAVAILABLE','error':str(exc)[:160],'source_url':url}
+    # Independently sourced classification; last-sale fields lack a price timestamp
+    # and therefore are deliberately excluded from quote/freshness numerators.
+    url='https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=0&download=true'
+    try:
+        payload=json.loads(client.get(url,86400));data=payload.get('data') or {}
+        metadata=data.get('rows') or (data.get('table') or {}).get('rows',[])
+        enriched=0
+        for m in metadata:
+            t=m.get('symbol','').replace('.','-')
+            if t not in rows: continue
+            r=rows[t];r.update(country=m.get('country') or 'UNKNOWN',sector=m.get('sector') or r.get('sector') or 'UNKNOWN',industry=m.get('industry') or 'UNKNOWN',metadata_source=url)
+            try: cap=float(m.get('marketCap') or 0)
+            except (ValueError,TypeError): cap=0
+            r['market_cap_provider_snapshot']=cap if cap>0 else None
+            r['microcap_provider_classification']=0<cap<300000000
+            r['biotechnology_industry_pointer']='biotech' in (m.get('industry') or '').lower()
+            r['emerging_industry_pointer']=any(word in (m.get('industry') or '').lower() for word in ('semiconductor','electric vehicle','renewable','aerospace','quantum'))
+            enriched+=1
+        health['nasdaq_metadata']={'status':'OK','records':len(metadata),'enriched':enriched,'source_url':url,'classification_only_not_timestamped_price':True}
+    except Exception as exc: health['nasdaq_metadata']={'status':'UNAVAILABLE','error':str(exc)[:160],'source_url':url}
     return list(rows.values()),health
 
 def valid_quote(price, stamp, now):
@@ -141,12 +161,15 @@ def quotes(client, selected, now):
 
 def select(rows, original, priority, count):
     by={r['ticker']:r for r in rows}; chosen=[]
-    for t in original+priority:
+    category_priority=[]
+    for field,limit in (('biotechnology_industry_pointer',250),('microcap_provider_classification',350),('emerging_industry_pointer',200)):
+        category_priority.extend([r['ticker'] for r in sorted(rows,key=lambda r:r['ticker']) if r.get(field)][:limit])
+    for t in original+priority+category_priority[:800]:
         if t in by and t not in chosen: chosen.append(t)
     # Round robin across exchanges keeps international listings in the active screen.
     groups={}
     for r in sorted(rows,key=lambda r:r['ticker']):
-        if r.get('security_type')=='EQUITY' and r['ticker'] not in chosen:
+        if r.get('security_type')=='EQUITY' and r.get('exchange')!='UNKNOWN' and r['ticker'] not in chosen:
             groups.setdefault(r['exchange'],[]).append(r['ticker'])
     while len(chosen)<count and any(groups.values()):
         for group in groups.values():
@@ -194,7 +217,7 @@ def run(root=ROOT, screen_count=2000,budget=900):
             key=r.get(dimension) or 'UNKNOWN';c=coverage[dimension].setdefault(key,Counter())
             c['screened']+=1;c['retrieved']+=bool(r['quote'].get('price'));c['fresh_24h']+=bool(r['quote'].get('fresh_24h'))
     retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
-    metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),new_supported_valuations=0,coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),new_supported_valuations=0,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
     dump(out/'coverage.json',metrics)
     files=[{'path':'reports/global/'+p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.glob('*.json')) if p.name!='manifest.json']
     dump(out/'manifest.json',dict(base,files=files))
