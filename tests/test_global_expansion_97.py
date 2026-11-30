@@ -1,0 +1,37 @@
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from global_expansion_97 import valid_quote, select, indexed
+from opportunity_research_96 import calendar, trial_events
+
+class ExpansionTests(unittest.TestCase):
+    def test_quote_age_future_and_invalid(self):
+        now=datetime(2026,12,1,tzinfo=timezone.utc)
+        self.assertIsNone(valid_quote(float('nan'),now.timestamp(),now))
+        self.assertIsNone(valid_quote(1,now.timestamp()+600,now))
+        self.assertFalse(valid_quote(1,now.timestamp()-86401,now)['fresh_24h'])
+        self.assertTrue(valid_quote(1,now.timestamp()-60,now)['fresh_24h'])
+    def test_originals_and_priority_preserved(self):
+        rows=[dict(ticker=str(i),exchange='ASX' if i%2 else 'NASDAQ',security_type='EQUITY') for i in range(2500)]
+        chosen=select(rows,[str(i) for i in range(200)],['2499'],2000)
+        self.assertEqual(len(chosen),2000)
+        self.assertEqual(len({r['ticker'] for r in chosen}),2000)
+        self.assertTrue(set(str(i) for i in range(200))|{'2499'} <= {r['ticker'] for r in chosen})
+    def test_bounded_lossless_chunks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp);rows=[dict(ticker=str(i),note='x'*500) for i in range(2000)]
+            indexed(out,'test',rows,{'orders_enabled':False})
+            index=json.loads((out/'test.json').read_text())
+            recovered=[]
+            for part in index['parts']:
+                self.assertLess((out/part).stat().st_size,100000)
+                recovered.extend(json.loads((out/part).read_text())['rows'])
+            self.assertEqual(rows,recovered)
+    def test_independent_horizons(self):
+        now=datetime(2026,12,1,tzinfo=timezone.utc)
+        events=[dict(event_id='a',event_date='2026-12-10'),dict(event_id='b',event_date='2027-01-20')]
+        self.assertEqual(len(calendar(events,14,now)),1)
+        self.assertEqual(len(calendar(events,30,now)),1)
+        self.assertEqual(len(calendar(events,90,now)),2)

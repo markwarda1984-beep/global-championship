@@ -118,7 +118,9 @@ def publish(root=ROOT, mode='scan'):
         ranking_method='Absolute percentage distance to existing evidence-gated 6.0 entry; research only; no new entry thresholds',
         april_status='MISSING_VERIFIED_COMPARABLE_BASELINE',brokers=dyn.get('broker_preferences'),
         policy=dyn.get('policy'),retrieval='Read this manifest at one Git commit SHA; fetch all paths at that same SHA and verify sha256. Index files point to bounded chunks.',
-        detailed_reports_preserved=True)
+        detailed_reports_preserved=True,
+        global_expansion={'path':'reports/global/manifest.json','missing':not (reports/'global/manifest.json').exists(),
+            'coverage_path':'reports/global/coverage.json','scope':'Additive measured universe, active screen and 500-company research scope; see supported coverage separately'})
     write('manifest.json',manifest)
     active=set(files)
     for path in out.glob('*.json'):

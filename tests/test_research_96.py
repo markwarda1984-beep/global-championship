@@ -89,7 +89,7 @@ class IndependentResearch(unittest.TestCase):
             if 'clinicaltrials' in url:return '{"studies":[]}'
             return '<html></html>'
         events,leads,health=collect(NOW,fetch)
-        self.assertEqual(len(leads),3);self.assertTrue(any('bing' in x for x in calls));self.assertEqual(health['Europe']['google']['status'],'UNAVAILABLE')
+        self.assertTrue({'Americas','Europe','Asia_Pacific'} <= {x['region'] for x in leads});self.assertTrue(all(x['provider']=='bing' for x in leads));self.assertTrue(any('bing' in x for x in calls));self.assertEqual(health['Europe']['google']['status'],'UNAVAILABLE')
     def test_no_future_snapshot_can_enter_missed_opportunity_audit(self):
         snapshots=[{'ticker':'SMMT','observed_at_utc':(NOW+timedelta(seconds=1)).isoformat(),'price':100},
             {'ticker':'SMMT','observed_at_utc':(NOW-timedelta(days=1)).isoformat(),'price':1}]

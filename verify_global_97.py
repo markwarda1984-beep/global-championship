@@ -1,0 +1,44 @@
+"""Verify local or exact published snapshot, including every indexed file."""
+import argparse
+import base64
+import csv
+import hashlib
+import json
+import os
+from pathlib import Path
+import requests
+
+ROOT=Path(__file__).resolve().parent
+
+def verify(ref=None):
+    def fetch(path):
+        if not ref: return (ROOT/path).read_bytes()
+        r=requests.get('https://api.github.com/repos/markwarda1984-beep/global-championship/contents/'+path,
+            params={'ref':ref},headers={'Authorization':'Bearer '+os.environ['GH_TOKEN']},timeout=30)
+        r.raise_for_status();return base64.b64decode(r.json()['content'])
+    manifest=json.loads(fetch('reports/global/manifest.json'))
+    for f in manifest['files']:
+        raw=fetch(f['path'])
+        assert len(raw)==f['bytes']<100000
+        assert hashlib.sha256(raw).hexdigest()==f['sha256']
+        assert json.loads(raw)['orders_enabled'] is False
+    def rows(name):
+        index=json.loads(fetch('reports/global/'+name+'.json'))
+        records=[]
+        for part in index['parts']: records.extend(json.loads(fetch('reports/global/'+part))['rows'])
+        assert len(records)==index['record_count']
+        assert len({r['ticker'] for r in records})==len(records)
+        return records
+    originals={r['ticker'] for r in csv.DictReader(fetch('watchlist.csv').decode('utf-8-sig').splitlines())}
+    screen=rows('screen');detailed=rows('valuation_500');universe=rows('universe')
+    assert originals<={r['ticker'] for r in screen}
+    assert originals<={r['ticker'] for r in detailed}
+    metrics=json.loads(fetch('reports/global/coverage.json'))
+    assert metrics['screened_count']==len(screen)
+    assert metrics['universe_count']==len(universe)
+    assert metrics['price_retrieved']==sum(bool(r['quote'].get('price')) for r in screen)
+    assert metrics['fresh_24h_count']==sum(bool(r['quote'].get('fresh_24h')) for r in screen)
+    print(json.dumps({k:metrics[k] for k in ('universe_count','screened_count','price_retrieved','price_retrieval_pct','fresh_24h_count','detailed_research_count','new_supported_valuations')},indent=2))
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--published-ref');a=p.parse_args();verify(a.published_ref)

@@ -1,0 +1,206 @@
+"""Measured, additive discovery/screening. No changes to the original entry gates."""
+import argparse
+import csv
+import hashlib
+import io
+import json
+import math
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from threading import Lock
+
+import requests
+
+ROOT = Path(__file__).resolve().parent
+NOW = lambda: datetime.now(timezone.utc)
+
+def dump(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    raw = json.dumps(obj, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode()
+    path.write_bytes(raw)
+    return raw
+
+class Client:
+    """Bounded requests, persisted TTL cache, host cooldown and explicit telemetry."""
+    def __init__(self, root, budget=900):
+        self.root=root; self.deadline=time.monotonic()+budget
+        self.health={}; self.cooldowns={}; self.lock=Lock()
+    def get(self, url, ttl=3600):
+        from urllib.parse import urlparse
+        host=urlparse(url).netloc
+        path=self.root/'data/global_cache_97'/hashlib.sha256(url.encode()).hexdigest()
+        with self.lock:
+            h=self.health.setdefault(host, Counter())
+            if path.exists() and time.time()-path.stat().st_mtime<ttl:
+                h['cache_hits']+=1; return path.read_text()
+            if time.monotonic()>self.deadline or self.cooldowns.get(host,0)>time.monotonic():
+                h['budget_or_cooldown_skips']+=1; raise RuntimeError('BUDGET_OR_RATE_LIMIT_COOLDOWN')
+            h['requests']+=1
+        try:
+            r=requests.get(url, timeout=12, headers={'User-Agent':'GlobalChampionshipResearch/9.7'})
+            if r.status_code in (429,403):
+                try: delay=max(60,min(3600,int(r.headers.get('Retry-After',60))))
+                except ValueError: delay=60
+                with self.lock: self.cooldowns[host]=time.monotonic()+delay
+            r.raise_for_status()
+            path.parent.mkdir(parents=True,exist_ok=True); path.write_text(r.text)
+            with self.lock: h['successes']+=1; h['response_bytes']+=len(r.content)
+            return r.text
+        except Exception:
+            with self.lock: h['failures']+=1
+            if ttl>=86400 and path.exists():
+                with self.lock: h['stale_directory_cache_fallbacks']+=1
+                return path.read_text()
+            raise
+
+def universe(client, original):
+    rows={x['ticker']:dict(x, country='UNKNOWN',exchange='UNKNOWN',source='original_watchlist',security_type='EQUITY') for x in original}
+    health={}
+    sources=[('nasdaq','https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt'),
+             ('other_us','https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt'),
+             ('asx','https://www.asx.com.au/asx/research/ASXListedCompanies.csv'),
+             ('sec','https://www.sec.gov/files/company_tickers_exchange.json')]
+    for name,url in sources:
+        count=0
+        try:
+            body=client.get(url,86400)
+            if name=='sec':
+                obj=json.loads(body)
+                records=[dict(zip(obj['fields'],r)) for r in obj['data']]
+                records=[dict(ticker=r['ticker'].replace('.','-'),name=r['name'],exchange=r.get('exchange') or 'UNKNOWN',country='UNKNOWN',sector='UNKNOWN',security_type='EQUITY',source=url) for r in records]
+            elif name=='asx':
+                lines=body.splitlines(); start=next(i for i,l in enumerate(lines) if 'ASX code' in l)
+                records=[dict(ticker=r['ASX code']+'.AX',name=r['Company name'],sector=r.get('GICS industry group','UNKNOWN'),country='AU',exchange='ASX',security_type='EQUITY',source=url) for r in csv.DictReader(lines[start:])]
+            else:
+                records=[]
+                for r in csv.DictReader(io.StringIO(body),delimiter='|'):
+                    ticker=r.get('Symbol') or r.get('ACT Symbol')
+                    if not ticker or r.get('Test Issue')!='N': continue
+                    records.append(dict(ticker=ticker.replace('$','-').replace('.','-'),name=r.get('Security Name'),country='UNKNOWN',exchange='NASDAQ' if name=='nasdaq' else {'N':'NYSE','A':'NYSE_AMERICAN','P':'NYSE_ARCA','Z':'CBOE','V':'IEX'}.get(r.get('Exchange'),'UNKNOWN'),sector='UNKNOWN',security_type='ETF' if r.get('ETF')=='Y' else 'EQUITY',source=url))
+            for row in records:
+                t=row['ticker']
+                if not t or len(t)>20: continue
+                # Preserve original metadata and thresholds; registry adds identity only.
+                if t in rows:
+                    for k in ('exchange','source','country','security_type'): rows[t][k]=row[k]
+                else: rows[t]=row
+                count+=1
+            health[name]={'status':'PARSED_SEE_PROVIDER_CACHE_AGE','parsed_records':count,'source_url':url}
+        except Exception as exc: health[name]={'status':'UNAVAILABLE','error':str(exc)[:160],'source_url':url}
+    return list(rows.values()),health
+
+def valid_quote(price, stamp, now):
+    try:
+        p=float(price); d=datetime.fromtimestamp(float(stamp),timezone.utc)
+        if not math.isfinite(p) or p<=0 or d>now+timedelta(minutes=5): return None
+        age=(now-d).total_seconds()
+        return {'price':p,'as_of_utc':d.isoformat(),'age_seconds':round(age),'fresh_24h':0<=age<=86400,'recent_96h':0<=age<=345600,'session':'LAST_TRADE_PROVIDER_TIMESTAMP_NOT_EXECUTABLE'}
+    except (ValueError,TypeError,OverflowError,OSError): return None
+
+def quotes(client, selected, now):
+    result={}; attempts=Counter()
+    # Spark is batched separately from chart fallback; failures do not mean zero prices.
+    for offset in range(0,len(selected),20):
+        tickers=[x['ticker'] for x in selected[offset:offset+20]]
+        url='https://query1.finance.yahoo.com/v7/finance/spark?range=5d&interval=1d&symbols='+','.join(tickers)
+        try:
+            obj=json.loads(client.get(url,300))
+            for item in obj.get('spark',{}).get('result',[]):
+                response=item['response'][0];meta=response['meta']
+                q=valid_quote(meta.get('regularMarketPrice'),meta.get('regularMarketTime'),now)
+                if q:
+                    previous=meta.get('chartPreviousClose')
+                    move=(q['price']/previous-1)*100 if isinstance(previous,(int,float)) and previous>0 else None
+                    result[item['symbol']]=dict(q,source='yahoo_spark',source_url=url,currency=meta.get('currency'),change_from_range_start_pct=move,volume=meta.get('regularMarketVolume'))
+        except Exception: attempts['spark_batch_failures']+=1
+    def fallback(row):
+        ticker=row['ticker']
+        for host in ('query1.finance.yahoo.com','query2.finance.yahoo.com'):
+            url=f'https://{host}/v8/finance/chart/{ticker}?range=5d&interval=1d'
+            try:
+                meta=json.loads(client.get(url,300))['chart']['result'][0]['meta']
+                q=valid_quote(meta.get('regularMarketPrice'),meta.get('regularMarketTime'),now)
+                if q: return ticker,dict(q,source=host,source_url=url,currency=meta.get('currency'))
+            except Exception: pass
+        # Stooq fallback has a day, not an intraday timestamp. Never label it fresh.
+        symbol=ticker[:-3]+'.au' if ticker.endswith('.AX') else ticker.lower()+'.us'
+        url=f'https://stooq.com/q/l/?s={symbol}&f=sd2t2ohlcv&h&e=csv'
+        try:
+            r=next(csv.DictReader(io.StringIO(client.get(url,900))))
+            p=float(r['Close']); day=datetime.strptime(r['Date'],'%Y-%m-%d').date()
+            if math.isfinite(p) and p>0 and day<=now.date():
+                return ticker,dict(price=p,quote_date=str(day),as_of_utc=None,fresh_24h=False,recent_96h=False,source='stooq',source_url=url,session='DAILY_DATE_ONLY_FRESHNESS_UNVERIFIED',currency=None)
+        except Exception: pass
+        return ticker,{'price':None,'as_of_utc':None,'fresh_24h':False,'recent_96h':False,'source':None,'missing_reason':'ALL_FREE_PROVIDERS_UNAVAILABLE_OR_BUDGET_EXHAUSTED'}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for t,q in pool.map(fallback,[r for r in selected if r['ticker'] not in result]): result[t]=q
+    return result,dict(attempts)
+
+def select(rows, original, priority, count):
+    by={r['ticker']:r for r in rows}; chosen=[]
+    for t in original+priority:
+        if t in by and t not in chosen: chosen.append(t)
+    # Round robin across exchanges keeps international listings in the active screen.
+    groups={}
+    for r in sorted(rows,key=lambda r:r['ticker']):
+        if r.get('security_type')=='EQUITY' and r['ticker'] not in chosen:
+            groups.setdefault(r['exchange'],[]).append(r['ticker'])
+    while len(chosen)<count and any(groups.values()):
+        for group in groups.values():
+            if group and len(chosen)<count: chosen.append(group.pop(0))
+    return [by[t] for t in chosen[:count]]
+
+def indexed(out,name,rows,base):
+    parts=[]; batch=[]
+    for row in rows:
+        if len(json.dumps(dict(base,rows=batch+[row])).encode())>80000 and batch:
+            part=f'{name}.{len(parts):03}.json';dump(out/part,dict(base,rows=batch));parts.append(part);batch=[]
+        batch.append(row)
+    if batch:
+        part=f'{name}.{len(parts):03}.json';dump(out/part,dict(base,rows=batch));parts.append(part)
+    dump(out/(name+'.json'),dict(base,record_count=len(rows),parts=parts))
+
+def run(root=ROOT, screen_count=2000,budget=900):
+    now=NOW();client=Client(root,budget)
+    original=list(csv.DictReader((root/'watchlist.csv').open(encoding='utf-8-sig')))
+    rows,health=universe(client,original)
+    registry=root/'reports/discovery_watchlist.json'
+    discovered=json.loads(registry.read_text()).get('candidates',{}) if registry.exists() else {}
+    for t,r in discovered.items():
+        if not any(x['ticker']==t for x in rows): rows.append(dict(ticker=t,name=r.get('name'),country='UNKNOWN',exchange='UNKNOWN',sector=r.get('sector','UNKNOWN'),security_type='EQUITY',source='existing_discovery_registry'))
+    priority=['SMMT','NVDA','VKTX','RKLB','ASTS','ACHR','LUNR','RXRX','CRSP','NTLA','BEAM','DUG.AX','SKS.AX']+list(discovered)
+    selected=select(rows,[r['ticker'] for r in original],priority,screen_count)
+    prices,attempts=quotes(client,selected,now)
+    screened=[dict(r,quote=prices[r['ticker']],screen_status='PRICE_RETRIEVED_RESEARCH_REQUIRED' if prices[r['ticker']].get('price') else 'DATA_UNAVAILABLE',entry_limit=None,buy_signal=False) for r in selected]
+    detailed=select(rows,[r['ticker'] for r in original],priority,500)
+    existing=json.loads((root/'reports/dynamic_earnings_92_latest.json').read_text()).get('companies',[])
+    models={r['ticker']:r for r in existing}
+    from valuation_engine import evaluate
+    detailed=[dict(r,existing_research=models.get(r['ticker']),
+        financial_triage=evaluate(r,dict(price=prices.get(r['ticker'],{}).get('price'),currency=prices.get(r['ticker'],{}).get('currency'),quote_date=(prices.get(r['ticker'],{}).get('as_of_utc') or '')[:10]),None,now),
+        valuation_status='EXISTING_RESEARCH_RETAINED' if r['ticker'] in models else 'PRIMARY_EVIDENCE_REQUIRED',entry_limit=None) for r in detailed]
+    out=root/'reports/global';out.mkdir(parents=True,exist_ok=True)
+    for name in ('universe','screen','valuation_500'):
+        for old in out.glob(name+'.[0-9][0-9][0-9].json'): old.unlink()
+    base=dict(schema_version='9.7',published_at_utc=now.isoformat(),orders_enabled=False,orders_generated=0)
+    for name,data in [('universe',rows),('screen',screened),('valuation_500',detailed)]: indexed(out,name,data,base)
+    coverage={}
+    for dimension in ('country','exchange','sector'):
+        coverage[dimension]={}
+        for r in screened:
+            key=r.get(dimension) or 'UNKNOWN';c=coverage[dimension].setdefault(key,Counter())
+            c['screened']+=1;c['retrieved']+=bool(r['quote'].get('price'));c['fresh_24h']+=bool(r['quote'].get('fresh_24h'))
+    retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
+    metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),new_supported_valuations=0,coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    dump(out/'coverage.json',metrics)
+    files=[{'path':'reports/global/'+p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.glob('*.json')) if p.name!='manifest.json']
+    dump(out/'manifest.json',dict(base,files=files))
+    assert all(p.stat().st_size<100000 for p in out.glob('*.json'))
+    return metrics
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--screen-count',type=int,default=2000);p.add_argument('--budget-seconds',type=int,default=900);a=p.parse_args()
+    print(json.dumps(run(screen_count=a.screen_count,budget=a.budget_seconds),indent=2))

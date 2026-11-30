@@ -53,7 +53,7 @@ def trial_events(payload, now):
             day = date.fromisoformat(value)
         except ValueError:
             continue
-        if not now.date() <= day <= now.date() + timedelta(days=30):
+        if not now.date() <= day <= now.date() + timedelta(days=90):
             continue
         nct = identity.get('nctId', '')
         if not re.fullmatch(r'NCT\d{8}', nct):
@@ -88,7 +88,7 @@ def fda_events(html, now):
                 except ValueError:
                     pass
         for day in sorted(set(days)):
-            if now.date() <= day <= now.date() + timedelta(days=30):
+            if now.date() <= day <= now.date() + timedelta(days=90):
                 events.append({'event_id': hashlib.sha256((text + str(day)).encode()).hexdigest()[:20],
                     'event_date': day.isoformat(), 'event_type': 'FDA_ADVISORY_COMMITTEE_CALENDAR',
                     'title': text[:1200], 'ticker': None, 'issuer': None,
@@ -169,7 +169,7 @@ def collect(now, fetch=None):
     for name, url, params, parser in (
         ('fda_calendar', FDA, None, fda_events),
         ('clinicaltrials_phase3', TRIALS, {'format':'json', 'pageSize':100,
-            'query.term':'AREA[Phase]PHASE3 AND AREA[PrimaryCompletionDate]RANGE[' + now.date().isoformat() + ',' + (now.date()+timedelta(days=30)).isoformat() + ']'},
+            'query.term':'AREA[Phase]PHASE3 AND AREA[PrimaryCompletionDate]RANGE[' + now.date().isoformat() + ',' + (now.date()+timedelta(days=90)).isoformat() + ']'},
             lambda body, clock: trial_events(json.loads(body), clock))):
         try:
             body = fetch(url, params)
@@ -270,7 +270,7 @@ def run(root=ROOT, now=None, offline=False):
     out.mkdir(parents=True,exist_ok=True)
     for obsolete in out.glob('*.part*.json'):
         obsolete.unlink()
-    for days in (14,30):
+    for days in (14,30,90):
         write(out/f'catalysts_{days}d.json', dict(base, horizon_days=days, events=calendar(events,days,now),
             coverage='Official FDA meetings and registered phase 3 completion estimates; issuer dates only when reviewed. Not all PDUFA or readout dates are publicly announced.'))
     # Reviewed issuer events can supply PDUFA, earnings, investor days and trial
@@ -287,7 +287,7 @@ def run(root=ROOT, now=None, offline=False):
             continue
         if e.get('event_id') and e.get('event_type') and e.get('title'):
             valid.append(dict(e,source_url=record['source_url'],validation_status='REVIEWED_PRIMARY_EVENT'))
-    for days in (14,30):
+    for days in (14,30,90):
         path=out/f'catalysts_{days}d.json';obj=read(path,{})
         obj['events']=calendar(events+valid,days,now);write(path,obj)
     unique = {x['lead_id']:x for x in leads}
