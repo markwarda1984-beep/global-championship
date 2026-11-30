@@ -18,6 +18,7 @@ from urllib.parse import urlencode, urlparse
 import requests
 from bs4 import BeautifulSoup
 from championship_90 import read, write, number, evidence_record
+from research_priority_96 import ticker_pointers, upcoming_candidates, prioritize_queue
 
 ROOT = Path(__file__).resolve().parent
 REGIONS = {
@@ -112,7 +113,7 @@ def rss_leads(xml, region, provider, now):
         if urlparse(url).scheme != 'https':
             continue
         # Explicit ticker strings are pointers only; entity identity still needs review.
-        matches = re.findall(r'\b(?:NASDAQ|NYSE|ASX|TSX|LSE|HKEX)\s*:\s*([A-Z0-9.\-]{1,12})\b', title)
+        matches = ticker_pointers(title)
         leads.append({'lead_id': hashlib.sha256(url.encode()).hexdigest()[:20],
             'title': title, 'source_url': url, 'published_at_utc': published.isoformat(),
             'first_observed_at_utc': now.isoformat(), 'region': region,
@@ -293,17 +294,11 @@ def run(root=ROOT, now=None, offline=False):
         scope='Global regional queries independent of the fixed 200; ticker pointers require issuer identity review'))
     registry = read(root/'reports/discovery_watchlist.json',{}).get('candidates',{})
     packets = read(root/'settings/fast_entry_packets_96.json',{}).get('companies',{})
-    candidates = list(registry.values())
-    known={c.get('ticker') for c in candidates}
-    for event in valid:
-        ticker=event.get('ticker')
-        if ticker and ticker not in known and now.date() <= date.fromisoformat(event['event_date']) <= now.date()+timedelta(days=30):
-            candidates.insert(0,{'ticker':ticker,'catalyst':event,'quote':{}});known.add(ticker)
-    # Unmapped global leads and registry studies stay visible in the fast queue.
-    queue = [dict(fast_entry(c,packets.get(c.get('ticker')),now),catalyst=c.get('catalyst')) for c in candidates]
-    queue += [{'lead_id':x['lead_id'],'ticker':None,'status':'ISSUER_IDENTITY_RESEARCH',
-        'source_url':x['source_url'],'missing_inputs':['PRIMARY_ISSUER_AND_LISTING_CONFIRMATION'],
-        'comprehensive_valuation_dependency':False,'entry_limit':None,'buy_signal':False,'orders_enabled':False} for x in unique.values()]
+    candidates = upcoming_candidates(list(registry.values()), valid, now)
+    # Prioritize time-sensitive research independently of valuation completion.
+    # Headline pointers remain unverified and do not change any buy/entry gate.
+    queue = prioritize_queue([dict(fast_entry(c,packets.get(c.get('ticker')),now),
+        catalyst=c.get('catalyst')) for c in candidates], list(unique.values()), now)
     write(out/'fast_entry_research.json',dict(base,candidates=queue))
     from sector_models_96 import assess_registry
     write(out/'sector_research.json',dict(base,companies=assess_registry(root,now)))
