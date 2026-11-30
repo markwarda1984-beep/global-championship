@@ -6,6 +6,7 @@ on:
     paths:
       - 'global_expansion_97.py'
       - 'verify_global_97.py'
+      - 'publish_global_97.py'
       - 'tests/test_global_expansion_97.py'
       - '.github/workflows/global-expansion.yml'
   schedule:
@@ -45,21 +46,11 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add reports/global
-          if ! git diff --cached --quiet; then
-            git commit -m 'data: publish measured global screen [skip ci]'
-            for attempt in 1 2 3 4 5 6; do
-              git fetch origin main
-              git rebase FETCH_HEAD
-              if git push origin HEAD:main; then exit 0; fi
-              if [ "$attempt" -eq 6 ]; then exit 1; fi
-              sleep $((attempt * 2))
-            done
-          fi
+          python publish_global_97.py
       - name: Retrieve published indexes and verify bytes via Contents API
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python verify_global_97.py --published-ref "$(git rev-parse HEAD)"
+        run: python verify_global_97.py --published-ref "$(cat .git/global_publish_sha)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
