@@ -134,6 +134,7 @@ def collect(now, fetch=None):
     jobs = []
     for region, query in REGIONS.items():
         jobs.append((region, query))
+    jobs.extend([('BIOTECH_READOUTS', 'biotech phase 3 topline results upcoming clinical data readout'), ('BIOTECH_FDA', 'biotech upcoming FDA PDUFA decision advisory committee'), ('ISSUER_EVENTS', 'company announces upcoming investor update clinical results conference call'), ('EARNINGS_CATALYSTS', 'stocks upcoming earnings guidance surprise contract award'), ('SMMT_WATCH', 'Summit Therapeutics ivonescimab clinical trial corporate update'), ('NVDA_WATCH', 'Nvidia earnings guidance product announcement')])
 
     def region_job(item):
         region, query = item
@@ -146,13 +147,13 @@ def collect(now, fetch=None):
                 found = rss_leads(fetch(url, params), region, provider, now)
                 statuses[provider] = {'status':'OK' if found else 'EMPTY_VALID_FEED', 'count':len(found)}
                 results.extend(found)
-                if found:
+                if found and region in REGIONS:
                     break
             except Exception as exc:
                 statuses[provider] = {'status':'UNAVAILABLE', 'error':type(exc).__name__}
         return region, results, statuses
 
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=9) as pool:
         for region, found, statuses in pool.map(region_job, jobs):
             leads.extend(found); health[region] = statuses
     if any(not any(p.get('count',0)>0 for p in health.get(region,{}).values()) for region in REGIONS):
