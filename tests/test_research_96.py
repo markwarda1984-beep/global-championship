@@ -67,6 +67,8 @@ class IndependentResearch(unittest.TestCase):
     def test_fda_meeting_not_approval(self):
         out=fda_events('<table><tr><td>December 10, 2026</td><td>Oncology committee</td></tr></table>',NOW)
         self.assertEqual(len(out),1);self.assertEqual(out[0]['validation_status'],'MEETING_DATE_NOT_APPROVAL_OR_PDUFA')
+    def test_fda_page_updated_date_is_not_a_meeting(self):
+        self.assertEqual(fda_events('<article>Advisory Committee Calendar Content current as of: 11/30/2026</article>',NOW),[])
     def test_all_primary_news_failures_try_alternative_provider(self):
         calls=[]
         def fetch(url,params):
