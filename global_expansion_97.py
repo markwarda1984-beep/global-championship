@@ -70,7 +70,7 @@ def universe(client, original):
             if name=='sec':
                 obj=json.loads(body)
                 records=[dict(zip(obj['fields'],r)) for r in obj['data']]
-                records=[dict(ticker=r['ticker'].replace('.','-'),name=r['name'],exchange={'Nasdaq':'NASDAQ','NYSE':'NYSE','NYSE American':'NYSE_AMERICAN'}.get(r.get('exchange'),r.get('exchange') or 'UNKNOWN'),country='UNKNOWN',sector='UNKNOWN',security_type='EQUITY',source=url) for r in records]
+                records=[dict(ticker=r['ticker'].replace('.','-'),cik=r.get('cik'),name=r['name'],exchange={'Nasdaq':'NASDAQ','NYSE':'NYSE','NYSE American':'NYSE_AMERICAN'}.get(r.get('exchange'),r.get('exchange') or 'UNKNOWN'),country='UNKNOWN',sector='UNKNOWN',security_type='EQUITY',source=url) for r in records]
             elif name=='asx':
                 lines=body.splitlines(); start=next(i for i,l in enumerate(lines) if 'ASX code' in l)
                 records=[dict(ticker=r['ASX code']+'.AX',name=r['Company name'],sector=r.get('GICS industry group','UNKNOWN'),country='UNKNOWN',exchange='ASX',security_type='EQUITY',source=url) for r in csv.DictReader(lines[start:])]
@@ -86,6 +86,7 @@ def universe(client, original):
                 # Preserve original metadata and thresholds; registry adds identity only.
                 if t in rows:
                     for k in ('exchange','source','country','security_type'): rows[t][k]=row[k]
+                    if row.get('cik'): rows[t]['cik']=row['cik']
                 else: rows[t]=row
                 count+=1
             health[name]={'status':'PARSED_SEE_PROVIDER_CACHE_AGE','parsed_records':count,'source_url':url}
@@ -186,6 +187,29 @@ def indexed(out,name,rows,base):
         part=f'{name}.{len(parts):03}.json';dump(out/part,dict(base,rows=batch));parts.append(part)
     dump(out/(name+'.json'),dict(base,record_count=len(rows),parts=parts))
 
+def detailed_evidence(root, rows, existing, now, budget=240):
+    """Fetch primary statements separately; no vendor fields become supported values."""
+    from championship_60 import primary_series
+    client=Client(root,budget)
+    def research(row):
+        if row['ticker'] in existing:
+            return dict(ticker=row['ticker'],status='EXISTING_RESEARCH_PRESERVED')
+        if not row.get('cik'):
+            return dict(ticker=row['ticker'],status='ISSUER_PRIMARY_ADAPTER_REQUIRED',missing_inputs=['VERIFIED_ISSUER_STATEMENTS_AND_LISTED_SHARE_BASIS'])
+        url=f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(row['cik']):010d}.json"
+        try:
+            body=client.get(url,86400)
+            series=primary_series(row['ticker'],json.loads(body),now,int(row['cik']))
+            return dict(ticker=row['ticker'],status='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED',
+                series=series,source_url=url,response_sha256=hashlib.sha256(body.encode()).hexdigest(),
+                scenarios=None,entry_limit=None,counts_toward_supported_coverage=False)
+        except Exception as exc:
+            return dict(ticker=row['ticker'],status='PRIMARY_PROVIDER_UNAVAILABLE_OR_BUDGET_LIMIT',
+                source_url=url,error=str(exc)[:180],scenarios=None,entry_limit=None)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results=list(pool.map(research,rows))
+    return results,client.health
+
 def run(root=ROOT, screen_count=2000,budget=900):
     now=NOW();client=Client(root,budget)
     original=list(csv.DictReader((root/'watchlist.csv').open(encoding='utf-8-sig')))
@@ -205,6 +229,9 @@ def run(root=ROOT, screen_count=2000,budget=900):
     detailed=[dict(r,existing_research=models.get(r['ticker']),
         financial_triage=evaluate(r,dict(price=prices.get(r['ticker'],{}).get('price'),currency=prices.get(r['ticker'],{}).get('currency'),quote_date=(prices.get(r['ticker'],{}).get('as_of_utc') or '')[:10]),None,now),
         valuation_status='EXISTING_RESEARCH_RETAINED' if r['ticker'] in models else 'PRIMARY_EVIDENCE_REQUIRED',entry_limit=None) for r in detailed]
+    evidence,evidence_health=detailed_evidence(root,detailed,models,now)
+    evidence_by={r['ticker']:r for r in evidence}
+    for r in detailed: r['primary_research']=evidence_by[r['ticker']]
     out=root/'reports/global';out.mkdir(parents=True,exist_ok=True)
     for name in ('universe','screen','valuation_500'):
         for old in out.glob(name+'.[0-9][0-9][0-9].json'): old.unlink()
@@ -217,7 +244,7 @@ def run(root=ROOT, screen_count=2000,budget=900):
             key=r.get(dimension) or 'UNKNOWN';c=coverage[dimension].setdefault(key,Counter())
             c['screened']+=1;c['retrieved']+=bool(r['quote'].get('price'));c['fresh_24h']+=bool(r['quote'].get('fresh_24h'))
     retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
-    metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),new_supported_valuations=0,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),new_supported_valuations=0,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,new_primary_series_retrieved=sum('series' in r for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
     dump(out/'coverage.json',metrics)
     files=[{'path':'reports/global/'+p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.glob('*.json')) if p.name!='manifest.json']
     dump(out/'manifest.json',dict(base,files=files))
