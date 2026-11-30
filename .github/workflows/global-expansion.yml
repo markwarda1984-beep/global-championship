@@ -20,6 +20,8 @@ jobs:
   measured_screen:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
     steps:
       - uses: actions/checkout@v4
         with:

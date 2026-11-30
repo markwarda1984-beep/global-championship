@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import math
+import os
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -40,7 +41,8 @@ class Client:
                 h['budget_or_cooldown_skips']+=1; raise RuntimeError('BUDGET_OR_RATE_LIMIT_COOLDOWN')
             h['requests']+=1
         try:
-            r=requests.get(url, timeout=12, headers={'User-Agent':'Mozilla/5.0 GlobalChampionshipResearch/9.7','Accept':'application/json,text/plain,*/*'})
+            agent=os.environ.get('SEC_USER_AGENT') if host.endswith('sec.gov') else None
+            r=requests.get(url, timeout=12, headers={'User-Agent':agent or 'Mozilla/5.0 GlobalChampionshipResearch/9.7','Accept':'application/json,text/plain,*/*'})
             if r.status_code in (429,403):
                 try: delay=max(60,min(3600,int(r.headers.get('Retry-After',60))))
                 except ValueError: delay=60
@@ -96,6 +98,24 @@ def universe(client, original):
                 count+=1
             health[name]={'status':'PARSED_SEE_PROVIDER_CACHE_AGE','parsed_records':count,'source_url':url}
         except Exception as exc: health[name]={'status':'UNAVAILABLE','error':str(exc)[:160],'source_url':url}
+    # The simpler official CIK directory is independent of the exchange endpoint.
+    # Reuse registered primary identities when one SEC directory is unavailable.
+    url='https://www.sec.gov/files/company_tickers.json'
+    try:
+        identity=json.loads(client.get(url,86400));mapped=0
+        for item in identity.values():
+            t=item.get('ticker','').replace('.','-')
+            if t in rows and item.get('cik_str'):
+                rows[t]['cik']=int(item['cik_str']);mapped+=1
+        health['sec_cik_fallback']={'status':'OK','mapped':mapped,'source_url':url}
+    except Exception as exc:
+        health['sec_cik_fallback']={'status':'UNAVAILABLE','source_url':url,'error':str(exc)[:160]}
+    registered=client.root/'reports/primary_series_cache_60.json'
+    if registered.exists():
+        known=json.loads(registered.read_text()).get('companies',{})
+        for ticker,record in known.items():
+            if ticker in rows and record.get('cik'): rows[ticker]['cik']=record['cik']
+        health['registered_primary_identities']={'status':'PRESERVED','records':len(known),'source_path':'reports/primary_series_cache_60.json'}
     # Independently sourced classification. Untimestamped last-sale snapshots
     # are a last-resort price fallback; they NEVER count as timestamped freshness.
     url='https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=0&download=true'
