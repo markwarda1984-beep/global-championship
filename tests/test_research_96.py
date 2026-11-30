@@ -48,6 +48,17 @@ class GuidanceValidation(unittest.TestCase):
     def test_active_eps_and_scenario_tampering_fails(self):
         def tamper(r):r['forward']['scenarios']['base']+=1
         with self.assertRaises(AssertionError):self.run_case(NOW-timedelta(days=3),tamper)
+    def test_shared_builder_arithmetic_bug_is_rejected(self):
+        from dynamic_earnings_92 import forward as original
+        def wrong(*args,**kwargs):
+            value,missing=original(*args,**kwargs)
+            if value:value['scenarios']['base']+=1
+            return value,missing
+        # Both build and verification see the same faulty builder. The separate
+        # arithmetic check must still catch it.
+        import sys
+        with patch('dynamic_earnings_92.forward',side_effect=wrong), patch.object(sys.modules[__name__],'forward',side_effect=wrong):
+            with self.assertRaises(AssertionError):self.run_case(NOW-timedelta(days=3))
     def test_expired_guidance_cannot_keep_forward(self):
         with self.assertRaises(AssertionError):self.run_case(NOW,lambda r:r.update(forward={'scenarios':{'base':100}}))
     def test_expired_flag_required(self):
