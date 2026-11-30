@@ -113,3 +113,45 @@ class SectorEconomics(unittest.TestCase):
     def test_changed_primary_inputs_rejected(self):
         p=evidence({'affo_common':100,'shares':10,'currency':'USD','share_basis':'LISTED_COMMON_EQUIVALENT'});p['facts']['affo_common']=200
         self.assertIsNone(assess('REIT_AFFO',p,NOW)['scenarios'])
+
+
+from research_priority_96 import ticker_pointers, upcoming_candidates, prioritize_queue
+
+PRIORITY_NOW = datetime(2026, 11, 30, 20, tzinfo=timezone.utc)
+
+class ResearchPriorityTests(unittest.TestCase):
+    def test_headline_pointer_preserved_but_not_verified(self):
+        self.assertEqual(ticker_pointers('Vertex Pharmaceuticals (VRTX) FDA update (FDA)'), ['VRTX'])
+        self.assertEqual(ticker_pointers('NASDAQ: VRTX and (VRTX)'), ['VRTX'])
+        self.assertEqual(ticker_pointers('Binary events in biotech (FDA) (PDUFA)'), [])
+
+    def test_existing_candidate_retains_quote_and_earliest_event(self):
+        events = [{'ticker':'TEST','event_id':str(d),'event_date':d,'validation_status':'REVIEWED_PRIMARY_EVENT'} for d in ('2026-12-20','2026-12-05')]
+        result = upcoming_candidates([{'ticker':'TEST','quote':{'price':10}}], events, PRIORITY_NOW)
+        self.assertEqual(len(result),1)
+        self.assertEqual(result[0]['quote']['price'],10)
+        self.assertEqual(result[0]['catalyst']['event_date'],'2026-12-05')
+
+    def test_urgent_order_and_no_buy_promotion(self):
+        rows = [{'ticker':'LATER','status':'RESEARCH_REQUIRED','buy_signal':False,'catalyst':{'event_date':'2026-12-27','validation_status':'REVIEWED_PRIMARY_EVENT'}},
+                {'ticker':'SOON','status':'RESEARCH_REQUIRED','buy_signal':False,'catalyst':{'event_date':'2026-12-12','validation_status':'REVIEWED_PRIMARY_EVENT'}}]
+        leads = [{'lead_id':'x','title':'Vertex (VRTX) FDA update','ticker_pointers':['VRTX'],'published_at_utc':'2026-11-28T01:12:33+00:00','source_url':'https://example.com','region':'Americas'}]
+        out = prioritize_queue(rows,leads,PRIORITY_NOW)
+        self.assertEqual([r['ticker'] for r in out],['SOON',None,'LATER'])
+        self.assertEqual(out[0]['status'],'RESEARCH_REQUIRED')
+        self.assertEqual(out[1]['ticker_pointers'],['VRTX'])
+        self.assertEqual(out[1]['headline'],leads[0]['title'])
+        self.assertEqual(out[1]['research_priority'],'URGENT_RESEARCH')
+        self.assertTrue(all(not r['buy_signal'] for r in out))
+
+    def test_old_or_future_news_and_generic_headlines_not_urgent(self):
+        for stamp,pointers in [('2026-11-01T00:00:00+00:00',['VRTX']),('2026-12-01T00:00:00+00:00',['VRTX']),('2026-11-30T00:00:00+00:00',[])]:
+            lead={'lead_id':'x','title':'FDA update','ticker_pointers':pointers,'published_at_utc':stamp,'source_url':'https://example.com'}
+            self.assertEqual(prioritize_queue([], [lead], PRIORITY_NOW)[0]['research_priority'],'STANDARD_RESEARCH')
+
+    def test_rss_parser_preserves_parenthesized_pointer(self):
+        from opportunity_research_96 import rss_leads
+        xml = '<rss><channel><item><title>Vertex (VRTX) FDA update</title><link>https://example.com/item</link><pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate></item></channel></rss>'
+        leads = rss_leads(xml, 'Americas', 'test', PRIORITY_NOW)
+        self.assertEqual(leads[0]['ticker_pointers'], ['VRTX'])
+        self.assertFalse(leads[0]['buy_signal'])
