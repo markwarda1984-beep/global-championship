@@ -11,6 +11,9 @@ on:
       - 'catalyst_pipeline_100.py'
       - 'decision_intelligence_101.py'
       - 'catalyst_quality_102.py'
+      - 'decision_learning_103.py'
+      - 'tests/test_decision_learning_103.py'
+      - 'verify_opportunities_96.py'
       - 'tests/test_catalyst_quality_102.py'
       - 'tests/test_decision_intelligence_101.py'
       - 'tests/test_catalyst_pipeline_100.py'
@@ -53,6 +56,7 @@ jobs:
           python -m unittest discover -s tests -p test_catalyst_pipeline_100.py -v
           python -m unittest discover -s tests -p test_decision_intelligence_101.py -v
           python -m unittest discover -s tests -p test_catalyst_quality_102.py -v
+          python -m unittest discover -s tests -p test_decision_learning_103.py -v
       - name: Discover catalysts and global leads independently of valuation coverage
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}

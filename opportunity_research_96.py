@@ -270,8 +270,10 @@ def run(root=ROOT, now=None, offline=False):
     out = root/'reports'/'opportunities'
     out.mkdir(parents=True,exist_ok=True)
     previous_queue = load_rows(out/'persistent_research_queue_100.json')
-    for obsolete in out.glob('*.part*.json'):
-        obsolete.unlink()
+    # Read chunked prior reports before replacing old part files.
+    from decision_learning_103 import append_journal, learning_metrics, archive_nonmaterial
+    prior_journal = load_rows(out/'decision_journal_103.json')
+    prior_archive = load_rows(out/'archived_research_103.json')
     for days in (14,30,90):
         write(out/f'catalysts_{days}d.json', dict(base, horizon_days=days, events=calendar(events,days,now),
             coverage='Official FDA meetings and registered phase 3 completion estimates; issuer dates only when reviewed. Not all PDUFA or readout dates are publicly announced.'))
@@ -305,13 +307,23 @@ def run(root=ROOT, now=None, offline=False):
     write(out/'fast_entry_research.json',dict(base,candidates=queue))
     directory, filings, primary_health = primary_pointers(now, offline=offline)
     persistent = enrich_queue(queue, previous_queue, directory, filings, packets, now)
+    persistent, archived = archive_nonmaterial(prior_archive,persistent,now)
+    write(out/'archived_research_103.json',dict(base,candidates=archived,coverage={'archived':len(archived)}))
     write(out/'persistent_research_queue_100.json',dict(base,candidates=persistent, primary_source_health=primary_health,
         coverage={'tracked':len(persistent),'identified':sum(bool(r.get('ticker')) for r in persistent),
                   'provisional_limits':sum((r.get('valuation_preview') or {}).get('provisional_entry_limit') is not None for r in persistent),
                   'carried_forward':sum(bool(r.get('carried_forward')) for r in persistent)},
         limitations='Primary filing references require content review; scenarios require reviewed packets; no automatic orders.'))
     from decision_intelligence_101 import enrich
-    enriched, comparisons, asx_leads, decision_health = enrich(root,persistent,directory,now,offline=offline)
+    enriched, comparisons, asx_leads, decision_health, primary_screens = enrich(root,persistent,directory,now,offline=offline)
+    journal_now = datetime.now(timezone.utc) if not offline else now
+    journal = append_journal(prior_journal,enriched,journal_now)
+    learning, post_detection = learning_metrics(journal,journal_now)
+    write(out/'decision_journal_103.json',dict(base,candidates=journal,coverage={'rolling_days':90,'rows':len(journal)}))
+    write(out/'learning_103.json',dict(base,candidates=post_detection,coverage=learning))
+    write(out/'primary_catalyst_screens_103.json',dict(base,candidates=primary_screens,
+        coverage={'screens':len(primary_screens),'issuer_window_leads':sum(len(r.get('issuer_windows',[])) for r in primary_screens)},
+        limitations='Issuer wording only; quarter/month windows are not invented exact event dates.'))
     write(out/'decision_intelligence_101.json',dict(base,candidates=enriched,coverage=decision_health,
         limitations='Primary financial observations and historical sensitivities only; no automatic buy signal or verified spread.'))
     write(out/'decision_observations_101.json',dict(base,candidates=comparisons,coverage={'comparisons':len(comparisons)},
@@ -334,6 +346,9 @@ def run(root=ROOT, now=None, offline=False):
             corrective_action='Independent catalyst/issuer research queue bypasses comprehensive valuation completion; binary event risk and executable quotes still require review')
         audits.append(audit)
     write(out/'missed_opportunity_audits.json',dict(base,audits=audits))
+    # Old chunked files were needed by all prior-state readers; now replace them.
+    for obsolete in out.glob('*.part*.json'):
+        obsolete.unlink()
     files=[]
     # Bounded indexed chunks keep every discovery lead retrievable via Contents API.
     for path in sorted(out.glob('*.json')):

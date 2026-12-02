@@ -382,4 +382,4 @@ def enrich(root,rows,directory,now,offline=False,limit=12):
         "with_prices":sum(bool(r["quote"].get("price")) for r in enriched),
         "with_spreads":sum(r["quote"].get("spread_pct") is not None for r in enriched),
         "with_preliminary_sensitivities":sum(r["valuation_preview"]["scenarios"] is not None for r in enriched),
-        "with_validated_buy_limits":0,"distinct_timestamp_comparisons":len(comparisons)}
+        "with_validated_buy_limits":0,"distinct_timestamp_comparisons":len(comparisons)},screens
