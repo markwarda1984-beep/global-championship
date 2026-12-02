@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
-from global_expansion_97 import valid_quote, select, indexed, quotes
+from global_expansion_97 import valid_quote, select, indexed, quotes, nasdaq_info_quote
 from opportunity_research_96 import calendar, trial_events
 
 class ExpansionTests(unittest.TestCase):
@@ -61,3 +61,14 @@ class ExpansionTests(unittest.TestCase):
         self.assertEqual(len(calendar(events,14,now)),1)
         self.assertEqual(len(calendar(events,30,now)),1)
         self.assertEqual(len(calendar(events,90,now)),2)
+
+class NasdaqFallbackTests(unittest.TestCase):
+    def test_exchange_timestamp_and_symbol(self):
+        now=datetime(2026,12,3,tzinfo=timezone.utc)
+        data={"data":{"symbol":"TEST","primaryData":{"lastSalePrice":"$12.34","lastTradeTimestamp":"Dec 2, 2026 4:00 PM ET"}}}
+        q=nasdaq_info_quote(data,"TEST",now)
+        self.assertEqual(q["as_of_utc"],"2026-12-02T21:00:00+00:00")
+        self.assertTrue(q["fresh_24h"])
+        self.assertIsNone(nasdaq_info_quote(data,"OTHER",now))
+        data["data"]["primaryData"]["lastTradeTimestamp"]="Closed"
+        self.assertFalse(nasdaq_info_quote(data,"TEST",now)["fresh_24h"])
