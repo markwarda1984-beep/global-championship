@@ -25,7 +25,9 @@ def verify(ref,session=None):
         verified[entry['path']]=obj
         for row in obj.get('candidates',[]):
             assert row.get('buy_signal') is not True and row.get('orders_enabled') is not True
-            assert (row.get('decision') or {}).get('orders_enabled') is not True
+            decision=row.get('decision')
+            if isinstance(decision,dict):assert decision.get('orders_enabled') is not True
+            elif decision is not None:assert isinstance(decision,str)
     for path,obj in verified.items():
         if not obj.get('parts'):continue
         prefix=path.rsplit('/',1)[0]+'/'
