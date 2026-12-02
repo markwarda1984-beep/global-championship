@@ -19,8 +19,9 @@ from catalyst_pipeline_100 import stamp, load_rows
 from collect_dynamic_92 import extract
 from discovery_engine import valid_sec_contact
 from session_quotes_95 import parse as session_parse
+from catalyst_quality_102 import excluded_instrument, inspect_sec_filing, reviewed_decision
 
-ASX_URL = "https://www.asx.com.au/markets/trade-our-cash-market/announcements"
+ASX_URL = "https://www.asx.com.au/asx/v2/statistics/todayAnns.do"
 POLICY = {"bear":{"earnings_factor":.65,"multiple":8,"issuance_stress":.20},
           "base":{"earnings_factor":1.0,"multiple":12,"issuance_stress":.10},
           "bull":{"earnings_factor":1.20,"multiple":16,"issuance_stress":.05}}
@@ -232,29 +233,36 @@ def asx_rows(html,now):
     rows=[]
     for tr in soup.select("tr"):
         cells=tr.find_all("td")
-        if len(cells)<5:continue
+        if len(cells)<4:continue
         vals=[" ".join(c.stripped_strings) for c in cells]
-        if not re.fullmatch(r"[A-Z0-9]{3}",vals[2]) or not vals[3]:continue
-        link=tr.select_one('a[href*=".pdf"],a[href*="announcements.asx.com.au"]')
+        # ASX v2 table: code, combined release datetime, price-sensitive image, headline.
+        if re.fullmatch(r"[A-Z0-9]{3}",vals[0]):
+            code=vals[0];company=None;textdate=vals[1]
+            sensitive=bool(cells[2].find("img",alt=re.compile("price sensitive",re.I)))
+            sensitive=sensitive or bool(cells[2].find("img",title=re.compile("price sensitive",re.I)))
+            sensitive=sensitive or "price sensitive" in str(cells[2]).lower()
+            link=cells[3].find("a",href=True)
+        elif len(cells)>=6 and re.fullmatch(r"[A-Z0-9]{3}",vals[2]):
+            code=vals[2];company=vals[3];textdate=vals[0]+" "+vals[1]
+            sensitive=vals[4].lower()=="yes";link=cells[-1].find("a",href=True)
+        else:continue
         if not link:continue
         url=urljoin(ASX_URL,link.get("href",""))
-        if urlparse(url).hostname not in ("asx.com.au","www.asx.com.au","announcements.asx.com.au"):continue
+        if urlparse(url).scheme!="https" or urlparse(url).hostname not in ("asx.com.au","www.asx.com.au","announcements.asx.com.au"):continue
+        if "/asxpdf/" not in url and ".pdf" not in url.lower() and "displayAnnouncement" not in url:continue
         headline=" ".join(link.stripped_strings)
         if not headline:continue
-        try:
-            textdate=vals[0]+" "+vals[1]
-            published=None
-            for fmt in ("%d/%m/%Y %I:%M %p","%d/%m/%Y %H:%M","%d %b %Y %I:%M %p","%d/%m/%Y %I:%M%p"):
-                try:published=datetime.strptime(textdate,fmt).replace(tzinfo=ZoneInfo("Australia/Sydney")).astimezone(timezone.utc);break
-                except ValueError:continue
-            if published is None or published>now:continue
-        except (TypeError,ValueError):continue
-        rows.append({"lead_id":hashlib.sha256(url.encode()).hexdigest()[:20],"ticker":vals[2]+".AX",
-            "issuer":vals[3],"exchange":"ASX","source_url":url,"headline":headline,
+        published=None
+        for fmt in ("%d/%m/%Y %I:%M %p","%d/%m/%Y %H:%M","%d %b %Y %I:%M %p","%d/%m/%Y %I:%M%p"):
+            try:published=datetime.strptime(textdate,fmt).replace(tzinfo=ZoneInfo("Australia/Sydney")).astimezone(timezone.utc);break
+            except ValueError:continue
+        if published is None or published>now:continue
+        rows.append({"lead_id":hashlib.sha256(url.encode()).hexdigest()[:20],"ticker":code+".AX",
+            "issuer":company,"exchange":"ASX","source_url":url,"headline":headline,
             "published_at_utc":published.isoformat(),"identity_status":"ASX_ANNOUNCEMENT_TABLE_POINTER",
             "status":"PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-            "research_priority":"URGENT_RESEARCH" if vals[4].lower()=="yes" and MATERIAL.search(headline) else "STANDARD_RESEARCH",
-            "missing_inputs":["READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"],
+            "research_priority":"URGENT_RESEARCH" if sensitive and MATERIAL.search(headline) else "STANDARD_RESEARCH",
+            "price_sensitive_pointer":sensitive,"missing_inputs":["READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"],
             "entry_limit":None,"buy_signal":False,"orders_enabled":False})
     return rows
 
@@ -274,17 +282,20 @@ def rank(row,now):
     headline=str(row.get("headline") or "")
     if HISTORICAL.search(headline):return (5,999)
     pub=stamp(row.get("published_at_utc"))
-    if pub and timedelta(0)<=now-pub<=timedelta(days=7) and MATERIAL.search(headline):
+    if pub and timedelta(0)<=now-pub<=timedelta(days=7) and MATERIAL.search(headline) and not row.get("form"):
+        return (1,round((now-pub).total_seconds()/3600))
+    if row.get("primary_content_screen",{}).get("material_flags") and pub and timedelta(0)<=now-pub<=timedelta(days=7):
         return (1,round((now-pub).total_seconds()/3600))
     if row.get("form") and pub and timedelta(0)<=now-pub<=timedelta(days=2):
         return (2,round((now-pub).total_seconds()/3600))
     return (4,999)
 
-def select_cohort(rows,original,now,limit=12):
+def select_cohort(rows,original,now,limit=12,metadata=None):
+    metadata=metadata or {}
     by_ticker={}
     for row in rows:
         ticker=row.get("ticker")
-        if not ticker or row.get("lifecycle")=="EVENT_DATE_PASSED_REASSESS_RESULT":continue
+        if not ticker or excluded_instrument(row,metadata.get(ticker,{})) or row.get("lifecycle")=="EVENT_DATE_PASSED_REASSESS_RESULT":continue
         if ticker not in by_ticker or rank(row,now)<rank(by_ticker[ticker],now):by_ticker[ticker]=row
     ranked=sorted(by_ticker.values(),key=lambda r:(rank(r,now),r.get("last_researched_at_utc") or "",r["ticker"]))
     # Reserve roughly 75% of discretionary places for outside-original names.
@@ -318,7 +329,15 @@ def enrich(root,rows,directory,now,offline=False,limit=12):
     original={l.split(",")[0].strip() for l in (root/"watchlist.csv").read_text().splitlines()}
     asx,asx_health=asx_discovery(sources,now) if not offline else ([],{"status":"OFFLINE"})
     by_cik={v["ticker"]:(k,v) for k,v in directory.items()}
-    cohort=select_cohort(rows+asx,original,now,limit)
+    packets=read(root/"settings/fast_entry_packets_96.json",{}).get("companies",{})
+    eligible=[dict(r,last_researched_at_utc=(prior.get(r.get("ticker")) or {}).get("last_researched_at_utc")) for r in rows+asx if not excluded_instrument(r,meta.get(r.get("ticker"),{}))]
+    # Bounded primary-document sampling; preserve uninspected leads, never assert no news.
+    filing_rows=sorted([r for r in eligible if r.get("form") and not r.get("carried_forward")],key=lambda r:(r.get("last_researched_at_utc") or "",r.get("ticker") in original,r.get("ticker") or ""))[:8]
+    screens=[]
+    if not offline:
+        for r in filing_rows:
+            screen=inspect_sec_filing(r,sources,now);r["primary_content_screen"]=screen;screens.append(screen)
+    cohort=select_cohort(eligible,original,now,limit,metadata=meta)
     enriched=[]
     for row in cohort:
         ticker=row["ticker"];m=meta.get(ticker,{})
@@ -346,14 +365,18 @@ def enrich(root,rows,directory,now,offline=False,limit=12):
                   "blockers":list(dict.fromkeys(blockers)),"max_aud_allocation":None,
                   "validated_entry_limit":None,"next_action":"Review specific missing evidence before conditional or immediate recommendation.",
                   "orders_enabled":False}
+        reviewed=reviewed_decision(packets.get(ticker),ticker,q,utcnow())
+        if reviewed.get("conditional_research_limit") is not None:decision=reviewed
         enriched.append({"ticker":ticker,"source_url":row.get("source_url") or event.get("source_url"),
-            "headline":row.get("headline"),"catalyst":event or None,
+            "headline":row.get("headline"),"catalyst":event or None,"primary_content_screen":row.get("primary_content_screen"),
             "first_detected_at_utc":row.get("first_detected_at_utc") or now.isoformat(),"research_rank":rank(row,now)[0],
             "last_researched_at_utc":now.isoformat(),"outside_original_200":ticker not in original,
             "financials":fin,"financial_source_attempt":attempt,"quote":q,"valuation_preview":v,
             "decision":decision,"entry_limit":None,"buy_signal":False,"orders_enabled":False})
     comparisons=compare_observations(previous,enriched)
     return enriched,comparisons,asx,{"provider_attempts":dict(sources.health),"asx":asx_health,
+        "excluded_security_records":len(rows+asx)-len(eligible),"primary_documents_screened":sum(x["status"]=="PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED" for x in screens),
+        "conditional_review_limits":sum(r["decision"].get("conditional_research_limit") is not None for r in enriched),
         "selected":len(enriched),"outside_original_200":sum(r["outside_original_200"] for r in enriched),
         "with_primary_financials":sum(r["financials"] is not None for r in enriched),
         "with_prices":sum(bool(r["quote"].get("price")) for r in enriched),
