@@ -220,7 +220,7 @@ def fast_entry(candidate, packet, now):
         missing.append('EXECUTABLE_SPREAD_REVIEW')
     return {'ticker':candidate.get('ticker'), 'status':'READY_FOR_HUMAN_RESEARCH_REVIEW' if not missing else 'RESEARCH_REQUIRED',
         'missing_inputs':missing, 'comprehensive_valuation_dependency':False,
-        'valuation':scenario_preview(packet, quote, now), 'entry_limit':None, 'buy_signal':False, 'orders_enabled':False}
+        'quote':quote, 'valuation':scenario_preview(packet, quote, now), 'entry_limit':None, 'buy_signal':False, 'orders_enabled':False}
 
 
 def point_in_time(ticker, snapshots, cutoff):
@@ -338,7 +338,7 @@ def run(root=ROOT, now=None, offline=False):
             rows=obj.pop(key);parts=[];batch=[]
             for row in rows:
                 trial=dict(obj,**{key:batch+[row]})
-                if len(json.dumps(trial).encode())>85000 and batch:
+                if len((json.dumps(trial, indent=2, allow_nan=False)+'\n').encode())>85000 and batch:
                     part=path.stem+f'.part{len(parts):03}.json';write(out/part,dict(obj,**{key:batch}));parts.append(part);batch=[]
                 batch.append(row)
             if batch:

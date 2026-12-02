@@ -146,6 +146,8 @@ def carry_queue(previous, incoming, now):
             # Old execution/entry indications never become fresh by persistence.
             row["status"] = "RESEARCH_REQUIRED_CARRIED_FORWARD"
             row["entry_limit"] = None
+            row["valuation_preview"] = None
+            row["valuation"] = None
         catalyst = row.get("catalyst") or {}
         try:
             end = date.fromisoformat(catalyst.get("event_date",""))

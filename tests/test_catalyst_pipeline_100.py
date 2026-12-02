@@ -8,11 +8,12 @@ NOW=datetime(2026,12,3,tzinfo=timezone.utc)
 
 class Pipeline100Tests(unittest.TestCase):
     def test_persistence_and_no_stale_entry(self):
-        rows=carry_queue([], [{"lead_id":"a","ticker":"XYZ","entry_limit":10}],NOW)
+        rows=carry_queue([], [{"lead_id":"a","ticker":"XYZ","entry_limit":10,"valuation_preview":{"provisional_entry_limit":10}}],NOW)
         later=carry_queue(rows,[],NOW+timedelta(hours=3))
         self.assertEqual(later[0]["first_detected_at_utc"],NOW.isoformat())
         self.assertTrue(later[0]["carried_forward"])
         self.assertIsNone(later[0]["entry_limit"])
+        self.assertIsNone(later[0]["valuation_preview"])
         self.assertFalse(later[0]["buy_signal"])
     def test_name_matching_not_ticker_only(self):
         d={"1":{"company":"Summit Therapeutics Inc","ticker":"SMMT","exchange":"NASDAQ"}}
