@@ -8,6 +8,8 @@ on:
       - 'settings/primary_adapters_90.json'
       - 'discovery_engine.py'
       - 'opportunity_research_96.py'
+      - 'catalyst_pipeline_100.py'
+      - 'tests/test_catalyst_pipeline_100.py'
       - 'sector_models_96.py'
       - 'settings/*_96.json'
       - 'tests/test_research_96.py'
@@ -42,8 +44,12 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
       - name: Test independent opportunity research
-        run: python -m unittest discover -s tests -p test_research_96.py -v
+        run: |
+          python -m unittest discover -s tests -p test_research_96.py -v
+          python -m unittest discover -s tests -p test_catalyst_pipeline_100.py -v
       - name: Discover catalysts and global leads independently of valuation coverage
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python opportunity_research_96.py
       - name: Publish fresh opportunity research
         run: |

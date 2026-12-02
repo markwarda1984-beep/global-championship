@@ -19,6 +19,7 @@ import requests
 from bs4 import BeautifulSoup
 from championship_90 import read, write, number, evidence_record
 from research_priority_96 import ticker_pointers, upcoming_candidates, prioritize_queue
+from catalyst_pipeline_100 import load_rows, primary_pointers, enrich_queue, scenario_preview
 
 ROOT = Path(__file__).resolve().parent
 REGIONS = {
@@ -219,7 +220,7 @@ def fast_entry(candidate, packet, now):
         missing.append('EXECUTABLE_SPREAD_REVIEW')
     return {'ticker':candidate.get('ticker'), 'status':'READY_FOR_HUMAN_RESEARCH_REVIEW' if not missing else 'RESEARCH_REQUIRED',
         'missing_inputs':missing, 'comprehensive_valuation_dependency':False,
-        'valuation':None, 'entry_limit':None, 'buy_signal':False, 'orders_enabled':False}
+        'valuation':scenario_preview(packet, quote, now), 'entry_limit':None, 'buy_signal':False, 'orders_enabled':False}
 
 
 def point_in_time(ticker, snapshots, cutoff):
@@ -268,6 +269,7 @@ def run(root=ROOT, now=None, offline=False):
         'valuation_completion_required':False}
     out = root/'reports'/'opportunities'
     out.mkdir(parents=True,exist_ok=True)
+    previous_queue = load_rows(out/'persistent_research_queue_100.json')
     for obsolete in out.glob('*.part*.json'):
         obsolete.unlink()
     for days in (14,30,90):
@@ -301,6 +303,13 @@ def run(root=ROOT, now=None, offline=False):
     queue = prioritize_queue([dict(fast_entry(c,packets.get(c.get('ticker')),now),
         catalyst=c.get('catalyst')) for c in candidates], list(unique.values()), now)
     write(out/'fast_entry_research.json',dict(base,candidates=queue))
+    directory, filings, primary_health = primary_pointers(now, offline=offline)
+    persistent = enrich_queue(queue, previous_queue, directory, filings, packets, now)
+    write(out/'persistent_research_queue_100.json',dict(base,candidates=persistent, primary_source_health=primary_health,
+        coverage={'tracked':len(persistent),'identified':sum(bool(r.get('ticker')) for r in persistent),
+                  'provisional_limits':sum((r.get('valuation_preview') or {}).get('provisional_entry_limit') is not None for r in persistent),
+                  'carried_forward':sum(bool(r.get('carried_forward')) for r in persistent)},
+        limitations='Primary filing references require content review; scenarios require reviewed packets; no automatic orders.'))
     from sector_models_96 import assess_registry
     write(out/'sector_research.json',dict(base,companies=assess_registry(root,now)))
     audits=[]
