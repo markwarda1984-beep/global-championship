@@ -310,6 +310,13 @@ def run(root=ROOT, now=None, offline=False):
                   'provisional_limits':sum((r.get('valuation_preview') or {}).get('provisional_entry_limit') is not None for r in persistent),
                   'carried_forward':sum(bool(r.get('carried_forward')) for r in persistent)},
         limitations='Primary filing references require content review; scenarios require reviewed packets; no automatic orders.'))
+    from decision_intelligence_101 import enrich
+    enriched, comparisons, asx_leads, decision_health = enrich(root,persistent,directory,now,offline=offline)
+    write(out/'decision_intelligence_101.json',dict(base,candidates=enriched,coverage=decision_health,
+        limitations='Primary financial observations and historical sensitivities only; no automatic buy signal or verified spread.'))
+    write(out/'decision_observations_101.json',dict(base,candidates=comparisons,coverage={'comparisons':len(comparisons)},
+        limitations='Successive timestamped observations including losses; not backtested or realised trades.'))
+    write(out/'asx_discovery_101.json',dict(base,candidates=asx_leads,coverage=decision_health['asx']))
     from sector_models_96 import assess_registry
     write(out/'sector_research.json',dict(base,companies=assess_registry(root,now)))
     audits=[]

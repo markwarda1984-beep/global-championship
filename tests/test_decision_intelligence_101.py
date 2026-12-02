@@ -1,0 +1,47 @@
+import unittest
+from datetime import datetime, timezone, timedelta
+from decision_intelligence_101 import latest_observation, chart_quote, daily_context, rank, select_cohort, compare_observations, valuation_preview, asx_rows
+
+NOW=datetime(2026,12,3,0,0,tzinfo=timezone.utc)
+
+class DecisionIntelligence(unittest.TestCase):
+    def test_no_future_filing(self):
+        good={"filed":"2026-11-10","period_end":"2026-09-30","value":12,"accession":"x","period_type":"ANNUAL"}
+        future=dict(good,filed="2026-12-04",value=999)
+        self.assertEqual(latest_observation({"net":[good,future]},"net",NOW)["value"],12)
+    def test_quote_symbol_and_future(self):
+        payload={"chart":{"result":[{"meta":{"symbol":"TEST","regularMarketPrice":5,"regularMarketTime":NOW.timestamp(),"currency":"USD"}}]}}
+        self.assertEqual(chart_quote(payload,"TEST",NOW,"url")["price"],5)
+        with self.assertRaises(ValueError):chart_quote(payload,"OTHER",NOW,"url")
+        payload["chart"]["result"][0]["meta"]["regularMarketTime"]+=10
+        self.assertIsNone(chart_quote(payload,"TEST",NOW,"url"))
+    def test_no_invented_spread(self):
+        p={"chart":{"result":[{"meta":{"symbol":"TEST","regularMarketPrice":5,"regularMarketTime":NOW.timestamp(),"currency":"USD"}}]}}
+        self.assertIsNone(chart_quote(p,"TEST",NOW,"url")["spread_pct"])
+    def test_pre_catalyst_beats_republished_transcript(self):
+        r={"ticker":"A","headline":"Q1 earnings call transcript","published_at_utc":NOW.isoformat()}
+        e={"ticker":"B","catalyst":{"event_date":"2026-12-12","validation_status":"REVIEWED_PRIMARY_EVENT"}}
+        self.assertLess(rank(e,NOW),rank(r,NOW))
+        self.assertEqual(select_cohort([r,e,e],set(),NOW,1)[0]["ticker"],"B")
+    def test_comparisons_include_losers_no_same_timestamp(self):
+        old=[{"ticker":"A","quote":{"price":5,"currency":"USD","as_of_utc":(NOW-timedelta(days=1)).isoformat()}}]
+        new=[{"ticker":"A","quote":{"price":4,"currency":"USD","as_of_utc":NOW.isoformat()}}]
+        self.assertEqual(compare_observations(old,new)[0]["observed_price_change_pct"],-20)
+        self.assertEqual(compare_observations(new,new),[])
+        self.assertIsNone(compare_observations(old,new)[0]["realised_return"])
+    def test_missing_finance_not_a_buy(self):
+        self.assertIsNone(valuation_preview(None,{},{}).get("provisional_research_limit"))
+    def test_asx_pointer_not_verified_catalyst(self):
+        html='<table><tr><td>03/12/2026</td><td>10:00 AM</td><td>ABC</td><td>Example</td><td>yes</td><td><a href="https://announcements.asx.com.au/example.pdf">Contract award</a></td></tr></table>'
+        rows=asx_rows(html,NOW)
+        self.assertEqual(rows[0]["ticker"],"ABC.AX")
+        self.assertFalse(rows[0]["buy_signal"])
+        self.assertEqual(rows[0]["status"],"PRIMARY_FILING_CONTENT_REVIEW_REQUIRED")
+    def test_earnings_sensitivity_uses_issued_share_floor_and_no_biotech(self):
+        def f(v):return {"value":v,"form":"10-K","currency":"USD","period_end":"2025-12-31"}
+        fin={"annual":{k:f(v) for k,v in {"net_income":100,"eps_diluted":1,"diluted_weighted_shares":100,"operating_cash_flow":120,"capex":20}.items()},
+             "balance":{"issued_shares":f(110)},"latest_quarter":{}}
+        result=valuation_preview(fin,{"price":5,"currency":"USD"},{"sector":"Industrials"})
+        self.assertEqual(result["model_denominator_shares"],110)
+        self.assertGreater(result["provisional_research_limit"],0)
+        self.assertIsNone(valuation_preview(fin,{},{"industry":"biotechnology"})["scenarios"])

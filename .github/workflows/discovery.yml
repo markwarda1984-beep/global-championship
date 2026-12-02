@@ -9,6 +9,8 @@ on:
       - 'discovery_engine.py'
       - 'opportunity_research_96.py'
       - 'catalyst_pipeline_100.py'
+      - 'decision_intelligence_101.py'
+      - 'tests/test_decision_intelligence_101.py'
       - 'tests/test_catalyst_pipeline_100.py'
       - 'sector_models_96.py'
       - 'settings/*_96.json'
@@ -33,7 +35,7 @@ concurrency:
 jobs:
   fresh_opportunities:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,6 +49,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_research_96.py -v
           python -m unittest discover -s tests -p test_catalyst_pipeline_100.py -v
+          python -m unittest discover -s tests -p test_decision_intelligence_101.py -v
       - name: Discover catalysts and global leads independently of valuation coverage
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
