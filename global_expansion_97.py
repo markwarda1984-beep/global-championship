@@ -176,9 +176,9 @@ def nasdaq_info_quote(payload,ticker,now):
 def quotes(client, selected, now):
     result={}; attempts=Counter()
     # Spark is batched separately from chart fallback; failures do not mean zero prices.
-    def batch_job(batch):
+    def batch_job(batch, host='query1.finance.yahoo.com'):
         found={}
-        url='https://query1.finance.yahoo.com/v7/finance/spark?range=5d&interval=1d&symbols='+','.join(x['ticker'] for x in batch)
+        url='https://'+host+'/v7/finance/spark?range=5d&interval=1d&symbols='+','.join(x['ticker'] for x in batch)
         try:
             obj=json.loads(client.get(url,300))
             for item in obj.get('spark',{}).get('result',[]):
@@ -187,13 +187,24 @@ def quotes(client, selected, now):
                 if q:
                     previous=meta.get('chartPreviousClose')
                     move=(q['price']/previous-1)*100 if isinstance(previous,(int,float)) and previous>0 else None
-                    found[item['symbol']]=dict(q,source='yahoo_spark',source_url=url,currency=meta.get('currency'),change_from_range_start_pct=move,volume=meta.get('regularMarketVolume'))
+                    found[item['symbol']]=dict(q,source='yahoo_spark' if host=='query1.finance.yahoo.com' else 'yahoo_spark_secondary',source_url=url,currency=meta.get('currency'),change_from_range_start_pct=move,volume=meta.get('regularMarketVolume'))
             return found,False
         except Exception: return found,True
     batches=[selected[offset:offset+20] for offset in range(0,len(selected),20)]
     with ThreadPoolExecutor(max_workers=4) as pool:
         for found,failed in pool.map(batch_job,batches):
             result.update(found);attempts['spark_batch_failures']+=failed
+    # Retry missing or stale market samples in batches before individual provider calls.
+    unresolved=[r for r in selected if not result.get(r['ticker'],{}).get('fresh_24h')]
+    recovery_batches=[unresolved[i:i+20] for i in range(0,len(unresolved),20)]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for found,failed in pool.map(lambda batch:batch_job(batch,'query2.finance.yahoo.com'),recovery_batches):
+            attempts['secondary_spark_batch_failures']+=failed
+            for ticker,q in found.items():
+                old=result.get(ticker,{})
+                if not old.get('as_of_utc') or q['as_of_utc']>old['as_of_utc']:
+                    result[ticker]=q
+                    attempts['secondary_spark_improvements']+=1
     def fallback(row):
         ticker=row['ticker']
         for host in ('query1.finance.yahoo.com','query2.finance.yahoo.com'):
@@ -333,7 +344,7 @@ def run(root=ROOT, screen_count=2000,budget=900):
             key=r.get(dimension) or 'UNKNOWN';c=coverage[dimension].setdefault(key,Counter())
             c['screened']+=1;c['retrieved']+=bool(r['quote'].get('price'));c['fresh_24h']+=bool(r['quote'].get('fresh_24h'))
     retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
-    metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=0,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99,'fresh_24h_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),freshness_target_met=fresh/len(selected)>=.99,detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=0,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
     dump(out/'coverage.json',metrics)
     files=[{'path':'reports/global/'+p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.glob('*.json')) if p.name!='manifest.json']
     dump(out/'manifest.json',dict(base,files=files))

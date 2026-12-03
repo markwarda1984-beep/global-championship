@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/opportunities/execution_intelligence_104.json
+          git add reports/execution_104/execution_intelligence_104.json
           if ! git diff --cached --quiet; then
             git commit -m "data: publish 10.4 execution intelligence [skip ci]"
             for attempt in 1 2 3 4 5 6; do
@@ -48,4 +48,4 @@ jobs:
         if: always()
         with:
           name: execution-intelligence-104
-          path: reports/opportunities/execution_intelligence_104.json
+          path: reports/execution_104/execution_intelligence_104.json

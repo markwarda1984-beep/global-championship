@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime,timezone,timedelta
-from execution_intelligence_104 import observed_crossing, completion, replay
+from execution_intelligence_104 import observed_crossing, completion, replay, priority_key
 
 class Execution104Tests(unittest.TestCase):
     def setUp(self):
@@ -31,6 +31,10 @@ class Execution104Tests(unittest.TestCase):
         self.assertEqual(d["decision"],"NO_ENTRY_EVIDENCE_BLOCKED")
         self.assertIsNone(d["validated_entry_limit"])
         self.assertFalse(d["buy_signal"])
+    def test_earliest_verified_event_priority(self):
+        early={"ticker":"Z","outside_original_200":True,"catalyst":{"validation_status":"REVIEWED_PRIMARY_EVENT","event_date":"2026-12-12"}}
+        late={"ticker":"A","outside_original_200":True,"catalyst":{"validation_status":"REVIEWED_PRIMARY_EVENT","event_date":"2026-12-22"}}
+        self.assertLess(priority_key(early,self.now),priority_key(late,self.now))
     def test_replay_includes_loss_not_fake_profit(self):
         def r(px,minutes):
             q=self.quote(px,minutes)

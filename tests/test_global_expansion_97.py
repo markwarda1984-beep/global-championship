@@ -45,6 +45,18 @@ class ExpansionTests(unittest.TestCase):
         self.assertEqual(attempts['spark_batch_failures'],1)
         self.assertTrue(any('stooq.com' in call for call in calls))
 
+    def test_secondary_batch_recovery(self):
+        now=datetime.now(timezone.utc)
+        class Fake:
+            def get(self,url,ttl):
+                if 'query2' in url and '/spark?' in url:
+                    return json.dumps({'spark':{'result':[{'symbol':'TEST','response':[{'meta':{'regularMarketPrice':8,'regularMarketTime':now.timestamp(),'currency':'USD'}}]}]}})
+                raise RuntimeError('unavailable')
+        result,attempts=quotes(Fake(),[{'ticker':'TEST'}],now)
+        self.assertEqual(result['TEST']['source'],'yahoo_spark_secondary')
+        self.assertTrue(result['TEST']['fresh_24h'])
+        self.assertEqual(attempts['secondary_spark_improvements'],1)
+
     def test_untimestamped_snapshot_cannot_become_fresh_quote(self):
         class FailedClient:
             def get(self,url,ttl): raise RuntimeError('unavailable')

@@ -4,6 +4,7 @@ No order generation, simulated fills, invented entry limits or broker connection
 import argparse
 import json
 import math
+import subprocess
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -78,12 +79,13 @@ def completion(row, now):
         "conditional_research_limit":d.get("conditional_research_limit"),"validated_entry_limit":validated,
         "orders_enabled":False,"buy_signal":False,"execution_verified":False}
 
-def replay(journal):
+def replay(journal, now=None):
     """Only prior observed decisions; no retrospective entry or simulated return."""
     groups={}
+    now=now or datetime.now(timezone.utc)
     for r in journal:
         ts=stamp(r.get("observed_at_utc")); qt=stamp(r.get("quote_at_utc"))
-        if ts and qt and qt<=ts and positive(r.get("price")) and r.get("currency") and r.get("ticker"):
+        if ts and qt and qt<=ts<=now and qt>=(stamp(r.get("first_detected_at_utc")) or ts) and positive(r.get("price")) and r.get("currency") and r.get("ticker"):
             groups.setdefault(r["ticker"],[]).append((ts,qt,r))
     changes=[]
     for ticker, seq in groups.items():
@@ -97,17 +99,54 @@ def replay(journal):
             "actual_return":None,"corporate_actions_verified":False})
     return sorted(changes,key=lambda x:x["observed_change_pct"])
 
+def priority_key(row, now):
+    c=row.get("catalyst") or {}
+    try: days=(datetime.strptime(c.get("event_date",""),"%Y-%m-%d").date()-now.date()).days
+    except (ValueError,TypeError): days=999
+    verified=c.get("validation_status")=="REVIEWED_PRIMARY_EVENT" and 0<=days<=30
+    return (not bool(row.get("outside_original_200")),not verified,days if verified else 999,
+            row.get("research_rank",999),row["ticker"])
+
+def priority_history(root):
+    """Recover actual archived priority quotes; a daily low is not a broker fill."""
+    path="reports/priority_quotes_90.json"
+    result={ticker:[] for ticker in RULES}
+    try:
+        commits=subprocess.run(["git","log","-40","--format=%H","--",path],cwd=root,
+                               capture_output=True,text=True,timeout=15).stdout.splitlines()
+        for commit in commits:
+            raw=subprocess.run(["git","show",commit+":"+path],cwd=root,capture_output=True,
+                               text=True,timeout=10).stdout
+            try: obj=json.loads(raw)
+            except ValueError:continue
+            ts=stamp(obj.get("published_at_utc"))
+            if not ts:continue
+            for ticker,(limit,op,currency) in RULES.items():
+                q=(obj.get("quotes") or {}).get(ticker) or {}; px=q.get("price")
+                if positive(px) and q.get("currency")==currency and q.get("quote_date"):
+                    result[ticker].append({"commit":commit,"published_at_utc":ts.isoformat(),
+                        "quote_date":q["quote_date"],"price":px,"currency":currency,
+                        "threshold_met_by_reported_price":px<limit if op=="<" else px<=limit,
+                        "source_path":path,"execution_verified":False})
+    except (OSError,subprocess.TimeoutExpired):pass
+    return result
+
 def run(root=ROOT, now=None, offline=False):
     now=now or datetime.now(timezone.utc)
-    out=root/"reports/opportunities"; out.mkdir(parents=True,exist_ok=True)
-    prior=read(out/"execution_intelligence_104.json")
-    candidates=rows(out/"decision_intelligence_101.json","candidates")
-    ranked=sorted((r for r in candidates if r.get("ticker")),key=lambda r:(
-        not bool(r.get("outside_original_200")),r.get("research_rank",999),r["ticker"]))
+    out=root/"reports/execution_104"; out.mkdir(parents=True,exist_ok=True)
+    research=root/"reports/opportunities"
+    prior=read(out/"execution_intelligence_104.json") or read(research/"execution_intelligence_104.json")
+    candidates=rows(research/"decision_intelligence_101.json","candidates")
+    ranked=sorted((r for r in candidates if r.get("ticker")),key=lambda r:priority_key(r,now))
     chosen=[]; seen=set()
     for r in ranked:
         if r["ticker"] not in seen:
-            chosen.append(completion(r,now));seen.add(r["ticker"])
+            decision=completion(r,now)
+            previous=next((p for p in prior.get("priority_decisions",[]) if p["ticker"]==r["ticker"]),{})
+            if previous.get("blockers")==decision["blockers"] and previous.get("review_due_utc"):
+                decision["review_due_utc"]=previous["review_due_utc"]
+            decision["overdue"]=bool(stamp(decision["review_due_utc"]) and stamp(decision["review_due_utc"])<now)
+            chosen.append(decision);seen.add(r["ticker"])
         if len(chosen)==3:break
     old=prior.get("threshold_state",{}); state={}; alerts=[]
     if not offline:
@@ -125,17 +164,18 @@ def run(root=ROOT, now=None, offline=False):
                 alerts.append({"ticker":ticker,"status":status,"quote_at_utc":current["quote_at_utc"],
                                "price":current["price"],"rule":list(rule),"orders_enabled":False})
         state[ticker]=current
-    journal=rows(out/"decision_journal_103.json","candidates")
-    observed=replay(journal)
+    journal=rows(research/"decision_journal_103.json","candidates")
+    observed=replay(journal,now)
     screen=[]
     for p in sorted((root/"reports/global").glob("screen.[0-9][0-9][0-9].json")):
         for r in read(p).get("rows",[]):
             q=r.get("quote") or {}; m=q.get("change_from_range_start_pct")
-            if isinstance(m,(int,float)) and math.isfinite(m) and m<=-10 and stamp(q.get("as_of_utc")):
+            if (r.get("security_type")=="EQUITY" and isinstance(m,(int,float)) and math.isfinite(m)
+                and m<=-10 and stamp(q.get("as_of_utc")) and timedelta(0)<=now-stamp(q["as_of_utc"])<=timedelta(hours=24)):
                 screen.append({"ticker":r.get("ticker"),"provider_range_change_pct":m,"quote_at_utc":q["as_of_utc"],
                                "source_url":q.get("source_url"),"status":"LOSER_REPLAY_EVIDENCE_REQUIRED","actual_return":None})
     screen.sort(key=lambda x:x["provider_range_change_pct"])
-    audits=read(out/"missed_opportunity_audits.json").get("audits",[])
+    audits=read(research/"missed_opportunity_audits.json").get("audits",[])
     covered={r.get("ticker") for r in audits}
     audit_summary=[{"ticker":r.get("ticker"),"status":r.get("status"),
                     "missed_executable_buy_verified":r.get("missed_executable_buy_verified",False)} for r in audits]
@@ -143,6 +183,13 @@ def run(root=ROOT, now=None, offline=False):
         if ticker not in covered:
             audit_summary.append({"ticker":ticker,"status":"POINT_IN_TIME_EVENT_AND_EXECUTION_EVIDENCE_REQUIRED",
                                   "missed_executable_buy_verified":False})
+    historical=priority_history(root) if not offline else {}
+    for a in audit_summary:
+        if a["ticker"] in historical:
+            records=historical[a["ticker"]]
+            a["archived_quote_count"]=len(records)
+            a["archived_threshold_hits"]=[x for x in records if x["threshold_met_by_reported_price"]][:10]
+            a["latest_archived_quote"]=records[0] if records else None
     coverage=read(root/"reports/global/coverage.json")
     bridge=read(root/"reports/bridge/coverage.json")
     n=coverage.get("screened_count"); retrieved=coverage.get("price_retrieved"); fresh=coverage.get("fresh_24h_count")
@@ -152,6 +199,7 @@ def run(root=ROOT, now=None, offline=False):
         "threshold_event_history":(prior.get("threshold_event_history",[])+alerts)[-200:],
         "accountability":{"candidates_reviewed":len(candidates),"priority_decisions":len(chosen),
             "blocked":sum(x["decision"]=="NO_ENTRY_EVIDENCE_BLOCKED" for x in chosen),
+            "overdue":sum(x["overdue"] for x in chosen),
             "manual_validated_review":sum(x["decision"]=="MANUAL_VALIDATED_ENTRY_REVIEW" for x in chosen),
             "journal_observations":len(journal),"observed_comparisons":len(observed),
             "negative_comparisons":sum(x["observed_change_pct"]<0 for x in observed),
