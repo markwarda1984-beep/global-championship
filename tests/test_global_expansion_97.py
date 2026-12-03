@@ -171,3 +171,20 @@ class NewHistoricalModelTests(unittest.TestCase):
         self.assertTrue(model['counts_toward_supported_coverage'])
         self.assertFalse(model['buy_signal'])
         self.assertIsNone(model['entry_limit'])
+
+class SecurityClassificationTests(unittest.TestCase):
+    def test_official_instrument_descriptions(self):
+        from global_expansion_97 import security_class
+        for title,kind in [('Example 5% Preferred Stock','PREFERRED'),('Example Warrants, each whole warrant exercisable','WARRANT'),
+                           ('Example Units, each consisting of one common share','RIGHT_OR_COMPOSITE_UNIT'),('Example Subordinated Debentures due 2053','DEBT_SECURITY'),
+                           ('Example Class A Common Stock','EQUITY'),('Example REIT Common Units','EQUITY')]:
+            self.assertEqual(security_class(title),kind)
+        self.assertEqual(security_class('ALLIED CREDIT ABS TRUST 2025-1P',asx=True),'DEBT_SECURITY')
+        self.assertEqual(security_class('BETASHARES QUALITY ETF',asx=True),'ETF')
+        self.assertEqual(security_class('EXAMPLE MINING LIMITED',asx=True),'EQUITY')
+    def test_selection_preserves_original_and_filters_discretionary_non_equities(self):
+        from global_expansion_97 import select
+        rows=[dict(ticker='ORIGINAL',exchange='NYSE',security_type='ETF'),
+              dict(ticker='PREFERRED',exchange='NYSE',security_type='PREFERRED',microcap_provider_classification=True),
+              dict(ticker='COMMON',exchange='NYSE',security_type='EQUITY')]
+        self.assertEqual([r['ticker'] for r in select(rows,['ORIGINAL'],[],2)],['ORIGINAL','COMMON'])

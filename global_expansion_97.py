@@ -63,6 +63,20 @@ class Client:
                 return path.read_text()
             raise
 
+def security_class(title, explicit_etf=False, asx=False):
+    """Only explicit instrument descriptions override equity; never infer from missing prices."""
+    title=str(title or '')
+    if explicit_etf or re.search(r'\bETF\b|exchange traded fund',title,re.I):return 'ETF'
+    if asx:
+        if re.search(r'\bABS TRUST\b|\bASSET BACKED SECURITIES\b|\bDEBENTURES\b|\bCAPITAL NOTES\b',title,re.I):return 'DEBT_SECURITY'
+        if re.search(r'\b(?:AUSTRALIAN SECURITIES & INVESTMENT COMMISSION|AUSTRALIAN COMPETITION & CONSUMER COMMISSION)\b',title,re.I):return 'NON_OPERATING_AGENCY'
+        return 'EQUITY'
+    if re.search(r'\b(?:preferred|preference) (?:stock|share[s]?)\b',title,re.I):return 'PREFERRED'
+    if re.search(r'\b(?:warrants?)(?:,| to purchase| exercisable|$)|\b(?:redeemable|whole) warrants?\b',title,re.I):return 'WARRANT'
+    if re.search(r'\b(?:rights|units),? each (?:consisting|entitling|representing)\b',title,re.I):return 'RIGHT_OR_COMPOSITE_UNIT'
+    if re.search(r'\b(?:debentures|notes due|bonds due|senior notes|subordinated notes)\b',title,re.I):return 'DEBT_SECURITY'
+    return 'EQUITY'
+
 def universe(client, original):
     rows={x['ticker']:dict(x, country='UNKNOWN',exchange='UNKNOWN',source='original_watchlist',security_type='EQUITY') for x in original}
     health={}
@@ -80,20 +94,20 @@ def universe(client, original):
                 records=[dict(ticker=r['ticker'].replace('.','-'),cik=r.get('cik'),name=r['name'],exchange={'Nasdaq':'NASDAQ','NYSE':'NYSE','NYSE American':'NYSE_AMERICAN'}.get(r.get('exchange'),r.get('exchange') or 'UNKNOWN'),country='UNKNOWN',sector='UNKNOWN',security_type='EQUITY',source=url) for r in records]
             elif name=='asx':
                 lines=body.splitlines(); start=next(i for i,l in enumerate(lines) if 'ASX code' in l)
-                records=[dict(ticker=r['ASX code']+'.AX',name=r['Company name'],sector=r.get('GICS industry group','UNKNOWN'),country='UNKNOWN',exchange='ASX',security_type='EQUITY',source=url) for r in csv.DictReader(lines[start:])]
+                records=[dict(ticker=r['ASX code']+'.AX',name=r['Company name'],sector=r.get('GICS industry group','UNKNOWN'),country='UNKNOWN',exchange='ASX',security_type=security_class(r['Company name'],asx=True),source=url) for r in csv.DictReader(lines[start:])]
             else:
                 records=[]
                 for r in csv.DictReader(io.StringIO(body),delimiter='|'):
                     ticker=r.get('Symbol') or r.get('ACT Symbol')
                     if not ticker or r.get('Test Issue')!='N': continue
-                    records.append(dict(ticker=ticker.replace('$','-').replace('.','-'),name=r.get('Security Name'),security_title=r.get('Security Name'),country='UNKNOWN',exchange='NASDAQ' if name=='nasdaq' else {'N':'NYSE','A':'NYSE_AMERICAN','P':'NYSE_ARCA','Z':'CBOE','V':'IEX'}.get(r.get('Exchange'),'UNKNOWN'),sector='UNKNOWN',security_type='ETF' if r.get('ETF')=='Y' else 'EQUITY',source=url))
+                    records.append(dict(ticker=ticker.replace('$','-').replace('.','-'),name=r.get('Security Name'),security_title=r.get('Security Name'),country='UNKNOWN',exchange='NASDAQ' if name=='nasdaq' else {'N':'NYSE','A':'NYSE_AMERICAN','P':'NYSE_ARCA','Z':'CBOE','V':'IEX'}.get(r.get('Exchange'),'UNKNOWN'),sector='UNKNOWN',security_type=security_class(r.get('Security Name'),explicit_etf=r.get('ETF')=='Y'),source=url))
             for row in records:
                 t=row['ticker']
                 if not t or len(t)>20: continue
                 # Preserve original metadata and thresholds; registry adds identity only.
                 if t in rows:
                     for k in ('exchange','source','country'): rows[t][k]=row[k]
-                    if rows[t].get('security_type')!='ETF': rows[t]['security_type']=row['security_type']
+                    if rows[t].get('security_type')=='EQUITY': rows[t]['security_type']=row['security_type']
                     if row.get('cik'): rows[t]['cik']=row['cik']
                     if row.get('security_title'): rows[t]['security_title']=row['security_title']
                 else: rows[t]=row
@@ -296,7 +310,7 @@ def select(rows, original, priority, count):
     by={r['ticker']:r for r in rows}; chosen=[]
     category_priority=[]
     for field,limit in (('biotechnology_industry_pointer',250),('microcap_provider_classification',350),('emerging_industry_pointer',200)):
-        category_priority.extend([r['ticker'] for r in sorted(rows,key=lambda r:r['ticker']) if r.get(field)][:limit])
+        category_priority.extend([r['ticker'] for r in sorted(rows,key=lambda r:r['ticker']) if r.get(field) and r.get('security_type')=='EQUITY'][:limit])
     for t in original+priority+category_priority[:800]:
         if t in by and t not in chosen: chosen.append(t)
     # Round robin across exchanges keeps international listings in the active screen.
@@ -434,6 +448,13 @@ def run(root=ROOT, screen_count=2000,budget=900):
     for t,r in discovered.items():
         if not any(x['ticker']==t for x in rows): rows.append(dict(ticker=t,name=r.get('name'),country='UNKNOWN',exchange='UNKNOWN',sector=r.get('sector','UNKNOWN'),security_type='EQUITY',source='existing_discovery_registry'))
     priority=['SMMT','NVDA','VKTX','RKLB','ASTS','ACHR','LUNR','RXRX','CRSP','NTLA','BEAM','DUG.AX','SKS.AX']+list(discovered)
+    prior_screen={}
+    previous_index=root/'reports/global/screen.json'
+    if previous_index.exists():
+        try:
+            for part in json.loads(previous_index.read_text()).get('parts',[]):
+                for item in json.loads((previous_index.parent/part).read_text()).get('rows',[]):prior_screen[item['ticker']]=item
+        except (OSError,ValueError,KeyError):prior_screen={}
     selected=select(rows,[r['ticker'] for r in original],priority,screen_count)
     prices,attempts=quotes(client,selected,now)
     screened=[dict(r,quote=prices[r['ticker']],screen_status='PRICE_RETRIEVED_RESEARCH_REQUIRED' if prices[r['ticker']].get('price') else 'DATA_UNAVAILABLE',entry_limit=None,buy_signal=False) for r in selected]
@@ -483,6 +504,16 @@ def run(root=ROOT, screen_count=2000,budget=900):
             c['screened']+=1;c['retrieved']+=bool(r['quote'].get('price'));c['fresh_24h']+=bool(r['quote'].get('fresh_24h'))
     retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
     metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99,'fresh_24h_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),freshness_target_met=fresh/len(selected)>=.99,detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=newly_supported+sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=newly_supported,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations; new historical scenarios are not forward guidance or buy limits','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    same=[r for r in screened if r['ticker'] in prior_screen]
+    removed=set(prior_screen)-{r['ticker'] for r in screened}
+    metrics['instrument_classification']={'universe_by_security_type':dict(Counter(r.get('security_type') for r in rows)),
+        'screen_by_security_type':dict(Counter(r.get('security_type') for r in screened)),
+        'prior_screen_removed':len(removed),'prior_screen_removed_by_current_classification':dict(Counter(next((r.get('security_type') for r in rows if r['ticker']==t),'UNAVAILABLE') for t in removed)),
+        'matched_prior_screen_count':len(same),'matched_prior_retrieved':sum(bool(prior_screen[r['ticker']]['quote'].get('price')) for r in same),
+        'matched_current_retrieved':sum(bool(r['quote'].get('price')) for r in same),
+        'matched_prior_fresh':sum(bool(prior_screen[r['ticker']]['quote'].get('fresh_24h')) for r in same),
+        'matched_current_fresh':sum(bool(r['quote'].get('fresh_24h')) for r in same),
+        'note':'Original and priority instruments preserved; only explicitly identified non-equities excluded from discretionary stock selection. Prior/current freshness measured at respective run times.'}
     metrics['session_freshness']={'as_of_utc':measured_at.isoformat(),'counts':dict(session_counts),
         'current_count':session_counts['CURRENT_OPEN_SESSION']+session_counts['LATEST_COMPLETED_SESSION'],
         'denominator':len(screened),'note':'Separate from literal 24-hour metric; unknown venues not counted as fresh. US regular-session calendar proxy for NASDAQ and NYSE American.'}
