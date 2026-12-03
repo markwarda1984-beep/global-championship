@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-03T17:37:56.954859+00:00",
+  "published_at_utc": "2026-12-03T23:19:31.442692+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -33,7 +33,7 @@
     "BIOTECH_READOUTS": {
       "google": {
         "status": "OK",
-        "count": 9
+        "count": 10
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -53,7 +53,7 @@
     "ISSUER_EVENTS": {
       "google": {
         "status": "OK",
-        "count": 30
+        "count": 15
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -73,7 +73,7 @@
     "SMMT_WATCH": {
       "google": {
         "status": "OK",
-        "count": 23
+        "count": 30
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -83,7 +83,7 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 10
+        "count": 14
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -113,19 +113,19 @@
     "provider_attempts": {
       "www.asx.com.au:requests": 1,
       "www.asx.com.au:success": 1,
-      "www.sec.gov:requests": 16,
-      "www.sec.gov:success": 16,
+      "www.sec.gov:requests": 15,
+      "www.sec.gov:success": 15,
       "query1.finance.yahoo.com:requests": 24,
       "query1.finance.yahoo.com:success": 24,
-      "data.sec.gov:requests": 7,
-      "data.sec.gov:success": 7
+      "data.sec.gov:requests": 5,
+      "data.sec.gov:success": 5
     },
     "asx": {
-      "status": "NO_PARSEABLE_ROWS_COVERAGE_UNVERIFIED",
-      "count": 0,
+      "status": "PARSED_POINTERS",
+      "count": 276,
       "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do"
     },
-    "excluded_security_records": 7,
+    "excluded_security_records": 10,
     "primary_documents_screened": 8,
     "conditional_review_limits": 0,
     "selected": 12,
@@ -133,14 +133,14 @@
     "with_primary_financials": 12,
     "with_prices": 12,
     "with_spreads": 0,
-    "with_preliminary_sensitivities": 2,
+    "with_preliminary_sensitivities": 0,
     "with_validated_buy_limits": 0,
     "with_ttm_observations": 12,
-    "with_ttm_fcf": 11,
+    "with_ttm_fcf": 10,
     "decision_plan_counts": {
       "EVIDENCE_BLOCKED": 12
     },
-    "distinct_timestamp_comparisons": 7
+    "distinct_timestamp_comparisons": 9
   },
   "limitations": "Primary financial observations and historical sensitivities only; no automatic buy signal or verified spread.",
   "candidates": [
@@ -164,7 +164,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 0,
-      "last_researched_at_utc": "2026-12-03T17:37:56.954859+00:00",
+      "last_researched_at_utc": "2026-12-03T23:19:31.442692+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "MLYS",
@@ -754,12 +754,12 @@
         "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
       },
       "quote": {
-        "price": 15.74,
-        "as_of_utc": "2026-12-03T17:37:32+00:00",
+        "price": 15.2,
+        "as_of_utc": "2026-12-03T22:41:12+00:00",
         "currency": "USD",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1mo&interval=1d",
-        "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 30,
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1d&interval=1m&includePrePost=true",
+        "session": "AFTER_HOURS_CHART_SAMPLE_NOT_EXECUTABLE",
+        "age_seconds": 2311,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -769,8 +769,15 @@
         "prior_5_session_close_low": 15.149999618530273,
         "median_daily_dollar_volume": 20264726.899147034,
         "daily_bar_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1mo&interval=1d",
-        "daily_sample_count": 21,
+        "daily_sample_count": 20,
         "daily_policy": "Last returned bar excluded; date-only history, not an executable quote.",
+        "regular_market_reference": {
+          "price": 14.94,
+          "currency": "USD",
+          "as_of_utc": "2026-12-03T21:00:01+00:00",
+          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1mo&interval=1d",
+          "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE"
+        },
         "session_samples": {
           "pre_market": {
             "price": 15.98,
@@ -780,25 +787,37 @@
             "session": "PRE_MARKET",
             "session_start_utc": "2026-12-03T09:00:00+00:00",
             "session_end_utc": "2026-12-03T14:30:00+00:00",
-            "sample_age_seconds": 11642.5,
+            "sample_age_seconds": 32142.6,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1d&interval=1m&includePrePost=true"
           },
           "regular": {
-            "price": 15.739999771118164,
+            "price": 14.9399995803833,
             "currency": "USD",
-            "as_of_utc": "2026-12-03T17:37:32+00:00",
-            "provider_epoch": 1796319452,
+            "as_of_utc": "2026-12-03T20:59:00+00:00",
+            "provider_epoch": 1796331540,
             "session": "REGULAR",
             "session_start_utc": "2026-12-03T14:30:00+00:00",
             "session_end_utc": "2026-12-03T21:00:00+00:00",
-            "sample_age_seconds": 30.5,
-            "freshness": "RECENT_AT_RETRIEVAL_NOT_LIVE",
+            "sample_age_seconds": 8442.6,
+            "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1d&interval=1m&includePrePost=true"
           },
-          "after_hours": null
+          "after_hours": {
+            "price": 15.2,
+            "currency": "USD",
+            "as_of_utc": "2026-12-03T22:41:12+00:00",
+            "provider_epoch": 1796337672,
+            "session": "AFTER_HOURS",
+            "session_start_utc": "2026-12-03T21:00:00+00:00",
+            "session_end_utc": "2026-12-04T01:00:00+00:00",
+            "sample_age_seconds": 2310.6,
+            "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
+            "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
+            "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1d&interval=1m&includePrePost=true"
+          }
         },
         "attempts": [],
         "execution_status": "BROKER_BID_ASK_NOT_VERIFIED"
@@ -842,21 +861,21 @@
       },
       "catalyst_economics_hurdle": {
         "status": "PRICE_IMPLIED_EQUITY_CASHFLOW_HURDLE_NOT_FAIR_VALUE",
-        "market_cap": 1393888706.78,
+        "market_cap": 1346067874.4,
         "assumption_sensitivities": {
           "6": {
             "assumed_equity_cashflow_yield_pct": 6,
-            "required_annual_equity_cashflow": 83633322.41,
+            "required_annual_equity_cashflow": 80764072.46,
             "gap_vs_observed_ttm_fcf": null
           },
           "10": {
             "assumed_equity_cashflow_yield_pct": 10,
-            "required_annual_equity_cashflow": 139388870.68,
+            "required_annual_equity_cashflow": 134606787.44,
             "gap_vs_observed_ttm_fcf": null
           },
           "15": {
             "assumed_equity_cashflow_yield_pct": 15,
-            "required_annual_equity_cashflow": 209083306.02,
+            "required_annual_equity_cashflow": 201910181.16,
             "gap_vs_observed_ttm_fcf": null
           }
         },
@@ -873,8 +892,8 @@
         "share_as_of": "2026-10-29",
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001933414.json",
         "financial_hash": "88a0d24dc4c5a0e7ab5a615ec3850f7fc09261160cfe09ea0afe522e37a244c0",
-        "price_at_utc": "2026-12-03T17:37:32+00:00",
-        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1mo&interval=1d",
+        "price_at_utc": "2026-12-03T22:41:12+00:00",
+        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1d&interval=1m&includePrePost=true",
         "historical_ttm_fcf": null,
         "limitation": "Issued-share market cap, not fully diluted; yield assumptions are illustrative. Cash flow gap is not program NPV or forecast."
       },
@@ -918,7 +937,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 0,
-      "last_researched_at_utc": "2026-12-03T17:37:56.954859+00:00",
+      "last_researched_at_utc": "2026-12-03T23:19:31.442692+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "PRAX",
@@ -1486,12 +1505,12 @@
         "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
       },
       "quote": {
-        "price": 402.48,
-        "as_of_utc": "2026-12-03T17:37:45+00:00",
+        "price": 385.0,
+        "as_of_utc": "2026-12-03T21:16:31+00:00",
         "currency": "USD",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
-        "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 18,
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1d&interval=1m&includePrePost=true",
+        "session": "AFTER_HOURS_CHART_SAMPLE_NOT_EXECUTABLE",
+        "age_seconds": 7392,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -1501,24 +1520,43 @@
         "prior_5_session_close_low": 347.0899963378906,
         "median_daily_dollar_volume": 195798718.0633545,
         "daily_bar_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
-        "daily_sample_count": 21,
+        "daily_sample_count": 20,
         "daily_policy": "Last returned bar excluded; date-only history, not an executable quote.",
+        "regular_market_reference": {
+          "price": 387.12,
+          "currency": "USD",
+          "as_of_utc": "2026-12-03T21:00:00+00:00",
+          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
+          "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE"
+        },
         "session_samples": {
           "pre_market": null,
           "regular": {
-            "price": 402.4800109863281,
+            "price": 387.1199951171875,
             "currency": "USD",
-            "as_of_utc": "2026-12-03T17:37:45+00:00",
-            "provider_epoch": 1796319465,
+            "as_of_utc": "2026-12-03T20:59:00+00:00",
+            "provider_epoch": 1796331540,
             "session": "REGULAR",
             "session_start_utc": "2026-12-03T14:30:00+00:00",
             "session_end_utc": "2026-12-03T21:00:00+00:00",
-            "sample_age_seconds": 17.8,
-            "freshness": "RECENT_AT_RETRIEVAL_NOT_LIVE",
+            "sample_age_seconds": 8442.9,
+            "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1d&interval=1m&includePrePost=true"
           },
-          "after_hours": null
+          "after_hours": {
+            "price": 385.0,
+            "currency": "USD",
+            "as_of_utc": "2026-12-03T21:16:31+00:00",
+            "provider_epoch": 1796332591,
+            "session": "AFTER_HOURS",
+            "session_start_utc": "2026-12-03T21:00:00+00:00",
+            "session_end_utc": "2026-12-04T01:00:00+00:00",
+            "sample_age_seconds": 7391.9,
+            "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
+            "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
+            "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1d&interval=1m&includePrePost=true"
+          }
         },
         "attempts": [],
         "execution_status": "BROKER_BID_ASK_NOT_VERIFIED"
@@ -1564,22 +1602,22 @@
       },
       "catalyst_economics_hurdle": {
         "status": "PRICE_IMPLIED_EQUITY_CASHFLOW_HURDLE_NOT_FAIR_VALUE",
-        "market_cap": 11249941051.44,
+        "market_cap": 10761347905.0,
         "assumption_sensitivities": {
           "6": {
             "assumed_equity_cashflow_yield_pct": 6,
-            "required_annual_equity_cashflow": 674996463.09,
-            "gap_vs_observed_ttm_fcf": 998612463.09
+            "required_annual_equity_cashflow": 645680874.3,
+            "gap_vs_observed_ttm_fcf": 969296874.3
           },
           "10": {
             "assumed_equity_cashflow_yield_pct": 10,
-            "required_annual_equity_cashflow": 1124994105.14,
-            "gap_vs_observed_ttm_fcf": 1448610105.14
+            "required_annual_equity_cashflow": 1076134790.5,
+            "gap_vs_observed_ttm_fcf": 1399750790.5
           },
           "15": {
             "assumed_equity_cashflow_yield_pct": 15,
-            "required_annual_equity_cashflow": 1687491157.72,
-            "gap_vs_observed_ttm_fcf": 2011107157.72
+            "required_annual_equity_cashflow": 1614202185.75,
+            "gap_vs_observed_ttm_fcf": 1937818185.75
           }
         },
         "missing_inputs": [
@@ -1595,8 +1633,8 @@
         "share_as_of": "2026-11-04",
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001689548.json",
         "financial_hash": "89336f06d2283042c8f80a6cb1eee8ece36443909253e5fbf5890418ebe3894c",
-        "price_at_utc": "2026-12-03T17:37:45+00:00",
-        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
+        "price_at_utc": "2026-12-03T21:16:31+00:00",
+        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1d&interval=1m&includePrePost=true",
         "historical_ttm_fcf": -323616000.0,
         "limitation": "Issued-share market cap, not fully diluted; yield assumptions are illustrative. Cash flow gap is not program NPV or forecast."
       },
