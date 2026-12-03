@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-03T09:43:44.470257+00:00",
+  "published_at_utc": "2026-12-03T09:45:43.448866+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -53,7 +53,7 @@
     "ISSUER_EVENTS": {
       "google": {
         "status": "OK",
-        "count": 15
+        "count": 30
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -73,7 +73,7 @@
     "SMMT_WATCH": {
       "google": {
         "status": "OK",
-        "count": 21
+        "count": 30
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -83,7 +83,7 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 11
+        "count": 17
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -135,8 +135,8 @@
     "with_spreads": 0,
     "with_preliminary_sensitivities": 0,
     "with_validated_buy_limits": 0,
-    "with_ttm_observations": 6,
-    "with_ttm_fcf": 5,
+    "with_ttm_observations": 7,
+    "with_ttm_fcf": 6,
     "decision_plan_counts": {
       "EVIDENCE_BLOCKED": 12
     },
@@ -164,7 +164,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 0,
-      "last_researched_at_utc": "2026-12-03T09:43:44.470257+00:00",
+      "last_researched_at_utc": "2026-12-03T09:45:43.448866+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "MLYS",
@@ -312,28 +312,46 @@
             "source_type": "PRIMARY_ISSUER_XBRL",
             "concept_preference": 0
           },
-          "debt_current": null,
-          "debt_noncurrent": null,
-          "debt_total": {
-            "metric": "debt_total",
-            "value": 100000.0,
-            "unit": "USD",
+          "debt_current": {
+            "value": 25000000,
+            "concept": "ReviewedTermLoanCurrent",
             "currency": "USD",
-            "period_start": null,
             "period_end": "2026-09-30",
-            "period_type": "INSTANT",
             "filed": "2026-11-04",
             "accession": "0001933414-26-000144",
-            "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001933414.json",
-            "taxonomy": "us-gaap",
-            "concept": "LongTermDebt",
-            "accounting_basis": "US_GAAP",
-            "is_management_forecast": false,
-            "source_type": "PRIMARY_ISSUER_XBRL",
-            "concept_preference": 1
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000144/mlys-20260930.htm",
+            "source_type": "REVIEWED_FILED_BALANCE_SHEET"
           },
-          "short_term_investments": null,
+          "debt_noncurrent": {
+            "value": 73273000,
+            "concept": "ReviewedTermLoanNoncurrent",
+            "currency": "USD",
+            "period_end": "2026-09-30",
+            "filed": "2026-11-04",
+            "accession": "0001933414-26-000144",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000144/mlys-20260930.htm",
+            "source_type": "REVIEWED_FILED_BALANCE_SHEET"
+          },
+          "debt_total": {
+            "value": 98273000,
+            "concept": "REVIEWED_TERM_LOAN_CARRYING_VALUE",
+            "currency": "USD",
+            "period_end": "2026-09-30",
+            "filed": "2026-11-04",
+            "accession": "0001933414-26-000144",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000144/mlys-20260930.htm",
+            "source_type": "REVIEWED_FILED_BALANCE_SHEET"
+          },
+          "short_term_investments": {
+            "value": 523399000,
+            "concept": "MarketableSecuritiesCurrent",
+            "currency": "USD",
+            "period_end": "2026-09-30",
+            "filed": "2026-11-04",
+            "accession": "0001933414-26-000144",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000144/mlys-20260930.htm",
+            "source_type": "REVIEWED_FILED_BALANCE_SHEET"
+          },
           "liabilities": {
             "metric": "liabilities",
             "value": 126348000.0,
@@ -390,6 +408,26 @@
             "is_management_forecast": false,
             "source_type": "PRIMARY_ISSUER_XBRL",
             "concept_preference": 0
+          },
+          "long_term_investments": {
+            "value": 0,
+            "concept": "MarketableSecuritiesNoncurrent",
+            "currency": "USD",
+            "period_end": "2026-09-30",
+            "filed": "2026-11-04",
+            "accession": "0001933414-26-000144",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000144/mlys-20260930.htm",
+            "source_type": "REVIEWED_FILED_BALANCE_SHEET"
+          },
+          "debt_principal": {
+            "value": 100000000,
+            "concept": "ReviewedTermLoanPrincipal",
+            "currency": "USD",
+            "period_end": "2026-09-30",
+            "filed": "2026-11-04",
+            "accession": "0001933414-26-000144",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000144/mlys-20260930.htm",
+            "source_type": "REVIEWED_FILED_BALANCE_SHEET"
           }
         },
         "latest_quarter": {
@@ -647,27 +685,47 @@
         "financial_risk": {
           "ttm_free_cash_flow": null,
           "cash_only_burn_months": null,
-          "reported_net_debt": -101173000.0,
+          "reported_net_debt": -3000000.0,
           "issued_vs_annual_weighted_share_change_pct": 30.89,
           "missing": [
             "MATCHED_TTM_CFO_AND_CAPEX",
             "FULLY_DILUTED_CAP_TABLE_AND_FINANCING_COMMITMENTS",
             "CURRENT_CATALYST_ECONOMICS"
           ],
-          "reported_debt_total": 100000.0,
-          "reported_debt_basis": "LongTermDebt",
+          "reported_debt_total": 98273000,
+          "reported_debt_basis": "REVIEWED_TERM_LOAN_CARRYING_VALUE",
           "net_debt_basis": "REPORTED_DEBT_LESS_CASH_ONLY_NOT_ALL_OBLIGATIONS",
+          "reported_cash_plus_short_term_investments": 624672000.0,
+          "liquid_asset_basis": {
+            "period_end": "2026-09-30",
+            "currency": "USD",
+            "cash_concept": "CashAndCashEquivalentsAtCarryingValue",
+            "investments_concept": "MarketableSecuritiesCurrent"
+          },
           "cash_only_operating_burn_months": 7.94,
-          "reported_total_liabilities": 126348000.0
+          "liquid_assets_operating_burn_months": 48.99,
+          "reported_total_liabilities": 126348000.0,
+          "reported_cash_and_investments_including_long_term": 624672000,
+          "reviewed_balance_source": "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000144/mlys-20260930.htm",
+          "reported_term_loan_principal": 100000000,
+          "conditional_future_debt_tranches": 400000000,
+          "principal_less_cash_and_current_investments": -524672000
         },
         "annual_cfo_less_reported_capex": -142431000.0,
-        "reported_debt_components_sum": 100000.0,
+        "reported_debt_components_sum": 98273000,
         "historical_operating_burn_months_sensitivity": 8.533282777216044,
         "limitations": [
           "Cash runway sensitivity uses historical annual operating burn only; excludes future spending, capex and financing.",
           "Missing debt is not zero; debt sum may exclude leases and other obligations.",
           "Issued and weighted diluted shares are not a fully diluted cap table; options, warrants and financing need review."
-        ]
+        ],
+        "reviewed_balance_reconciliation": {
+          "status": "MATCHED_FILED_CASH_AND_LIABILITY_ANCHORS",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000144/mlys-20260930.htm",
+          "accession": "0001933414-26-000144",
+          "period_end": "2026-09-30",
+          "notes": "Balance sheet and Note 6: net carrying value 98,273,000; principal 100,000,000; future 400,000,000 contingent on approval, sales milestones or election; not available cash."
+        }
       },
       "financial_source_attempt": {
         "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
@@ -678,7 +736,7 @@
         "currency": "USD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 45830,
+        "age_seconds": 45953,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -699,7 +757,7 @@
             "session": "PRE_MARKET",
             "session_start_utc": "2026-12-03T09:00:00+00:00",
             "session_end_utc": "2026-12-03T14:30:00+00:00",
-            "sample_age_seconds": 1891.0,
+            "sample_age_seconds": 2014.3,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1d&interval=1m&includePrePost=true"
@@ -811,7 +869,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 0,
-      "last_researched_at_utc": "2026-12-03T09:43:44.470257+00:00",
+      "last_researched_at_utc": "2026-12-03T09:45:43.448866+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "PRAX",
@@ -1384,7 +1442,7 @@
         "currency": "USD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 45830,
+        "age_seconds": 45953,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -1493,9 +1551,9 @@
       "headline": "Venatica Copper Project Acquisition 1\n\t\t\t\t\t\t\n                            \n                            \n                                page 69.9KB",
       "catalyst": null,
       "primary_content_screen": null,
-      "first_detected_at_utc": "2026-12-03T09:43:44.470257+00:00",
+      "first_detected_at_utc": "2026-12-03T09:45:43.448866+00:00",
       "research_rank": 1,
-      "last_researched_at_utc": "2026-12-03T09:43:44.470257+00:00",
+      "last_researched_at_utc": "2026-12-03T09:45:43.448866+00:00",
       "outside_original_200": true,
       "financials": null,
       "financial_source_attempt": {
@@ -1508,7 +1566,7 @@
         "currency": "AUD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/ALR.AX?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 16410,
+        "age_seconds": 16534,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -1530,7 +1588,7 @@
             "session": "REGULAR",
             "session_start_utc": "2026-12-02T23:00:00+00:00",
             "session_end_utc": "2026-12-03T05:12:00+00:00",
-            "sample_age_seconds": 16430.5,
+            "sample_age_seconds": 16553.6,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/ALR.AX?range=1d&interval=1m&includePrePost=true"
@@ -1607,9 +1665,9 @@
       "headline": "Downer awarded $200 million contract with NBN Co Limited 1\n\t\t\t\t\t\t\n                            \n                            \n                                page 142.5KB",
       "catalyst": null,
       "primary_content_screen": null,
-      "first_detected_at_utc": "2026-12-03T09:43:44.470257+00:00",
+      "first_detected_at_utc": "2026-12-03T09:45:43.448866+00:00",
       "research_rank": 1,
-      "last_researched_at_utc": "2026-12-03T09:43:44.470257+00:00",
+      "last_researched_at_utc": "2026-12-03T09:45:43.448866+00:00",
       "outside_original_200": true,
       "financials": null,
       "financial_source_attempt": {
@@ -1622,7 +1680,7 @@
         "currency": "AUD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/DOW.AX?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 16410,
+        "age_seconds": 16533,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -1644,7 +1702,7 @@
             "session": "REGULAR",
             "session_start_utc": "2026-12-02T23:00:00+00:00",
             "session_end_utc": "2026-12-03T05:12:00+00:00",
-            "sample_age_seconds": 16430.7,
+            "sample_age_seconds": 16553.8,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/DOW.AX?range=1d&interval=1m&includePrePost=true"
@@ -1721,9 +1779,9 @@
       "headline": "Ventia awarded new fibre upgrade contract with NBN Co. 2\n\t\t\t\t\t\t\n                            pages 90.1KB",
       "catalyst": null,
       "primary_content_screen": null,
-      "first_detected_at_utc": "2026-12-03T09:43:44.470257+00:00",
+      "first_detected_at_utc": "2026-12-03T09:45:43.448866+00:00",
       "research_rank": 1,
-      "last_researched_at_utc": "2026-12-03T09:43:44.470257+00:00",
+      "last_researched_at_utc": "2026-12-03T09:45:43.448866+00:00",
       "outside_original_200": true,
       "financials": null,
       "financial_source_attempt": {
@@ -1736,7 +1794,7 @@
         "currency": "AUD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNT.AX?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 16145,
+        "age_seconds": 16268,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -1758,7 +1816,7 @@
             "session": "REGULAR",
             "session_start_utc": "2026-12-02T23:00:00+00:00",
             "session_end_utc": "2026-12-03T05:12:00+00:00",
-            "sample_age_seconds": 16430.9,
+            "sample_age_seconds": 16554.0,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNT.AX?range=1d&interval=1m&includePrePost=true"
@@ -1835,9 +1893,9 @@
       "headline": "Curtin Carbon Group Wins Curtin University Award 4\n\t\t\t\t\t\t\n                            pages 1.9MB",
       "catalyst": null,
       "primary_content_screen": null,
-      "first_detected_at_utc": "2026-12-03T09:43:44.470257+00:00",
+      "first_detected_at_utc": "2026-12-03T09:45:43.448866+00:00",
       "research_rank": 1,
-      "last_researched_at_utc": "2026-12-03T09:43:44.470257+00:00",
+      "last_researched_at_utc": "2026-12-03T09:45:43.448866+00:00",
       "outside_original_200": true,
       "financials": null,
       "financial_source_attempt": {
@@ -1850,7 +1908,7 @@
         "currency": "AUD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/IVG.AX?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 104021,
+        "age_seconds": 104144,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -1937,9 +1995,9 @@
       "headline": "Phase 3 Recruitment and Indonesian Regulatory Update 3\n\t\t\t\t\t\t\n                            pages 323.4KB",
       "catalyst": null,
       "primary_content_screen": null,
-      "first_detected_at_utc": "2026-12-03T09:43:44.470257+00:00",
+      "first_detected_at_utc": "2026-12-03T09:45:43.448866+00:00",
       "research_rank": 1,
-      "last_researched_at_utc": "2026-12-03T09:43:44.470257+00:00",
+      "last_researched_at_utc": "2026-12-03T09:45:43.448866+00:00",
       "outside_original_200": true,
       "financials": null,
       "financial_source_attempt": {
@@ -1952,7 +2010,7 @@
         "currency": "AUD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/RCE.AX?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 16410,
+        "age_seconds": 16533,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -1974,7 +2032,7 @@
             "session": "REGULAR",
             "session_start_utc": "2026-12-02T23:00:00+00:00",
             "session_end_utc": "2026-12-03T05:12:00+00:00",
-            "sample_age_seconds": 16431.3,
+            "sample_age_seconds": 16554.3,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/RCE.AX?range=1d&interval=1m&includePrePost=true"
