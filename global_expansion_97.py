@@ -207,12 +207,21 @@ def quotes(client, selected, now):
                     attempts['secondary_spark_improvements']+=1
     def fallback(row):
         ticker=row['ticker']
+        # Never replace a valid earlier provider quote with an older or undated sample.
+        best=dict(result.get(ticker,{ }))
+        def consider(q):
+            nonlocal best
+            if not q.get('price'):return
+            old_stamp=best.get('as_of_utc');new_stamp=q.get('as_of_utc')
+            if (not best.get('price') or (new_stamp and (not old_stamp or new_stamp>old_stamp))):best=q
         for host in ('query1.finance.yahoo.com','query2.finance.yahoo.com'):
             url=f'https://{host}/v8/finance/chart/{ticker}?range=5d&interval=1d'
             try:
                 meta=json.loads(client.get(url,300))['chart']['result'][0]['meta']
                 q=valid_quote(meta.get('regularMarketPrice'),meta.get('regularMarketTime'),NOW())
-                if q: return ticker,dict(q,source=host,source_url=url,currency=meta.get('currency'))
+                if q and (not meta.get('symbol') or meta['symbol'].upper()==ticker.upper()):
+                    consider(dict(q,source=host,source_url=url,currency=meta.get('currency')))
+                    if best.get('fresh_24h'):return ticker,best
             except Exception: pass
         nasdaq_snapshot=None
         if row.get('exchange') in ('NASDAQ','NYSE','NYSE_AMERICAN','NYSE_ARCA','CBOE','IEX') and row.get('security_type')=='EQUITY':
@@ -222,9 +231,12 @@ def quotes(client, selected, now):
                 q=nasdaq_info_quote(json.loads(client.get(url,300)),ticker,NOW())
                 if q:
                     q['source_url']=url
-                    if q.get('as_of_utc'):return ticker,q
+                    consider(q)
+                    if best.get('fresh_24h'):return ticker,best
                     nasdaq_snapshot=q
             except Exception:pass
+        # A dated stale quote remains better evidence than an undated fallback.
+        if best.get('as_of_utc'):return ticker,best
         # Stooq fallback has a day, not an intraday timestamp. Never label it fresh.
         symbol=ticker[:-3]+'.au' if ticker.endswith('.AX') else ticker.lower()+'.us'
         url=f'https://stooq.com/q/l/?s={symbol}&f=sd2t2ohlcv&h&e=csv'
@@ -242,8 +254,17 @@ def quotes(client, selected, now):
                 session='PROVIDER_LAST_SALE_SNAPSHOT_MARKET_TIMESTAMP_UNAVAILABLE',currency=None,
                 missing_inputs=['MARKET_TIMESTAMP','EXECUTABLE_QUOTE_CONFIRMATION'])
         return ticker,{'price':None,'as_of_utc':None,'fresh_24h':False,'recent_96h':False,'source':None,'missing_reason':'ALL_FREE_PROVIDERS_UNAVAILABLE_OR_BUDGET_EXHAUSTED'}
+    # Prioritise completely missing prices, then stale prices; each has a bounded provider budget.
+    pending=[r for r in selected if not result.get(r['ticker'],{}).get('fresh_24h')]
+    pending.sort(key=lambda r:bool(result.get(r['ticker'],{}).get('price')))
+    attempts['individual_stale_recovery_candidates']=sum(bool(result.get(r['ticker'],{}).get('price')) for r in pending)
+    # Do not mutate the dictionary read by concurrent fallback tasks.
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for t,q in pool.map(fallback,[r for r in selected if r['ticker'] not in result]): result[t]=q
+        recovered=list(pool.map(fallback,pending))
+    for t,q in recovered:
+        old=result.get(t,{})
+        if q.get('fresh_24h') and not old.get('fresh_24h'):attempts['individual_freshness_improvements']+=1
+        result[t]=q
     return result,dict(attempts)
 
 def select(rows, original, priority, count):

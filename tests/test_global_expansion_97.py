@@ -84,3 +84,36 @@ class NasdaqFallbackTests(unittest.TestCase):
         self.assertIsNone(nasdaq_info_quote(data,"OTHER",now))
         data["data"]["primaryData"]["lastTradeTimestamp"]="Closed"
         self.assertFalse(nasdaq_info_quote(data,"TEST",now)["fresh_24h"])
+
+class StaleRecoveryTests(unittest.TestCase):
+    def test_stale_batch_retries_individual_and_keeps_freshest(self):
+        from datetime import timedelta
+        now=datetime.now(timezone.utc)
+        class Fake:
+            def get(self,url,ttl):
+                if '/spark?' in url:
+                    return json.dumps({'spark':{'result':[{'symbol':'TEST','response':[{'meta':{'regularMarketPrice':8,'regularMarketTime':(now-timedelta(days=2)).timestamp(),'currency':'USD'}}]}]}})
+                if 'query1' in url and '/TEST?' in url:
+                    return json.dumps({'chart':{'result':[{'meta':{'symbol':'TEST','regularMarketPrice':7,'regularMarketTime':(now-timedelta(days=3)).timestamp(),'currency':'USD'}}]}})
+                if 'query2' in url and '/TEST?' in url:
+                    return json.dumps({'chart':{'result':[{'meta':{'symbol':'TEST','regularMarketPrice':9,'regularMarketTime':(now-timedelta(minutes=1)).timestamp(),'currency':'USD'}}]}})
+                raise RuntimeError('unavailable')
+        out,attempts=quotes(Fake(),[{'ticker':'TEST'}],now)
+        self.assertEqual(out['TEST']['price'],9)
+        self.assertTrue(out['TEST']['fresh_24h'])
+        self.assertEqual(attempts['individual_stale_recovery_candidates'],1)
+        self.assertEqual(attempts['individual_freshness_improvements'],1)
+
+    def test_stale_batch_never_overwritten_by_older_price(self):
+        from datetime import timedelta
+        now=datetime.now(timezone.utc)
+        class Fake:
+            def get(self,url,ttl):
+                if '/spark?' in url:
+                    return json.dumps({'spark':{'result':[{'symbol':'TEST','response':[{'meta':{'regularMarketPrice':8,'regularMarketTime':(now-timedelta(days=2)).timestamp(),'currency':'USD'}}]}]}})
+                if '/TEST?' in url:
+                    return json.dumps({'chart':{'result':[{'meta':{'symbol':'TEST','regularMarketPrice':7,'regularMarketTime':(now-timedelta(days=3)).timestamp(),'currency':'USD'}}]}})
+                raise RuntimeError('unavailable')
+        out,_=quotes(Fake(),[{'ticker':'TEST'}],now)
+        self.assertEqual(out['TEST']['price'],8)
+        self.assertFalse(out['TEST']['fresh_24h'])
