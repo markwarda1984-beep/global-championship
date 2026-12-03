@@ -289,6 +289,49 @@ def catalyst_economics_hurdle(row,now):
                   limitation="Issued-share market cap, not fully diluted; yield assumptions are illustrative. Cash flow gap is not program NPV or forecast.")
     return result
 
+def commercial_guidance_sensitivity(fin,quote,now):
+    """Revenue-guided equity cash-flow scenarios for an already profitable issuer.
+    Not issuer earnings guidance, not a risk-adjusted pipeline valuation, not a buy gate."""
+    result={"status":"EVIDENCE_BLOCKED","scenarios":None,"entry_limit":None,"buy_signal":False,
+            "orders_enabled":False,"counts_toward_supported_forward_coverage":False,"missing_inputs":[]}
+    f=fin or {};risk=f.get("financial_risk") or {};g=risk.get("dated_management_revenue_guidance") or {}
+    t=f.get("ttm") or {};rev=t.get("revenue") or {};sbc=t.get("stock_based_compensation") or {}
+    fcf=risk.get("ttm_free_cash_flow");b=f.get("balance") or {};shares=(b.get("issued_shares") or {}).get("value")
+    floor=risk.get("quarter_weighted_diluted_shares")
+    if not (g.get("validation_status")=="REVIEWED_ISSUER_REVENUE_ONLY_NOT_EARNINGS_FORECAST" and g.get("currency")=="USD"
+            and positive(g.get("lower")) and positive(g.get("upper")) and g["upper"]>=g["lower"]
+            and f.get("source_document_sha256") and g.get("source_url")):
+        result["missing_inputs"].append("TWO_SIDED_CURRENT_ISSUER_REVENUE_GUIDANCE")
+    try:
+        if not datetime.fromisoformat(g["filed"]).date()<=now.date()<=datetime.fromisoformat(g["fiscal_end"]).date():
+            result["missing_inputs"].append("ACTIVE_GUIDANCE_PERIOD")
+    except (KeyError,ValueError,TypeError):result["missing_inputs"].append("ACTIVE_GUIDANCE_PERIOD")
+    if not (positive(rev.get("value")) and positive(fcf) and finite_number(sbc.get("value")) and 0<=sbc["value"]<fcf
+            and rev.get("currency")==sbc.get("currency")==risk.get("currency")=="USD"
+            and rev.get("period_end")==sbc.get("period_end")):
+        result["missing_inputs"].append("POSITIVE_MATCHED_TTM_REVENUE_FCF_AND_STOCK_COMPENSATION")
+    if not (positive(shares) and positive(floor)):
+        result["missing_inputs"].append("ISSUED_AND_DILUTED_SHARE_FLOOR")
+    if result["missing_inputs"]:return result
+    owner_fcf=fcf-sbc["value"];margin=owner_fcf/rev["value"]
+    if not 0<margin<=.5:
+        result["missing_inputs"].append("REASONABLE_POSITIVE_OWNER_FCF_MARGIN");return result
+    denom=max(shares,floor)
+    policy={"bear":{"revenue":g["lower"],"margin_factor":.75,"yield":.15,"extra_share_stress":.15},
+            "base":{"revenue":(g["lower"]+g["upper"])/2,"margin_factor":1.,"yield":.10,"extra_share_stress":.05},
+            "bull":{"revenue":g["upper"],"margin_factor":1.25,"yield":.06,"extra_share_stress":0.}}
+    values={k:round(v["revenue"]*margin*v["margin_factor"]/v["yield"]/(denom*(1+v["extra_share_stress"])),4) for k,v in policy.items()}
+    result.update(status="REVENUE_GUIDED_COMMERCIAL_CASHFLOW_SENSITIVITY_NOT_CATALYST_FAIR_VALUE",
+        scenarios=values,currency="USD",assumptions=policy,observed_owner_fcf=owner_fcf,
+        observed_owner_fcf_margin=round(margin,6),share_denominator_floor=denom,financial_source=f.get("source_url"),
+        financial_hash=f["source_document_sha256"],guidance_source=g["source_url"],guidance_fiscal_end=g["fiscal_end"],
+        missing_inputs=["INCREMENTAL_CATALYST_PROGRAM_ECONOMICS","CURRENT_CAPITAL_STRUCTURE_AND_FORWARD_CASHFLOW_RECONCILIATION"],
+        limitation="Historical FCF less stock compensation is an owner-cash-flow proxy. Policy yields, margins and dilution are assumptions; no issuer earnings forecast or validated entry.")
+    q=quote or {};ts=stamp(q.get("as_of_utc"))
+    if positive(q.get("price")) and q.get("currency")=="USD" and ts and timedelta(0)<=now-ts<=timedelta(hours=24):
+        result["scenario_return_pct"]={k:round(100*(v/q["price"]-1),2) for k,v in values.items()}
+    return result
+
 def decision_plan(row,now):
     """Separate financial disposition from manual execution; never generate orders."""
     d=row.get("decision") or {};q=row.get("quote") or {};f=row.get("financials") or {}

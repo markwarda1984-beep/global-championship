@@ -188,3 +188,16 @@ class SecurityClassificationTests(unittest.TestCase):
               dict(ticker='PREFERRED',exchange='NYSE',security_type='PREFERRED',microcap_provider_classification=True),
               dict(ticker='COMMON',exchange='NYSE',security_type='EQUITY')]
         self.assertEqual([r['ticker'] for r in select(rows,['ORIGINAL'],[],2)],['ORIGINAL','COMMON'])
+
+class CacheProvenanceTests(unittest.TestCase):
+    def test_cache_observation_preserves_file_timestamp(self):
+        import tempfile,hashlib,os
+        from pathlib import Path
+        from global_expansion_97 import Client
+        from datetime import datetime,timezone
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);url="https://example.test/primary"
+            p=root/"data/global_cache_97"/hashlib.sha256(url.encode()).hexdigest()
+            p.parent.mkdir(parents=True);p.write_text("{}")
+            original=datetime(2026,12,1,tzinfo=timezone.utc);os.utime(p,(original.timestamp(),original.timestamp()))
+            self.assertEqual(Client(root).cache_observed_at(url),original)

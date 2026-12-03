@@ -30,6 +30,9 @@ class Client:
     def __init__(self, root, budget=900):
         self.root=root; self.deadline=time.monotonic()+budget
         self.health={}; self.cooldowns={}; self.lock=Lock()
+    def cache_observed_at(self,url):
+        path=self.root/'data/global_cache_97'/hashlib.sha256(url.encode()).hexdigest()
+        return datetime.fromtimestamp(path.stat().st_mtime,timezone.utc) if path.exists() else None
     def get(self, url, ttl=3600):
         from urllib.parse import urlparse
         host=urlparse(url).netloc
@@ -356,7 +359,9 @@ def detailed_evidence(root, rows, existing, now, budget=240):
         url=f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(row['cik']):010d}.json"
         try:
             body=client.get(url,86400)
-            series=primary_series(row['ticker'],json.loads(body),now,int(row['cik']))
+            observed=client.cache_observed_at(url)
+            if not observed or observed>NOW()+timedelta(seconds=5):raise ValueError('CACHE_OBSERVATION_TIMESTAMP_UNVERIFIED')
+            series=primary_series(row['ticker'],json.loads(body),min(observed,NOW()),int(row['cik']))
             return dict(ticker=row['ticker'],status='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED',
                 series=series,source_url=url,response_sha256=hashlib.sha256(body.encode()).hexdigest(),
                 scenarios=None,entry_limit=None,counts_toward_supported_coverage=False)
@@ -479,6 +484,15 @@ def run(root=ROOT, screen_count=2000,budget=900):
             if r['historical_model']['counts_toward_supported_coverage']:
                 r['valuation_status']='NEW_PRIMARY_HISTORICAL_SCENARIO_SUPPORTED'
     newly_supported=sum(bool((r.get('historical_model') or {}).get('counts_toward_supported_coverage')) for r in detailed)
+    # Keep explicit blocker counts so collected filings are not mistaken for models.
+    model_gaps=Counter()
+    for row in detailed:
+        if row['ticker'] in models:
+            historic=(models[row['ticker']].get('historical') or {})
+            if not historic.get('scenarios'):
+                model_gaps.update(historic.get('missing_inputs') or ['EXISTING_HISTORICAL_MODEL_UNSUPPORTED'])
+        elif not row['historical_model'].get('counts_toward_supported_coverage'):
+            model_gaps.update(row['historical_model'].get('missing_inputs') or ['NEW_HISTORICAL_MODEL_UNSUPPORTED'])
     out=root/'reports/global';out.mkdir(parents=True,exist_ok=True)
     for name in ('universe','screen','valuation_500'):
         for old in out.glob(name+'.[0-9][0-9][0-9].json'): old.unlink()
@@ -504,6 +518,7 @@ def run(root=ROOT, screen_count=2000,budget=900):
             c['screened']+=1;c['retrieved']+=bool(r['quote'].get('price'));c['fresh_24h']+=bool(r['quote'].get('fresh_24h'))
     retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
     metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99,'fresh_24h_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),freshness_target_met=fresh/len(selected)>=.99,detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=newly_supported+sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=newly_supported,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations; new historical scenarios are not forward guidance or buy limits','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    metrics['historical_valuation_blockers']=dict(model_gaps)
     same=[r for r in screened if r['ticker'] in prior_screen]
     removed=set(prior_screen)-{r['ticker'] for r in screened}
     metrics['instrument_classification']={'universe_by_security_type':dict(Counter(r.get('security_type') for r in rows)),

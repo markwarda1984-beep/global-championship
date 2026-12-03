@@ -211,6 +211,29 @@ class Sources:
             self.health[host+":error:"+type(exc).__name__]+=1
             raise
 
+def latest_session_observation(regular, sessions, now):
+    """Use a newer timestamped chart sample, never a broker quote or an inferred fill."""
+    result=dict(regular or {})
+    stamp0=stamp(result.get("as_of_utc"))
+    currency=result.get("currency")
+    if not currency:return result
+    candidates=[]
+    for item in (sessions or {}).values():
+        if not isinstance(item,dict):continue
+        ts=stamp(item.get("as_of_utc"));px=number(item.get("price"))
+        if (ts and timedelta(0)<=now-ts<=timedelta(hours=24) and px and px>0
+                and item.get("currency")==currency and item.get("source_url")
+                and item.get("timestamp_basis")=="PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK"
+                and (not stamp0 or ts>stamp0)):
+            candidates.append((ts,item))
+    if candidates:
+        ts,sample=max(candidates,key=lambda x:x[0])
+        result["regular_market_reference"]={k:result.get(k) for k in ("price","currency","as_of_utc","source_url","session")}
+        result.update(price=sample["price"],as_of_utc=sample["as_of_utc"],source_url=sample["source_url"],
+                      session=sample["session"]+"_CHART_SAMPLE_NOT_EXECUTABLE",
+                      age_seconds=round((now-ts).total_seconds()),spread_pct=None,bid=None,ask=None)
+    return result
+
 def market_quote(sources,ticker,now,fallback=None):
     attempts=[];out=None
     for host in ("query1.finance.yahoo.com","query2.finance.yahoo.com"):
@@ -234,6 +257,7 @@ def market_quote(sources,ticker,now,fallback=None):
         try:
             p=sources.get(url).json()
             parsed=session_parse(p,ticker,utcnow(),url,out.get("currency"))
+            out=latest_session_observation(out,parsed["sessions"],utcnow())
             out["session_samples"]=parsed["sessions"]
         except Exception as exc:attempts.append({"url":url,"error":type(exc).__name__})
     out["attempts"]=attempts;out["execution_status"]="BROKER_BID_ASK_NOT_VERIFIED"
@@ -470,15 +494,16 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
                   "orders_enabled":False}
         reviewed=reviewed_decision(packets.get(ticker),ticker,q,utcnow())
         if reviewed.get("conditional_research_limit") is not None:decision=reviewed
-        from research_intelligence_105 import decision_plan,catalyst_economics_hurdle
+        from research_intelligence_105 import decision_plan,catalyst_economics_hurdle,commercial_guidance_sensitivity
         plan=decision_plan({"quote":q,"decision":decision,"financials":fin},utcnow())
         hurdle=catalyst_economics_hurdle({"quote":q,"financials":fin},utcnow())
+        commercial=commercial_guidance_sensitivity(fin,q,utcnow())
         enriched.append({"ticker":ticker,"source_url":row.get("source_url") or event.get("source_url"),
             "headline":row.get("headline"),"catalyst":event or None,"primary_content_screen":row.get("primary_content_screen"),
             "first_detected_at_utc":row.get("first_detected_at_utc") or now.isoformat(),"research_rank":rank(row,now)[0],
             "last_researched_at_utc":now.isoformat(),"outside_original_200":ticker not in original,
             "financials":fin,"financial_source_attempt":attempt,"quote":q,"valuation_preview":v,"sector_research_scenarios":sector_review,
-            "decision":decision,"decision_plan":plan,"catalyst_economics_hurdle":hurdle,"priority_filing_evidence":filing_evidence,"issuer_metadata_source":m.get("issuer_identity_source"),"entry_limit":None,"buy_signal":False,"orders_enabled":False})
+            "decision":decision,"decision_plan":plan,"catalyst_economics_hurdle":hurdle,"commercial_guidance_sensitivity":commercial,"priority_filing_evidence":filing_evidence,"issuer_metadata_source":m.get("issuer_identity_source"),"entry_limit":None,"buy_signal":False,"orders_enabled":False})
     comparisons=compare_observations(previous,enriched)
     return enriched,comparisons,asx,{"provider_attempts":dict(sources.health),"asx":asx_health,
         "excluded_security_records":len(rows+asx)-len(eligible),"primary_documents_screened":sum(x["status"]=="PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED" for x in screens),

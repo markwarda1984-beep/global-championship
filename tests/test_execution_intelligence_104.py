@@ -247,3 +247,20 @@ class Execution104Tests(unittest.TestCase):
         self.assertEqual(risk["filed_share_stress"]["gross_share_count_if_all_outstanding_awards_convert"],116)
         self.assertEqual(risk["ttm_operating_cash_used_plus_identified_license_investing_payment"],80)
         self.assertIsNone(risk["reported_net_debt"])
+
+    def test_commercial_guidance_sensitivity_never_validates_entry(self):
+        from research_intelligence_105 import commercial_guidance_sensitivity
+        f={"financial_risk":{"ttm_free_cash_flow":200,"currency":"USD","quarter_weighted_diluted_shares":120,
+            "dated_management_revenue_guidance":{"validation_status":"REVIEWED_ISSUER_REVENUE_ONLY_NOT_EARNINGS_FORECAST",
+            "filed":"2026-11-01","fiscal_end":"2026-12-31","currency":"USD","lower":1000,"upper":1200,"source_url":"https://example.test/g"}},
+            "ttm":{"revenue":{"value":1000,"currency":"USD","period_end":"2026-09-30"},
+            "stock_based_compensation":{"value":100,"currency":"USD","period_end":"2026-09-30"}},
+            "balance":{"issued_shares":{"value":100}},"source_document_sha256":"a"*64}
+        result=commercial_guidance_sensitivity(f,self.quote(10),self.now)
+        self.assertEqual(result["observed_owner_fcf"],100)
+        self.assertEqual(result["share_denominator_floor"],120)
+        self.assertLess(result["scenarios"]["bear"],result["scenarios"]["bull"])
+        self.assertIsNone(result["entry_limit"])
+        self.assertFalse(result["counts_toward_supported_forward_coverage"])
+        f["financial_risk"]["dated_management_revenue_guidance"]["fiscal_end"]="2026-11-30"
+        self.assertIsNone(commercial_guidance_sensitivity(f,self.quote(10),self.now)["scenarios"])

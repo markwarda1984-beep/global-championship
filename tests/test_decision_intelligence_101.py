@@ -65,3 +65,15 @@ class DecisionIntelligence(unittest.TestCase):
         self.assertEqual(len(result["documents"][0]["sha256"]),64)
         self.assertTrue(src.calls[0].endswith("quarter.htm"))
         self.assertEqual(priority_filing_evidence(src,"OTHER",12,NOW,meta)["status"],"EVIDENCE_UNAVAILABLE")
+
+    def test_latest_session_observation_preserves_regular_and_rejects_wrong_currency(self):
+        from decision_intelligence_101 import latest_session_observation
+        regular={"price":5,"currency":"USD","as_of_utc":(NOW-timedelta(hours=3)).isoformat(),"source_url":"https://example.test/daily"}
+        q={"price":6,"currency":"USD","as_of_utc":(NOW-timedelta(minutes=2)).isoformat(),"source_url":"https://example.test/chart",
+           "session":"PRE_MARKET","timestamp_basis":"PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK"}
+        out=latest_session_observation(regular,{"pre_market":q},NOW)
+        self.assertEqual(out["price"],6)
+        self.assertEqual(out["regular_market_reference"]["price"],5)
+        self.assertIsNone(out["bid"])
+        self.assertEqual(latest_session_observation(regular,{"pre_market":dict(q,currency="AUD")},NOW)["price"],5)
+        self.assertEqual(latest_session_observation(regular,{"pre_market":dict(q,as_of_utc=(NOW+timedelta(minutes=1)).isoformat())},NOW)["price"],5)
