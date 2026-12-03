@@ -20,6 +20,8 @@ def interval_events(payload,ticker,currency,now,prior=None):
         bars.append((dt,l,h,c))
     bars.sort()
     states=dict(prior.get("states",{}))
+    closes={dt:c for dt,l,h,c in bars}
+    move_active=bool(prior.get("hour_move_active",False))
     for dt,l,h,c in bars:
         if cursor and dt<=cursor:continue
         for limit,op,_ in rules:
@@ -30,8 +32,16 @@ def interval_events(payload,ticker,currency,now,prior=None):
                 events.append({"ticker":ticker,"limit":limit,"bar_start_utc":dt.isoformat(),"low":l,"close":c,
                     "recovered_by_close":not close_hit,"status":"INTERVAL_REVIEW_BREACH","execution_verified":False})
             states[key]=close_hit
+        if ticker=="BTC-USD":
+            earlier=closes.get(dt-timedelta(hours=1))
+            if earlier:
+                change=100*(c/earlier-1)
+                active=abs(change)>=3
+                if active and not move_active:
+                    events.append({"ticker":ticker,"bar_start_utc":dt.isoformat(),"change_pct":change,"status":"HOURLY_MOVE_REVIEW","execution_verified":False})
+                move_active=active
         cursor=dt
-    return {"cursor":cursor.isoformat() if cursor else None,"states":states,"completed_bars":len(bars),
+    return {"cursor":cursor.isoformat() if cursor else None,"states":states,"hour_move_active":move_active,"completed_bars":len(bars),
             "last_close":bars[-1][3] if bars else None},events
 
 def calendars(rows,now):
@@ -56,3 +66,23 @@ def binary_break_even(entry,bear,bull,cost=0):
         return None
     p=(entry+cost-bear)/(bull-bear)
     return p if 0<=p<=1 else None
+
+def financial_acceleration(fin):
+    """Compare like-duration source-dated periods only; no annual/quarter mixing."""
+    q=fin.get("latest_quarter") or {}
+    p=fin.get("prior_year_quarter") or {}
+    out={}
+    for key in ("revenue","net_income","operating_cash_flow"):
+        a=q.get(key) or {}; b=p.get(key) or {}
+        if not a.get("filed") or not b.get("filed") or a.get("currency")!=b.get("currency"):continue
+        try:
+            ae=datetime.fromisoformat(a["period_end"]); be=datetime.fromisoformat(b["period_end"])
+            ad=(ae-datetime.fromisoformat(a["period_start"])).days
+            bd=(be-datetime.fromisoformat(b["period_start"])).days
+        except (KeyError,ValueError,TypeError):continue
+        if not (75<=ad<=105 and 75<=bd<=105 and 350<=(ae-be).days<=380):continue
+        av=a.get("value");bv=b.get("value")
+        if not all(isinstance(v,(int,float)) and math.isfinite(v) for v in (av,bv)):continue
+        out[key]={"current":av,"prior":bv,"change":av-bv,"growth_pct":100*(av/bv-1) if bv>0 else None,
+                  "current_filed":a["filed"],"prior_filed":b["filed"]}
+    return {"observations":out,"status":"COMPARABLE_PERIODS" if out else "PRIOR_COMPARABLE_QUARTER_REQUIRED"}
