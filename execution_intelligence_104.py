@@ -164,6 +164,26 @@ def run(root=ROOT, now=None, offline=False):
                 alerts.append({"ticker":ticker,"status":status,"quote_at_utc":current["quote_at_utc"],
                                "price":current["price"],"rule":list(rule),"orders_enabled":False})
         state[ticker]=current
+    # Recover interval breaches even when sampled quotes have already recovered.
+    # Aggregate daily lows establish a review breach, not its exact time or a fill.
+    historical_breaches=dict(prior.get("historical_breaches",{}))
+    for row in read(root/"reports/bridge/priority_quotes_001.json").get("rows",[]):
+        ticker=row.get("ticker")
+        if ticker not in RULES:continue
+        limit,op,currency=RULES[ticker]
+        bar=row.get("daily_bar_source") or {}
+        low=bar.get("low_30d")
+        if row.get("currency")!=currency or bar.get("low_basis")!="UNADJUSTED_DAILY_INTRADAY_LOW" or not positive(low):continue
+        if not (low<limit if op=="<" else low<=limit):continue
+        key=ticker+":"+str(limit)+":"+str(op)+":"+str(currency)
+        previous=historical_breaches.get(key,{})
+        if not previous or low<previous.get("lowest_observed",float("inf")):
+            historical_breaches[key]={"ticker":ticker,"rule":list(RULES[ticker]),
+                "lowest_observed":low,"window_end_date":bar.get("quote_date"),
+                "first_recorded_at_utc":previous.get("first_recorded_at_utc",now.isoformat()),
+                "last_updated_at_utc":now.isoformat(),"source_path":"reports/bridge/priority_quotes_001.json",
+                "status":"HISTORICAL_INTERVAL_BREACH_REVIEW_REQUIRED",
+                "exact_crossing_time":None,"execution_verified":False}
     journal=rows(research/"decision_journal_103.json","candidates")
     observed=replay(journal,now)
     screen=[]
@@ -196,6 +216,7 @@ def run(root=ROOT, now=None, offline=False):
     result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
         "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,
         "threshold_state":state,"new_threshold_events":alerts,
+        "historical_breaches":historical_breaches,
         "threshold_event_history":(prior.get("threshold_event_history",[])+alerts)[-200:],
         "accountability":{"candidates_reviewed":len(candidates),"priority_decisions":len(chosen),
             "blocked":sum(x["decision"]=="NO_ENTRY_EVIDENCE_BLOCKED" for x in chosen),
