@@ -118,7 +118,9 @@ class Execution104Tests(unittest.TestCase):
             event={"ticker":"HPE","status":"INTERVAL_REVIEW_BREACH","execution_verified":False}
             path.write_text(json.dumps({"interval_event_history":[event]}))
             report=run(root,self.now,offline=True)
-            self.assertEqual(report["interval_event_history"],[event])
+            self.assertEqual(len(report["interval_event_history"]),1)
+            self.assertEqual({k:v for k,v in report["interval_event_history"][0].items() if k!="event_id"},event)
+            self.assertTrue(report["interval_event_history"][0]["event_id"])
             self.assertIn("DUG.AX",[a["ticker"] for a in report["audit_summary"]])
             self.assertFalse(report["valuation_completion_required"])
 
@@ -264,3 +266,22 @@ class Execution104Tests(unittest.TestCase):
         self.assertFalse(result["counts_toward_supported_forward_coverage"])
         f["financial_risk"]["dated_management_revenue_guidance"]["fiscal_end"]="2026-11-30"
         self.assertIsNone(commercial_guidance_sensitivity(f,self.quote(10),self.now)["scenarios"])
+
+
+class IntervalHealthRegressionTests(unittest.TestCase):
+    def test_event_id_persists_across_provider_retry(self):
+        from execution_intelligence_104 import merge_interval_history
+        event={"ticker":"HPE","status":"INTERVAL_REVIEW_BREACH","limit":40,"bar_start_utc":"2026-12-03T04:00:00+00:00","source_url":"https://first.test"}
+        history,events=merge_interval_history([], [event])
+        self.assertEqual(len(events),1)
+        new_history,new_events=merge_interval_history(history,[dict(event,source_url="https://second.test")])
+        self.assertEqual(new_events,[])
+        self.assertEqual(history,new_history)
+    def test_successful_fallback_without_crossing_is_not_source_error(self):
+        from execution_intelligence_104 import interval_source_health
+        now=datetime(2026,12,3,5,tzinfo=timezone.utc)
+        state={"HPE":{"cursor":(now-timedelta(minutes=5)).isoformat()}}
+        self.assertEqual(interval_source_health("HPE",state,{"HPE":"fallback"},{"HPE":["first failed"]},now)["status"],"SOURCE_RETRIEVED_BAR_TIMESTAMP_RECORDED")
+        self.assertEqual(interval_source_health("HPE",state,{},{"HPE":["all failed"]},now)["status"],"SOURCE_ERROR")
+        state={"BTC-USD":{"cursor":(now-timedelta(minutes=30)).isoformat()}}
+        self.assertEqual(interval_source_health("BTC-USD",state,{"BTC-USD":"kraken"},{},now)["status"],"STALE_CONTINUOUS_MARKET_BAR")
