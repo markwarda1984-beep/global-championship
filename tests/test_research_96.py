@@ -155,3 +155,21 @@ class ResearchPriorityTests(unittest.TestCase):
         leads = rss_leads(xml, 'Americas', 'test', PRIORITY_NOW)
         self.assertEqual(leads[0]['ticker_pointers'], ['VRTX'])
         self.assertFalse(leads[0]['buy_signal'])
+
+
+class PrimaryRelease105Tests(unittest.TestCase):
+    def test_intuit_annual_gaap_not_quarter_or_adjusted(self):
+        from guidance_95 import extract_primary_release
+        body=b'<p>Full Year Fiscal 2027 Guidance GAAP Non-GAAP FY27 Change FY27 Change Diluted Earnings Per Share $20.12 to $20.36 22% to 24% $22.88 to $23.12 23% to 24%</p><p>Twelve Months Ending July 31, 2027</p>'
+        now=datetime(2026,12,3,tzinfo=timezone.utc)
+        r=extract_primary_release('INTU',body,now)
+        self.assertEqual(r['facts']['low'],20.12);self.assertEqual(r['facts']['high'],20.36)
+        self.assertIsNone(extract_primary_release('INTU',body.replace(b'Full Year',b'Second Quarter'),now))
+        self.assertIsNone(extract_primary_release('INTU',body,datetime(2027,8,1,tzinfo=timezone.utc)))
+    def test_salesforce_annual_column_and_gaap_bridge(self):
+        from guidance_95 import extract_primary_release
+        body=b'<p>per share reconciliation of GAAP diluted net income per share to non-GAAP diluted net income per share guidance for the next quarter and the full year: Fiscal 2027 Q4 FY27 GAAP diluted net income per share range(1)(2) $1.42 - $1.44 $10.63 - $10.65 Non-GAAP diluted net income per share(2) $3.39 - $3.41 $17.31 - $17.33 year ended January 31, 2027</p>'
+        now=datetime(2026,12,3,tzinfo=timezone.utc)
+        r=extract_primary_release('CRM',body,now)
+        self.assertEqual(r['facts']['low'],10.63);self.assertEqual(r['facts']['high'],10.65)
+        self.assertIsNone(extract_primary_release('CRM',body.replace(b'17.33',b'17.99'),now))

@@ -174,6 +174,10 @@ jobs:
         run: python championship_90.py --mode scan
       - name: Audit recovery against the frozen 111 outstanding companies
         run: python collect_documents_dynamic_92.py --max-documents 0 --audit-suffix scan
+      - name: Reconcile reviewed annual GAAP guidance from original SEC releases
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python guidance_95.py --mode scan
       - name: Build and verify separate historical and dynamic forward views
         run: python dynamic_earnings_92.py --mode scan
       - name: Independently verify the financial outputs and baseline preservation
@@ -193,6 +197,7 @@ jobs:
           git add reports/coverage_recovery_91.json reports/coverage_recovery_91.md
           git add reports/valuation_90_latest.json reports/coverage_90_latest.json
           git add reports/recovery_94_latest.json reports/recovery_95_latest.json reports/session_quotes_95_latest.json reports/priority_quotes_90.json
+          git add reports/primary_guidance_105_scan.json
           git add reports/dynamic_source_recovery_92_scan.json reports/dynamic_earnings_92_latest.json reports/dynamic_earnings_92_latest.md
           git add reports/bridge
           git config user.name "github-actions[bot]"

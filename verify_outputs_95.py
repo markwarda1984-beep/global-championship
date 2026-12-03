@@ -7,14 +7,20 @@ from evidence_recovery_91 import write
 
 def validate_forward(root, dynamic, now):
  from dynamic_earnings_92 import forward,load_guidance,load_periods,guidance_state
- from background_evidence_93 import merge_adapters
+ from background_evidence_93 import merge_adapters,apply_dated_fx
  from championship_90 import read
  guidance=load_guidance(root,now);periods=load_periods(root,now)
  adapters=merge_adapters(merge_adapters(read(root/'settings/primary_adapters_90.json',{}),read(root/'reports/issuer_form_recovery_95.json',{})),read(root/'reports/background_evidence_93.json',{}))
+ adapters,fx_pairs=apply_dated_fx(adapters,read(root/'reports/fx_recovery_91.json',{}),now)
  policy=read(root/'settings/dynamic_earnings_92.json',{})
  checks={};states={}
  for row in dynamic['companies']:
   ticker=row['ticker'];g=guidance.get(ticker);state=guidance_state(g,now);states[ticker]=state
+  currency=row.get('financial_currency') or (g or {}).get('facts',{}).get('currency')
+  fx=fx_pairs.get((currency,row.get('currency')))
+  if fx:
+   adapter=adapters.setdefault(ticker,{});old=adapter.get('fx') or {}
+   if old.get('from')!=currency or old.get('to')!=row.get('currency') or fx['as_of']>=old.get('as_of',''):adapter['fx']=fx
   expected,missing=forward(g,row,periods.get(ticker,{}),policy,adapters,now)
   actual=row['forward']
   assert bool(actual)==bool(expected), f'{ticker}: active eligible guidance/model mismatch: {missing}'

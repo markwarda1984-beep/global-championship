@@ -248,6 +248,9 @@ def guidance_state(guidance, now):
 def load_guidance(root, now):
     guidance=(read(root/'reports/dynamic_guidance_92.json',{}) or {}).get('companies',{})
     extra_guidance={**(read(root/'reports/reviewed_guidance_95.json',{}) or {}).get('companies',{}),**(read(root/'reports/background_evidence_93.json',{}) or {}).get('guidance',{})}
+    for mode in ('scan','weekly'):
+        for ticker,g in (read(root/f'reports/primary_guidance_105_{mode}.json',{}) or {}).get('companies',{}).items():
+            if evidence_record(g,now,400) and g.get('published_at','')>=extra_guidance.get(ticker,{}).get('published_at',''):extra_guidance[ticker]=g
     for ticker,g in extra_guidance.items():
         if evidence_record(g,now,400) and g.get('published_at','')>guidance.get(ticker,{}).get('published_at',''):
             guidance[ticker]=g
