@@ -184,6 +184,22 @@ def run(root=ROOT, now=None, offline=False):
                 "last_updated_at_utc":now.isoformat(),"source_path":"reports/bridge/priority_quotes_001.json",
                 "status":"HISTORICAL_INTERVAL_BREACH_REVIEW_REQUIRED",
                 "exact_crossing_time":None,"execution_verified":False}
+    from research_intelligence_105 import interval_events, calendars
+    interval_state=dict(prior.get("interval_state",{}))
+    interval_alerts=[]; interval_errors={}
+    if not offline:
+        for ticker,currency in [(t,r[2]) for t,r in RULES.items()]+[("NVDA","USD"),("BTC-USD","USD")]:
+            for host in ("query1.finance.yahoo.com","query2.finance.yahoo.com"):
+                url=f"https://{host}/v8/finance/chart/{ticker}?range=5d&interval=5m&includePrePost=true"
+                try:
+                    payload=src.get(url).json()
+                    st,events=interval_events(payload,ticker,currency,datetime.now(timezone.utc),interval_state.get(ticker))
+                    interval_state[ticker]=st
+                    interval_alerts.extend(dict(e,source_url=url) for e in events)
+                    break
+                except Exception as exc:
+                    interval_errors.setdefault(ticker,[]).append({"source":url,"error":type(exc).__name__})
+    catalyst_calendars=calendars(candidates,now)
     journal=rows(research/"decision_journal_103.json","candidates")
     observed=replay(journal,now)
     screen=[]
@@ -217,6 +233,8 @@ def run(root=ROOT, now=None, offline=False):
         "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,
         "threshold_state":state,"new_threshold_events":alerts,
         "historical_breaches":historical_breaches,
+        "interval_state":interval_state,"new_interval_events":interval_alerts[-100:],
+        "interval_errors":interval_errors,"catalyst_calendars":catalyst_calendars,
         "threshold_event_history":(prior.get("threshold_event_history",[])+alerts)[-200:],
         "accountability":{"candidates_reviewed":len(candidates),"priority_decisions":len(chosen),
             "blocked":sum(x["decision"]=="NO_ENTRY_EVIDENCE_BLOCKED" for x in chosen),
