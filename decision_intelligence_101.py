@@ -341,6 +341,59 @@ def compare_observations(previous,current):
                     "realised_return":None,"missed_executable_trade_verified":False})
     return out
 
+def priority_filing_evidence(sources,ticker,cik,now,metadata=None):
+    """Fetch the latest issuer filing, preserve targeted passages with primary-source
+    hashes. Text leads are not validated financing, clinical or valuation inputs."""
+    from bs4 import BeautifulSoup
+    result={"status":"EVIDENCE_UNAVAILABLE","documents":[],"missing_inputs":[]}
+    patterns={
+        "funding":r"liquidity and capital resources|cash runway|going concern|additional financing|outstanding debt|no outstanding debt|credit facility|marketable securities",
+        "dilution":r"stock options outstanding|options outstanding|warrants outstanding|shares issuable|at.the.market offering|convertible notes|equity financing",
+        "commercial":r"net product revenue|commercial launch|commercialization|royalty payments|milestone payments|addressable market|sales guidance",
+        "clinical":r"PDUFA|primary endpoint|complete response letter|phase 3|phase III|FDA approval|regulatory submission"}
+    try:
+        ident=metadata or sources.get(f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json",sec=True).json()
+        if int(ident.get("cik",0))!=int(cik) or ticker not in (ident.get("tickers") or []):
+            result["missing_inputs"]=["SEC_SUBMISSION_LISTED_TICKER_IDENTITY"];return result
+        recent=ident.get("filings",{}).get("recent",{})
+        candidates=[]
+        for i,form in enumerate(recent.get("form",[])):
+            if form not in ("10-Q","10-K","20-F","40-F"):continue
+            filed=date.fromisoformat(recent["filingDate"][i])
+            if not 0<=(now.date()-filed).days<=300:continue
+            acc=recent["accessionNumber"][i];name=recent["primaryDocument"][i]
+            if not re.fullmatch(r"\d{10}-\d{2}-\d{6}",acc) or not re.fullmatch(r"[A-Za-z0-9_.-]+\.html?",name,re.I) or ".." in name:continue
+            candidates.append((filed,form,acc,name))
+        if not candidates:
+            result["missing_inputs"]=["CURRENT_PRIMARY_PERIODIC_FILING"];return result
+        filed,form,acc,name=max(candidates)
+        url=f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-','')}/{urlquote(name,safe='')}"
+        response=sources.get(url,sec=True)
+        if len(response.content)>12000000:
+            result["missing_inputs"]=["BOUNDED_PERIODIC_FILING_EXTRACTION"];return result
+        soup=BeautifulSoup(response.text,"html.parser")
+        for item in soup(["script","style"]):item.decompose()
+        body=" ".join(" ".join(soup.stripped_strings).split())
+        snippets={}
+        for key,pattern in patterns.items():
+            matches=list(re.finditer(pattern,body,re.I))
+            # Preserve a small set of distinct verbatim source passages, never an inferred value.
+            selected=[]
+            for m in matches:
+                if any(abs(m.start()-p)<350 for p,_ in selected):continue
+                selected.append((m.start(),body[max(0,m.start()-100):m.end()+260]))
+                if len(selected)>=3:break
+            snippets[key]=[s for _,s in selected]
+        result["documents"]=[{"url":url,"filed":filed.isoformat(),"form":form,"accession":acc,
+            "sha256":hashlib.sha256(response.content).hexdigest(),"passages":snippets}]
+        result["status"]="PRIMARY_FILING_RETRIEVED_PASSAGES_NOT_RECONCILED"
+        result["missing_inputs"]=[k.upper()+"_PASSAGE_NOT_FOUND" for k,v in snippets.items() if not v]
+        return result
+    except Exception as exc:
+        result["missing_inputs"]=["PRIMARY_FILING_FETCH_OR_PARSE_FAILED"]
+        result["error"]=type(exc).__name__
+        return result
+
 def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
     sources=Sources(offline);meta=global_metadata(root)
     previous=load_rows(root/"reports/opportunities/decision_intelligence_101.json")
@@ -380,7 +433,8 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
                     fin=cached;attempt["status"]="CURRENT_FETCH_FAILED_PRIOR_EVIDENCE_RETAINED"
         else:attempt={"status":"NO_SEC_IDENTITY_OR_OFFLINE","next_action":"Retrieve issuer annual and interim report"}
         # Direct SEC issuer metadata avoids classifying an unknown sector as ordinary earnings.
-        if cik and not offline and (not m.get("industry") or m.get("industry")=="UNKNOWN") and row in cohort[:3]:
+        ident=None
+        if cik and not offline and (focused or not m.get("industry") or m.get("industry")=="UNKNOWN") and row in cohort[:3]:
             identity_url=f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json"
             try:
                 ident=sources.get(identity_url,sec=True).json()
@@ -388,6 +442,7 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
                     m=dict(m,industry=ident.get("sicDescription") or m.get("industry"),issuer_identity_source=identity_url)
             except Exception as exc:
                 sources.health["issuer_metadata_error:"+type(exc).__name__]+=1
+        filing_evidence=priority_filing_evidence(sources,ticker,cik,utcnow(),ident) if focused and cik and not offline else None
         v=valuation_preview(fin,q,m)
         sector_packet=sector_packets.get(ticker) or {}
         sector_review=assess_sector(sector_packet.get("method"),sector_packet.get("evidence"),now) if sector_packet else None
@@ -401,6 +456,11 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
         event=row.get("catalyst") or {}
         if event.get("validation_status")!="REVIEWED_PRIMARY_EVENT":blockers.append("VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT")
         if not fin or fin.get("reported_debt_components_sum") is None:blockers.append("DEBT_AND_FUNDING_RECONCILIATION")
+        if focused:
+            # A reported long-term debt total alone does not resolve full funding or dilution.
+            blockers.append("FULLY_DILUTED_CAP_TABLE_AND_FINANCING_COMMITMENTS")
+            if filing_evidence and filing_evidence.get("status")!="PRIMARY_FILING_RETRIEVED_PASSAGES_NOT_RECONCILED":
+                blockers.extend(filing_evidence.get("missing_inputs") or [])
         decision={"classification":"URGENT_RESEARCH_BLOCKED" if rank(row,now)[0]<=1 else "RESEARCH_REQUIRED",
                   "blockers":list(dict.fromkeys(blockers)),"max_aud_allocation":None,
                   "validated_entry_limit":None,"next_action":"Review specific missing evidence before conditional or immediate recommendation.",
@@ -415,7 +475,7 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
             "first_detected_at_utc":row.get("first_detected_at_utc") or now.isoformat(),"research_rank":rank(row,now)[0],
             "last_researched_at_utc":now.isoformat(),"outside_original_200":ticker not in original,
             "financials":fin,"financial_source_attempt":attempt,"quote":q,"valuation_preview":v,"sector_research_scenarios":sector_review,
-            "decision":decision,"decision_plan":plan,"catalyst_economics_hurdle":hurdle,"issuer_metadata_source":m.get("issuer_identity_source"),"entry_limit":None,"buy_signal":False,"orders_enabled":False})
+            "decision":decision,"decision_plan":plan,"catalyst_economics_hurdle":hurdle,"priority_filing_evidence":filing_evidence,"issuer_metadata_source":m.get("issuer_identity_source"),"entry_limit":None,"buy_signal":False,"orders_enabled":False})
     comparisons=compare_observations(previous,enriched)
     return enriched,comparisons,asx,{"provider_attempts":dict(sources.health),"asx":asx_health,
         "excluded_security_records":len(rows+asx)-len(eligible),"primary_documents_screened":sum(x["status"]=="PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED" for x in screens),

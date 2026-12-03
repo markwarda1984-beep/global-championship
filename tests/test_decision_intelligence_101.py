@@ -45,3 +45,23 @@ class DecisionIntelligence(unittest.TestCase):
         self.assertEqual(result["model_denominator_shares"],110)
         self.assertGreater(result["provisional_research_limit"],0)
         self.assertIsNone(valuation_preview(fin,{},{"industry":"biotechnology"})["scenarios"])
+
+    def test_priority_filing_evidence_identity_date_and_unreviewed_passages(self):
+        from decision_intelligence_101 import priority_filing_evidence
+        class Response:
+            text="<p>Liquidity and capital resources. No outstanding debt.</p><p>FDA approval and commercial launch require funding.</p>"
+            content=text.encode()
+        class Source:
+            def __init__(self):self.calls=[]
+            def get(self,url,sec=False):
+                self.calls.append(url);return Response()
+        meta={"cik":12,"tickers":["TEST"],"filings":{"recent":{"form":["10-Q","10-Q"],
+              "filingDate":["2026-12-04","2026-11-15"],"accessionNumber":["0000000012-26-000002","0000000012-26-000001"],
+              "primaryDocument":["future.htm","quarter.htm"]}}}
+        src=Source()
+        result=priority_filing_evidence(src,"TEST",12,NOW,meta)
+        self.assertEqual(result["status"],"PRIMARY_FILING_RETRIEVED_PASSAGES_NOT_RECONCILED")
+        self.assertTrue(result["documents"][0]["passages"]["funding"])
+        self.assertEqual(len(result["documents"][0]["sha256"]),64)
+        self.assertTrue(src.calls[0].endswith("quarter.htm"))
+        self.assertEqual(priority_filing_evidence(src,"OTHER",12,NOW,meta)["status"],"EVIDENCE_UNAVAILABLE")
