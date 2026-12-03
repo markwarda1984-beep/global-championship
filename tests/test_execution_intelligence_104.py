@@ -65,3 +65,23 @@ class Execution104Tests(unittest.TestCase):
             path.unlink()
             b=run(root,self.now+timedelta(hours=1),offline=True)
             self.assertEqual(a["historical_breaches"],b["historical_breaches"])
+
+    def test_105_interval_recovery_and_duplicate_suppression(self):
+        from research_intelligence_105 import interval_events
+        t=(self.now-timedelta(minutes=10)).timestamp()
+        p={"chart":{"result":[{"meta":{"symbol":"HPE","currency":"USD"},"timestamp":[t],
+            "indicators":{"quote":[{"low":[37],"high":[43],"close":[42]}]}}]}}
+        state,events=interval_events(p,"HPE","USD",self.now)
+        self.assertEqual(len(events),1)
+        self.assertTrue(events[0]["recovered_by_close"])
+        self.assertFalse(events[0]["execution_verified"])
+        _,again=interval_events(p,"HPE","USD",self.now,state)
+        self.assertEqual(again,[])
+    def test_105_calendars_and_break_even(self):
+        from research_intelligence_105 import calendars,binary_break_even
+        c={"ticker":"TEST","event_date":"2026-12-17","validation_status":"REVIEWED_PRIMARY_EVENT","source_url":"https://example.test"}
+        out=calendars([c,c],self.now)
+        self.assertEqual(len(out["7"]),0)
+        self.assertEqual(len(out["14"]),1)
+        self.assertAlmostEqual(binary_break_even(10,5,20,1),.4)
+        self.assertIsNone(binary_break_even(10,12,20))
