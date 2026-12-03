@@ -42,6 +42,23 @@ class ReportingBridgeTests(unittest.TestCase):
             (out/'dashboard_001.json').write_text('{}')
             with self.assertRaises(AssertionError):verify(out)
 
+    def test_nonfinite_source_is_null_without_mutating_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);reports=self.fixture(root)
+            path=reports/'valuation_90_latest.json'
+            data=json.loads(path.read_text())
+            data['companies'][0]['price']=float('nan')
+            data['companies'][0]['scenarios']['base']=float('inf')
+            path.write_text(json.dumps(data))
+            before=path.read_bytes()
+            publish(root)
+            row=json.loads((reports/'bridge/dashboard_001.json').read_text())['rows'][0]
+            self.assertIsNone(row['price'])
+            self.assertIsNone(row['historical']['scenarios']['base'])
+            self.assertTrue(row['missing_flags']['price'])
+            self.assertIsNone(row['pct_above_entry'])
+            self.assertEqual(before,path.read_bytes())
+
     def test_refuses_incomplete_universe_and_unsafe_inputs(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);reports=self.fixture(root)

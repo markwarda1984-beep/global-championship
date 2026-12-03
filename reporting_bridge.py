@@ -2,13 +2,25 @@
 import argparse
 import hashlib
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 LIMIT = 100_000
 
+def finite_json(value):
+    """Null non-finite provider observations; never coerce missing evidence to zero."""
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {k: finite_json(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [finite_json(v) for v in value]
+    return value
+
 def encoded(value):
+    value = finite_json(value)
     return (json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False)+'\n').encode()
 
 def publish(root=ROOT, mode='scan'):
@@ -23,7 +35,7 @@ def publish(root=ROOT, mode='scan'):
             inputs[name] = {'missing': True}
             return {}
         raw = path.read_bytes()
-        value = json.loads(raw)
+        value = finite_json(json.loads(raw))
         if value.get('orders_enabled') is True: raise ValueError('Unsafe report '+name)
         inputs[name] = {'path': 'reports/'+name, 'sha256': hashlib.sha256(raw).hexdigest(),
                         'as_of_utc': value.get('published_at_utc'), 'missing': False}
@@ -118,7 +130,7 @@ def publish(root=ROOT, mode='scan'):
         ranking_method='Absolute percentage distance to existing evidence-gated 6.0 entry; research only; no new entry thresholds',
         april_status='MISSING_VERIFIED_COMPARABLE_BASELINE',brokers=dyn.get('broker_preferences'),
         policy=dyn.get('policy'),retrieval='Read this manifest at one Git commit SHA; fetch all paths at that same SHA and verify sha256. Index files point to bounded chunks.',
-        detailed_reports_preserved=True,
+        detailed_reports_preserved=True, nonfinite_input_policy='Non-finite observations are null in compact views; detailed source unchanged',
         global_expansion={'path':'reports/global/manifest.json','missing':not (reports/'global/manifest.json').exists(),
             'coverage_path':'reports/global/coverage.json','scope':'Additive measured universe, active screen and 500-company research scope; see supported coverage separately'})
     write('manifest.json',manifest)
