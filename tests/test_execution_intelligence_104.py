@@ -153,3 +153,15 @@ class Execution104Tests(unittest.TestCase):
         p={"error":[],"result":{"XXBTZUSD":[[1,"4","6","3","5"],[2,"5","7","4","6"]],"last":2}}
         self.assertEqual(kraken_chart(p)["chart"]["result"][0]["timestamp"],[1])
         with self.assertRaises(ValueError):kraken_chart({"result":{"XBTJPY":[]}})
+
+    def test_105_intrinsic_gate_reuses_validated_not_provisional_model(self):
+        from research_intelligence_105 import intrinsic_decision
+        r={"ticker":"TEST","currency":"USD","entry_limit":5,"entry_status":"PRIMARY_INPUTS_VALIDATED_FORECASTS_HYPOTHETICAL",
+           "historical":{"status":"PRIMARY_INPUTS_RECONCILED_FORECASTS_HYPOTHETICAL","scenarios":{"bear":2,"base":8,"bull":12}},
+           "sources":{"historical_url":"https://example.test","historical_hash":"a"*64}}
+        p=intrinsic_decision(r,self.quote(6),self.now)
+        self.assertEqual(p["disposition"],"NO_BUY_ABOVE_REVIEWED_LIMIT")
+        self.assertEqual(intrinsic_decision(r,self.quote(4),self.now)["disposition"],"CONDITIONAL_ENTRY")
+        self.assertEqual(intrinsic_decision(r,self.quote(4,1500),self.now)["disposition"],"EVIDENCE_BLOCKED")
+        self.assertFalse(p["buy_signal"])
+        self.assertEqual(intrinsic_decision(dict(r,entry_status="PREVIEW"),self.quote(4),self.now)["disposition"],"EVIDENCE_BLOCKED")

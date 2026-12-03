@@ -156,6 +156,28 @@ def run(root=ROOT, now=None, offline=False):
     if not offline:
         from decision_intelligence_101 import Sources, market_quote
         src=Sources()
+    # The existing compact bridge is authoritative for validated historical entry models.
+    # Research this pathway independently rather than letting three binary catalysts block it.
+    from research_intelligence_105 import intrinsic_decision,pathway
+    intrinsic=[]
+    bridge_path=root/"reports/bridge/closest_top30.json"
+    bridge_index=read(bridge_path)
+    bridge_at=stamp(bridge_index.get("published_at_utc"))
+    bridge_rows=[]
+    if bridge_at and timedelta(0)<=now-bridge_at<=timedelta(hours=48):
+        import hashlib
+        for chunk in bridge_index.get("chunks",[]):
+            p=root/chunk["path"]
+            if p.exists() and p.parent==bridge_path.parent:
+                raw=p.read_bytes()
+                if len(raw)==chunk.get("bytes") and hashlib.sha256(raw).hexdigest()==chunk.get("sha256"):
+                    bridge_rows.extend(json.loads(raw).get("rows",[]))
+    for r in bridge_rows[:3]:
+        if not r.get("ticker"):continue
+        q={} if offline else market_quote(src,r["ticker"],now)
+        intrinsic.append(intrinsic_decision(r,q,datetime.now(timezone.utc) if not offline else now))
+    for d,r in zip(chosen,[next((x for x in ranked if x["ticker"]==p["ticker"]),{}) for p in chosen]):
+        d["strategy"]=pathway(r)
     for ticker,rule in RULES.items():
         q={} if offline else market_quote(src,ticker,now)
         # Include newer individually timestamped session samples, never inferred lows.
@@ -240,7 +262,7 @@ def run(root=ROOT, now=None, offline=False):
     n=coverage.get("screened_count"); retrieved=coverage.get("price_retrieved"); fresh=coverage.get("fresh_24h_count")
     result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
         "valuation_completion_required":False,
-        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,
+        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"intrinsic_priority_decisions":intrinsic,
         "threshold_state":state,"new_threshold_events":alerts,
         "historical_breaches":historical_breaches,
         "interval_state":interval_state,"new_interval_events":interval_alerts[-100:],
@@ -255,6 +277,7 @@ def run(root=ROOT, now=None, offline=False):
             "overdue":sum(x["overdue"] for x in chosen),
             "manual_validated_review":sum(x["decision"]=="MANUAL_VALIDATED_ENTRY_REVIEW" for x in chosen),
             "financial_dispositions":{k:sum(x["decision_plan"]["disposition"]==k for x in chosen) for k in ("EVIDENCE_BLOCKED","CONDITIONAL_ENTRY","NO_BUY_ABOVE_REVIEWED_LIMIT")},
+            "intrinsic_reviewed":len(intrinsic),"intrinsic_financial_dispositions":{k:sum(x["disposition"]==k for x in intrinsic) for k in ("EVIDENCE_BLOCKED","CONDITIONAL_ENTRY","NO_BUY_ABOVE_REVIEWED_LIMIT")},
             "journal_observations":len(journal),"observed_comparisons":len(observed),
             "negative_comparisons":sum(x["observed_change_pct"]<0 for x in observed),
             "actual_returns":None,"execution_verified_count":0},

@@ -14,7 +14,7 @@ def snapshot(row,now):
             "price":q.get("price"),"currency":q.get("currency"),"quote_source_url":q.get("source_url"),
             "event_id":c.get("event_id"),"event_date":c.get("event_date"),
             "event_status":c.get("validation_status"),"source_url":row.get("source_url"),
-            "decision":d.get("classification"),"conditional_limit":d.get("conditional_research_limit"),
+            "decision":d.get("classification"),"financial_disposition":(row.get("decision_plan") or {}).get("disposition"),"conditional_limit":d.get("conditional_research_limit"),
             "validated_entry_limit":d.get("validated_entry_limit"),"blockers":d.get("blockers",[]),
             "execution_verified":False,"actual_fill":None,"orders_enabled":False}
 

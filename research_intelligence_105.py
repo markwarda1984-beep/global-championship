@@ -205,3 +205,45 @@ def kraken_chart(payload):
     return {"chart":{"result":[{"meta":{"symbol":"BTC-USD","currency":"USD"},
         "timestamp":[x[0] for x in rows],"indicators":{"quote":[{"low":[x[1] for x in rows],
         "high":[x[2] for x in rows],"close":[x[3] for x in rows]}]}}]}}
+
+
+def intrinsic_decision(row,quote,now):
+    """Use existing evidence-validated historical model limits, never provisional previews.
+    A price above that limit rejects only this valuation pathway, not every thesis."""
+    from urllib.parse import urlparse
+    import re
+    source=row.get("sources") or {};h=row.get("historical") or {};s=h.get("scenarios") or {}
+    limit=row.get("entry_limit");q=quote or {};ts=stamp(q.get("as_of_utc"));px=q.get("price")
+    out={"ticker":row.get("ticker"),"strategy":"INTRINSIC_UNDERVALUATION","disposition":"EVIDENCE_BLOCKED",
+         "entry_limit":None,"price":px if positive(px) else None,"quote_at_utc":q.get("as_of_utc"),
+         "quote_source":q.get("source_url"),"currency":q.get("currency"),"financial_source":source.get("historical_url"),
+         "financial_hash":source.get("historical_hash"),"buy_signal":False,"orders_enabled":False,
+         "execution_verified":False,"max_aud_allocation":None,"blockers":[]}
+    if not (row.get("entry_status")=="PRIMARY_INPUTS_VALIDATED_FORECASTS_HYPOTHETICAL"
+            and h.get("status")=="PRIMARY_INPUTS_RECONCILED_FORECASTS_HYPOTHETICAL"
+            and positive(limit) and all(finite_number(s.get(k)) for k in ("bear","base","bull"))
+            and 0<=s["bear"]<=s["base"]<=s["bull"] and urlparse(source.get("historical_url") or "").scheme=="https"
+            and re.fullmatch("[0-9a-f]{64}",source.get("historical_hash") or "")):
+        out["blockers"]=["VALIDATED_HISTORICAL_MODEL_AND_PROVENANCE_REQUIRED"];return out
+    out["entry_limit"]=limit
+    out["model_scenarios"]=s
+    out["forward_blockers"]=row.get("forward_validation_blockers") or []
+    out["invalidation"]="Refresh model after issuer guidance, material financing, capital structure or cash-flow changes."
+    out["exit_plan"]="Reassess at model base value or on thesis invalidation; no holding or sell order assumed."
+    if not (positive(px) and ts and timedelta(0)<=now-ts<=timedelta(hours=24) and q.get("source_url") and q.get("currency")==row.get("currency")):
+        out["blockers"]=["TIMESTAMPED_SAME_CURRENCY_PRICE_REQUIRED"];return out
+    out["distance_to_limit_pct"]=round(100*(limit/px-1),2)
+    out["scenario_return_pct"]={k:round(100*(s[k]/px-1),2) for k in ("bear","base","bull")}
+    if px>limit:
+        out["disposition"]="NO_BUY_ABOVE_REVIEWED_LIMIT"
+        out["blockers"]=[]
+    else:
+        out["disposition"]="CONDITIONAL_ENTRY"
+        out["blockers"]=["CURRENT_FORWARD_THESIS_AND_RISK_REVIEW","MANUAL_BROKER_SPREAD_FEES_FX_AND_REMAINING_CAPITAL"]
+    return out
+
+def pathway(row):
+    """Route discovery evidence, without inventing a catalyst or treating a loser as value."""
+    c=row.get("catalyst") or {}
+    if c.get("validation_status")=="REVIEWED_PRIMARY_EVENT":return "PRE_CATALYST"
+    return "EMERGING_OPPORTUNITY" if row.get("outside_original_200") else "GENERAL_RESEARCH"
