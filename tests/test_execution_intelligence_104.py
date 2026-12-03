@@ -236,3 +236,14 @@ class Execution104Tests(unittest.TestCase):
         self.assertEqual(corrected["financial_risk"]["reported_term_loan_principal"],100)
         self.assertEqual(fin["balance"]["debt_total"]["value"],1)
         self.assertIs(reconcile_reviewed_balance(fin,dict(rec,cash=101),self.now),fin)
+
+    def test_filed_share_stress_and_one_time_investing_outflow(self):
+        from research_intelligence_105 import reconcile_reviewed_balance
+        p="2026-09-30";a="0000000012-26-000001"
+        def f(v):return dict(value=v,currency="USD",period_end=p,accession=a)
+        fin={"cik":12,"balance":{"cash":f(100),"liabilities":f(200)},"ttm":{"operating_cash_flow":f(-50)}}
+        rec=dict(cik=12,period_end=p,filed="2026-11-01",accession=a,currency="USD",cash=100,total_liabilities=200,short_term_investments=500,long_term_investments=0,period_end_issued_shares=100,options_outstanding=10,restricted_stock_units_outstanding=5,prefunded_warrants_outstanding=1,license_upfront_payment_ytd=30,source_url="https://www.sec.gov/Archives/edgar/data/12/000000001226000001/q.htm")
+        risk=reconcile_reviewed_balance(fin,rec,self.now)["financial_risk"]
+        self.assertEqual(risk["filed_share_stress"]["gross_share_count_if_all_outstanding_awards_convert"],116)
+        self.assertEqual(risk["ttm_operating_cash_used_plus_identified_license_investing_payment"],80)
+        self.assertIsNone(risk["reported_net_debt"])

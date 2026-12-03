@@ -220,6 +220,41 @@ def reconcile_reviewed_balance(fin,record,now):
         risk["reported_term_loan_principal"]=b["debt_principal"]["value"]
         risk["conditional_future_debt_tranches"]=record.get("conditional_future_debt_tranches")
         risk["principal_less_cash_and_current_investments"]=b["debt_principal"]["value"]-record["cash"]-record["short_term_investments"]
+    # Filing-dated potential-share stress, not a fully diluted current cap table.
+    keys=("period_end_issued_shares","options_outstanding","restricted_stock_units_outstanding","prefunded_warrants_outstanding")
+    if all(finite_number(record.get(k)) and record[k]>=0 for k in keys) and record["period_end_issued_shares"]>0:
+        gross=sum(record[k] for k in keys)
+        risk["filed_share_stress"]={"period_end":record["period_end"],"issued":record[keys[0]],
+            "options":record[keys[1]],"restricted_stock_units":record[keys[2]],"prefunded_warrants":record[keys[3]],
+            "gross_share_count_if_all_outstanding_awards_convert":gross,
+            "potential_share_increase_pct":round(100*(gross/record[keys[0]]-1),2),
+            "ungranted_reserved_shares":record.get("ungranted_reserved_shares"),
+            "remaining_atm_capacity_usd":record.get("remaining_atm_capacity"),
+            "limitations":"Gross share stress, no option proceeds, forfeitures or post-period changes assumed; not current fully diluted shares."}
+        if b.get("debt_principal"):
+            risk["cash_and_current_investments_less_principal_per_gross_stress_share"]=round((record["cash"]+record["short_term_investments"]-record["debt_principal"])/gross,4)
+    elif positive(record.get("quarter_antidilutive_securities")):
+        risk["quarter_antidilutive_securities_excluded_from_eps"]=record["quarter_antidilutive_securities"]
+    elif positive(record.get("quarter_weighted_diluted_shares")):
+        risk["quarter_weighted_diluted_shares"]=record["quarter_weighted_diluted_shares"]
+        risk["quarter_weighted_basic_shares"]=record.get("quarter_weighted_basic_shares")
+    # Separately display known one-time investing outflows. Do not silently treat
+    # historical operating burn as total cash expenditure or forecast future burn.
+    payment=record.get("license_upfront_payment_ytd")
+    if positive(payment):
+        risk["reported_license_upfront_investing_payment"]=payment
+        risk["license_upfront_payment_date"]=record.get("license_upfront_payment_date")
+        risk["license_royalty_status"]=record.get("license_royalty_status")
+        ocf=(result.get("ttm") or {}).get("operating_cash_flow") or {}
+        if ocf.get("period_end")==record["period_end"] and ocf.get("currency")=="USD" and finite_number(ocf.get("value")) and ocf["value"]<0:
+            risk["ttm_operating_cash_used_plus_identified_license_investing_payment"]=-ocf["value"]+payment
+    if record.get("funding_management_statement"):risk["funding_management_statement"]=record["funding_management_statement"]
+    g=record.get("management_revenue_guidance") or {}
+    if g:
+        try:
+            if datetime.fromisoformat(g["filed"]).date()<=now.date()<=datetime.fromisoformat(g["fiscal_end"]).date():
+                risk["dated_management_revenue_guidance"]=dict(g,validation_status="REVIEWED_ISSUER_REVENUE_ONLY_NOT_EARNINGS_FORECAST")
+        except (ValueError,KeyError,TypeError):pass
     result["financial_risk"]=risk
     result["reported_debt_components_sum"]=risk.get("reported_debt_total")
     result["reviewed_balance_reconciliation"]={"status":"MATCHED_FILED_CASH_AND_LIABILITY_ANCHORS","source_url":record["source_url"],"accession":record["accession"],"period_end":record["period_end"],"notes":record.get("notes")}
