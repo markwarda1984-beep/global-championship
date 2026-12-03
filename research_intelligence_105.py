@@ -18,7 +18,9 @@ def interval_events(payload,ticker,currency,now,prior=None):
         dt=datetime.fromtimestamp(t,timezone.utc)
         if dt+timedelta(minutes=5)>now or dt<now-timedelta(days=5):continue
         bars.append((dt,l,h,c))
-    bars.sort()
+    bars=sorted({row[0]:row for row in bars}.values())
+    if not bars:
+        raise ValueError("NO_VALID_COMPLETED_INTERVAL_BARS")
     states=dict(prior.get("states",{}))
     closes={dt:c for dt,l,h,c in bars}
     move_active=bool(prior.get("hour_move_active",False))
@@ -31,6 +33,9 @@ def interval_events(payload,ticker,currency,now,prior=None):
             if hit and not states.get(key,False):
                 events.append({"ticker":ticker,"limit":limit,"bar_start_utc":dt.isoformat(),"low":l,"close":c,
                     "recovered_by_close":not close_hit,"status":"INTERVAL_REVIEW_BREACH","execution_verified":False})
+            if states.get(key,False) and not close_hit:
+                events.append({"ticker":ticker,"limit":limit,"bar_start_utc":dt.isoformat(),"low":l,"close":c,
+                    "status":"INTERVAL_RECOVERY_REVIEW","execution_verified":False})
             states[key]=close_hit
         if ticker=="BTC-USD":
             earlier=closes.get(dt-timedelta(hours=1))
@@ -72,7 +77,7 @@ def financial_acceleration(fin):
     q=fin.get("latest_quarter") or {}
     p=fin.get("prior_year_quarter") or {}
     out={}
-    for key in ("revenue","net_income","operating_cash_flow"):
+    for key in ("revenue","net_income","eps_diluted","operating_cash_flow"):
         a=q.get(key) or {}; b=p.get(key) or {}
         if not a.get("filed") or not b.get("filed") or a.get("currency")!=b.get("currency"):continue
         try:

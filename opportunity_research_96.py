@@ -274,7 +274,7 @@ def run(root=ROOT, now=None, offline=False):
     from decision_learning_103 import append_journal, learning_metrics, archive_nonmaterial
     prior_journal = load_rows(out/'decision_journal_103.json')
     prior_archive = load_rows(out/'archived_research_103.json')
-    for days in (14,30,90):
+    for days in (7,14,30,90):
         write(out/f'catalysts_{days}d.json', dict(base, horizon_days=days, events=calendar(events,days,now),
             coverage='Official FDA meetings and registered phase 3 completion estimates; issuer dates only when reviewed. Not all PDUFA or readout dates are publicly announced.'))
     # Reviewed issuer events can supply PDUFA, earnings, investor days and trial
@@ -291,7 +291,7 @@ def run(root=ROOT, now=None, offline=False):
             continue
         if e.get('event_id') and e.get('event_type') and e.get('title'):
             valid.append(dict(e,source_url=record['source_url'],validation_status='REVIEWED_PRIMARY_EVENT'))
-    for days in (14,30,90):
+    for days in (7,14,30,90):
         path=out/f'catalysts_{days}d.json';obj=read(path,{})
         obj['events']=calendar(events+valid,days,now);write(path,obj)
     unique = {x['lead_id']:x for x in leads}
@@ -349,6 +349,17 @@ def run(root=ROOT, now=None, offline=False):
     # Old chunked files were needed by all prior-state readers; now replace them.
     for obsolete in out.glob('*.part*.json'):
         obsolete.unlink()
+    # Migrate only the known legacy execution report's missing independence flag.
+    # Preserve its original timestamp, thresholds, evidence, and all safety checks.
+    legacy=out/'execution_intelligence_104.json'
+    if legacy.exists():
+        obj=read(legacy,{})
+        if (obj.get('schema_version')=='10.4.1' and
+                'valuation_completion_required' not in obj and
+                obj.get('orders_enabled') is False and obj.get('orders_generated')==0):
+            # Match the producer: this report consumes whatever evidence is available.
+            obj['valuation_completion_required']=False
+            write(legacy,obj)
     files=[]
     # Bounded indexed chunks keep every discovery lead retrievable via Contents API.
     for path in sorted(out.glob('*.json')):

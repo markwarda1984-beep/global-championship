@@ -85,3 +85,39 @@ class Execution104Tests(unittest.TestCase):
         self.assertEqual(len(out["14"]),1)
         self.assertAlmostEqual(binary_break_even(10,5,20,1),.4)
         self.assertIsNone(binary_break_even(10,12,20))
+
+    def test_105_empty_bars_force_provider_failover(self):
+        from research_intelligence_105 import interval_events
+        with self.assertRaisesRegex(ValueError,"NO_VALID_COMPLETED"):
+            interval_events({"chart":{"result":[{"meta":{"symbol":"HPE","currency":"USD"}}]}},"HPE","USD",self.now)
+
+    def test_105_prior_breach_recovery_is_reported(self):
+        from research_intelligence_105 import interval_events
+        t=(self.now-timedelta(minutes=10)).timestamp()
+        payload={"chart":{"result":[{"meta":{"symbol":"HPE","currency":"USD"},"timestamp":[t],
+            "indicators":{"quote":[{"low":[41],"high":[43],"close":[42]}]}}]}}
+        prior={"cursor":(self.now-timedelta(minutes=15)).isoformat(),"states":{"40":True}}
+        state,events=interval_events(payload,"HPE","USD",self.now,prior)
+        self.assertEqual(events[0]["status"],"INTERVAL_RECOVERY_REVIEW")
+        self.assertFalse(state["states"]["40"])
+
+    def test_105_missing_validated_limit_is_explicit(self):
+        q=dict(self.quote(4),bid=3.99,ask=4.01)
+        decision=completion({"ticker":"TEST","quote":q,"decision":{},"financials":{"source_document_sha256":"test"}},self.now)
+        self.assertIn("VALIDATED_ENTRY_LIMIT_NOT_AVAILABLE",decision["blockers"])
+        self.assertFalse(decision["buy_signal"])
+
+    def test_105_interval_history_persists_offline(self):
+        import tempfile,json
+        from pathlib import Path
+        from execution_intelligence_104 import run
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            path=root/"reports/execution_104/execution_intelligence_104.json"
+            path.parent.mkdir(parents=True)
+            event={"ticker":"HPE","status":"INTERVAL_REVIEW_BREACH","execution_verified":False}
+            path.write_text(json.dumps({"interval_event_history":[event]}))
+            report=run(root,self.now,offline=True)
+            self.assertEqual(report["interval_event_history"],[event])
+            self.assertIn("DUG.AX",[a["ticker"] for a in report["audit_summary"]])
+            self.assertFalse(report["valuation_completion_required"])

@@ -66,7 +66,7 @@ def financial_snapshot(raw,ticker,cik,now,source_url,observed):
     balance={k:latest_observation(metrics,k,now,kind="INSTANT",max_days=270)
              for k in ("cash","debt_current","debt_noncurrent","issued_shares","equity")}
     latest_quarter={k:latest_observation(metrics,k,now,kind="QUARTER",max_days=270)
-                    for k in ("revenue","net_income","eps_diluted")}
+                    for k in ("revenue","net_income","eps_diluted","operating_cash_flow")}
     prior_year_quarter={}
     for k,current in latest_quarter.items():
         if not current:continue
@@ -345,6 +345,8 @@ def enrich(root,rows,directory,now,offline=False,limit=12):
     asx,asx_health=asx_discovery(sources,now) if not offline else ([],{"status":"OFFLINE"})
     by_cik={v["ticker"]:(k,v) for k,v in directory.items()}
     packets=read(root/"settings/fast_entry_packets_96.json",{}).get("companies",{})
+    sector_packets=read(root/"settings/sector_packets_96.json",{}).get("companies",{})
+    from sector_models_96 import assess as assess_sector
     eligible=[dict(r,last_researched_at_utc=(prior.get(r.get("ticker")) or {}).get("last_researched_at_utc")) for r in rows+asx if not excluded_instrument(r,meta.get(r.get("ticker"),{}))]
     # Bounded primary-document sampling; preserve uninspected leads, never assert no news.
     filing_rows=sorted([r for r in eligible if r.get("form") and not r.get("carried_forward")],key=lambda r:(r.get("last_researched_at_utc") or "",r.get("ticker") in original,r.get("ticker") or ""))[:8]
@@ -369,7 +371,11 @@ def enrich(root,rows,directory,now,offline=False,limit=12):
             except Exception as exc:attempt={"status":"FAILED","url":url,"error":type(exc).__name__}
         else:attempt={"status":"NO_SEC_IDENTITY_OR_OFFLINE","next_action":"Retrieve issuer annual and interim report"}
         v=valuation_preview(fin,q,m)
+        sector_packet=sector_packets.get(ticker) or {}
+        sector_review=assess_sector(sector_packet.get("method"),sector_packet.get("evidence"),now) if sector_packet else None
         blockers=list(v["missing"])
+        if sector_review and sector_review.get("missing_inputs"):
+            blockers.extend("SECTOR_INPUT:"+str(k) for k in sector_review["missing_inputs"])
         if not q.get("price"):blockers.append("NO_TIMESTAMPED_MARKET_PRICE")
         if not q.get("spread_pct"):blockers.append("BROKER_BID_ASK_AND_EXECUTION")
         if not q.get("median_daily_dollar_volume"):blockers.append("MEDIAN_DAILY_DOLLAR_VOLUME")
@@ -386,7 +392,7 @@ def enrich(root,rows,directory,now,offline=False,limit=12):
             "headline":row.get("headline"),"catalyst":event or None,"primary_content_screen":row.get("primary_content_screen"),
             "first_detected_at_utc":row.get("first_detected_at_utc") or now.isoformat(),"research_rank":rank(row,now)[0],
             "last_researched_at_utc":now.isoformat(),"outside_original_200":ticker not in original,
-            "financials":fin,"financial_source_attempt":attempt,"quote":q,"valuation_preview":v,
+            "financials":fin,"financial_source_attempt":attempt,"quote":q,"valuation_preview":v,"sector_research_scenarios":sector_review,
             "decision":decision,"entry_limit":None,"buy_signal":False,"orders_enabled":False})
     comparisons=compare_observations(previous,enriched)
     return enriched,comparisons,asx,{"provider_attempts":dict(sources.health),"asx":asx_health,

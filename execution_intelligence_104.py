@@ -64,6 +64,8 @@ def completion(row, now):
     if not fresh: blockers.append("REFRESH_TIMESTAMPED_QUOTE")
     if not q.get("bid") or not q.get("ask"): blockers.append("BROKER_BID_ASK_AND_EXECUTION")
     if not f.get("source_document_sha256"): blockers.append("PRIMARY_FINANCIAL_PROVENANCE")
+    if not positive(d.get("validated_entry_limit")) and not blockers:
+        blockers.append("VALIDATED_ENTRY_LIMIT_NOT_AVAILABLE")
     blockers=list(dict.fromkeys(blockers))
     # The upstream validated entry gate is authoritative; never turn a preview into a buy.
     validated=d.get("validated_entry_limit")
@@ -199,7 +201,9 @@ def run(root=ROOT, now=None, offline=False):
                     break
                 except Exception as exc:
                     interval_errors.setdefault(ticker,[]).append({"source":url,"error":type(exc).__name__})
-    catalyst_calendars=calendars(candidates,now)
+    # Candidate cohort is a subset; the separately published calendars preserve all events.
+    all_reviewed=rows(research/"catalysts_90d.json","events")
+    catalyst_calendars=calendars(candidates+all_reviewed,now)
     journal=rows(research/"decision_journal_103.json","candidates")
     observed=replay(journal,now)
     screen=[]
@@ -215,7 +219,7 @@ def run(root=ROOT, now=None, offline=False):
     covered={r.get("ticker") for r in audits}
     audit_summary=[{"ticker":r.get("ticker"),"status":r.get("status"),
                     "missed_executable_buy_verified":r.get("missed_executable_buy_verified",False)} for r in audits]
-    for ticker in ("SMMT","SKS.AX","HPE","NVDA"):
+    for ticker in ("SMMT","SKS.AX","HPE","NVDA","DUG.AX"):
         if ticker not in covered:
             audit_summary.append({"ticker":ticker,"status":"POINT_IN_TIME_EVENT_AND_EXECUTION_EVIDENCE_REQUIRED",
                                   "missed_executable_buy_verified":False})
@@ -230,11 +234,16 @@ def run(root=ROOT, now=None, offline=False):
     bridge=read(root/"reports/bridge/coverage.json")
     n=coverage.get("screened_count"); retrieved=coverage.get("price_retrieved"); fresh=coverage.get("fresh_24h_count")
     result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
+        "valuation_completion_required":False,
         "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,
         "threshold_state":state,"new_threshold_events":alerts,
         "historical_breaches":historical_breaches,
         "interval_state":interval_state,"new_interval_events":interval_alerts[-100:],
         "interval_errors":interval_errors,"catalyst_calendars":catalyst_calendars,
+        "interval_event_history":(prior.get("interval_event_history",prior.get("new_interval_events",[]))+interval_alerts)[-100:],
+        "interval_health":{t:{"status":("OFFLINE" if offline else "SOURCE_ERROR" if t in interval_errors and not any(e.get("ticker")==t for e in interval_alerts) else "OBSERVED_OR_CACHED"),
+            "last_completed_bar_utc":(interval_state.get(t) or {}).get("cursor"),
+            "configured_threshold":t in RULES or t=="BTC-USD"} for t in (*RULES,"NVDA","BTC-USD")},
         "threshold_event_history":(prior.get("threshold_event_history",[])+alerts)[-200:],
         "accountability":{"candidates_reviewed":len(candidates),"priority_decisions":len(chosen),
             "blocked":sum(x["decision"]=="NO_ENTRY_EVIDENCE_BLOCKED" for x in chosen),
