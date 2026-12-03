@@ -366,7 +366,7 @@ def detailed_evidence(root, rows, existing, now, budget=240, previous=None):
                 series=series,source_url=url,response_sha256=hashlib.sha256(body.encode()).hexdigest(),
                 scenarios=None,entry_limit=None,counts_toward_supported_coverage=False)
         except Exception as exc:
-            if row['ticker'] in prior:
+            if (prior.get(row['ticker']) or {}).get('series'):
                 return dict(prior[row['ticker']],status='PRIOR_PRIMARY_SERIES_RETAINED_CURRENT_FETCH_FAILED',
                     current_fetch_error=str(exc)[:180],prior_observed_utc=prior[row['ticker']]['series'].get('observed_utc'))
             return dict(ticker=row['ticker'],status='PRIMARY_PROVIDER_UNAVAILABLE_OR_BUDGET_LIMIT',
@@ -453,9 +453,9 @@ def supplemental_historical_recovery(root, screened, excluded, issuer_counts, no
         last_attempt=now.isoformat() if ticker in updated else old.get('last_attempt_at_utc')
         if current:
             model=global_historical_model(current,record,current['quote'],NOW(),cfg)
-            # Keep source data for a supported or previously supported model. Failed
-            # first attempts retain explicit evidence status and can be retried.
-            retained=record if model.get('counts_toward_supported_coverage') or (old.get('primary_research') or {}).get('series') else {k:v for k,v in record.items() if k!='series'}
+            # Preserve the underlying retrieved observations for later revalidation,
+            # even if the current model is blocked by a sector or share-basis check.
+            retained=record
         else:
             model={'status':'NOT_IN_CURRENT_ELIGIBLE_SCREEN','counts_toward_supported_coverage':False,'scenarios':None,
                 'entry_limit':None,'missing_inputs':['CURRENT_ELIGIBLE_SCREEN_AND_QUOTE_REQUIRED'],'orders_enabled':False}
