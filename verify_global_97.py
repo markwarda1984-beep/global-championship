@@ -43,6 +43,15 @@ def verify(ref=None):
     for r in new_models:
         model=r['historical_model'];assert model['scenarios'] and model['entry_limit'] is None and model['buy_signal'] is False
         assert model['evidence_hash_sha256']==r['primary_research']['series']['evidence_hash_sha256']
+    if 'supplemental_historical_recovery' in metrics:
+        recovery=rows('valuation_recovery')
+        assert not ({r['ticker'] for r in recovery if r['historical_model'].get('counts_toward_supported_coverage')} & {r['ticker'] for r in detailed})
+        supported=[r for r in recovery if r['historical_model'].get('counts_toward_supported_coverage')]
+        assert len(supported)==metrics['supplemental_historical_recovery']['current_supported']
+        assert metrics['supported_historical_valuations_all_reviewed']==metrics['supported_historical_valuations']+len(supported)
+        for r in supported:
+            assert r['historical_model']['entry_limit'] is None and r['historical_model']['buy_signal'] is False
+            assert r['historical_model']['evidence_hash_sha256']==r['primary_research']['series']['evidence_hash_sha256']
     print(json.dumps({k:metrics[k] for k in ('universe_count','screened_count','price_retrieved','price_retrieval_pct','fresh_24h_count','detailed_research_count','new_supported_valuations')},indent=2))
 
 if __name__=='__main__':

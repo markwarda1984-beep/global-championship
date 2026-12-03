@@ -336,13 +336,13 @@ def indexed(out,name,rows,base):
         part=f'{name}.{len(parts):03}.json';dump(out/part,dict(base,rows=batch));parts.append(part)
     dump(out/(name+'.json'),dict(base,record_count=len(rows),parts=parts))
 
-def detailed_evidence(root, rows, existing, now, budget=240):
+def detailed_evidence(root, rows, existing, now, budget=240, previous=None):
     """Fetch primary statements separately; no vendor fields become supported values."""
     from championship_60 import primary_series
     client=Client(root,budget)
-    prior={}
+    prior=dict(previous or {})
     index=root/'reports/global/valuation_500.json'
-    if index.exists():
+    if previous is None and index.exists():
         try:
             for part in json.loads(index.read_text()).get('parts',[]):
                 for item in json.loads((index.parent/part).read_text()).get('rows',[]):
@@ -375,6 +375,20 @@ def detailed_evidence(root, rows, existing, now, budget=240):
         results=list(pool.map(research,rows))
     return results,client.health
 
+def historical_eligibility(row):
+    title=str(row.get('security_title') or '')
+    industry=str(row.get('industry') or '')
+    sector=str(row.get('sector') or '')
+    if (row.get('country')!='United States' or row.get('exchange') not in ('NASDAQ','NYSE','NYSE_AMERICAN')
+        or row.get('security_type')!='EQUITY' or row.get('issuer_listed_tickers')!=1
+        or not re.search(r'\bcommon (stock|shares)\b',title,re.I)
+        or re.search(r'\b(class|preferred|warrant|unit|rights|depositary|adr)\b',title,re.I)):
+        return 'VERIFIED_DOMESTIC_SINGLE_COMMON_SHARE_BASIS_REQUIRED'
+    if (sector not in ('Technology','Industrials','Consumer Discretionary','Consumer Staples','Telecommunications')
+        or industry in ('','UNKNOWN') or re.search(r'biotech|pharma|bank|insurance|financial|reit|real estate|mining|oil|gas|exploration|asset management|holding compan',industry,re.I)):
+        return 'SPECIALIST_OR_UNVERIFIED_SECTOR_MODEL_REQUIRED'
+    return None
+
 def global_historical_model(row, record, quote, now, cfg):
     """Apply the existing validated historical DCF/earnings model only to identifiable
     domestic single-class common stock. Other sectors/share bases remain blocked."""
@@ -385,17 +399,8 @@ def global_historical_model(row, record, quote, now, cfg):
              counts_toward_supported_coverage=False,missing_inputs=[])
     def blocked(*flags):
         out['missing_inputs']=list(flags);return out
-    title=str(row.get('security_title') or '')
-    industry=str(row.get('industry') or '')
-    sector=str(row.get('sector') or '')
-    if (row.get('country')!='United States' or row.get('exchange') not in ('NASDAQ','NYSE','NYSE_AMERICAN')
-        or row.get('security_type')!='EQUITY' or row.get('issuer_listed_tickers')!=1
-        or not re.search(r'\bcommon (stock|shares)\b',title,re.I)
-        or re.search(r'\b(class|preferred|warrant|unit|rights|depositary|adr)\b',title,re.I)):
-        return blocked('VERIFIED_DOMESTIC_SINGLE_COMMON_SHARE_BASIS_REQUIRED')
-    if (sector not in ('Technology','Industrials','Consumer Discretionary','Consumer Staples','Telecommunications')
-        or industry in ('','UNKNOWN') or re.search(r'biotech|pharma|bank|insurance|financial|reit|real estate|mining|oil|gas|exploration|asset management|holding compan',industry,re.I)):
-        return blocked('SPECIALIST_OR_UNVERIFIED_SECTOR_MODEL_REQUIRED')
+    eligibility=historical_eligibility(row)
+    if eligibility:return blocked(eligibility)
     if (not series or str(series.get('cik'))!=str(row.get('cik')) or series.get('ticker')!=row.get('ticker')
         or not recent(series.get('observed_utc'),now,cfg['sec_refresh_days']+4)
         or series.get('status')!='OFFICIAL_SEC_COMPANYFACTS_RETRIEVED'
@@ -416,6 +421,52 @@ def global_historical_model(row, record, quote, now, cfg):
         price=quote['price'],currency='USD',entry_limit=None,buy_signal=False,orders_enabled=False,
         counts_toward_supported_coverage=True,missing_inputs=[],
         limitations='Historical scenario only; forward guidance, current capital structure and execution review remain required.')
+
+def recovery_batch(candidates,prior,limit=40):
+    """Unattempted eligible stocks first, then oldest attempts. Never discard the fixed 500."""
+    return sorted(candidates,key=lambda r:((prior.get(r["ticker"]) or {}).get("last_attempt_at_utc") or "",r["ticker"]))[:limit]
+
+def supplemental_historical_recovery(root, screened, excluded, issuer_counts, now, cfg, limit=40):
+    """Persist independent supplemental research, revalidate retained evidence with current prices."""
+    prior={}
+    index=root/'reports/global/valuation_recovery.json'
+    if index.exists():
+        for part in json.loads(index.read_text())['parts']:
+            for item in json.loads((index.parent/part).read_text())['rows']:
+                prior[item['ticker']]=item
+    eligible={}
+    for r in screened:
+        if r['ticker'] in excluded or not r.get('cik'):continue
+        item=dict(r,issuer_listed_tickers=issuer_counts.get(str(r['cik']),0))
+        q=item.get('quote') or {}
+        if historical_eligibility(item) or not q.get('price') or q.get('currency')!='USD' or not q.get('as_of_utc'):continue
+        eligible[r['ticker']]=item
+    batch=recovery_batch(list(eligible.values()),prior,limit)
+    previous={ticker:item.get('primary_research') or {} for ticker,item in prior.items()}
+    evidence,health=detailed_evidence(root,batch,{},now,budget=90,previous=previous)
+    updated={r['ticker']:r for r in evidence}
+    output=[]
+    for ticker in sorted(set(prior)|set(updated)):
+        old=prior.get(ticker) or {}
+        current=eligible.get(ticker)
+        record=updated.get(ticker) or old.get('primary_research') or {}
+        last_attempt=now.isoformat() if ticker in updated else old.get('last_attempt_at_utc')
+        if current:
+            model=global_historical_model(current,record,current['quote'],NOW(),cfg)
+            # Keep source data for a supported or previously supported model. Failed
+            # first attempts retain explicit evidence status and can be retried.
+            retained=record if model.get('counts_toward_supported_coverage') or (old.get('primary_research') or {}).get('series') else {k:v for k,v in record.items() if k!='series'}
+        else:
+            model={'status':'NOT_IN_CURRENT_ELIGIBLE_SCREEN','counts_toward_supported_coverage':False,'scenarios':None,
+                'entry_limit':None,'missing_inputs':['CURRENT_ELIGIBLE_SCREEN_AND_QUOTE_REQUIRED'],'orders_enabled':False}
+            retained=record
+        output.append(dict(ticker=ticker,primary_research=retained,historical_model=model,
+            last_attempt_at_utc=last_attempt,orders_enabled=False,buy_signal=False,
+            prior_supported_model=old.get('historical_model') if (old.get('historical_model') or {}).get('counts_toward_supported_coverage') and not model.get('counts_toward_supported_coverage') else old.get('prior_supported_model')))
+    summary={'eligible_additional_companies':len(eligible),'attempted_this_run':len(batch),'reviewed_total':len(output),
+        'current_supported':sum(bool(r['historical_model'].get('counts_toward_supported_coverage')) for r in output),
+        'provider_capacity':health,'blockers':dict(Counter(k for r in output for k in r['historical_model'].get('missing_inputs',[])))}
+    return output,summary
 
 def market_session_windows(now):
     """Use actual exchange holidays and session close times; unknown venues stay unknown."""
@@ -493,11 +544,12 @@ def run(root=ROOT, screen_count=2000,budget=900):
                 model_gaps.update(historic.get('missing_inputs') or ['EXISTING_HISTORICAL_MODEL_UNSUPPORTED'])
         elif not row['historical_model'].get('counts_toward_supported_coverage'):
             model_gaps.update(row['historical_model'].get('missing_inputs') or ['NEW_HISTORICAL_MODEL_UNSUPPORTED'])
+    supplemental,supplemental_metrics=supplemental_historical_recovery(root,screened,set(models)|{r['ticker'] for r in detailed},issuer_counts,now,cfg)
     out=root/'reports/global';out.mkdir(parents=True,exist_ok=True)
-    for name in ('universe','screen','valuation_500'):
+    for name in ('universe','screen','valuation_500','valuation_recovery'):
         for old in out.glob(name+'.[0-9][0-9][0-9].json'): old.unlink()
     base=dict(schema_version='9.7',run_started_at_utc=now.isoformat(),published_at_utc=NOW().isoformat(),orders_enabled=False,orders_generated=0)
-    for name,data in [('universe',rows),('screen',screened),('valuation_500',detailed)]: indexed(out,name,data,base)
+    for name,data in [('universe',rows),('screen',screened),('valuation_500',detailed),('valuation_recovery',supplemental)]: indexed(out,name,data,base)
     measured_at=NOW(); windows=market_session_windows(measured_at); session_counts=Counter()
     for r in screened:
         q=r['quote']; state=session_freshness(q,r.get('exchange'),measured_at,windows)
@@ -518,6 +570,8 @@ def run(root=ROOT, screen_count=2000,budget=900):
             c['screened']+=1;c['retrieved']+=bool(r['quote'].get('price'));c['fresh_24h']+=bool(r['quote'].get('fresh_24h'))
     retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
     metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99,'fresh_24h_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),freshness_target_met=fresh/len(selected)>=.99,detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=newly_supported+sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=newly_supported,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations; new historical scenarios are not forward guidance or buy limits','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    metrics['supplemental_historical_recovery']=supplemental_metrics
+    metrics['supported_historical_valuations_all_reviewed']=metrics['supported_historical_valuations']+supplemental_metrics['current_supported']
     metrics['historical_valuation_blockers']=dict(model_gaps)
     same=[r for r in screened if r['ticker'] in prior_screen]
     removed=set(prior_screen)-{r['ticker'] for r in screened}

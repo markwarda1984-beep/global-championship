@@ -201,3 +201,27 @@ class CacheProvenanceTests(unittest.TestCase):
             p.parent.mkdir(parents=True);p.write_text("{}")
             original=datetime(2026,12,1,tzinfo=timezone.utc);os.utime(p,(original.timestamp(),original.timestamp()))
             self.assertEqual(Client(root).cache_observed_at(url),original)
+
+class SupplementalRecoveryTests(unittest.TestCase):
+    def test_recovery_prioritizes_unattempted_and_preserves_order(self):
+        from global_expansion_97 import recovery_batch
+        candidates=[{"ticker":t} for t in ("A","B","C","D")]
+        prior={"A":{"last_attempt_at_utc":"2026-12-02"},"B":{"last_attempt_at_utc":"2026-12-01"}}
+        self.assertEqual([r["ticker"] for r in recovery_batch(candidates,prior,3)],["C","D","B"])
+    def test_historical_recovery_excludes_original_models_and_never_invents_value(self):
+        from unittest.mock import patch
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from global_expansion_97 import supplemental_historical_recovery
+        now=datetime.now(timezone.utc)
+        def row(ticker,cik):
+            return dict(ticker=ticker,cik=cik,country="United States",exchange="NASDAQ",
+                        security_type="EQUITY",security_title="Example Common Stock",industry="Software",sector="Technology",
+                        quote=dict(price=10,currency="USD",as_of_utc=now.isoformat()))
+        data=[row("OLD",1),row("NEW",2)]
+        with TemporaryDirectory() as tmp,patch("global_expansion_97.detailed_evidence",return_value=([{"ticker":"NEW","status":"SOURCE_UNAVAILABLE"}],{})) as collect:
+            result,stats=supplemental_historical_recovery(Path(tmp),data,{"OLD"},{"1":1,"2":1},now,{})
+            self.assertEqual([r["ticker"] for r in collect.call_args.args[1]],["NEW"])
+            self.assertEqual(stats["current_supported"],0)
+            self.assertEqual(result[0]["ticker"],"NEW")
+            self.assertIsNone(result[0]["historical_model"]["scenarios"])
