@@ -196,3 +196,30 @@ class Execution104Tests(unittest.TestCase):
         got,health=refresh_priority_candidates(None,rows,self.now,fail)
         self.assertEqual(got,{})
         self.assertEqual(health["status"],"FAILED_PRIOR_RESEARCH_RETAINED")
+
+    def test_funding_observations_do_not_infer_zero_or_double_count(self):
+        from research_intelligence_105 import financial_risk
+        def f(v,c=None):
+            return {"value":v,"currency":"USD","period_end":"2026-09-30","concept":c}
+        data={"ttm":{"operating_cash_flow":f(-20),"capex":f(10)},
+              "balance":{"cash":f(60),"short_term_investments":f(90,"ShortTermInvestments"),
+                         "debt_total":f(50,"LongTermDebt"),"debt_current":f(20),"debt_noncurrent":f(30)}}
+        risk=financial_risk(data)
+        self.assertEqual(risk["reported_debt_total"],50)
+        self.assertEqual(risk["reported_net_debt"],-10)
+        self.assertEqual(risk["reported_cash_plus_short_term_investments"],150)
+        self.assertEqual(risk["liquid_assets_fcf_burn_months"],60)
+        data["balance"]["short_term_investments"]=f(90,"CurrentFinancialAssets")
+        self.assertNotIn("reported_cash_plus_short_term_investments",financial_risk(data))
+
+    def test_price_implied_cashflow_requires_dated_shares_and_quote(self):
+        from research_intelligence_105 import catalyst_economics_hurdle
+        f={"balance":{"issued_shares":{"value":100,"period_end":"2026-09-30","accession":"fixture"}},
+           "financial_risk":{"ttm_free_cash_flow":-50},"source_document_sha256":"a"*64}
+        row={"quote":self.quote(10),"financials":f}
+        h=catalyst_economics_hurdle(row,self.now)
+        self.assertEqual(h["market_cap"],1000)
+        self.assertEqual(h["assumption_sensitivities"]["10"]["gap_vs_observed_ttm_fcf"],150)
+        self.assertIsNone(h["entry_limit"])
+        self.assertFalse(h["buy_signal"])
+        self.assertIsNone(catalyst_economics_hurdle(dict(row,quote=self.quote(10,1500)),self.now)["market_cap"])

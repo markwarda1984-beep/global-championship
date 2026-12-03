@@ -151,16 +151,64 @@ def financial_risk(fin):
     if not debt:
         dc=b.get("debt_current");dl=b.get("debt_noncurrent")
         if compatible(dc,dl) and min(dc["value"],dl["value"])>=0:
-            debt=dict(dc,value=dc["value"]+dl["value"])
+            debt=dict(dc,value=dc["value"]+dl["value"],concept="MATCHED_CURRENT_AND_NONCURRENT_DEBT_COMPONENTS")
+    # LongTermDebt is total long-term debt including current maturities, not
+    # proof of total borrowing; separate short-term debt may still exist.
     if compatible(cash,debt) and min(cash["value"],debt["value"])>=0:
+        out["reported_debt_total"]=debt["value"]
+        out["reported_debt_basis"]=debt.get("concept") or "MATCHED_CURRENT_AND_NONCURRENT_DEBT_COMPONENTS"
         out["reported_net_debt"]=debt["value"]-cash["value"]
         out["net_debt_basis"]="REPORTED_DEBT_LESS_CASH_ONLY_NOT_ALL_OBLIGATIONS"
     else:out["missing"].append("SAME_PERIOD_EXPLICIT_DEBT_AND_CASH")
+    investments=b.get("short_term_investments")
+    # Only explicitly named investments distinct from cash; broad IFRS financial assets
+    # may include receivables and must not be treated as readily available funds.
+    if compatible(cash,investments) and min(cash["value"],investments["value"])>=0 and investments.get("concept") in ("ShortTermInvestments","AvailableForSaleSecuritiesCurrent","MarketableSecuritiesCurrent"):
+        out["reported_cash_plus_short_term_investments"]=cash["value"]+investments["value"]
+        out["liquid_asset_basis"]={"period_end":cash["period_end"],"currency":cash["currency"],"cash_concept":cash.get("concept"),"investments_concept":investments.get("concept")}
+    if compatible(ocf,cash) and ocf["value"]<0 and cash["value"]>=0:
+        out["cash_only_operating_burn_months"]=round(12*cash["value"]/-ocf["value"],2)
+        if "reported_cash_plus_short_term_investments" in out:
+            out["liquid_assets_operating_burn_months"]=round(12*out["reported_cash_plus_short_term_investments"]/-ocf["value"],2)
+    if out.get("ttm_free_cash_flow") is not None and out["ttm_free_cash_flow"]<0 and "reported_cash_plus_short_term_investments" in out and compatible(ocf,cash):
+        out["liquid_assets_fcf_burn_months"]=round(12*out["reported_cash_plus_short_term_investments"]/-out["ttm_free_cash_flow"],2)
+    liabilities=b.get("liabilities")
+    if compatible(cash,liabilities) and min(cash["value"],liabilities["value"])>=0:
+        out["reported_total_liabilities"]=liabilities["value"]
     issued=b.get("issued_shares") or {};weighted=a.get("diluted_weighted_shares") or {}
     if positive(issued.get("value")) and positive(weighted.get("value")):
         out["issued_vs_annual_weighted_share_change_pct"]=round(100*(issued["value"]/weighted["value"]-1),2)
     out["missing"].extend(["FULLY_DILUTED_CAP_TABLE_AND_FINANCING_COMMITMENTS","CURRENT_CATALYST_ECONOMICS"])
     return out
+
+def catalyst_economics_hurdle(row,now):
+    """Reverse valuation: quantify what the price requires, without inventing clinical
+    probabilities, program NPV, revenue or an executable entry."""
+    f=row.get("financials") or {};q=row.get("quote") or {};b=f.get("balance") or {}
+    shares=b.get("issued_shares") or {};px=q.get("price");ts=stamp(q.get("as_of_utc"))
+    result={"status":"EVIDENCE_BLOCKED","market_cap":None,"assumption_sensitivities":None,
+            "missing_inputs":["PROGRAM_CASHFLOW_AND_LAUNCH_COSTS","CLINICAL_AND_REGULATORY_PROBABILITY_EVIDENCE","FULLY_DILUTED_SHARES_AND_FUNDING"],
+            "entry_limit":None,"buy_signal":False,"orders_enabled":False}
+    if not (positive(px) and positive(shares.get("value")) and ts and timedelta(0)<=now-ts<=timedelta(hours=24)
+            and q.get("currency")=="USD" and shares.get("accession") and f.get("source_document_sha256")):
+        result["missing_inputs"].append("DATED_MATCHED_USD_PRICE_AND_ISSUED_SHARES");return result
+    try:
+        if not 0<=(now.date()-datetime.fromisoformat(shares["period_end"]).date()).days<=180:return result
+    except (KeyError,ValueError,TypeError):return result
+    cap=px*shares["value"]
+    risk=f.get("financial_risk") or {}
+    historical=risk.get("ttm_free_cash_flow")
+    # Required annual equity cash flow at hypothetical yields; no forecast or enterprise-value claim.
+    result.update(status="PRICE_IMPLIED_EQUITY_CASHFLOW_HURDLE_NOT_FAIR_VALUE",
+                  market_cap=round(cap,2),currency="USD",issued_shares=shares["value"],share_as_of=shares["period_end"],
+                  financial_source=f.get("source_url"),financial_hash=f.get("source_document_sha256"),
+                  price_at_utc=q.get("as_of_utc"),quote_source=q.get("source_url"),
+                  assumption_sensitivities={str(int(y*100)):{"assumed_equity_cashflow_yield_pct":int(y*100),
+                      "required_annual_equity_cashflow":round(cap*y,2),
+                      "gap_vs_observed_ttm_fcf":round(cap*y-historical,2) if finite_number(historical) else None} for y in (.06,.10,.15)},
+                  historical_ttm_fcf=historical,
+                  limitation="Issued-share market cap, not fully diluted; yield assumptions are illustrative. Cash flow gap is not program NPV or forecast.")
+    return result
 
 def decision_plan(row,now):
     """Separate financial disposition from manual execution; never generate orders."""

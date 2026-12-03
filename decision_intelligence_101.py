@@ -66,7 +66,7 @@ def financial_snapshot(raw,ticker,cik,now,source_url,observed):
             annual[k]=latest_observation(metrics,k,now,kind="ANNUAL",
                        currency=None if k=="diluted_weighted_shares" else currency,period=period)
     balance={k:latest_observation(metrics,k,now,kind="INSTANT",max_days=270)
-             for k in ("cash","debt_current","debt_noncurrent","issued_shares","equity")}
+             for k in ("cash","debt_current","debt_noncurrent","debt_total","short_term_investments","liabilities","issued_shares","equity")}
     latest_quarter={k:latest_observation(metrics,k,now,kind="QUARTER",max_days=270)
                     for k in ("revenue","net_income","eps_diluted","operating_cash_flow")}
     prior_year_quarter={}
@@ -97,9 +97,10 @@ def financial_snapshot(raw,ticker,cik,now,source_url,observed):
           and debt_current.get("currency")==debt_long.get("currency")
           and debt_current["value"]>=0 and debt_long["value"]>=0 else None)
     risk=financial_risk({"ttm":ttm,"balance":balance,"annual":annual})
+    debt=risk.get("reported_debt_total")
     return {"ticker":ticker,"cik":int(cik),"issuer":data["issuer"],"observed_at_utc":observed,
             "source_url":source_url,"source_document_sha256":data["source_document_sha256"],
-            "status":"PRIMARY_XBRL_OBSERVATIONS_NOT_FULLY_RECONCILED",
+            "status":"PRIMARY_XBRL_OBSERVATIONS_NOT_FULLY_RECONCILED","snapshot_schema":2,
             "annual":annual,"balance":balance,"latest_quarter":latest_quarter,
             "prior_year_quarter":prior_year_quarter,"financial_acceleration":acceleration,"ttm":ttm,"financial_risk":risk,
             "annual_cfo_less_reported_capex":ocf-capex if ocf is not None and capex is not None and capex>=0 else None,
@@ -366,7 +367,7 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
         fin=None;attempt=None
         cik=by_cik.get(ticker,(None,{}))[0] or m.get("cik")
         cached=priorrow.get("financials") or {};cached_at=stamp(cached.get("observed_at_utc"))
-        if cik and "financial_risk" in cached and cached_at and timedelta(0)<=now-cached_at<timedelta(hours=1 if focused else 18) and str(cached.get("cik"))==str(cik):
+        if cik and cached.get("snapshot_schema")==2 and "financial_risk" in cached and cached_at and timedelta(0)<=now-cached_at<timedelta(hours=1 if focused else 18) and str(cached.get("cik"))==str(cik):
             fin=cached;attempt={"status":"REUSED_DATED_PRIMARY_OBSERVATIONS"}
         elif cik and not offline:
             url=f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json"
@@ -406,14 +407,15 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
                   "orders_enabled":False}
         reviewed=reviewed_decision(packets.get(ticker),ticker,q,utcnow())
         if reviewed.get("conditional_research_limit") is not None:decision=reviewed
-        from research_intelligence_105 import decision_plan
+        from research_intelligence_105 import decision_plan,catalyst_economics_hurdle
         plan=decision_plan({"quote":q,"decision":decision,"financials":fin},utcnow())
+        hurdle=catalyst_economics_hurdle({"quote":q,"financials":fin},utcnow())
         enriched.append({"ticker":ticker,"source_url":row.get("source_url") or event.get("source_url"),
             "headline":row.get("headline"),"catalyst":event or None,"primary_content_screen":row.get("primary_content_screen"),
             "first_detected_at_utc":row.get("first_detected_at_utc") or now.isoformat(),"research_rank":rank(row,now)[0],
             "last_researched_at_utc":now.isoformat(),"outside_original_200":ticker not in original,
             "financials":fin,"financial_source_attempt":attempt,"quote":q,"valuation_preview":v,"sector_research_scenarios":sector_review,
-            "decision":decision,"decision_plan":plan,"issuer_metadata_source":m.get("issuer_identity_source"),"entry_limit":None,"buy_signal":False,"orders_enabled":False})
+            "decision":decision,"decision_plan":plan,"catalyst_economics_hurdle":hurdle,"issuer_metadata_source":m.get("issuer_identity_source"),"entry_limit":None,"buy_signal":False,"orders_enabled":False})
     comparisons=compare_observations(previous,enriched)
     return enriched,comparisons,asx,{"provider_attempts":dict(sources.health),"asx":asx_health,
         "excluded_security_records":len(rows+asx)-len(eligible),"primary_documents_screened":sum(x["status"]=="PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED" for x in screens),

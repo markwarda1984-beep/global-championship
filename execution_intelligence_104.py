@@ -72,7 +72,7 @@ def completion(row, now):
     disposition="NO_ENTRY_EVIDENCE_BLOCKED" if blockers or not positive(validated) else "MANUAL_VALIDATED_ENTRY_REVIEW"
     from research_intelligence_105 import decision_plan
     plan=decision_plan(row,now)
-    return {"ticker":row["ticker"],"decision_plan":plan,"financial_risk":f.get("financial_risk"),"outside_original_200":bool(row.get("outside_original_200")),
+    return {"ticker":row["ticker"],"decision_plan":plan,"financial_risk":f.get("financial_risk"),"catalyst_economics_hurdle":row.get("catalyst_economics_hurdle"),"financial_source_attempt":row.get("financial_source_attempt"),"outside_original_200":bool(row.get("outside_original_200")),
         "decision":disposition,"upstream_decision":d.get("classification"),"blockers":blockers,
         "next_evidence_task":blockers[0] if blockers else "VERIFY_MANUAL_EXECUTION_AND_RISK",
         "review_due_utc":(now+timedelta(hours=1)).isoformat(),"event_date":c.get("event_date"),

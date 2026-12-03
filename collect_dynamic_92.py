@@ -21,7 +21,10 @@ METRICS={
  'capex':[('us-gaap','PaymentsToAcquirePropertyPlantAndEquipment'),('us-gaap','PaymentsToAcquireProductiveAssets'),('ifrs-full','PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities')],
  'cash':[('us-gaap','CashAndCashEquivalentsAtCarryingValue'),('ifrs-full','CashAndCashEquivalents')],
  'debt_current':[('us-gaap','DebtCurrent'),('us-gaap','LongTermDebtCurrent'),('ifrs-full','CurrentBorrowings')],
- 'debt_noncurrent':[('us-gaap','LongTermDebtNoncurrent'),('us-gaap','LongTermDebt'),('ifrs-full','NoncurrentBorrowings')],
+ 'debt_noncurrent':[('us-gaap','LongTermDebtNoncurrent'),('ifrs-full','NoncurrentBorrowings')],
+ 'debt_total':[('us-gaap','LongTermDebtAndCapitalLeaseObligations'),('us-gaap','LongTermDebt'),('ifrs-full','Borrowings')],
+ 'short_term_investments':[('us-gaap','ShortTermInvestments'),('us-gaap','AvailableForSaleSecuritiesCurrent'),('us-gaap','MarketableSecuritiesCurrent'),('ifrs-full','CurrentFinancialAssets')],
+ 'liabilities':[('us-gaap','Liabilities'),('ifrs-full','Liabilities')],
  'equity':[('us-gaap','StockholdersEquity'),('ifrs-full','EquityAttributableToOwnersOfParent'),('ifrs-full','Equity')],
  'assets':[('us-gaap','Assets'),('ifrs-full','Assets')],
  'tax_expense':[('us-gaap','IncomeTaxExpenseBenefit'),('ifrs-full','IncomeTaxExpenseContinuingOperations')],
@@ -31,7 +34,7 @@ METRICS={
  'goodwill_impairment':[('us-gaap','GoodwillImpairmentLoss'),('ifrs-full','ImpairmentLossRecognisedInProfitOrLossGoodwill')],
  'intangibles_amortization':[('us-gaap','AmortizationOfIntangibleAssets'),('ifrs-full','AmortisationExpense')]
 }
-INSTANT={'issued_shares','cash','debt_current','debt_noncurrent','equity','assets'}
+INSTANT={'issued_shares','cash','debt_current','debt_noncurrent','debt_total','short_term_investments','liabilities','equity','assets'}
 def date(value):
  try:return datetime.fromisoformat(value).date()
  except (ValueError,TypeError):return None
