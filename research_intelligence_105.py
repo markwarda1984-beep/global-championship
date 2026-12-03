@@ -91,3 +91,117 @@ def financial_acceleration(fin):
         out[key]={"current":av,"prior":bv,"change":av-bv,"growth_pct":100*(av/bv-1) if bv>0 else None,
                   "current_filed":a["filed"],"prior_filed":b["filed"]}
     return {"observations":out,"status":"COMPARABLE_PERIODS" if out else "PRIOR_COMPARABLE_QUARTER_REQUIRED"}
+
+
+def finite_number(v):
+    return isinstance(v,(float,int)) and not isinstance(v,bool) and math.isfinite(v)
+
+def ttm_bridge(metrics,now):
+    """Annual + current YTD - comparable prior YTD; matching currency and periods.
+    Derived observations, not guidance or supported forward fair values."""
+    from datetime import date
+    def records(key):
+        out=[]
+        for x in metrics.get(key,[]):
+            try:
+                start=date.fromisoformat(x["period_start"]);end=date.fromisoformat(x["period_end"]);filed=date.fromisoformat(x["filed"])
+                if start<end<=filed<=now.date() and x.get("accession") and finite_number(x.get("value")):
+                    out.append((start,end,filed,x))
+            except (KeyError,ValueError,TypeError):continue
+        return out
+    result={}
+    for key in ("revenue","net_income","operating_cash_flow","capex","stock_based_compensation"):
+        obs=records(key)
+        annual=sorted([x for x in obs if x[3].get("period_type")=="ANNUAL"],key=lambda x:(x[1],x[2]),reverse=True)
+        if not annual:continue
+        a=annual[0]; currency=a[3].get("currency")
+        if not currency or (now.date()-a[1]).days>550:continue
+        current=sorted([x for x in obs if x[0]==a[1]+timedelta(days=1) and x[1]>a[1] and
+                        x[3].get("period_type") in ("QUARTER","HALF_YEAR_OR_YTD","NINE_MONTH_YTD") and
+                        x[3].get("currency")==currency and x[3].get("concept")==a[3].get("concept")],key=lambda x:(x[1],x[2]),reverse=True)
+        for b in current:
+            prior=[x for x in obs if x[0]==a[0] and 350<=(b[1]-x[1]).days<=380 and
+                   abs((b[1]-b[0]).days-(x[1]-x[0]).days)<=7 and x[3].get("currency")==currency and
+                   x[3].get("concept")==a[3].get("concept") and x[3].get("period_type")==b[3].get("period_type")]
+            if not prior:continue
+            c=max(prior,key=lambda x:x[2])
+            val=a[3]["value"]+b[3]["value"]-c[3]["value"]
+            if not finite_number(val):continue
+            result[key]={"value":val,"currency":currency,"period_end":str(b[1]),
+                         "inputs":[{k:x[3].get(k) for k in ("value","period_start","period_end","filed","accession","concept","source_url")} for x in (a,b,c)]}
+            break
+    return result
+
+def financial_risk(fin):
+    """Comparable TTM cash conversion and cash-only runway sensitivities.
+    Unreported debt, funding commitments and options remain unknown."""
+    t=fin.get("ttm") or {};b=fin.get("balance") or {};a=fin.get("annual") or {}
+    def compatible(x,y):
+        return bool(x and y and x.get("period_end")==y.get("period_end") and x.get("currency") and x.get("currency")==y.get("currency") and finite_number(x.get("value")) and finite_number(y.get("value")))
+    out={"ttm_free_cash_flow":None,"cash_only_burn_months":None,"reported_net_debt":None,
+         "issued_vs_annual_weighted_share_change_pct":None,"missing":[]}
+    ocf=t.get("operating_cash_flow"); capex=t.get("capex")
+    if compatible(ocf,capex) and capex["value"]>=0:
+        fcf=ocf["value"]-capex["value"];out["ttm_free_cash_flow"]=fcf;out["currency"]=ocf["currency"]
+        cash=b.get("cash")
+        if fcf<0 and compatible(ocf,cash) and cash["value"]>=0:
+            out["cash_only_burn_months"]=round(12*cash["value"]/-fcf,2)
+    else:out["missing"].append("MATCHED_TTM_CFO_AND_CAPEX")
+    cash=b.get("cash"); debt=b.get("debt_total")
+    if not debt:
+        dc=b.get("debt_current");dl=b.get("debt_noncurrent")
+        if compatible(dc,dl) and min(dc["value"],dl["value"])>=0:
+            debt=dict(dc,value=dc["value"]+dl["value"])
+    if compatible(cash,debt) and min(cash["value"],debt["value"])>=0:
+        out["reported_net_debt"]=debt["value"]-cash["value"]
+        out["net_debt_basis"]="REPORTED_DEBT_LESS_CASH_ONLY_NOT_ALL_OBLIGATIONS"
+    else:out["missing"].append("SAME_PERIOD_EXPLICIT_DEBT_AND_CASH")
+    issued=b.get("issued_shares") or {};weighted=a.get("diluted_weighted_shares") or {}
+    if positive(issued.get("value")) and positive(weighted.get("value")):
+        out["issued_vs_annual_weighted_share_change_pct"]=round(100*(issued["value"]/weighted["value"]-1),2)
+    out["missing"].extend(["FULLY_DILUTED_CAP_TABLE_AND_FINANCING_COMMITMENTS","CURRENT_CATALYST_ECONOMICS"])
+    return out
+
+def decision_plan(row,now):
+    """Separate financial disposition from manual execution; never generate orders."""
+    d=row.get("decision") or {};q=row.get("quote") or {};f=row.get("financials") or {}
+    blockers=list(d.get("blockers") or [])
+    price=q.get("price");ts=stamp(q.get("as_of_utc"))
+    fresh=bool(positive(price) and ts and timedelta(0)<=now-ts<=timedelta(minutes=15) and q.get("source_url"))
+    validated=d.get("validated_entry_limit");conditional=d.get("conditional_research_limit")
+    reviewed=d.get("classification")=="CONDITIONAL_ENTRY_REVIEW_BROKER_CHECK_REQUIRED"
+    scenarios=d.get("scenarios") if reviewed else None
+    plan={"disposition":"EVIDENCE_BLOCKED","execution_status":"MANUAL_BROKER_CONFIRMATION_REQUIRED",
+          "entry_limit":None,"max_aud_allocation":None,"remaining_trial_capital_verified":False,
+          "upside_downside_pct":None,"break_even_binary_probability_excluding_costs":None,
+          "exit_plan":None,"invalidation":None,"orders_enabled":False,"buy_signal":False,
+          "blockers":blockers}
+    if reviewed and positive(conditional) and isinstance(scenarios,dict) and all(finite_number(scenarios.get(k)) for k in ("bear","base","bull")) and d.get("currency") and d.get("exit_plan") and d.get("invalidation"):
+        plan.update(entry_limit=conditional,exit_plan=d["exit_plan"],invalidation=d["invalidation"])
+        allocation=d.get("max_aud_allocation")
+        if positive(allocation) and allocation<=300:plan["max_aud_allocation"]=allocation
+        if fresh and q.get("currency")==d["currency"]:
+            plan["upside_downside_pct"]={k:round(100*(scenarios[k]/price-1),2) for k in ("bear","base","bull")}
+            plan["break_even_binary_probability_excluding_costs"]=binary_break_even(price,scenarios["bear"],scenarios["bull"])
+            plan["disposition"]="NO_BUY_ABOVE_REVIEWED_LIMIT" if price>conditional else "CONDITIONAL_ENTRY"
+        else:plan["blockers"]=list(dict.fromkeys(blockers+["REFRESH_SAME_CURRENCY_QUOTE"]))
+    elif positive(validated) and fresh and q.get("currency")==d.get("currency") and not blockers:
+        plan.update(disposition="NO_BUY_ABOVE_REVIEWED_LIMIT" if price>validated else "CONDITIONAL_ENTRY",entry_limit=validated)
+    if plan["disposition"]=="EVIDENCE_BLOCKED" and not plan["blockers"]:
+        plan["blockers"]=["RECONCILED_CURRENT_FINANCIAL_AND_SCENARIO_EVIDENCE"]
+    return plan
+
+def kraken_chart(payload):
+    """Normalize public XBT/USD committed bars for the existing threshold engine."""
+    if payload.get("error"):raise ValueError("KRAKEN_RESPONSE_ERROR")
+    result=payload.get("result") or {}
+    keys=[k for k in result if k in ("XXBTZUSD","XBTUSD")]
+    if len(keys)!=1:raise ValueError("KRAKEN_PAIR_MISMATCH")
+    bars=result[keys[0]][:-1]
+    rows=[]
+    for x in bars:
+        try:rows.append((int(x[0]),float(x[3]),float(x[2]),float(x[4])))
+        except (ValueError,TypeError,IndexError):continue
+    return {"chart":{"result":[{"meta":{"symbol":"BTC-USD","currency":"USD"},
+        "timestamp":[x[0] for x in rows],"indicators":{"quote":[{"low":[x[1] for x in rows],
+        "high":[x[2] for x in rows],"close":[x[3] for x in rows]}]}}]}}

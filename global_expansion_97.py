@@ -331,6 +331,33 @@ def detailed_evidence(root, rows, existing, now, budget=240):
         results=list(pool.map(research,rows))
     return results,client.health
 
+def market_session_windows(now):
+    """Use actual exchange holidays and session close times; unknown venues stay unknown."""
+    import exchange_calendars as xc
+    import pandas as pd
+    result={}
+    for venue,name in (("NYSE","XNYS"),("ASX","XASX"),("NASDAQ","XNYS"),("NYSE_AMERICAN","XNYS")):
+        try:
+            cal=xc.get_calendar(name)
+            days=cal.sessions_in_range(pd.Timestamp((now-timedelta(days=14)).date()),pd.Timestamp((now+timedelta(days=1)).date()))
+            intervals=[(cal.session_open(d).to_pydatetime(),cal.session_close(d).to_pydatetime()) for d in days]
+            active=next(((a,b) for a,b in intervals if a<=now<b),None)
+            completed=[(a,b) for a,b in intervals if b<=now]
+            if active:result[venue]={"open":True,"required_since":max(active[0],now-timedelta(minutes=20))}
+            elif completed:result[venue]={"open":False,"required_since":completed[-1][1]-timedelta(minutes=20)}
+        except Exception:continue
+    return result
+
+def session_freshness(quote,venue,now,windows):
+    window=windows.get(venue)
+    if not window:return "EXCHANGE_CALENDAR_UNVERIFIED"
+    if not quote.get("price"):return "PRICE_MISSING"
+    try:ts=datetime.fromisoformat(str(quote.get("as_of_utc")).replace("Z","+00:00"))
+    except (ValueError,TypeError):return "TIMESTAMP_MISSING"
+    if ts.tzinfo is None or ts>now:return "TIMESTAMP_INVALID"
+    if ts>=window["required_since"]:return "CURRENT_OPEN_SESSION" if window["open"] else "LATEST_COMPLETED_SESSION"
+    return "STALE_FOR_SESSION"
+
 def run(root=ROOT, screen_count=2000,budget=900):
     now=NOW();client=Client(root,budget)
     original=list(csv.DictReader((root/'watchlist.csv').open(encoding='utf-8-sig')))
@@ -358,6 +385,12 @@ def run(root=ROOT, screen_count=2000,budget=900):
         for old in out.glob(name+'.[0-9][0-9][0-9].json'): old.unlink()
     base=dict(schema_version='9.7',run_started_at_utc=now.isoformat(),published_at_utc=NOW().isoformat(),orders_enabled=False,orders_generated=0)
     for name,data in [('universe',rows),('screen',screened),('valuation_500',detailed)]: indexed(out,name,data,base)
+    measured_at=NOW(); windows=market_session_windows(measured_at); session_counts=Counter()
+    for r in screened:
+        q=r['quote']; state=session_freshness(q,r.get('exchange'),measured_at,windows)
+        q['session_freshness_status']=state;session_counts[state]+=1
+    # Re-publish the screen after session labels are assigned; preserve all rows.
+    indexed(out,'screen',screened,base)
     coverage={}
     for dimension in ('country','exchange','sector'):
         coverage[dimension]={}
@@ -366,6 +399,9 @@ def run(root=ROOT, screen_count=2000,budget=900):
             c['screened']+=1;c['retrieved']+=bool(r['quote'].get('price'));c['fresh_24h']+=bool(r['quote'].get('fresh_24h'))
     retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
     metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99,'fresh_24h_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),freshness_target_met=fresh/len(selected)>=.99,detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=0,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    metrics['session_freshness']={'as_of_utc':measured_at.isoformat(),'counts':dict(session_counts),
+        'current_count':session_counts['CURRENT_OPEN_SESSION']+session_counts['LATEST_COMPLETED_SESSION'],
+        'denominator':len(screened),'note':'Separate from literal 24-hour metric; unknown venues not counted as fresh. US regular-session calendar proxy for NASDAQ and NYSE American.'}
     dump(out/'coverage.json',metrics)
     files=[{'path':'reports/global/'+p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.glob('*.json')) if p.name!='manifest.json']
     dump(out/'manifest.json',dict(base,files=files))

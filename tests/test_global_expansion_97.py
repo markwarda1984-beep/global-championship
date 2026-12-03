@@ -117,3 +117,15 @@ class StaleRecoveryTests(unittest.TestCase):
         out,_=quotes(Fake(),[{'ticker':'TEST'}],now)
         self.assertEqual(out['TEST']['price'],8)
         self.assertFalse(out['TEST']['fresh_24h'])
+
+    def test_exchange_session_freshness_separate_from_24h(self):
+        from global_expansion_97 import session_freshness
+        from datetime import timedelta
+        now=datetime(2026,12,6,12,tzinfo=timezone.utc)
+        prior=now-timedelta(days=2)
+        windows={"NYSE":{"open":False,"required_since":prior}}
+        quote={"price":10,"as_of_utc":prior.isoformat(),"fresh_24h":False}
+        self.assertEqual(session_freshness(quote,"NYSE",now,windows),"LATEST_COMPLETED_SESSION")
+        self.assertFalse(quote["fresh_24h"])
+        self.assertEqual(session_freshness(quote,"OTC",now,windows),"EXCHANGE_CALENDAR_UNVERIFIED")
+        self.assertEqual(session_freshness({"price":10},"NYSE",now,windows),"TIMESTAMP_MISSING")

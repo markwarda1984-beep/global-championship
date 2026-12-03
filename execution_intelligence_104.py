@@ -70,7 +70,9 @@ def completion(row, now):
     # The upstream validated entry gate is authoritative; never turn a preview into a buy.
     validated=d.get("validated_entry_limit")
     disposition="NO_ENTRY_EVIDENCE_BLOCKED" if blockers or not positive(validated) else "MANUAL_VALIDATED_ENTRY_REVIEW"
-    return {"ticker":row["ticker"],"outside_original_200":bool(row.get("outside_original_200")),
+    from research_intelligence_105 import decision_plan
+    plan=decision_plan(row,now)
+    return {"ticker":row["ticker"],"decision_plan":plan,"financial_risk":f.get("financial_risk"),"outside_original_200":bool(row.get("outside_original_200")),
         "decision":disposition,"upstream_decision":d.get("classification"),"blockers":blockers,
         "next_evidence_task":blockers[0] if blockers else "VERIFY_MANUAL_EXECUTION_AND_RISK",
         "review_due_utc":(now+timedelta(hours=1)).isoformat(),"event_date":c.get("event_date"),
@@ -186,17 +188,20 @@ def run(root=ROOT, now=None, offline=False):
                 "last_updated_at_utc":now.isoformat(),"source_path":"reports/bridge/priority_quotes_001.json",
                 "status":"HISTORICAL_INTERVAL_BREACH_REVIEW_REQUIRED",
                 "exact_crossing_time":None,"execution_verified":False}
-    from research_intelligence_105 import interval_events, calendars
+    from research_intelligence_105 import interval_events, calendars, kraken_chart
     interval_state=dict(prior.get("interval_state",{}))
-    interval_alerts=[]; interval_errors={}
+    interval_alerts=[]; interval_errors={}; interval_sources={}
     if not offline:
         for ticker,currency in [(t,r[2]) for t,r in RULES.items()]+[("NVDA","USD"),("BTC-USD","USD")]:
-            for host in ("query1.finance.yahoo.com","query2.finance.yahoo.com"):
-                url=f"https://{host}/v8/finance/chart/{ticker}?range=5d&interval=5m&includePrePost=true"
+            urls=[f"https://{host}/v8/finance/chart/{ticker}?range=5d&interval=5m&includePrePost=true" for host in ("query1.finance.yahoo.com","query2.finance.yahoo.com")]
+            if ticker=="BTC-USD":urls.insert(0,"https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=5")
+            for url in urls:
                 try:
                     payload=src.get(url).json()
+                    if "api.kraken.com" in url:payload=kraken_chart(payload)
                     st,events=interval_events(payload,ticker,currency,datetime.now(timezone.utc),interval_state.get(ticker))
                     interval_state[ticker]=st
+                    interval_sources[ticker]=url
                     interval_alerts.extend(dict(e,source_url=url) for e in events)
                     break
                 except Exception as exc:
@@ -239,7 +244,7 @@ def run(root=ROOT, now=None, offline=False):
         "threshold_state":state,"new_threshold_events":alerts,
         "historical_breaches":historical_breaches,
         "interval_state":interval_state,"new_interval_events":interval_alerts[-100:],
-        "interval_errors":interval_errors,"catalyst_calendars":catalyst_calendars,
+        "interval_errors":interval_errors,"interval_sources":interval_sources,"catalyst_calendars":catalyst_calendars,
         "interval_event_history":(prior.get("interval_event_history",prior.get("new_interval_events",[]))+interval_alerts)[-100:],
         "interval_health":{t:{"status":("OFFLINE" if offline else "SOURCE_ERROR" if t in interval_errors and not any(e.get("ticker")==t for e in interval_alerts) else "OBSERVED_OR_CACHED"),
             "last_completed_bar_utc":(interval_state.get(t) or {}).get("cursor"),
@@ -249,12 +254,13 @@ def run(root=ROOT, now=None, offline=False):
             "blocked":sum(x["decision"]=="NO_ENTRY_EVIDENCE_BLOCKED" for x in chosen),
             "overdue":sum(x["overdue"] for x in chosen),
             "manual_validated_review":sum(x["decision"]=="MANUAL_VALIDATED_ENTRY_REVIEW" for x in chosen),
+            "financial_dispositions":{k:sum(x["decision_plan"]["disposition"]==k for x in chosen) for k in ("EVIDENCE_BLOCKED","CONDITIONAL_ENTRY","NO_BUY_ABOVE_REVIEWED_LIMIT")},
             "journal_observations":len(journal),"observed_comparisons":len(observed),
             "negative_comparisons":sum(x["observed_change_pct"]<0 for x in observed),
             "actual_returns":None,"execution_verified_count":0},
         "coverage":{"as_of_utc":coverage.get("published_at_utc"),"screened":n,
             "retrieved":retrieved,"fresh_24h":fresh,"target_pct":TARGET,
-            "retrieval_pct":coverage.get("price_retrieval_pct"),"freshness_pct":coverage.get("fresh_24h_pct"),
+            "retrieval_pct":coverage.get("price_retrieval_pct"),"freshness_pct":coverage.get("fresh_24h_pct"),"session_freshness":coverage.get("session_freshness"),
             "historical_supported":bridge.get("historical_supported"),"forward_supported":bridge.get("forward_supported"),
             "valuation_coverage_as_of_utc":bridge.get("published_at_utc"),
             "retrieval_gap_to_target":max(0,math.ceil(n*.99)-retrieved) if n and retrieved is not None else None,

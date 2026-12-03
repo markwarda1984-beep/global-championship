@@ -121,3 +121,35 @@ class Execution104Tests(unittest.TestCase):
             self.assertEqual(report["interval_event_history"],[event])
             self.assertIn("DUG.AX",[a["ticker"] for a in report["audit_summary"]])
             self.assertFalse(report["valuation_completion_required"])
+
+    def test_105_ttm_bridge_requires_comparable_ytd(self):
+        from research_intelligence_105 import ttm_bridge
+        def fact(start,end,value,kind):
+            return dict(period_start=start,period_end=end,filed=end,accession="fixture",value=value,period_type=kind,currency="USD",concept="cashflow")
+        a=fact("2025-01-01","2025-12-31",100,"ANNUAL")
+        b=fact("2026-01-01","2026-09-30",90,"NINE_MONTH_YTD")
+        c=fact("2025-01-01","2025-09-30",60,"NINE_MONTH_YTD")
+        self.assertEqual(ttm_bridge({"operating_cash_flow":[a,b,c]},self.now)["operating_cash_flow"]["value"],130)
+        self.assertEqual(ttm_bridge({"operating_cash_flow":[a,b,dict(c,currency="AUD")]},self.now),{})
+    def test_105_no_buy_above_reviewed_limit_without_broker_fill(self):
+        from research_intelligence_105 import decision_plan
+        d={"classification":"CONDITIONAL_ENTRY_REVIEW_BROKER_CHECK_REQUIRED","conditional_research_limit":5,
+           "currency":"USD","scenarios":{"bear":2,"base":8,"bull":12},"exit_plan":"review event","invalidation":"failed event",
+           "max_aud_allocation":150}
+        p=decision_plan({"quote":self.quote(6),"decision":d},self.now)
+        self.assertEqual(p["disposition"],"NO_BUY_ABOVE_REVIEWED_LIMIT")
+        self.assertFalse(p["buy_signal"])
+        self.assertFalse(p["remaining_trial_capital_verified"])
+        self.assertEqual(decision_plan({"quote":self.quote(4),"decision":d},self.now)["disposition"],"CONDITIONAL_ENTRY")
+        self.assertEqual(decision_plan({"quote":self.quote(4,30),"decision":d},self.now)["disposition"],"EVIDENCE_BLOCKED")
+    def test_105_cashflow_unknown_debt_not_zero(self):
+        from research_intelligence_105 import financial_risk
+        def f(v):return {"value":v,"currency":"USD","period_end":"2026-09-30"}
+        risk=financial_risk({"ttm":{"operating_cash_flow":f(-20),"capex":f(10)},"balance":{"cash":f(60)}})
+        self.assertEqual(risk["cash_only_burn_months"],24)
+        self.assertIsNone(risk["reported_net_debt"])
+    def test_105_kraken_committed_bars_and_pair_validation(self):
+        from research_intelligence_105 import kraken_chart
+        p={"error":[],"result":{"XXBTZUSD":[[1,"4","6","3","5"],[2,"5","7","4","6"]],"last":2}}
+        self.assertEqual(kraken_chart(p)["chart"]["result"][0]["timestamp"],[1])
+        with self.assertRaises(ValueError):kraken_chart({"result":{"XBTJPY":[]}})
