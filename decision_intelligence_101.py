@@ -371,7 +371,12 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
         elif cik and not offline:
             url=f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json"
             try:fin=financial_snapshot(sources.get(url,sec=True).json(),ticker,cik,utcnow(),url,utcnow().isoformat());attempt={"status":"EXTRACTED","url":url}
-            except Exception as exc:attempt={"status":"FAILED","url":url,"error":type(exc).__name__}
+            except Exception as exc:
+                attempt={"status":"FAILED","url":url,"error":type(exc).__name__,"detail":str(exc)[:160]}
+                # Preserve the last independently sourced observation on transient provider failure.
+                # This is not a successful refresh; the original observed timestamp stays unchanged.
+                if cached_at and timedelta(0)<=now-cached_at<timedelta(days=7) and str(cached.get("cik"))==str(cik) and cached.get("source_document_sha256"):
+                    fin=cached;attempt["status"]="CURRENT_FETCH_FAILED_PRIOR_EVIDENCE_RETAINED"
         else:attempt={"status":"NO_SEC_IDENTITY_OR_OFFLINE","next_action":"Retrieve issuer annual and interim report"}
         # Direct SEC issuer metadata avoids classifying an unknown sector as ordinary earnings.
         if cik and not offline and (not m.get("industry") or m.get("industry")=="UNKNOWN") and row in cohort[:3]:
@@ -386,6 +391,7 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
         sector_packet=sector_packets.get(ticker) or {}
         sector_review=assess_sector(sector_packet.get("method"),sector_packet.get("evidence"),now) if sector_packet else None
         blockers=list(v["missing"])
+        if attempt and attempt.get("status")=="CURRENT_FETCH_FAILED_PRIOR_EVIDENCE_RETAINED":blockers.append("CURRENT_PRIMARY_SOURCE_REFRESH_FAILED")
         if sector_review and sector_review.get("missing_inputs"):
             blockers.extend("SECTOR_INPUT:"+str(k) for k in sector_review["missing_inputs"])
         if not q.get("price"):blockers.append("NO_TIMESTAMPED_MARKET_PRICE")
