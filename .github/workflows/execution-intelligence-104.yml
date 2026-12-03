@@ -1,0 +1,51 @@
+name: Championship 10.4 execution intelligence
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'execution_intelligence_104.py'
+      - 'tests/test_execution_intelligence_104.py'
+      - '.github/workflows/execution-intelligence-104.yml'
+  schedule:
+    - cron: '45 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: championship-execution-104
+  cancel-in-progress: false
+jobs:
+  decisions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -p test_execution_intelligence_104.py -v
+      - run: python execution_intelligence_104.py
+      - name: Publish decision report without replacing existing research
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/opportunities/execution_intelligence_104.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: publish 10.4 execution intelligence [skip ci]"
+            for attempt in 1 2 3 4 5 6; do
+              git fetch origin main
+              git rebase FETCH_HEAD
+              if git push origin HEAD:main; then exit 0; fi
+              sleep $((attempt * 2))
+            done
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: execution-intelligence-104
+          path: reports/opportunities/execution_intelligence_104.json

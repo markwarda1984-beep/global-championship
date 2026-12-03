@@ -1,0 +1,179 @@
+"""10.4 additive decision completion and persistent observed threshold monitoring.
+No order generation, simulated fills, invented entry limits or broker connection.
+"""
+import argparse
+import json
+import math
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+RULES = {"HPE": (40, "<", "USD"), "SKS.AX": (5, "<=", "AUD"),
+         "DUG.AX": (1.5, "<=", "AUD")}
+TARGET = 99
+
+def stamp(value):
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return dt.astimezone(timezone.utc) if dt.tzinfo else None
+    except (TypeError, ValueError):
+        return None
+
+def positive(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value > 0
+
+def read(path):
+    return json.loads(path.read_text()) if path.exists() else {}
+
+def rows(path, key):
+    obj=read(path)
+    if obj.get("parts"):
+        return [r for part in obj["parts"] for r in read(path.parent/part).get(key,[])]
+    return obj.get(key, [])
+
+def observed_crossing(previous, quote, rule, now):
+    limit, op, currency = rule
+    ts=stamp(quote.get("as_of_utc"))
+    px=quote.get("price")
+    old=stamp(previous.get("quote_at_utc"))
+    if not (ts and ts<=now and now-ts<=timedelta(hours=24) and positive(px)
+            and quote.get("currency")==currency and quote.get("source_url")):
+        return dict(previous), "MISSING_STALE_OR_UNVERIFIED_SAMPLE"
+    if old and ts<=old:
+        return dict(previous), "DUPLICATE_OR_OUT_OF_ORDER"
+    hit=px<limit if op=="<" else px<=limit
+    same=previous.get("rule")==[limit,op,currency]
+    prior=previous.get("below") if same else None
+    status="CROSSED_INTO_REVIEW" if prior is False and hit else (
+        "FIRST_OBSERVATION_AT_LIMIT" if prior is None and hit else
+        "CROSSED_ABOVE_LIMIT" if prior is True and not hit else
+        "STILL_AT_LIMIT" if hit else "ABOVE_LIMIT")
+    current={"quote_at_utc":ts.isoformat(),"price":px,"below":hit,
+             "source_url":quote["source_url"],"rule":[limit,op,currency],
+             "last_crossing":previous.get("last_crossing") if same else None}
+    if status in ("CROSSED_INTO_REVIEW","FIRST_OBSERVATION_AT_LIMIT"):
+        current["last_crossing"]={"status":status,"quote_at_utc":ts.isoformat(),"price":px}
+    return current,status
+
+def completion(row, now):
+    q=row.get("quote") or {}; d=row.get("decision") or {}; c=row.get("catalyst") or {}
+    f=row.get("financials") or {}; ts=stamp(q.get("as_of_utc"))
+    blockers=list(dict.fromkeys(d.get("blockers") or []))
+    fresh=bool(ts and ts<=now and now-ts<=timedelta(hours=24) and positive(q.get("price")))
+    if not fresh: blockers.append("REFRESH_TIMESTAMPED_QUOTE")
+    if not q.get("bid") or not q.get("ask"): blockers.append("BROKER_BID_ASK_AND_EXECUTION")
+    if not f.get("source_document_sha256"): blockers.append("PRIMARY_FINANCIAL_PROVENANCE")
+    blockers=list(dict.fromkeys(blockers))
+    # The upstream validated entry gate is authoritative; never turn a preview into a buy.
+    validated=d.get("validated_entry_limit")
+    disposition="NO_ENTRY_EVIDENCE_BLOCKED" if blockers or not positive(validated) else "MANUAL_VALIDATED_ENTRY_REVIEW"
+    return {"ticker":row["ticker"],"outside_original_200":bool(row.get("outside_original_200")),
+        "decision":disposition,"upstream_decision":d.get("classification"),"blockers":blockers,
+        "next_evidence_task":blockers[0] if blockers else "VERIFY_MANUAL_EXECUTION_AND_RISK",
+        "review_due_utc":(now+timedelta(hours=1)).isoformat(),"event_date":c.get("event_date"),
+        "event_status":c.get("validation_status"),"event_source":c.get("source_url") or row.get("source_url"),
+        "first_detected_at_utc":row.get("first_detected_at_utc"),"price":q.get("price") if positive(q.get("price")) else None,
+        "quote_at_utc":q.get("as_of_utc"),"quote_source":q.get("source_url"),"currency":q.get("currency"),
+        "financial_source":f.get("source_url"),"financial_hash":f.get("source_document_sha256"),
+        "conditional_research_limit":d.get("conditional_research_limit"),"validated_entry_limit":validated,
+        "orders_enabled":False,"buy_signal":False,"execution_verified":False}
+
+def replay(journal):
+    """Only prior observed decisions; no retrospective entry or simulated return."""
+    groups={}
+    for r in journal:
+        ts=stamp(r.get("observed_at_utc")); qt=stamp(r.get("quote_at_utc"))
+        if ts and qt and qt<=ts and positive(r.get("price")) and r.get("currency") and r.get("ticker"):
+            groups.setdefault(r["ticker"],[]).append((ts,qt,r))
+    changes=[]
+    for ticker, seq in groups.items():
+        seq.sort(key=lambda x:x[0]); first=seq[0]
+        later=[x for x in seq[1:] if x[1]>first[1] and x[2]["currency"]==first[2]["currency"]]
+        if not later:continue
+        last=later[-1]
+        changes.append({"ticker":ticker,"first_observed_at":first[0].isoformat(),
+            "first_decision":first[2].get("decision"),"first_quote_at":first[1].isoformat(),
+            "last_quote_at":last[1].isoformat(),"observed_change_pct":round(100*(last[2]["price"]/first[2]["price"]-1),3),
+            "actual_return":None,"corporate_actions_verified":False})
+    return sorted(changes,key=lambda x:x["observed_change_pct"])
+
+def run(root=ROOT, now=None, offline=False):
+    now=now or datetime.now(timezone.utc)
+    out=root/"reports/opportunities"; out.mkdir(parents=True,exist_ok=True)
+    prior=read(out/"execution_intelligence_104.json")
+    candidates=rows(out/"decision_intelligence_101.json","candidates")
+    ranked=sorted((r for r in candidates if r.get("ticker")),key=lambda r:(
+        not bool(r.get("outside_original_200")),r.get("research_rank",999),r["ticker"]))
+    chosen=[]; seen=set()
+    for r in ranked:
+        if r["ticker"] not in seen:
+            chosen.append(completion(r,now));seen.add(r["ticker"])
+        if len(chosen)==3:break
+    old=prior.get("threshold_state",{}); state={}; alerts=[]
+    if not offline:
+        from decision_intelligence_101 import Sources, market_quote
+        src=Sources()
+    for ticker,rule in RULES.items():
+        q={} if offline else market_quote(src,ticker,now)
+        # Include newer individually timestamped session samples, never inferred lows.
+        samples=[q]+[v for v in (q.get("session_samples") or {}).values() if isinstance(v,dict)]
+        samples.sort(key=lambda x:stamp(x.get("as_of_utc")) or datetime.min.replace(tzinfo=timezone.utc))
+        current=old.get(ticker,{})
+        for sample in samples:
+            current,status=observed_crossing(current,sample,rule,datetime.now(timezone.utc) if not offline else now)
+            if status in ("CROSSED_INTO_REVIEW","FIRST_OBSERVATION_AT_LIMIT","CROSSED_ABOVE_LIMIT"):
+                alerts.append({"ticker":ticker,"status":status,"quote_at_utc":current["quote_at_utc"],
+                               "price":current["price"],"rule":list(rule),"orders_enabled":False})
+        state[ticker]=current
+    journal=rows(out/"decision_journal_103.json","candidates")
+    observed=replay(journal)
+    screen=[]
+    for p in sorted((root/"reports/global").glob("screen.[0-9][0-9][0-9].json")):
+        for r in read(p).get("rows",[]):
+            q=r.get("quote") or {}; m=q.get("change_from_range_start_pct")
+            if isinstance(m,(int,float)) and math.isfinite(m) and m<=-10 and stamp(q.get("as_of_utc")):
+                screen.append({"ticker":r.get("ticker"),"provider_range_change_pct":m,"quote_at_utc":q["as_of_utc"],
+                               "source_url":q.get("source_url"),"status":"LOSER_REPLAY_EVIDENCE_REQUIRED","actual_return":None})
+    screen.sort(key=lambda x:x["provider_range_change_pct"])
+    audits=read(out/"missed_opportunity_audits.json").get("audits",[])
+    covered={r.get("ticker") for r in audits}
+    audit_summary=[{"ticker":r.get("ticker"),"status":r.get("status"),
+                    "missed_executable_buy_verified":r.get("missed_executable_buy_verified",False)} for r in audits]
+    for ticker in ("SMMT","SKS.AX","HPE","NVDA"):
+        if ticker not in covered:
+            audit_summary.append({"ticker":ticker,"status":"POINT_IN_TIME_EVENT_AND_EXECUTION_EVIDENCE_REQUIRED",
+                                  "missed_executable_buy_verified":False})
+    coverage=read(root/"reports/global/coverage.json")
+    bridge=read(root/"reports/bridge/coverage.json")
+    n=coverage.get("screened_count"); retrieved=coverage.get("price_retrieved"); fresh=coverage.get("fresh_24h_count")
+    result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
+        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,
+        "threshold_state":state,"new_threshold_events":alerts,
+        "threshold_event_history":(prior.get("threshold_event_history",[])+alerts)[-200:],
+        "accountability":{"candidates_reviewed":len(candidates),"priority_decisions":len(chosen),
+            "blocked":sum(x["decision"]=="NO_ENTRY_EVIDENCE_BLOCKED" for x in chosen),
+            "manual_validated_review":sum(x["decision"]=="MANUAL_VALIDATED_ENTRY_REVIEW" for x in chosen),
+            "journal_observations":len(journal),"observed_comparisons":len(observed),
+            "negative_comparisons":sum(x["observed_change_pct"]<0 for x in observed),
+            "actual_returns":None,"execution_verified_count":0},
+        "coverage":{"as_of_utc":coverage.get("published_at_utc"),"screened":n,
+            "retrieved":retrieved,"fresh_24h":fresh,"target_pct":TARGET,
+            "retrieval_pct":coverage.get("price_retrieval_pct"),"freshness_pct":coverage.get("fresh_24h_pct"),
+            "historical_supported":bridge.get("historical_supported"),"forward_supported":bridge.get("forward_supported"),
+            "valuation_coverage_as_of_utc":bridge.get("published_at_utc"),
+            "retrieval_gap_to_target":max(0,math.ceil(n*.99)-retrieved) if n and retrieved is not None else None,
+            "freshness_gap_to_target":max(0,math.ceil(n*.99)-fresh) if n and fresh is not None else None},
+        "audit_summary":audit_summary,"observed_replay":observed[:10]+[r for r in observed[-10:] if r not in observed[:10]],
+        "loser_research_queue":screen[:10],
+        "limitations":["Threshold crossings are between observed timestamped samples, not verified executable fills.",
+                       "Coverage uses published global report, not an hourly refresh of all 2000 prices.",
+                       "Primary financial evidence and broker execution blockers remain explicit; no automatic trade."]}
+    raw=json.dumps(result,allow_nan=False,separators=(",",":")).encode()
+    if len(raw)>=100000:raise ValueError("10.4 compact report size limit")
+    path=out/"execution_intelligence_104.json";tmp=path.with_suffix(".tmp")
+    tmp.write_bytes(raw);tmp.replace(path)
+    return result
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--offline",action="store_true");args=p.parse_args()
+    print(json.dumps(run(offline=args.offline)["accountability"]))
