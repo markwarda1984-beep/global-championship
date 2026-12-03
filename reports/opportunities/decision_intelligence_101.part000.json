@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-03T09:45:43.448866+00:00",
+  "published_at_utc": "2026-12-03T09:54:10.989219+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -53,7 +53,7 @@
     "ISSUER_EVENTS": {
       "google": {
         "status": "OK",
-        "count": 30
+        "count": 15
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -73,7 +73,7 @@
     "SMMT_WATCH": {
       "google": {
         "status": "OK",
-        "count": 30
+        "count": 21
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -135,12 +135,12 @@
     "with_spreads": 0,
     "with_preliminary_sensitivities": 0,
     "with_validated_buy_limits": 0,
-    "with_ttm_observations": 7,
-    "with_ttm_fcf": 6,
+    "with_ttm_observations": 6,
+    "with_ttm_fcf": 5,
     "decision_plan_counts": {
       "EVIDENCE_BLOCKED": 12
     },
-    "distinct_timestamp_comparisons": 0
+    "distinct_timestamp_comparisons": 5
   },
   "limitations": "Primary financial observations and historical sensitivities only; no automatic buy signal or verified spread.",
   "candidates": [
@@ -164,7 +164,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 0,
-      "last_researched_at_utc": "2026-12-03T09:45:43.448866+00:00",
+      "last_researched_at_utc": "2026-12-03T09:54:10.989219+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "VNDA",
@@ -799,7 +799,17 @@
           "liquid_assets_fcf_burn_months": 12.05,
           "reported_total_liabilities": 182469000.0,
           "reported_cash_and_investments_including_long_term": 140494000,
-          "reviewed_balance_source": "https://www.sec.gov/Archives/edgar/data/1347178/000134717826000002/vnda-20260930.htm"
+          "reviewed_balance_source": "https://www.sec.gov/Archives/edgar/data/1347178/000134717826000002/vnda-20260930.htm",
+          "quarter_antidilutive_securities_excluded_from_eps": 6117524,
+          "dated_management_revenue_guidance": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026067886/vnda8-k10282026exhibit991.htm",
+            "filed": "2026-10-28",
+            "fiscal_end": "2026-12-31",
+            "currency": "USD",
+            "lower_exclusive": 240000000,
+            "type": "REVENUE_ONLY",
+            "validation_status": "REVIEWED_ISSUER_REVENUE_ONLY_NOT_EARNINGS_FORECAST"
+          }
         },
         "annual_cfo_less_reported_capex": -110440000.0,
         "reported_debt_components_sum": null,
@@ -821,12 +831,12 @@
         "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
       },
       "quote": {
-        "price": 4.45,
-        "as_of_utc": "2026-12-02T21:00:00+00:00",
+        "price": 4.4595,
+        "as_of_utc": "2026-12-03T09:09:15+00:00",
         "currency": "USD",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1mo&interval=1d",
-        "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 45953,
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true",
+        "session": "PRE_MARKET_CHART_SAMPLE_NOT_EXECUTABLE",
+        "age_seconds": 2702,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -838,6 +848,13 @@
         "daily_bar_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1mo&interval=1d",
         "daily_sample_count": 20,
         "daily_policy": "Last returned bar excluded; date-only history, not an executable quote.",
+        "regular_market_reference": {
+          "price": 4.45,
+          "currency": "USD",
+          "as_of_utc": "2026-12-02T21:00:00+00:00",
+          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1mo&interval=1d",
+          "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE"
+        },
         "session_samples": {
           "pre_market": {
             "price": 4.4595,
@@ -847,7 +864,7 @@
             "session": "PRE_MARKET",
             "session_start_utc": "2026-12-03T09:00:00+00:00",
             "session_end_utc": "2026-12-03T14:30:00+00:00",
-            "sample_age_seconds": 2197.8,
+            "sample_age_seconds": 2702.1,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true"
@@ -899,22 +916,22 @@
       },
       "catalyst_economics_hurdle": {
         "status": "PRICE_IMPLIED_EQUITY_CASHFLOW_HURDLE_NOT_FAIR_VALUE",
-        "market_cap": 269090107.15,
+        "market_cap": 269664569.18,
         "assumption_sensitivities": {
           "6": {
             "assumed_equity_cashflow_yield_pct": 6,
-            "required_annual_equity_cashflow": 16145406.43,
-            "gap_vs_observed_ttm_fcf": 156109406.43
+            "required_annual_equity_cashflow": 16179874.15,
+            "gap_vs_observed_ttm_fcf": 156143874.15
           },
           "10": {
             "assumed_equity_cashflow_yield_pct": 10,
-            "required_annual_equity_cashflow": 26909010.72,
-            "gap_vs_observed_ttm_fcf": 166873010.72
+            "required_annual_equity_cashflow": 26966456.92,
+            "gap_vs_observed_ttm_fcf": 166930456.92
           },
           "15": {
             "assumed_equity_cashflow_yield_pct": 15,
-            "required_annual_equity_cashflow": 40363516.07,
-            "gap_vs_observed_ttm_fcf": 180327516.07
+            "required_annual_equity_cashflow": 40449685.38,
+            "gap_vs_observed_ttm_fcf": 180413685.38
           }
         },
         "missing_inputs": [
@@ -930,10 +947,23 @@
         "share_as_of": "2026-10-22",
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001347178.json",
         "financial_hash": "f0a20f91b9cca44a1b4ee66f4a4fb652b926497a88cdf548e71d38949781d81c",
-        "price_at_utc": "2026-12-02T21:00:00+00:00",
-        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1mo&interval=1d",
+        "price_at_utc": "2026-12-03T09:09:15+00:00",
+        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true",
         "historical_ttm_fcf": -139964000.0,
         "limitation": "Issued-share market cap, not fully diluted; yield assumptions are illustrative. Cash flow gap is not program NPV or forecast."
+      },
+      "commercial_guidance_sensitivity": {
+        "status": "EVIDENCE_BLOCKED",
+        "scenarios": null,
+        "entry_limit": null,
+        "buy_signal": false,
+        "orders_enabled": false,
+        "counts_toward_supported_forward_coverage": false,
+        "missing_inputs": [
+          "TWO_SIDED_CURRENT_ISSUER_REVENUE_GUIDANCE",
+          "POSITIVE_MATCHED_TTM_REVENUE_FCF_AND_STOCK_COMPENSATION",
+          "ISSUED_AND_DILUTED_SHARE_FLOOR"
+        ]
       },
       "priority_filing_evidence": null,
       "issuer_metadata_source": "https://data.sec.gov/submissions/CIK0001347178.json",
@@ -961,7 +991,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 0,
-      "last_researched_at_utc": "2026-12-03T09:45:43.448866+00:00",
+      "last_researched_at_utc": "2026-12-03T09:54:10.989219+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "CORT",
@@ -1593,7 +1623,19 @@
           },
           "reported_total_liabilities": 200287000.0,
           "reported_cash_and_investments_including_long_term": 662307000,
-          "reviewed_balance_source": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026069501/cort-20260930.htm"
+          "reviewed_balance_source": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026069501/cort-20260930.htm",
+          "quarter_weighted_diluted_shares": 123201000,
+          "quarter_weighted_basic_shares": 106628000,
+          "dated_management_revenue_guidance": {
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026069494/cort110326ex991pressrelease.htm",
+            "filed": "2026-11-03",
+            "fiscal_end": "2026-12-31",
+            "currency": "USD",
+            "lower": 1100000000,
+            "upper": 1200000000,
+            "type": "REVENUE_ONLY",
+            "validation_status": "REVIEWED_ISSUER_REVENUE_ONLY_NOT_EARNINGS_FORECAST"
+          }
         },
         "annual_cfo_less_reported_capex": 141785000.0,
         "reported_debt_components_sum": null,
@@ -1615,12 +1657,12 @@
         "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
       },
       "quote": {
-        "price": 73.6,
-        "as_of_utc": "2026-12-02T21:00:01+00:00",
+        "price": 76.1667,
+        "as_of_utc": "2026-12-03T09:06:37+00:00",
         "currency": "USD",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1mo&interval=1d",
-        "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 45952,
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1d&interval=1m&includePrePost=true",
+        "session": "PRE_MARKET_CHART_SAMPLE_NOT_EXECUTABLE",
+        "age_seconds": 2860,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -1632,6 +1674,13 @@
         "daily_bar_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1mo&interval=1d",
         "daily_sample_count": 20,
         "daily_policy": "Last returned bar excluded; date-only history, not an executable quote.",
+        "regular_market_reference": {
+          "price": 73.6,
+          "currency": "USD",
+          "as_of_utc": "2026-12-02T21:00:01+00:00",
+          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1mo&interval=1d",
+          "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE"
+        },
         "session_samples": {
           "pre_market": {
             "price": 76.1667,
@@ -1641,7 +1690,7 @@
             "session": "PRE_MARKET",
             "session_start_utc": "2026-12-03T09:00:00+00:00",
             "session_end_utc": "2026-12-03T14:30:00+00:00",
-            "sample_age_seconds": 2356.2,
+            "sample_age_seconds": 2860.4,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1d&interval=1m&includePrePost=true"
@@ -1693,22 +1742,22 @@
       },
       "catalyst_economics_hurdle": {
         "status": "PRICE_IMPLIED_EQUITY_CASHFLOW_HURDLE_NOT_FAIR_VALUE",
-        "market_cap": 8055012822.4,
+        "market_cap": 8335920450.27,
         "assumption_sensitivities": {
           "6": {
             "assumed_equity_cashflow_yield_pct": 6,
-            "required_annual_equity_cashflow": 483300769.34,
-            "gap_vs_observed_ttm_fcf": 288678769.34
+            "required_annual_equity_cashflow": 500155227.02,
+            "gap_vs_observed_ttm_fcf": 305533227.02
           },
           "10": {
             "assumed_equity_cashflow_yield_pct": 10,
-            "required_annual_equity_cashflow": 805501282.24,
-            "gap_vs_observed_ttm_fcf": 610879282.24
+            "required_annual_equity_cashflow": 833592045.03,
+            "gap_vs_observed_ttm_fcf": 638970045.03
           },
           "15": {
             "assumed_equity_cashflow_yield_pct": 15,
-            "required_annual_equity_cashflow": 1208251923.36,
-            "gap_vs_observed_ttm_fcf": 1013629923.36
+            "required_annual_equity_cashflow": 1250388067.54,
+            "gap_vs_observed_ttm_fcf": 1055766067.54
           }
         },
         "missing_inputs": [
@@ -1724,10 +1773,60 @@
         "share_as_of": "2026-10-22",
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001088856.json",
         "financial_hash": "2c1b3afac95ae9c61caa0a9c02aca9601fd51851c7816791a20a0c727bfabe80",
-        "price_at_utc": "2026-12-02T21:00:01+00:00",
-        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1mo&interval=1d",
+        "price_at_utc": "2026-12-03T09:06:37+00:00",
+        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1d&interval=1m&includePrePost=true",
         "historical_ttm_fcf": 194622000.0,
         "limitation": "Issued-share market cap, not fully diluted; yield assumptions are illustrative. Cash flow gap is not program NPV or forecast."
+      },
+      "commercial_guidance_sensitivity": {
+        "status": "REVENUE_GUIDED_COMMERCIAL_CASHFLOW_SENSITIVITY_NOT_CATALYST_FAIR_VALUE",
+        "scenarios": {
+          "bear": 3.7042,
+          "base": 8.4828,
+          "bull": 19.3628
+        },
+        "entry_limit": null,
+        "buy_signal": false,
+        "orders_enabled": false,
+        "counts_toward_supported_forward_coverage": false,
+        "missing_inputs": [
+          "INCREMENTAL_CATALYST_PROGRAM_ECONOMICS",
+          "CURRENT_CAPITAL_STRUCTURE_AND_FORWARD_CASHFLOW_RECONCILIATION"
+        ],
+        "currency": "USD",
+        "assumptions": {
+          "bear": {
+            "revenue": 1100000000,
+            "margin_factor": 0.75,
+            "yield": 0.15,
+            "extra_share_stress": 0.15
+          },
+          "base": {
+            "revenue": 1150000000.0,
+            "margin_factor": 1.0,
+            "yield": 0.1,
+            "extra_share_stress": 0.05
+          },
+          "bull": {
+            "revenue": 1200000000,
+            "margin_factor": 1.25,
+            "yield": 0.06,
+            "extra_share_stress": 0.0
+          }
+        },
+        "observed_owner_fcf": 91952000.0,
+        "observed_owner_fcf_margin": 0.095421,
+        "share_denominator_floor": 123201000,
+        "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001088856.json",
+        "financial_hash": "2c1b3afac95ae9c61caa0a9c02aca9601fd51851c7816791a20a0c727bfabe80",
+        "guidance_source": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026069494/cort110326ex991pressrelease.htm",
+        "guidance_fiscal_end": "2026-12-31",
+        "limitation": "Historical FCF less stock compensation is an owner-cash-flow proxy. Policy yields, margins and dilution are assumptions; no issuer earnings forecast or validated entry.",
+        "scenario_return_pct": {
+          "bear": -95.14,
+          "base": -88.86,
+          "bull": -74.58
+        }
       },
       "priority_filing_evidence": null,
       "issuer_metadata_source": null,
