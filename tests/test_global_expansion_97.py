@@ -129,3 +129,17 @@ class StaleRecoveryTests(unittest.TestCase):
         self.assertFalse(quote["fresh_24h"])
         self.assertEqual(session_freshness(quote,"OTC",now,windows),"EXCHANGE_CALENDAR_UNVERIFIED")
         self.assertEqual(session_freshness({"price":10},"NYSE",now,windows),"TIMESTAMP_MISSING")
+
+
+class ASXFallbackTests(unittest.TestCase):
+    def test_asx_date_only_is_not_fresh_or_executable(self):
+        from global_expansion_97 import asx_public_quote
+        now=datetime(2026,12,3,8,tzinfo=timezone.utc)
+        p={'primary_share':{'code':'TEST','last_price':2.5,'last_trade_date':'2026-12-03T00:00:00+1100','suspended':False}}
+        q=asx_public_quote(p,'TEST.AX',now)
+        self.assertEqual(q['price'],2.5)
+        self.assertIsNone(q['as_of_utc'])
+        self.assertFalse(q['fresh_24h'])
+        self.assertIsNone(asx_public_quote(p,'OTHER.AX',now))
+        p['primary_share']['suspended']=True
+        self.assertIsNone(asx_public_quote(p,'TEST.AX',now))

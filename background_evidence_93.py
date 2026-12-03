@@ -34,3 +34,38 @@ def merge_adapters(adapters,delta):
    old=out.get(ticker,{}).get('share_basis') or {}
    if basis.get('as_of','')>=old.get('as_of',''):out.setdefault(ticker,{})['share_basis']=copy.deepcopy(basis)
  return out
+
+
+def apply_dated_fx(adapters, fx_report, now):
+ """Apply the already collected directional rates to every existing issuer adapter.
+ Also return a currency-pair map for statement sources outside the SEC delta."""
+ import math
+ from datetime import date
+ result=copy.deepcopy(adapters);pairs={}
+ if not isinstance(fx_report,dict) or fx_report.get('orders_enabled') is not False:return result,pairs
+ for fx in fx_report.get('rates',[]):
+  try:
+   day=date.fromisoformat(fx['as_of']);value=fx['rate']
+   url=urlparse(fx['source_url'])
+   if not 0<=(now.date()-day).days<=7 or not isinstance(value,(int,float)) or isinstance(value,bool) or not math.isfinite(value) or value<=0:continue
+   if url.scheme!='https' or url.hostname not in ('finance.yahoo.com','www.rba.gov.au','data.ecb.europa.eu','www.ecb.europa.eu'):continue
+   if fx.get('orders_enabled') is not False or not all(isinstance(fx.get(k),str) and len(fx[k])==3 and fx[k].isupper() for k in ('from','to')):continue
+   observed=datetime.fromisoformat(fx['observed_utc'])
+   if observed.tzinfo is None or observed>now:continue
+   key=(fx['from'],fx['to'])
+   if key not in pairs or (fx['as_of'],fx['observed_utc'])>(pairs[key]['as_of'],pairs[key]['observed_utc']):pairs[key]=copy.deepcopy(fx)
+  except (KeyError,ValueError,TypeError):continue
+ for ticker,adapter in result.items():
+  old=adapter.get('fx') or {};new=pairs.get((old.get('from'),old.get('to')))
+  if new and new['as_of']>=old.get('as_of',''):adapter['fx']=copy.deepcopy(new)
+ return result,pairs
+
+def directional_adapter(adapter,primary,quote_currency,pairs):
+ """Exact observed pair only; never infer share ratio or invert an unknown rate."""
+ out=copy.deepcopy(adapter)
+ units={r.get('unit') for k,rows in primary.get('annual_facts',{}).items() if k!='shares' for r in rows}
+ if len(units)!=1:return out
+ currency=next(iter(units));fx=pairs.get((currency,quote_currency));old=out.get('fx') or {}
+ if fx and (old.get('from')!=currency or old.get('to')!=quote_currency or fx['as_of']>=old.get('as_of','')):
+  out['fx']=copy.deepcopy(fx)
+ return out

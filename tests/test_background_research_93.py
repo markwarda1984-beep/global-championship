@@ -114,3 +114,20 @@ class WorkerCheckpointTests(unittest.TestCase):
    with patch('background_research_93.collect_sec',return_value={'sources':[{'url':'https://data.sec.gov/facts'}],'document_errors':['HTTPError'],'parsed_observations':0}):
     out=run(root,1,1,NOW,Fake,lambda root,now:{'companies':rows})
    self.assertEqual(out['source_health'],'PARTIAL_OR_UNAVAILABLE')
+
+
+class DatedFXTests(unittest.TestCase):
+ def test_existing_pdf_issuer_gets_exact_fx_without_sec_delta(self):
+  from background_evidence_93 import apply_dated_fx,directional_adapter
+  fx={'from':'USD','to':'AUD','rate':1.5,'as_of':NOW.date().isoformat(),'observed_utc':NOW.isoformat(),
+      'source_url':'https://finance.yahoo.com/quote/USDAUD=X/history/','orders_enabled':False}
+  a,pairs=apply_dated_fx({}, {'orders_enabled':False,'rates':[fx]},NOW)
+  src={'annual_facts':{'net_income':[{'unit':'USD','value':10}]}}
+  self.assertEqual(directional_adapter({},src,'AUD',pairs)['fx'],fx)
+  self.assertEqual(directional_adapter({},src,'CAD',pairs),{})
+  self.assertEqual(a,{})
+ def test_stale_or_future_fx_never_promoted(self):
+  from background_evidence_93 import apply_dated_fx
+  fx={'from':'USD','to':'AUD','rate':1.5,'as_of':(NOW-timedelta(days=8)).date().isoformat(),'observed_utc':NOW.isoformat(),
+      'source_url':'https://finance.yahoo.com/quote/USDAUD=X/history/','orders_enabled':False}
+  self.assertEqual(apply_dated_fx({}, {'orders_enabled':False,'rates':[fx,dict(fx,as_of=NOW.date().isoformat(),observed_utc=(NOW+timedelta(hours=1)).isoformat())]},NOW)[1],{})

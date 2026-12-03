@@ -46,7 +46,10 @@ def learning_metrics(journal,now):
     changes=[];eligible=0;candidate_count=0
     for ticker,rows in groups.items():
         rows.sort(key=lambda r:r["observed_at_utc"])
-        first=stamp(rows[0]["observed_at_utc"])
+        first_observation=stamp(rows[0]["observed_at_utc"])
+        # The earlier recorded detection timestamp may legitimately precede the first journal write.
+        detected=stamp(rows[0].get("first_detected_at_utc"))
+        first=detected if detected and detected<=first_observation else first_observation
         valid=[];last_quote=None
         for row in rows:
             ts=stamp(row.get("quote_at_utc"));obs=stamp(row["observed_at_utc"]);px=number(row.get("price"))

@@ -173,6 +173,22 @@ def nasdaq_info_quote(payload,ticker,now):
             'source':'nasdaq_info_untimestamped','session':'MARKET_TIMESTAMP_UNAVAILABLE_NOT_EXECUTABLE',
             'missing_inputs':['MARKET_TIMESTAMP','EXECUTABLE_QUOTE_CONFIRMATION']}
 
+def asx_public_quote(payload,ticker,now):
+    """Public exchange company snapshot; date-only last trade is not a timestamp."""
+    if not ticker.endswith('.AX'):return None
+    share=payload.get('primary_share') or {}
+    if not isinstance(share,dict) or share.get('code')!=ticker[:-3] or share.get('suspended') is True:return None
+    p=share.get('last_price');raw=share.get('last_trade_date')
+    try:
+        if isinstance(p,bool) or not isinstance(p,(int,float)) or not math.isfinite(p) or p<=0:return None
+        date=datetime.fromisoformat(str(raw)).date()
+        if date>now.date() or (now.date()-date).days>7:return None
+    except (TypeError,ValueError):return None
+    # Midnight convention is a trading date, not last-trade time. No freshness inflation.
+    return {'price':p,'quote_date':date.isoformat(),'as_of_utc':None,'fresh_24h':False,'recent_96h':False,
+        'currency':'AUD','source':'asx_public_company_snapshot','session':'DATED_EXCHANGE_SNAPSHOT_NOT_EXECUTABLE',
+        'missing_inputs':['EXACT_MARKET_TRADE_TIMESTAMP','EXECUTABLE_BROKER_QUOTE']}
+
 def quotes(client, selected, now):
     result={}; attempts=Counter()
     # Spark is batched separately from chart fallback; failures do not mean zero prices.
@@ -237,6 +253,13 @@ def quotes(client, selected, now):
             except Exception:pass
         # A dated stale quote remains better evidence than an undated fallback.
         if best.get('as_of_utc'):return ticker,best
+        if ticker.endswith('.AX') and row.get('exchange')=='ASX':
+            from urllib.parse import quote
+            url='https://www.asx.com.au/asx/1/company/'+quote(ticker[:-3],safe='')+'?fields=primary_share'
+            try:
+                aq=asx_public_quote(json.loads(client.get(url,300)),ticker,NOW())
+                if aq:return ticker,dict(aq,source_url=url)
+            except Exception:pass
         # Stooq fallback has a day, not an intraday timestamp. Never label it fresh.
         symbol=ticker[:-3]+'.au' if ticker.endswith('.AX') else ticker.lower()+'.us'
         url=f'https://stooq.com/q/l/?s={symbol}&f=sd2t2ohlcv&h&e=csv'
@@ -388,8 +411,14 @@ def run(root=ROOT, screen_count=2000,budget=900):
     measured_at=NOW(); windows=market_session_windows(measured_at); session_counts=Counter()
     for r in screened:
         q=r['quote']; state=session_freshness(q,r.get('exchange'),measured_at,windows)
+        if q.get('as_of_utc'):
+            try:
+                age=(measured_at-datetime.fromisoformat(q['as_of_utc'])).total_seconds()
+                q.update(age_seconds=round(age),fresh_24h=0<=age<=86400,recent_96h=0<=age<=345600)
+            except (ValueError,TypeError):q.update(fresh_24h=False,recent_96h=False)
         q['session_freshness_status']=state;session_counts[state]+=1
-    # Re-publish the screen after session labels are assigned; preserve all rows.
+    # Re-publish once after final timestamps are measured; drop obsolete chunks.
+    for old in out.glob('screen.[0-9][0-9][0-9].json'):old.unlink()
     indexed(out,'screen',screened,base)
     coverage={}
     for dimension in ('country','exchange','sector'):

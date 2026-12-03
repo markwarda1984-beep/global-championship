@@ -262,6 +262,8 @@ def build(root, mode='scan', now=None):
     policy=read(root/'settings/dynamic_earnings_92.json',{})
     from background_evidence_93 import merge_adapters
     adapters=merge_adapters(merge_adapters(read(root/'settings/primary_adapters_90.json',{}),read(root/'reports/issuer_form_recovery_95.json',{})),read(root/'reports/background_evidence_93.json',{}))
+    from background_evidence_93 import apply_dated_fx
+    adapters,fx_pairs=apply_dated_fx(adapters,read(root/'reports/fx_recovery_91.json',{}),now)
     guidance=load_guidance(root,now)
     audit_name='dynamic_source_recovery_92_weekly.json' if mode=='weekly' else 'dynamic_source_recovery_92_scan.json'
     source_audit=(read(root/'reports'/audit_name,None) or read(root/'reports/dynamic_source_recovery_92.json',{}) or {}).get('companies',{})
@@ -277,6 +279,11 @@ def build(root, mode='scan', now=None):
         ticker=old['ticker'];record=records.get(ticker,{})
         # Source financial currency is independent of quote currency.
         currency=old.get('reconciliation',{}).get('financial_currency') or primary.get(ticker,{}).get('financial_currency') or (latest(record,'revenue',now=now) or latest(record,'net_income',now=now) or {}).get('currency')
+        fx=fx_pairs.get((currency,old.get('currency')))
+        if fx:
+            adapter=adapters.setdefault(ticker,{})
+            current=adapter.get('fx') or {}
+            if current.get('from')!=currency or current.get('to')!=old.get('currency') or fx['as_of']>=current.get('as_of',''):adapter['fx']=fx
         income=latest(record,'net_income',currency=currency,now=now)
         eps=latest(record,'eps_diluted',currency=currency,now=now)
         cash=matched_cash(record,currency,now)

@@ -235,6 +235,8 @@ def build(root, mode='scan', now=None):
     if pdf95.get('orders_enabled') is True:raise ValueError('Unsafe PDF evidence')
     cache.update({t:r for t,r in pdf95.get('companies',{}).items() if verified_pdf_record(r,now)})
     adapters = merge_adapters(merge_adapters(read(root/'settings/primary_adapters_90.json', {}) or {}, forms), background)
+    from background_evidence_93 import apply_dated_fx,directional_adapter
+    adapters,fx_pairs=apply_dated_fx(adapters,read(root/'reports/fx_recovery_91.json',{}),now)
     cfg = validate_cfg(read(root/'settings/championship_60.json', DEFAULT_ASSUMPTIONS))
     # Recompute legacy eligibility against identical evidence/time, avoiding
     # false coverage gains from comparing an older weekly snapshot.
@@ -248,7 +250,7 @@ def build(root, mode='scan', now=None):
             q = {**q, 'trading_low_52w': q.get('low_52w')}
         sector = method(t, name['category']); price = positive(q.get('price'))
         vals = None; assumptions = None; flags = []; audit = {'status': 'NO_PRIMARY_SERIES'}
-        adapter = adapters.get(t, {})
+        adapter = directional_adapter(adapters.get(t, {}),src,q.get('currency'),fx_pairs)
         if (src.get('status') == 'OFFICIAL_SEC_COMPANYFACTS_RETRIEVED' or verified_pdf_record(src,now)) and recent(src.get('observed_utc'), now, cfg['sec_refresh_days']+4):
             normalized, audit = reconcile(src, q.get('currency'), adapter.get('share_basis'), adapter.get('fx'), now,
                                           t in ADR_OR_OVERSEAS_SHARE_BASIS or name['category'] == 'International' or t == 'RIO.AX')

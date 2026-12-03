@@ -165,3 +165,17 @@ class Execution104Tests(unittest.TestCase):
         self.assertEqual(intrinsic_decision(r,self.quote(4,1500),self.now)["disposition"],"EVIDENCE_BLOCKED")
         self.assertFalse(p["buy_signal"])
         self.assertEqual(intrinsic_decision(dict(r,entry_status="PREVIEW"),self.quote(4),self.now)["disposition"],"EVIDENCE_BLOCKED")
+
+
+    def test_105_learning_uses_recorded_detection_before_journal_write(self):
+        from decision_learning_103 import learning_metrics
+        first=self.now-timedelta(days=1)
+        journal=[]
+        for m,px in [(30,10),(10,9)]:
+            observed=self.now-timedelta(minutes=m)
+            journal.append(dict(ticker="TEST",observed_at_utc=observed.isoformat(),first_detected_at_utc=first.isoformat(),
+                quote_at_utc=(observed-timedelta(minutes=1)).isoformat(),price=px,currency="USD",decision="RESEARCH_REQUIRED"))
+        metrics,changes=learning_metrics(journal,self.now)
+        self.assertEqual(metrics["negative_price_changes"],1)
+        self.assertEqual(changes[0]["price_change_pct"],-10)
+        self.assertIsNone(metrics["actual_investment_returns"])
