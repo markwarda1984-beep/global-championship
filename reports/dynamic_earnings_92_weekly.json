@@ -1,6 +1,6 @@
 {
   "schema_version": "9.2-dynamic-earnings-1",
-  "published_at_utc": "2026-12-03T08:57:39.252172+00:00",
+  "published_at_utc": "2026-12-03T09:01:42.016382+00:00",
   "mode": "weekly",
   "coverage_comparison": {
     "baseline_supported": 89,
@@ -25,7 +25,7 @@
       "WOW.AX"
     ],
     "lost_historical_supported": [],
-    "forward_supported_original_200": 3,
+    "forward_supported_original_200": 5,
     "supported_union_original_200": 103,
     "still_historically_unsupported": 97,
     "all_200_assessed": 200,
@@ -411,15 +411,15 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 14.9658,
-          "base": 24.5867,
-          "bull": 34.4214
+          "bear": 14.9708,
+          "base": 24.5949,
+          "bull": 34.4328
         },
         "assumptions": {
           "formula": "(MEDIAN_7Y_EARNINGS + MEDIAN_7Y_FREE_CASH_FLOW)/2 \u00f7 capitalization_yield \u00f7 diluted_shares",
           "annual_years": 7,
-          "earnings_median_filed": 13606965418.7,
-          "fcf_median_filed": 17876586455.94,
+          "earnings_median_filed": 13611474591.85,
+          "fcf_median_filed": 17882510526.54,
           "capitalization_yields_pct": {
             "bear": 18,
             "base": 12,
@@ -5512,17 +5512,17 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 113.03,
-          "base": 223.0437,
-          "bull": 348.2607
+          "bear": 113.0178,
+          "base": 223.0196,
+          "bull": 348.2231
         },
         "assumptions": {
           "formula": "BLEND: 60% 5-YEAR EQUITY FCF DCF + 40% NORMALIZED EARNINGS CAPITALIZATION",
-          "cashflow_median_of_filed_years": 8822510738.37,
-          "median_annual_net_income_filed": 8339069184.54,
+          "cashflow_median_of_filed_years": 8821556436.54,
+          "median_annual_net_income_filed": 8338167174.98,
           "historical_fcf_cagr_observed_pct": 15.443,
           "assumed_forward_growth_capped_pct": 8.0,
-          "illustrative_next_year_net_income_not_issuer_guidance": 11231766126.65,
+          "illustrative_next_year_net_income_not_issuer_guidance": 11230551223.62,
           "dcf_forecast_years": 5,
           "base_discount_pct": 14,
           "bear_discount_pct": 18,
@@ -9632,7 +9632,7 @@
             "ticker": "MIN.AX",
             "source_url": "https://cdn.sanity.io/files/o6ep64o3/production/5208cb60acd5a97e58ecc7c12ab409dd40d7abbd.pdf",
             "source_document_sha256": "1abf2dacd23dd62e5d7f49666ce35a2c4be883f6d2a2e7f1c93b5a7524f5cdfa",
-            "observed_utc": "2026-11-30T14:54:36.646198+00:00",
+            "observed_utc": "2026-12-03T08:59:21.463870+00:00",
             "source_registration": {
               "url": "https://cdn.sanity.io/files/o6ep64o3/production/5208cb60acd5a97e58ecc7c12ab409dd40d7abbd.pdf",
               "kind": "ANNUAL_CANDIDATE",
@@ -14694,53 +14694,71 @@
         "status": "PRIMARY_INPUTS_RECONCILED_FORECASTS_HYPOTHETICAL",
         "report": "reports/valuation_90_weekly.json"
       },
-      "forward": null,
-      "guidance_status": {
-        "status": "MISSING",
-        "target_period_end": null
-      },
-      "provisional_forward": {
-        "status": "PROVISIONAL_RESEARCH_ONLY_NOT_VALIDATED_FORWARD_EARNINGS",
+      "forward": {
         "scenarios": {
-          "bear": 78.0,
-          "base": 109.2,
-          "bull": 140.4
+          "bear": 106.3,
+          "base": 148.96,
+          "bull": 191.7
         },
         "currency": "USD",
-        "source": {
-          "metric": "eps_diluted",
-          "value": 7.8,
-          "unit": "USD/shares",
-          "currency": "USD",
-          "period_start": "2025-02-01",
-          "period_end": "2026-01-31",
-          "period_type": "ANNUAL",
-          "filed": "2026-03-02",
-          "accession": "0001108524-26-000060",
-          "form": "10-K",
-          "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
-          "taxonomy": "us-gaap",
-          "concept": "EarningsPerShareDiluted",
-          "accounting_basis": "US_GAAP",
-          "is_management_forecast": false,
-          "source_type": "PRIMARY_ISSUER_XBRL",
-          "concept_preference": 0
+        "earnings_currency": "USD",
+        "eps_basis": "DIRECT_ISSUER_GAAP_DILUTED_EPS",
+        "eps_range": {
+          "low": 10.63,
+          "high": 10.65
+        },
+        "guidance_source": {
+          "issuer": "Salesforce, Inc.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm",
+          "source_document_sha256": "727271f297020b969189c6e2188d6401d4d29ab2cac016c1a302392f8af4685a",
+          "accession_or_document_id": "0001108524-26-000258",
+          "as_of": "2026-12-02",
+          "published_at": "2026-12-02",
+          "review_status": "PRIMARY_DOCUMENT_FIELDS_RECONCILED",
+          "parser": "REVIEWED_ANNUAL_GAAP_GUIDANCE_105_CRM",
+          "facts": {
+            "ticker": "CRM",
+            "currency": "USD",
+            "target_period_end": "2027-01-31",
+            "metric": "GAAP_DILUTED_EPS",
+            "per_share_basis": "LISTED_DILUTED_COMMON_SHARE",
+            "low": 10.63,
+            "high": 10.65,
+            "non_gaap_eps_low": 17.31,
+            "non_gaap_eps_high": 17.33,
+            "non_gaap_eps_aftertax_exclusions": 6.68
+          },
+          "facts_sha256": "26ed656a7bd616dca90d0e66032f6c2257142d88872d80ddf2d5de7592885bfb",
+          "orders_enabled": false,
+          "acquisition_regime_change": true,
+          "source_location": "Explicit annual GAAP and non-GAAP diluted earnings guidance table"
         },
         "assumptions": {
-          "earnings_growth": 0,
-          "earnings_multiples": {
-            "bear": 10,
-            "base": 14,
-            "bull": 18
+          "policy": {
+            "method": "DIRECT_DILUTED_GAAP_EARNINGS_CAPITALIZATION",
+            "earnings_multiples": {
+              "bear": 10,
+              "base": 14,
+              "bull": 18
+            },
+            "status": "FIXED_RESEARCH_ASSUMPTIONS_NOT_PRICE_TARGET_CALIBRATION"
           },
-          "note": "Latest reported annual diluted EPS held constant only for sensitivity. Not management guidance, normalized earnings or an entry recommendation."
+          "adjustments": [],
+          "multiple_status": "RESEARCH_ASSUMPTIONS_NOT_VERIFIED_INTRINSIC_VALUES",
+          "direct_diluted_eps_not_rescaled_by_issued_shares": true
         },
-        "counts_toward_supported_coverage": false
+        "status": "PRIMARY_GUIDANCE_BACKED_MODEL_FORECASTS_HYPOTHETICAL"
       },
-      "forward_missing_inputs": [
-        "CURRENT_REVIEWED_MANAGEMENT_GUIDANCE_REQUIRED"
-      ],
-      "forward_base_upside_pct": null,
+      "guidance_status": {
+        "status": "ACTIVE",
+        "target_period_end": "2027-01-31",
+        "evaluated_at_utc": "2026-12-03T09:01:42.016382+00:00",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm",
+        "expired_guidance_is_not_forward_coverage": true
+      },
+      "provisional_forward": null,
+      "forward_missing_inputs": [],
+      "forward_base_upside_pct": -22.57,
       "financial_currency": "USD",
       "latest_primary_metrics": {
         "revenue": {
@@ -15146,11 +15164,14 @@
         "non_gaap_eps_not_substituted_for_gaap": true
       },
       "adjustment_and_risk_flags": [
+        "GUIDANCE_YEAR_END_WITHIN_90_DAYS_NEXT_YEAR_OUTLOOK_REQUIRED",
         "ACQUISITIONS_REPORTED_GROWTH_NOT_ORGANIC",
+        "ACQUISITION_REGIME_CHANGE_HISTORICAL_AND_FORWARD_NOT_COMPARABLE",
         "OWNER_CASHFLOW_COMPONENTS_NOT_FULLY_RECONCILED"
       ],
       "credible_forward_candidate": false,
       "forward_validation_blockers": [
+        "GUIDANCE_YEAR_END_WITHIN_90_DAYS_NEXT_YEAR_OUTLOOK_REQUIRED",
         "OWNER_CASHFLOW_COMPONENTS_NOT_FULLY_RECONCILED"
       ],
       "preferred_25_50pct_upside": false,
@@ -15247,7 +15268,7 @@
       "guidance_status": {
         "status": "EXPIRED",
         "target_period_end": "2026-11-27",
-        "evaluated_at_utc": "2026-12-03T08:57:39.252172+00:00",
+        "evaluated_at_utc": "2026-12-03T09:01:42.016382+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000147/adbeex991q326.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -20658,53 +20679,71 @@
         "status": "PRIMARY_INPUTS_RECONCILED_FORECASTS_HYPOTHETICAL",
         "report": "reports/valuation_90_weekly.json"
       },
-      "forward": null,
-      "guidance_status": {
-        "status": "MISSING",
-        "target_period_end": null
-      },
-      "provisional_forward": {
-        "status": "PROVISIONAL_RESEARCH_ONLY_NOT_VALIDATED_FORWARD_EARNINGS",
+      "forward": {
         "scenarios": {
-          "bear": 164.6,
-          "base": 230.44,
-          "bull": 296.28
+          "bear": 201.2,
+          "base": 283.36,
+          "bull": 366.48
         },
         "currency": "USD",
-        "source": {
-          "metric": "eps_diluted",
-          "value": 16.46,
-          "unit": "USD/shares",
-          "currency": "USD",
-          "period_start": "2025-08-01",
-          "period_end": "2026-07-31",
-          "period_type": "ANNUAL",
-          "filed": "2026-09-09",
-          "accession": "0000896878-26-000037",
-          "form": "10-K",
-          "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000896878.json",
-          "taxonomy": "us-gaap",
-          "concept": "EarningsPerShareDiluted",
-          "accounting_basis": "US_GAAP",
-          "is_management_forecast": false,
-          "source_type": "PRIMARY_ISSUER_XBRL",
-          "concept_preference": 0
+        "earnings_currency": "USD",
+        "eps_basis": "DIRECT_ISSUER_GAAP_DILUTED_EPS",
+        "eps_range": {
+          "low": 20.12,
+          "high": 20.36
+        },
+        "guidance_source": {
+          "issuer": "Intuit Inc.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000043/fy27q1earningspressrelease.htm",
+          "source_document_sha256": "8088da09369df0f07c54de76caf74875775d8f8b3843a9f9ef19ced298f4ee94",
+          "accession_or_document_id": "0000896878-26-000043",
+          "as_of": "2026-11-19",
+          "published_at": "2026-11-19",
+          "review_status": "PRIMARY_DOCUMENT_FIELDS_RECONCILED",
+          "parser": "REVIEWED_ANNUAL_GAAP_GUIDANCE_105_INTU",
+          "facts": {
+            "ticker": "INTU",
+            "currency": "USD",
+            "target_period_end": "2027-07-31",
+            "metric": "GAAP_DILUTED_EPS",
+            "per_share_basis": "LISTED_DILUTED_COMMON_SHARE",
+            "low": 20.12,
+            "high": 20.36,
+            "non_gaap_eps_low": 22.88,
+            "non_gaap_eps_high": 23.12,
+            "non_gaap_eps_aftertax_exclusions": 2.76
+          },
+          "facts_sha256": "e268ec9ecae1a9c93274afc22459cb61c419e8a1f3764615a5414474cab797e2",
+          "orders_enabled": false,
+          "acquisition_regime_change": true,
+          "source_location": "Explicit annual GAAP and non-GAAP diluted earnings guidance table"
         },
         "assumptions": {
-          "earnings_growth": 0,
-          "earnings_multiples": {
-            "bear": 10,
-            "base": 14,
-            "bull": 18
+          "policy": {
+            "method": "DIRECT_DILUTED_GAAP_EARNINGS_CAPITALIZATION",
+            "earnings_multiples": {
+              "bear": 10,
+              "base": 14,
+              "bull": 18
+            },
+            "status": "FIXED_RESEARCH_ASSUMPTIONS_NOT_PRICE_TARGET_CALIBRATION"
           },
-          "note": "Latest reported annual diluted EPS held constant only for sensitivity. Not management guidance, normalized earnings or an entry recommendation."
+          "adjustments": [],
+          "multiple_status": "RESEARCH_ASSUMPTIONS_NOT_VERIFIED_INTRINSIC_VALUES",
+          "direct_diluted_eps_not_rescaled_by_issued_shares": true
         },
-        "counts_toward_supported_coverage": false
+        "status": "PRIMARY_GUIDANCE_BACKED_MODEL_FORECASTS_HYPOTHETICAL"
       },
-      "forward_missing_inputs": [
-        "CURRENT_REVIEWED_MANAGEMENT_GUIDANCE_REQUIRED"
-      ],
-      "forward_base_upside_pct": null,
+      "guidance_status": {
+        "status": "ACTIVE",
+        "target_period_end": "2027-07-31",
+        "evaluated_at_utc": "2026-12-03T09:01:42.016382+00:00",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000043/fy27q1earningspressrelease.htm",
+        "expired_guidance_is_not_forward_coverage": true
+      },
+      "provisional_forward": null,
+      "forward_missing_inputs": [],
+      "forward_base_upside_pct": 2.47,
       "financial_currency": "USD",
       "latest_primary_metrics": {
         "revenue": {
@@ -21175,6 +21214,7 @@
       },
       "adjustment_and_risk_flags": [
         "ACQUISITIONS_REPORTED_GROWTH_NOT_ORGANIC",
+        "ACQUISITION_REGIME_CHANGE_HISTORICAL_AND_FORWARD_NOT_COMPARABLE",
         "OWNER_CASHFLOW_COMPONENTS_NOT_FULLY_RECONCILED"
       ],
       "credible_forward_candidate": false,
@@ -26608,17 +26648,17 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 24.7612,
-          "base": 54.8619,
-          "bull": 90.8661
+          "bear": 24.7586,
+          "base": 54.8559,
+          "bull": 90.8563
         },
         "assumptions": {
           "formula": "BLEND: 60% 5-YEAR EQUITY FCF DCF + 40% NORMALIZED EARNINGS CAPITALIZATION",
-          "cashflow_median_of_filed_years": 1600649335.38,
-          "median_annual_net_income_filed": 383116879.46,
+          "cashflow_median_of_filed_years": 1600476198.43,
+          "median_annual_net_income_filed": 383075438.98,
           "historical_fcf_cagr_observed_pct": 415.215,
           "assumed_forward_growth_capped_pct": 8.0,
-          "illustrative_next_year_net_income_not_issuer_guidance": 2585454520.8,
+          "illustrative_next_year_net_income_not_issuer_guidance": 2585174860.73,
           "dcf_forecast_years": 5,
           "base_discount_pct": 14,
           "bear_discount_pct": 18,
@@ -26671,9 +26711,9 @@
       "provisional_forward": {
         "status": "PROVISIONAL_RESEARCH_ONLY_NOT_VALIDATED_FORWARD_EARNINGS",
         "scenarios": {
-          "bear": 113.7446,
-          "base": 159.2424,
-          "bull": 204.7403
+          "bear": 113.7323,
+          "base": 159.2252,
+          "bull": 204.7181
         },
         "currency": "USD",
         "source": {
@@ -27563,7 +27603,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-01-29",
-        "evaluated_at_utc": "2026-12-03T08:57:39.252172+00:00",
+        "evaluated_at_utc": "2026-12-03T09:01:42.016382+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -28158,7 +28198,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-10-31",
-        "evaluated_at_utc": "2026-12-03T08:57:39.252172+00:00",
+        "evaluated_at_utc": "2026-12-03T09:01:42.016382+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -37402,15 +37442,15 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 2.104,
-          "base": 3.4566,
-          "bull": 4.8392
+          "bear": 2.1038,
+          "base": 3.4563,
+          "bull": 4.8388
         },
         "assumptions": {
           "formula": "(MEDIAN_7Y_EARNINGS + MEDIAN_7Y_FREE_CASH_FLOW)/2 \u00f7 capitalization_yield \u00f7 diluted_shares",
           "annual_years": 7,
-          "earnings_median_filed": 62645959.46,
-          "fcf_median_filed": 316666206.66,
+          "earnings_median_filed": 62640690.49,
+          "fcf_median_filed": 316639572.73,
           "capitalization_yields_pct": {
             "bear": 18,
             "base": 12,
@@ -41461,17 +41501,17 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 11.2218,
-          "base": 20.1769,
-          "bull": 29.8528
+          "bear": 11.2197,
+          "base": 20.1731,
+          "bull": 29.8472
         },
         "assumptions": {
           "formula": "BLEND: 60% 5-YEAR EQUITY FCF DCF + 40% NORMALIZED EARNINGS CAPITALIZATION",
-          "cashflow_median_of_filed_years": 10175233380.53,
-          "median_annual_net_income_filed": 13369885258.22,
+          "cashflow_median_of_filed_years": 10173318158.09,
+          "median_annual_net_income_filed": 13367368725.84,
           "historical_fcf_cagr_observed_pct": -4.047,
           "assumed_forward_growth_capped_pct": -4.047,
-          "illustrative_next_year_net_income_not_issuer_guidance": 14231901824.74,
+          "illustrative_next_year_net_income_not_issuer_guidance": 14229223040.21,
           "dcf_forecast_years": 5,
           "base_discount_pct": 14,
           "bear_discount_pct": 18,
@@ -41900,7 +41940,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2026-12-31",
-        "evaluated_at_utc": "2026-12-03T08:57:39.252172+00:00",
+        "evaluated_at_utc": "2026-12-03T09:01:42.016382+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000255/earningsrelease3q26unh.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -71178,17 +71218,17 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 7.3254,
-          "base": 14.671,
-          "bull": 23.0944
+          "bear": 7.3278,
+          "base": 14.6758,
+          "bull": 23.102
         },
         "assumptions": {
           "formula": "BLEND: 60% 5-YEAR EQUITY FCF DCF + 40% NORMALIZED EARNINGS CAPITALIZATION",
-          "cashflow_median_of_filed_years": 2226346365.82,
-          "median_annual_net_income_filed": 1826789797.84,
+          "cashflow_median_of_filed_years": 2227084148.34,
+          "median_annual_net_income_filed": 1827395172.46,
           "historical_fcf_cagr_observed_pct": 42.204,
           "assumed_forward_growth_capped_pct": 8.0,
-          "illustrative_next_year_net_income_not_issuer_guidance": 2482047542.68,
+          "illustrative_next_year_net_income_not_issuer_guidance": 2482870061.28,
           "dcf_forecast_years": 5,
           "base_discount_pct": 14,
           "bear_discount_pct": 18,
@@ -71735,8 +71775,8 @@
           {
             "ticker": "RMD.AX",
             "source_url": "https://investor.resmed.com/sec-filings/content/0000943819-26-000047/rmd-20260630.htm",
-            "source_document_sha256": "64508643eb5003a4dde8d26b3d2e9061807bc1298255e339308312917e4fca6c",
-            "observed_utc": "2026-11-30T14:54:40.921723+00:00",
+            "source_document_sha256": "b159cebb3f0831fe6333d426d49da62f54c63d9032ea6f6d1cac6b2dc5702ca3",
+            "observed_utc": "2026-12-03T08:59:25.911806+00:00",
             "source_registration": {
               "url": "https://investor.resmed.com/sec-filings/content/0000943819-26-000047/rmd-20260630.htm",
               "kind": "PRIMARY_10K_CURRENT_STATEMENTS_AND_CDI_TERMS",
@@ -74501,17 +74541,17 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 39.0356,
-          "base": 78.11,
-          "bull": 122.8984
+          "bear": 39.0345,
+          "base": 78.1077,
+          "bull": 122.8947
         },
         "assumptions": {
           "formula": "BLEND: 60% 5-YEAR EQUITY FCF DCF + 40% NORMALIZED EARNINGS CAPITALIZATION",
-          "cashflow_median_of_filed_years": 5364550344.66,
-          "median_annual_net_income_filed": 4439533226.04,
+          "cashflow_median_of_filed_years": 5364389087.02,
+          "median_annual_net_income_filed": 4439399774.29,
           "historical_fcf_cagr_observed_pct": 24.714,
           "assumed_forward_growth_capped_pct": 8.0,
-          "illustrative_next_year_net_income_not_issuer_guidance": 5476453403.74,
+          "illustrative_next_year_net_income_not_issuer_guidance": 5476288782.31,
           "dcf_forecast_years": 5,
           "base_discount_pct": 14,
           "bear_discount_pct": 18,
@@ -76387,17 +76427,17 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 21.8064,
-          "base": 43.227,
-          "bull": 67.6648
+          "bear": 21.804,
+          "base": 43.2223,
+          "bull": 67.6575
         },
         "assumptions": {
           "formula": "BLEND: 60% 5-YEAR EQUITY FCF DCF + 40% NORMALIZED EARNINGS CAPITALIZATION",
-          "cashflow_median_of_filed_years": 5536255358.46,
-          "median_annual_net_income_filed": 5012445839.64,
+          "cashflow_median_of_filed_years": 5535656520.01,
+          "median_annual_net_income_filed": 5011903659.94,
           "historical_fcf_cagr_observed_pct": 20.841,
           "assumed_forward_growth_capped_pct": 8.0,
-          "illustrative_next_year_net_income_not_issuer_guidance": 8369999920.18,
+          "illustrative_next_year_net_income_not_issuer_guidance": 8369094564.94,
           "dcf_forecast_years": 5,
           "base_discount_pct": 14,
           "bear_discount_pct": 18,
@@ -76450,9 +76490,9 @@
       "provisional_forward": {
         "status": "PROVISIONAL_RESEARCH_ONLY_NOT_VALIDATED_FORWARD_EARNINGS",
         "scenarios": {
-          "bear": 66.0173,
-          "base": 92.4242,
-          "bull": 118.8312
+          "bear": 66.0102,
+          "base": 92.4142,
+          "bull": 118.8183
         },
         "currency": "USD",
         "source": {
@@ -79438,14 +79478,14 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 40.4736,
-          "base": 60.4475,
-          "bull": 77.5743
+          "bear": 40.4702,
+          "base": 60.4424,
+          "bull": 77.5678
         },
         "assumptions": {
           "formula": "BOOK_VALUE_PER_SHARE \u00d7 (NORMALIZED_ROE - g)/(COST_OF_EQUITY-g)",
-          "book_value_per_share_primary": 69.601736,
-          "median_annual_net_income_primary": 11222473237.75,
+          "book_value_per_share_primary": 69.595882,
+          "median_annual_net_income_primary": 11221529346.47,
           "normalized_roe_assumption_from_filed_history_pct": 12.031,
           "discount_rates_pct": {
             "bear": 17,
@@ -79864,14 +79904,14 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 29.3552,
-          "base": 43.8422,
-          "bull": 56.2642
+          "bear": 29.3528,
+          "base": 43.8385,
+          "bull": 56.2594
         },
         "assumptions": {
           "formula": "BOOK_VALUE_PER_SHARE \u00d7 (NORMALIZED_ROE - g)/(COST_OF_EQUITY-g)",
-          "book_value_per_share_primary": 53.028404,
-          "median_annual_net_income_primary": 9834382540.32,
+          "book_value_per_share_primary": 53.023943,
+          "median_annual_net_income_primary": 9833555397.51,
           "normalized_roe_assumption_from_filed_history_pct": 11.549,
           "discount_rates_pct": {
             "bear": 17,
@@ -80828,17 +80868,17 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 7.347,
-          "base": 13.7026,
-          "bull": 20.7535
+          "bear": 7.3464,
+          "base": 13.7014,
+          "bull": 20.7518
         },
         "assumptions": {
           "formula": "BLEND: 60% 5-YEAR EQUITY FCF DCF + 40% NORMALIZED EARNINGS CAPITALIZATION",
-          "cashflow_median_of_filed_years": 4370680933.71,
-          "median_annual_net_income_filed": 3816986588.36,
+          "cashflow_median_of_filed_years": 4370313327.79,
+          "median_annual_net_income_filed": 3816665552.14,
           "historical_fcf_cagr_observed_pct": -20.586,
           "assumed_forward_growth_capped_pct": -5.0,
-          "illustrative_next_year_net_income_not_issuer_guidance": 4708784923.84,
+          "illustrative_next_year_net_income_not_issuer_guidance": 4708388880.92,
           "dcf_forecast_years": 5,
           "base_discount_pct": 14,
           "bear_discount_pct": 18,
@@ -80891,9 +80931,9 @@
       "provisional_forward": {
         "status": "PROVISIONAL_RESEARCH_ONLY_NOT_VALIDATED_FORWARD_EARNINGS",
         "scenarios": {
-          "bear": 22.5683,
-          "base": 31.5956,
-          "bull": 40.6229
+          "bear": 22.5664,
+          "base": 31.593,
+          "bull": 40.6195
         },
         "currency": "USD",
         "source": {
@@ -81362,17 +81402,17 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 20.4661,
-          "base": 36.5338,
-          "bull": 53.8023
+          "bear": 20.4643,
+          "base": 36.5307,
+          "bull": 53.7978
         },
         "assumptions": {
           "formula": "BLEND: 60% 5-YEAR EQUITY FCF DCF + 40% NORMALIZED EARNINGS CAPITALIZATION",
-          "cashflow_median_of_filed_years": 2512300482.18,
-          "median_annual_net_income_filed": 3447623398.48,
+          "cashflow_median_of_filed_years": 2512089179.52,
+          "median_annual_net_income_filed": 3447333428.38,
           "historical_fcf_cagr_observed_pct": -4.693,
           "assumed_forward_growth_capped_pct": -4.693,
-          "illustrative_next_year_net_income_not_issuer_guidance": 3152896649.61,
+          "illustrative_next_year_net_income_not_issuer_guidance": 3152631468.17,
           "dcf_forecast_years": 5,
           "base_discount_pct": 14,
           "bear_discount_pct": 18,
@@ -81425,9 +81465,9 @@
       "provisional_forward": {
         "status": "PROVISIONAL_RESEARCH_ONLY_NOT_VALIDATED_FORWARD_EARNINGS",
         "scenarios": {
-          "bear": 53.0565,
-          "base": 74.2791,
-          "bull": 95.5018
+          "bear": 53.0521,
+          "base": 74.2729,
+          "bull": 95.4937
         },
         "currency": "USD",
         "source": {
@@ -81777,17 +81817,17 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 10.6106,
-          "base": 18.5992,
-          "bull": 27.0581
+          "bear": 10.6097,
+          "base": 18.5976,
+          "bull": 27.0559
         },
         "assumptions": {
           "formula": "BLEND: 60% 5-YEAR EQUITY FCF DCF + 40% NORMALIZED EARNINGS CAPITALIZATION",
-          "cashflow_median_of_filed_years": 1629893924.21,
-          "median_annual_net_income_filed": 2679109664.71,
+          "cashflow_median_of_filed_years": 1629756838.32,
+          "median_annual_net_income_filed": 2678884332.18,
           "historical_fcf_cagr_observed_pct": -5.133,
           "assumed_forward_growth_capped_pct": -5.0,
-          "illustrative_next_year_net_income_not_issuer_guidance": 2757222620.14,
+          "illustrative_next_year_net_income_not_issuer_guidance": 2756990717.74,
           "dcf_forecast_years": 5,
           "base_discount_pct": 14,
           "bear_discount_pct": 18,
@@ -81840,9 +81880,9 @@
       "provisional_forward": {
         "status": "PROVISIONAL_RESEARCH_ONLY_NOT_VALIDATED_FORWARD_EARNINGS",
         "scenarios": {
-          "bear": 31.6096,
-          "base": 44.2535,
-          "bull": 56.8974
+          "bear": 31.607,
+          "base": 44.2498,
+          "bull": 56.8926
         },
         "currency": "USD",
         "source": {
@@ -82853,7 +82893,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-06-30",
-        "evaluated_at_utc": "2026-12-03T08:57:39.252172+00:00",
+        "evaluated_at_utc": "2026-12-03T09:01:42.016382+00:00",
         "source_url": "https://dug.com/wp-content/uploads/2026/11/261119_DUG_AGM_2026_Presentation_ASX.pdf",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -83980,7 +84020,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-06-30",
-        "evaluated_at_utc": "2026-12-03T08:57:39.252172+00:00",
+        "evaluated_at_utc": "2026-12-03T09:01:42.016382+00:00",
         "source_url": "https://bulletin.webull.com/qbd/announcement/20261023/499500766/991a8976dcfb948255a0c990b03a6398.pdf",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -84562,6 +84602,29 @@
       "orders_enabled": false
     },
     {
+      "ticker": "INTU",
+      "valuation_status": "PRIMARY_GUIDANCE_BACKED_MODEL_FORECASTS_HYPOTHETICAL",
+      "base_upside_pct": 2.47,
+      "preferred_25_50pct_upside": false,
+      "recovery_context": {
+        "status": "RECOVERY_ALREADY_UNDERWAY",
+        "pre_recovery": false,
+        "distance_from_5d_low_in_daily_sigma": 1.2591028963039932,
+        "observed_daily_log_return_stddev": 0.03773097072644695,
+        "sessions_observed": 30,
+        "basis": "Volatility-aware research timing; recovering companies remain visible in provisional and validated forward rankings."
+      },
+      "blocking_inputs": [],
+      "risk_flags": [
+        "ACQUISITIONS_REPORTED_GROWTH_NOT_ORGANIC",
+        "ACQUISITION_REGIME_CHANGE_HISTORICAL_AND_FORWARD_NOT_COMPARABLE",
+        "OWNER_CASHFLOW_COMPONENTS_NOT_FULLY_RECONCILED"
+      ],
+      "counts_toward_supported_coverage": true,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
       "ticker": "UBER",
       "valuation_status": "PROVISIONAL_RESEARCH_ONLY_NOT_VALIDATED_FORWARD_EARNINGS",
       "base_upside_pct": 0.14,
@@ -84581,30 +84644,6 @@
         "ACQUISITIONS_REPORTED_GROWTH_NOT_ORGANIC",
         "OWNER_CASHFLOW_COMPONENTS_NOT_FULLY_RECONCILED",
         "COMPLETE_DEBT_AND_CASH_RECONCILIATION_REQUIRED"
-      ],
-      "counts_toward_supported_coverage": false,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
-      "ticker": "INTU",
-      "valuation_status": "PROVISIONAL_RESEARCH_ONLY_NOT_VALIDATED_FORWARD_EARNINGS",
-      "base_upside_pct": -16.67,
-      "preferred_25_50pct_upside": false,
-      "recovery_context": {
-        "status": "RECOVERY_ALREADY_UNDERWAY",
-        "pre_recovery": false,
-        "distance_from_5d_low_in_daily_sigma": 1.2591028963039932,
-        "observed_daily_log_return_stddev": 0.03773097072644695,
-        "sessions_observed": 30,
-        "basis": "Volatility-aware research timing; recovering companies remain visible in provisional and validated forward rankings."
-      },
-      "blocking_inputs": [
-        "CURRENT_REVIEWED_MANAGEMENT_GUIDANCE_REQUIRED"
-      ],
-      "risk_flags": [
-        "ACQUISITIONS_REPORTED_GROWTH_NOT_ORGANIC",
-        "OWNER_CASHFLOW_COMPONENTS_NOT_FULLY_RECONCILED"
       ],
       "counts_toward_supported_coverage": false,
       "buy_signal": false,
@@ -84657,6 +84696,30 @@
         "MATERIAL_DILUTION_OR_SPLIT_REVIEW_REQUIRED"
       ],
       "counts_toward_supported_coverage": false,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "CRM",
+      "valuation_status": "PRIMARY_GUIDANCE_BACKED_MODEL_FORECASTS_HYPOTHETICAL",
+      "base_upside_pct": -22.57,
+      "preferred_25_50pct_upside": false,
+      "recovery_context": {
+        "status": "WITHIN_ONE_OBSERVED_DAILY_VOLATILITY_OF_LOW",
+        "pre_recovery": true,
+        "distance_from_5d_low_in_daily_sigma": 0.7173891067127708,
+        "observed_daily_log_return_stddev": 0.030548819012231245,
+        "sessions_observed": 30,
+        "basis": "Volatility-aware research timing; recovering companies remain visible in provisional and validated forward rankings."
+      },
+      "blocking_inputs": [],
+      "risk_flags": [
+        "GUIDANCE_YEAR_END_WITHIN_90_DAYS_NEXT_YEAR_OUTLOOK_REQUIRED",
+        "ACQUISITIONS_REPORTED_GROWTH_NOT_ORGANIC",
+        "ACQUISITION_REGIME_CHANGE_HISTORICAL_AND_FORWARD_NOT_COMPARABLE",
+        "OWNER_CASHFLOW_COMPONENTS_NOT_FULLY_RECONCILED"
+      ],
+      "counts_toward_supported_coverage": true,
       "buy_signal": false,
       "orders_enabled": false
     },
@@ -85029,30 +85092,6 @@
       "orders_enabled": false
     },
     {
-      "ticker": "CRM",
-      "valuation_status": "PROVISIONAL_RESEARCH_ONLY_NOT_VALIDATED_FORWARD_EARNINGS",
-      "base_upside_pct": -43.23,
-      "preferred_25_50pct_upside": false,
-      "recovery_context": {
-        "status": "WITHIN_ONE_OBSERVED_DAILY_VOLATILITY_OF_LOW",
-        "pre_recovery": true,
-        "distance_from_5d_low_in_daily_sigma": 0.7173891067127708,
-        "observed_daily_log_return_stddev": 0.030548819012231245,
-        "sessions_observed": 30,
-        "basis": "Volatility-aware research timing; recovering companies remain visible in provisional and validated forward rankings."
-      },
-      "blocking_inputs": [
-        "CURRENT_REVIEWED_MANAGEMENT_GUIDANCE_REQUIRED"
-      ],
-      "risk_flags": [
-        "ACQUISITIONS_REPORTED_GROWTH_NOT_ORGANIC",
-        "OWNER_CASHFLOW_COMPONENTS_NOT_FULLY_RECONCILED"
-      ],
-      "counts_toward_supported_coverage": false,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
       "ticker": "HD",
       "valuation_status": "PROVISIONAL_RESEARCH_ONLY_NOT_VALIDATED_FORWARD_EARNINGS",
       "base_upside_pct": -44.09,
@@ -85323,7 +85362,7 @@
     {
       "ticker": "SAP",
       "valuation_status": "PROVISIONAL_RESEARCH_ONLY_NOT_VALIDATED_FORWARD_EARNINGS",
-      "base_upside_pct": -55.01,
+      "base_upside_pct": -55.02,
       "preferred_25_50pct_upside": false,
       "recovery_context": {
         "status": "WITHIN_ONE_OBSERVED_DAILY_VOLATILITY_OF_LOW",
@@ -85921,7 +85960,7 @@
     {
       "ticker": "SPOT",
       "valuation_status": "PROVISIONAL_RESEARCH_ONLY_NOT_VALIDATED_FORWARD_EARNINGS",
-      "base_upside_pct": -74.91,
+      "base_upside_pct": -74.92,
       "preferred_25_50pct_upside": false,
       "recovery_context": {
         "status": "RECOVERY_ALREADY_UNDERWAY",
@@ -86415,7 +86454,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-10-31",
-        "evaluated_at_utc": "2026-12-03T08:57:39.252172+00:00",
+        "evaluated_at_utc": "2026-12-03T09:01:42.016382+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -87172,7 +87211,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-06-30",
-        "evaluated_at_utc": "2026-12-03T08:57:39.252172+00:00",
+        "evaluated_at_utc": "2026-12-03T09:01:42.016382+00:00",
         "source_url": "https://bulletin.webull.com/qbd/announcement/20261023/499500766/991a8976dcfb948255a0c990b03a6398.pdf",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -87611,7 +87650,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-06-30",
-        "evaluated_at_utc": "2026-12-03T08:57:39.252172+00:00",
+        "evaluated_at_utc": "2026-12-03T09:01:42.016382+00:00",
         "source_url": "https://dug.com/wp-content/uploads/2026/11/261119_DUG_AGM_2026_Presentation_ASX.pdf",
         "expired_guidance_is_not_forward_coverage": true
       },
