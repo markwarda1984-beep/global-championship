@@ -42,3 +42,26 @@ class Execution104Tests(unittest.TestCase):
         out=replay([r(10,2),r(8,1)])
         self.assertEqual(out[0]["observed_change_pct"],-20)
         self.assertIsNone(out[0]["actual_return"])
+
+    def test_historical_breach_survives_recovered_quote_and_missing_next_report(self):
+        import tempfile,json
+        from pathlib import Path
+        from execution_intelligence_104 import run
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            bridge=root/"reports/bridge"
+            bridge.mkdir(parents=True)
+            path=bridge/"priority_quotes_001.json"
+            path.write_text(json.dumps({"rows":[{"ticker":"HPE","currency":"USD","price":46,
+                "daily_bar_source":{"low_30d":37.04,"quote_date":"2026-12-02",
+                "low_basis":"UNADJUSTED_DAILY_INTRADAY_LOW"}}]}))
+            a=run(root,self.now,offline=True)
+            self.assertEqual(len(a["historical_breaches"]),1)
+            breach=next(iter(a["historical_breaches"].values()))
+            self.assertEqual(breach["lowest_observed"],37.04)
+            self.assertIsNone(breach["exact_crossing_time"])
+            self.assertFalse(breach["execution_verified"])
+            self.assertEqual(a["new_threshold_events"],[])
+            path.unlink()
+            b=run(root,self.now+timedelta(hours=1),offline=True)
+            self.assertEqual(a["historical_breaches"],b["historical_breaches"])
