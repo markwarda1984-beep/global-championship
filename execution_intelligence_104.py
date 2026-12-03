@@ -103,12 +103,41 @@ def replay(journal, now=None):
             "actual_return":None,"corporate_actions_verified":False})
     return sorted(changes,key=lambda x:x["observed_change_pct"])
 
+def merge_interval_history(prior, current):
+    import hashlib
+    def identity(event):
+        fields=[event.get(k) for k in ("ticker","status","limit","bar_start_utc")]
+        return hashlib.sha256(json.dumps(fields,separators=(",",":")).encode()).hexdigest()[:24]
+    by_id={}; new=[]
+    for event in prior:
+        key=identity(event)
+        by_id.setdefault(key,dict(event,event_id=key))
+    for event in current:
+        key=identity(event)
+        if key not in by_id:
+            record=dict(event,event_id=key)
+            by_id[key]=record;new.append(record)
+    return list(by_id.values())[-100:],new
+
+def interval_source_health(ticker,state,sources,errors,now,offline=False):
+    current=state.get(ticker) or {}
+    cursor=stamp(current.get("cursor"))
+    age=(now-cursor).total_seconds() if cursor else None
+    if offline:status="OFFLINE"
+    elif ticker not in sources:status="SOURCE_ERROR" if ticker in errors else "SOURCE_UNAVAILABLE"
+    elif age is None or age<0:status="INVALID_BAR_TIMESTAMP"
+    elif ticker=="BTC-USD" and age>900:status="STALE_CONTINUOUS_MARKET_BAR"
+    else:status="SOURCE_RETRIEVED_BAR_TIMESTAMP_RECORDED"
+    return {"status":status,"last_completed_bar_utc":current.get("cursor"),
+            "bar_age_seconds":round(age) if age is not None else None,
+            "configured_threshold":ticker in RULES or ticker=="BTC-USD"}
+
 def priority_key(row, now):
     c=row.get("catalyst") or {}
     try: days=(datetime.strptime(c.get("event_date",""),"%Y-%m-%d").date()-now.date()).days
     except (ValueError,TypeError): days=999
     verified=c.get("validation_status")=="REVIEWED_PRIMARY_EVENT" and 0<=days<=30
-    return (not bool(row.get("outside_original_200")),not verified,days if verified else 999,
+    return (not verified,not bool(row.get("outside_original_200")),days if verified else 999,
             row.get("research_rank",999),row["ticker"])
 
 def priority_history(root):
@@ -256,6 +285,10 @@ def run(root=ROOT, now=None, offline=False):
                     break
                 except Exception as exc:
                     interval_errors.setdefault(ticker,[]).append({"source":url,"error":type(exc).__name__})
+    # Deduplicate on observed instrument, event type, threshold and bar time, not
+    # provider URL or polling time. Preserve the original evidence and timestamp.
+    prior_intervals=prior.get("interval_event_history",prior.get("new_interval_events",[]))
+    interval_history,interval_alerts=merge_interval_history(prior_intervals,interval_alerts)
     # Candidate cohort is a subset; the separately published calendars preserve all events.
     all_reviewed=rows(research/"catalysts_90d.json","events")
     catalyst_calendars=calendars(candidates+all_reviewed,now)
@@ -295,13 +328,12 @@ def run(root=ROOT, now=None, offline=False):
         "historical_breaches":historical_breaches,
         "interval_state":interval_state,"new_interval_events":interval_alerts[-100:],
         "interval_errors":interval_errors,"interval_sources":interval_sources,"catalyst_calendars":catalyst_calendars,
-        "interval_event_history":(prior.get("interval_event_history",prior.get("new_interval_events",[]))+interval_alerts)[-100:],
-        "interval_health":{t:{"status":("OFFLINE" if offline else "SOURCE_ERROR" if t in interval_errors and not any(e.get("ticker")==t for e in interval_alerts) else "OBSERVED_OR_CACHED"),
-            "last_completed_bar_utc":(interval_state.get(t) or {}).get("cursor"),
-            "configured_threshold":t in RULES or t=="BTC-USD"} for t in (*RULES,"NVDA","BTC-USD")},
+        "interval_event_history":interval_history,
+        "interval_health":{t:interval_source_health(t,interval_state,interval_sources,interval_errors,decision_now if offline else datetime.now(timezone.utc),offline) for t in (*RULES,"NVDA","BTC-USD")},
         "threshold_event_history":(prior.get("threshold_event_history",[])+alerts)[-200:],
         "accountability":{"candidates_reviewed":len(candidates),"priority_decisions":len(chosen),
-            "blocked":sum(x["decision"]=="NO_ENTRY_EVIDENCE_BLOCKED" for x in chosen),
+            "blocked":sum(x["decision_plan"]["disposition"]=="EVIDENCE_BLOCKED" for x in chosen),
+            "legacy_execution_blocked":sum(x["decision"]=="NO_ENTRY_EVIDENCE_BLOCKED" for x in chosen),
             "overdue":sum(x["overdue"] for x in chosen),
             "manual_validated_review":sum(x["decision"]=="MANUAL_VALIDATED_ENTRY_REVIEW" for x in chosen),
             "financial_dispositions":{k:sum(x["decision_plan"]["disposition"]==k for x in chosen) for k in ("EVIDENCE_BLOCKED","CONDITIONAL_ENTRY","NO_BUY_ABOVE_REVIEWED_LIMIT")},
