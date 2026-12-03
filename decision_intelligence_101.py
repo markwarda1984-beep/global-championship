@@ -302,7 +302,7 @@ def rank(row,now):
     pub=stamp(row.get("published_at_utc"))
     if pub and timedelta(0)<=now-pub<=timedelta(days=7) and MATERIAL.search(headline) and not row.get("form"):
         return (1,round((now-pub).total_seconds()/3600))
-    if row.get("primary_content_screen",{}).get("material_flags") and pub and timedelta(0)<=now-pub<=timedelta(days=7):
+    if (row.get("primary_content_screen") or {}).get("material_flags") and pub and timedelta(0)<=now-pub<=timedelta(days=7):
         return (1,round((now-pub).total_seconds()/3600))
     if row.get("form") and pub and timedelta(0)<=now-pub<=timedelta(days=2):
         return (2,round((now-pub).total_seconds()/3600))
@@ -340,12 +340,12 @@ def compare_observations(previous,current):
                     "realised_return":None,"missed_executable_trade_verified":False})
     return out
 
-def enrich(root,rows,directory,now,offline=False,limit=12):
+def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
     sources=Sources(offline);meta=global_metadata(root)
     previous=load_rows(root/"reports/opportunities/decision_intelligence_101.json")
     prior={r["ticker"]:r for r in previous if r.get("ticker")}
     original={l.split(",")[0].strip() for l in (root/"watchlist.csv").read_text().splitlines()}
-    asx,asx_health=asx_discovery(sources,now) if not offline else ([],{"status":"OFFLINE"})
+    asx,asx_health=asx_discovery(sources,now) if not offline and not focused else ([],{"status":"FOCUSED" if focused else "OFFLINE"})
     by_cik={v["ticker"]:(k,v) for k,v in directory.items()}
     packets=read(root/"settings/fast_entry_packets_96.json",{}).get("companies",{})
     sector_packets=read(root/"settings/sector_packets_96.json",{}).get("companies",{})
@@ -354,19 +354,19 @@ def enrich(root,rows,directory,now,offline=False,limit=12):
     # Bounded primary-document sampling; preserve uninspected leads, never assert no news.
     filing_rows=sorted([r for r in eligible if r.get("form") and not r.get("carried_forward")],key=lambda r:(r.get("last_researched_at_utc") or "",r.get("ticker") in original,r.get("ticker") or ""))[:8]
     screens=[]
-    if not offline:
+    if not offline and not focused:
         for r in filing_rows:
             screen=inspect_sec_filing(r,sources,now);r["primary_content_screen"]=screen;screens.append(screen)
-    cohort=select_cohort(eligible,original,now,limit,metadata=meta)
+    cohort=eligible[:limit] if focused else select_cohort(eligible,original,now,limit,metadata=meta)
     enriched=[]
     for row in cohort:
         ticker=row["ticker"];m=meta.get(ticker,{})
-        priorrow=prior.get(ticker,{})
+        priorrow=prior.get(ticker,{}) or (row if focused else {})
         q=market_quote(sources,ticker,now,m.get("quote")) if not offline else dict(m.get("quote") or {},execution_status="OFFLINE")
         fin=None;attempt=None
         cik=by_cik.get(ticker,(None,{}))[0] or m.get("cik")
         cached=priorrow.get("financials") or {};cached_at=stamp(cached.get("observed_at_utc"))
-        if cik and "financial_risk" in cached and cached_at and timedelta(0)<=now-cached_at<timedelta(hours=18) and str(cached.get("cik"))==str(cik):
+        if cik and "financial_risk" in cached and cached_at and timedelta(0)<=now-cached_at<timedelta(hours=1 if focused else 18) and str(cached.get("cik"))==str(cik):
             fin=cached;attempt={"status":"REUSED_DATED_PRIMARY_OBSERVATIONS"}
         elif cik and not offline:
             url=f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json"

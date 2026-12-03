@@ -179,3 +179,20 @@ class Execution104Tests(unittest.TestCase):
         self.assertEqual(metrics["negative_price_changes"],1)
         self.assertEqual(changes[0]["price_change_pct"],-10)
         self.assertIsNone(metrics["actual_investment_returns"])
+
+    def test_priority_refresh_is_bounded_and_reports_missing(self):
+        from execution_intelligence_104 import refresh_priority_candidates
+        rows=[{"ticker":t,"financials":{"cik":i+1}} for i,t in enumerate(("A","A","B","C","D"))]
+        def fake(root,selected,directory,now,**kw):
+            self.assertEqual([r["ticker"] for r in selected],["A","B","C"])
+            self.assertTrue(kw["focused"])
+            self.assertEqual(directory["1"]["ticker"],"A")
+            return [dict(selected[0],new=True)],[],[],{},[]
+        got,health=refresh_priority_candidates(None,rows,self.now,fake)
+        self.assertTrue(got["A"]["new"])
+        self.assertEqual(health["status"],"PARTIAL")
+        self.assertEqual(health["missing_tickers"],["B","C"])
+        def fail(*args,**kw):raise RuntimeError("offline")
+        got,health=refresh_priority_candidates(None,rows,self.now,fail)
+        self.assertEqual(got,{})
+        self.assertEqual(health["status"],"FAILED_PRIOR_RESEARCH_RETAINED")

@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'execution_intelligence_104.py'
+      - 'research_intelligence_105.py'
+      - 'decision_intelligence_101.py'
       - 'tests/test_execution_intelligence_104.py'
       - '.github/workflows/execution-intelligence-104.yml'
   schedule:
@@ -17,7 +19,7 @@ concurrency:
 jobs:
   decisions:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,7 +29,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
-      - run: python -m unittest discover -s tests -p test_execution_intelligence_104.py -v
+      - run: python -m unittest discover -s tests -v
       - run: python execution_intelligence_104.py
       - name: Publish decision report without replacing existing research
         run: |

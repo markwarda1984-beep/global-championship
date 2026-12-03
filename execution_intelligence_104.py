@@ -135,6 +135,31 @@ def priority_history(root):
     except (OSError,subprocess.TimeoutExpired):pass
     return result
 
+def refresh_priority_candidates(root, ranked, now, enrich_fn=None):
+    """Re-run evidence extraction for the same three leading issuers, not merely their labels."""
+    if enrich_fn is None:
+        from decision_intelligence_101 import enrich as enrich_fn
+    selected=[]; seen=set()
+    for row in ranked:
+        ticker=row.get("ticker")
+        if ticker and ticker not in seen:
+            selected.append(row);seen.add(ticker)
+        if len(selected)==3:break
+    if not selected:return {},{"status":"NO_CANDIDATES","attempted":0,"refreshed":0}
+    directory={}
+    for row in selected:
+        cik=(row.get("financials") or {}).get("cik")
+        if cik:directory[str(cik)]={"ticker":row["ticker"]}
+    try:
+        refreshed,_,_,health,_=enrich_fn(root,selected,directory,now,limit=len(selected),focused=True)
+        by={r["ticker"]:r for r in refreshed if r.get("ticker") in seen}
+        return by,{"status":"COMPLETED" if len(by)==len(selected) else "PARTIAL",
+                   "attempted":len(selected),"refreshed":len(by),"health":health,
+                   "missing_tickers":[r["ticker"] for r in selected if r["ticker"] not in by]}
+    except Exception as exc:
+        return {},{"status":"FAILED_PRIOR_RESEARCH_RETAINED","attempted":len(selected),"refreshed":0,
+                   "error":type(exc).__name__,"missing_tickers":[r["ticker"] for r in selected]}
+
 def run(root=ROOT, now=None, offline=False):
     now=now or datetime.now(timezone.utc)
     out=root/"reports/execution_104"; out.mkdir(parents=True,exist_ok=True)
@@ -142,10 +167,13 @@ def run(root=ROOT, now=None, offline=False):
     prior=read(out/"execution_intelligence_104.json") or read(research/"execution_intelligence_104.json")
     candidates=rows(research/"decision_intelligence_101.json","candidates")
     ranked=sorted((r for r in candidates if r.get("ticker")),key=lambda r:priority_key(r,now))
+    refreshed,refresh_health=({},{"status":"OFFLINE","attempted":0,"refreshed":0}) if offline else refresh_priority_candidates(root,ranked,now)
+    ranked=[refreshed.get(r["ticker"],r) for r in ranked]
+    decision_now=now if offline else datetime.now(timezone.utc)
     chosen=[]; seen=set()
     for r in ranked:
         if r["ticker"] not in seen:
-            decision=completion(r,now)
+            decision=completion(r,decision_now)
             previous=next((p for p in prior.get("priority_decisions",[]) if p["ticker"]==r["ticker"]),{})
             if previous.get("blockers")==decision["blockers"] and previous.get("review_due_utc"):
                 decision["review_due_utc"]=previous["review_due_utc"]
@@ -261,7 +289,7 @@ def run(root=ROOT, now=None, offline=False):
     bridge=read(root/"reports/bridge/coverage.json")
     n=coverage.get("screened_count"); retrieved=coverage.get("price_retrieved"); fresh=coverage.get("fresh_24h_count")
     result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
-        "valuation_completion_required":False,
+        "valuation_completion_required":False,"priority_evidence_refresh":refresh_health,
         "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"intrinsic_priority_decisions":intrinsic,
         "threshold_state":state,"new_threshold_events":alerts,
         "historical_breaches":historical_breaches,
