@@ -67,6 +67,20 @@ def financial_snapshot(raw,ticker,cik,now,source_url,observed):
              for k in ("cash","debt_current","debt_noncurrent","issued_shares","equity")}
     latest_quarter={k:latest_observation(metrics,k,now,kind="QUARTER",max_days=270)
                     for k in ("revenue","net_income","eps_diluted")}
+    prior_year_quarter={}
+    for k,current in latest_quarter.items():
+        if not current:continue
+        end=date.fromisoformat(current["period_end"])
+        eligible=[]
+        for fact in metrics.get(k,[]):
+            try:
+                delta=(end-date.fromisoformat(fact["period_end"])).days
+                if 350<=delta<=380 and fact.get("currency")==current.get("currency"):
+                    eligible.append(fact)
+            except (KeyError,ValueError,TypeError):continue
+        prior_year_quarter[k]=latest_observation({k:eligible},k,now,kind="QUARTER",max_days=650)
+    from research_intelligence_105 import financial_acceleration
+    acceleration=financial_acceleration({"latest_quarter":latest_quarter,"prior_year_quarter":prior_year_quarter})
     def val(row,k):
         return (row.get(k) or {}).get("value")
     ocf=val(annual,"operating_cash_flow"); capex=val(annual,"capex")
@@ -84,6 +98,7 @@ def financial_snapshot(raw,ticker,cik,now,source_url,observed):
             "source_url":source_url,"source_document_sha256":data["source_document_sha256"],
             "status":"PRIMARY_XBRL_OBSERVATIONS_NOT_FULLY_RECONCILED",
             "annual":annual,"balance":balance,"latest_quarter":latest_quarter,
+            "prior_year_quarter":prior_year_quarter,"financial_acceleration":acceleration,
             "annual_cfo_less_reported_capex":ocf-capex if ocf is not None and capex is not None and capex>=0 else None,
             "reported_debt_components_sum":debt,
             "historical_operating_burn_months_sensitivity":runway,
@@ -346,7 +361,7 @@ def enrich(root,rows,directory,now,offline=False,limit=12):
         fin=None;attempt=None
         cik=by_cik.get(ticker,(None,{}))[0] or m.get("cik")
         cached=priorrow.get("financials") or {};cached_at=stamp(cached.get("observed_at_utc"))
-        if cik and cached_at and timedelta(0)<=now-cached_at<timedelta(hours=18) and str(cached.get("cik"))==str(cik):
+        if cik and "financial_acceleration" in cached and cached_at and timedelta(0)<=now-cached_at<timedelta(hours=18) and str(cached.get("cik"))==str(cik):
             fin=cached;attempt={"status":"REUSED_DATED_PRIMARY_OBSERVATIONS"}
         elif cik and not offline:
             url=f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json"
