@@ -486,9 +486,9 @@ def market_session_windows(now):
     return result
 
 def session_freshness(quote,venue,now,windows):
+    if not quote.get("price"):return "PRICE_MISSING"
     window=windows.get(venue)
     if not window:return "EXCHANGE_CALENDAR_UNVERIFIED"
-    if not quote.get("price"):return "PRICE_MISSING"
     try:ts=datetime.fromisoformat(str(quote.get("as_of_utc")).replace("Z","+00:00"))
     except (ValueError,TypeError):return "TIMESTAMP_MISSING"
     if ts.tzinfo is None or ts>now:return "TIMESTAMP_INVALID"
@@ -558,6 +558,7 @@ def run(root=ROOT, screen_count=2000,budget=900):
                 age=(measured_at-datetime.fromisoformat(q['as_of_utc'])).total_seconds()
                 q.update(age_seconds=round(age),fresh_24h=0<=age<=86400,recent_96h=0<=age<=345600)
             except (ValueError,TypeError):q.update(fresh_24h=False,recent_96h=False)
+        else:q.update(fresh_24h=False,recent_96h=False)
         q['session_freshness_status']=state;session_counts[state]+=1
     # Re-publish once after final timestamps are measured; drop obsolete chunks.
     for old in out.glob('screen.[0-9][0-9][0-9].json'):old.unlink()
@@ -568,7 +569,10 @@ def run(root=ROOT, screen_count=2000,budget=900):
         for r in screened:
             key=r.get(dimension) or 'UNKNOWN';c=coverage[dimension].setdefault(key,Counter())
             c['screened']+=1;c['retrieved']+=bool(r['quote'].get('price'));c['fresh_24h']+=bool(r['quote'].get('fresh_24h'))
+    prices={r['ticker']:r['quote'] for r in screened}
+    if len(prices)!=len(screened):raise ValueError('DUPLICATE_SCREEN_TICKERS')
     retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
+    if session_counts['PRICE_MISSING']!=len(screened)-retrieved:raise ValueError('PRICE_MISSING_COUNT_MISMATCH')
     metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99,'fresh_24h_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),freshness_target_met=fresh/len(selected)>=.99,detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=newly_supported+sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=newly_supported,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations; new historical scenarios are not forward guidance or buy limits','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
     metrics['supplemental_historical_recovery']=supplemental_metrics
     metrics['supported_historical_valuations_all_reviewed']=metrics['supported_historical_valuations']+supplemental_metrics['current_supported']
@@ -585,7 +589,7 @@ def run(root=ROOT, screen_count=2000,budget=900):
         'note':'Original and priority instruments preserved; only explicitly identified non-equities excluded from discretionary stock selection. Prior/current freshness measured at respective run times.'}
     metrics['session_freshness']={'as_of_utc':measured_at.isoformat(),'counts':dict(session_counts),
         'current_count':session_counts['CURRENT_OPEN_SESSION']+session_counts['LATEST_COMPLETED_SESSION'],
-        'denominator':len(screened),'note':'Separate from literal 24-hour metric; unknown venues not counted as fresh. US regular-session calendar proxy for NASDAQ and NYSE American.'}
+        'denominator':len(screened),'unknown_calendar_total':sum(r.get('exchange') not in windows for r in screened),'missing_price_unknown_calendar_overlap':sum(not r['quote'].get('price') and r.get('exchange') not in windows for r in screened),'note':'Missing prices take precedence; calendar unknown totals and overlap are separate. Separate from literal 24-hour metric; unknown venues not counted as fresh. US regular-session calendar proxy for NASDAQ and NYSE American.'}
     dump(out/'coverage.json',metrics)
     files=[{'path':'reports/global/'+p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.glob('*.json')) if p.name!='manifest.json']
     dump(out/'manifest.json',dict(base,files=files))
