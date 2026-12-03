@@ -225,3 +225,11 @@ class SupplementalRecoveryTests(unittest.TestCase):
             self.assertEqual(stats["current_supported"],0)
             self.assertEqual(result[0]["ticker"],"NEW")
             self.assertIsNone(result[0]["historical_model"]["scenarios"])
+
+
+class CoverageReconciliationTests(unittest.TestCase):
+    def test_missing_price_precedes_unknown_calendar(self):
+        from global_expansion_97 import session_freshness
+        now=datetime.now(timezone.utc)
+        self.assertEqual(session_freshness({}, "OTC", now, {}), "PRICE_MISSING")
+        self.assertEqual(session_freshness({"price": 10}, "OTC", now, {}), "EXCHANGE_CALENDAR_UNVERIFIED")
