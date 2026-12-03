@@ -433,6 +433,9 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
                     fin=cached;attempt["status"]="CURRENT_FETCH_FAILED_PRIOR_EVIDENCE_RETAINED"
         else:attempt={"status":"NO_SEC_IDENTITY_OR_OFFLINE","next_action":"Retrieve issuer annual and interim report"}
         # Direct SEC issuer metadata avoids classifying an unknown sector as ordinary earnings.
+        from research_intelligence_105 import reconcile_reviewed_balance
+        reviewed_balance=read(root/"settings/reviewed_priority_balance_105.json",{}).get("companies",{}).get(ticker)
+        fin=reconcile_reviewed_balance(fin,reviewed_balance,utcnow())
         ident=None
         if cik and not offline and (focused or not m.get("industry") or m.get("industry")=="UNKNOWN") and row in cohort[:3]:
             identity_url=f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json"

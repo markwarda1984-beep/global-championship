@@ -181,6 +181,50 @@ def financial_risk(fin):
     out["missing"].extend(["FULLY_DILUTED_CAP_TABLE_AND_FINANCING_COMMITMENTS","CURRENT_CATALYST_ECONOMICS"])
     return out
 
+def reconcile_reviewed_balance(fin,record,now):
+    """Dated human-reviewed filing rows, never an inferred zero or a forecast.
+    Match independent XBRL cash and liability anchors before replacing known bad tags."""
+    if not fin or not record:return fin
+    from urllib.parse import urlparse
+    import copy
+    b=fin.get("balance") or {};cash=b.get("cash") or {};liab=b.get("liabilities") or {}
+    try:
+        end=datetime.fromisoformat(record["period_end"]).date()
+        filed=datetime.fromisoformat(record["filed"]).date()
+        if not end<=filed<=now.date() or (now.date()-end).days>180:return fin
+        p=urlparse(record["source_url"])
+        if p.scheme!="https" or p.hostname!="www.sec.gov" or not p.path.startswith(f"/Archives/edgar/data/{int(fin['cik'])}/{record['accession'].replace('-','')}/"):return fin
+        if int(fin["cik"])!=int(record["cik"]) or record["currency"]!="USD":return fin
+        for anchor,key in ((cash,"cash"),(liab,"total_liabilities")):
+            if anchor.get("period_end")!=record["period_end"] or anchor.get("currency")!="USD" or anchor.get("value")!=record[key] or anchor.get("accession")!=record["accession"]:return fin
+        if not all(finite_number(record.get(k)) and record[k]>=0 for k in ("cash","short_term_investments","long_term_investments","total_liabilities")):return fin
+    except (KeyError,ValueError,TypeError):return fin
+    result=copy.deepcopy(fin);b=result["balance"]
+    def fact(key,concept):
+        return {"value":record[key],"concept":concept,"currency":"USD","period_end":record["period_end"],
+                "filed":record["filed"],"accession":record["accession"],"source_url":record["source_url"],
+                "source_type":"REVIEWED_FILED_BALANCE_SHEET"}
+    b["short_term_investments"]=fact("short_term_investments","MarketableSecuritiesCurrent")
+    b["long_term_investments"]=fact("long_term_investments","MarketableSecuritiesNoncurrent")
+    if all(finite_number(record.get(k)) and record[k]>=0 for k in ("debt_current","debt_noncurrent","debt_principal")):
+        carrying=record["debt_current"]+record["debt_noncurrent"]
+        if carrying<=record["total_liabilities"] and carrying<=record["debt_principal"]:
+            b["debt_current"]=fact("debt_current","ReviewedTermLoanCurrent")
+            b["debt_noncurrent"]=fact("debt_noncurrent","ReviewedTermLoanNoncurrent")
+            b["debt_total"]=dict(b["debt_current"],value=carrying,concept="REVIEWED_TERM_LOAN_CARRYING_VALUE")
+            b["debt_principal"]=fact("debt_principal","ReviewedTermLoanPrincipal")
+    risk=financial_risk(result)
+    risk["reported_cash_and_investments_including_long_term"]=record["cash"]+record["short_term_investments"]+record["long_term_investments"]
+    risk["reviewed_balance_source"]=record["source_url"]
+    if b.get("debt_principal"):
+        risk["reported_term_loan_principal"]=b["debt_principal"]["value"]
+        risk["conditional_future_debt_tranches"]=record.get("conditional_future_debt_tranches")
+        risk["principal_less_cash_and_current_investments"]=b["debt_principal"]["value"]-record["cash"]-record["short_term_investments"]
+    result["financial_risk"]=risk
+    result["reported_debt_components_sum"]=risk.get("reported_debt_total")
+    result["reviewed_balance_reconciliation"]={"status":"MATCHED_FILED_CASH_AND_LIABILITY_ANCHORS","source_url":record["source_url"],"accession":record["accession"],"period_end":record["period_end"],"notes":record.get("notes")}
+    return result
+
 def catalyst_economics_hurdle(row,now):
     """Reverse valuation: quantify what the price requires, without inventing clinical
     probabilities, program NPV, revenue or an executable entry."""

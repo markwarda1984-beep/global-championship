@@ -223,3 +223,16 @@ class Execution104Tests(unittest.TestCase):
         self.assertIsNone(h["entry_limit"])
         self.assertFalse(h["buy_signal"])
         self.assertIsNone(catalyst_economics_hurdle(dict(row,quote=self.quote(10,1500)),self.now)["market_cap"])
+
+    def test_reviewed_balance_corrections_require_matching_anchors(self):
+        from research_intelligence_105 import reconcile_reviewed_balance
+        p="2026-09-30";a="0000000012-26-000001"
+        def f(v):return dict(value=v,currency="USD",period_end=p,accession=a)
+        fin={"cik":12,"balance":{"cash":f(100),"liabilities":f(200),"debt_total":f(1)},"ttm":{}}
+        rec=dict(cik=12,period_end=p,filed="2026-11-01",accession=a,currency="USD",cash=100,total_liabilities=200,short_term_investments=500,long_term_investments=50,debt_current=25,debt_noncurrent=73,debt_principal=100,source_url="https://www.sec.gov/Archives/edgar/data/12/000000001226000001/q.htm")
+        corrected=reconcile_reviewed_balance(fin,rec,self.now)
+        self.assertEqual(corrected["financial_risk"]["reported_debt_total"],98)
+        self.assertEqual(corrected["financial_risk"]["reported_cash_and_investments_including_long_term"],650)
+        self.assertEqual(corrected["financial_risk"]["reported_term_loan_principal"],100)
+        self.assertEqual(fin["balance"]["debt_total"]["value"],1)
+        self.assertIs(reconcile_reviewed_balance(fin,dict(rec,cash=101),self.now),fin)
