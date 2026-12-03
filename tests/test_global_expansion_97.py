@@ -143,3 +143,31 @@ class ASXFallbackTests(unittest.TestCase):
         self.assertIsNone(asx_public_quote(p,'OTHER.AX',now))
         p['primary_share']['suspended']=True
         self.assertIsNone(asx_public_quote(p,'TEST.AX',now))
+
+class NewHistoricalModelTests(unittest.TestCase):
+    def test_new_model_rejects_unknown_share_basis_and_specialist(self):
+        from global_expansion_97 import global_historical_model
+        now=datetime(2026,12,3,tzinfo=timezone.utc)
+        row=dict(country='United States',exchange='NASDAQ',security_type='EQUITY',issuer_listed_tickers=1,
+                 security_title='Example - Common Stock',industry='Software',sector='Technology',ticker='TEST',cik=1)
+        for edit,expected in [({'issuer_listed_tickers':2},'VERIFIED_DOMESTIC_SINGLE_COMMON_SHARE_BASIS_REQUIRED'),
+                              ({'security_title':'Example Class A Common Stock'},'VERIFIED_DOMESTIC_SINGLE_COMMON_SHARE_BASIS_REQUIRED'),
+                              ({'industry':'Biotechnology'},'SPECIALIST_OR_UNVERIFIED_SECTOR_MODEL_REQUIRED'),
+                              ({},'CURRENT_IDENTITY_MATCHED_PRIMARY_SERIES_REQUIRED')]:
+            model=global_historical_model(dict(row,**edit),{}, {}, now,{})
+            self.assertFalse(model['counts_toward_supported_coverage'])
+            self.assertIn(expected,model['missing_inputs'])
+    def test_new_model_counts_only_reconciled_scenarios(self):
+        from unittest.mock import patch
+        from global_expansion_97 import global_historical_model
+        now=datetime(2026,12,3,tzinfo=timezone.utc)
+        row=dict(country='United States',exchange='NASDAQ',security_type='EQUITY',issuer_listed_tickers=1,
+                 security_title='Example - Common Stock',industry='Software',sector='Technology',ticker='TEST',cik=1)
+        series=dict(cik=1,ticker='TEST',status='OFFICIAL_SEC_COMPANYFACTS_RETRIEVED',observed_utc=now.isoformat(),
+                    evidence_hash_sha256='a'*64,source_url='https://data.sec.gov/fixture',annual_facts={})
+        quote=dict(currency='USD',price=10,as_of_utc=now.isoformat())
+        with patch('championship_90.reconcile',return_value=(series,{'status':'RECONCILED'})),patch('championship_60.combine_periods',return_value=[]),patch('championship_60.scenario_values',return_value=({'bear':5,'base':10,'bull':20},{},[])):
+            model=global_historical_model(row,{'series':series},quote,now,{'sec_refresh_days':7})
+        self.assertTrue(model['counts_toward_supported_coverage'])
+        self.assertFalse(model['buy_signal'])
+        self.assertIsNone(model['entry_limit'])

@@ -6,6 +6,7 @@ import io
 import json
 import math
 import os
+import re
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -85,7 +86,7 @@ def universe(client, original):
                 for r in csv.DictReader(io.StringIO(body),delimiter='|'):
                     ticker=r.get('Symbol') or r.get('ACT Symbol')
                     if not ticker or r.get('Test Issue')!='N': continue
-                    records.append(dict(ticker=ticker.replace('$','-').replace('.','-'),name=r.get('Security Name'),country='UNKNOWN',exchange='NASDAQ' if name=='nasdaq' else {'N':'NYSE','A':'NYSE_AMERICAN','P':'NYSE_ARCA','Z':'CBOE','V':'IEX'}.get(r.get('Exchange'),'UNKNOWN'),sector='UNKNOWN',security_type='ETF' if r.get('ETF')=='Y' else 'EQUITY',source=url))
+                    records.append(dict(ticker=ticker.replace('$','-').replace('.','-'),name=r.get('Security Name'),security_title=r.get('Security Name'),country='UNKNOWN',exchange='NASDAQ' if name=='nasdaq' else {'N':'NYSE','A':'NYSE_AMERICAN','P':'NYSE_ARCA','Z':'CBOE','V':'IEX'}.get(r.get('Exchange'),'UNKNOWN'),sector='UNKNOWN',security_type='ETF' if r.get('ETF')=='Y' else 'EQUITY',source=url))
             for row in records:
                 t=row['ticker']
                 if not t or len(t)>20: continue
@@ -94,6 +95,7 @@ def universe(client, original):
                     for k in ('exchange','source','country'): rows[t][k]=row[k]
                     if rows[t].get('security_type')!='ETF': rows[t]['security_type']=row['security_type']
                     if row.get('cik'): rows[t]['cik']=row['cik']
+                    if row.get('security_title'): rows[t]['security_title']=row['security_title']
                 else: rows[t]=row
                 count+=1
             health[name]={'status':'PARSED_SEE_PROVIDER_CACHE_AGE','parsed_records':count,'source_url':url}
@@ -240,7 +242,7 @@ def quotes(client, selected, now):
                     if best.get('fresh_24h'):return ticker,best
             except Exception: pass
         nasdaq_snapshot=None
-        if row.get('exchange') in ('NASDAQ','NYSE','NYSE_AMERICAN','NYSE_ARCA','CBOE','IEX') and row.get('security_type')=='EQUITY':
+        if row.get('exchange') in ('NASDAQ','NYSE','NYSE_AMERICAN','NYSE_ARCA','CBOE','IEX','OTC') and row.get('security_type')=='EQUITY':
             from urllib.parse import quote
             url='https://api.nasdaq.com/api/quote/'+quote(ticker,safe='')+'/info?assetclass=stocks'
             try:
@@ -354,6 +356,48 @@ def detailed_evidence(root, rows, existing, now, budget=240):
         results=list(pool.map(research,rows))
     return results,client.health
 
+def global_historical_model(row, record, quote, now, cfg):
+    """Apply the existing validated historical DCF/earnings model only to identifiable
+    domestic single-class common stock. Other sectors/share bases remain blocked."""
+    from championship_60 import combine_periods, scenario_values
+    from championship_90 import reconcile, recent
+    series=record.get('series') or {}
+    out=dict(status='EVIDENCE_BLOCKED',scenarios=None,entry_limit=None,
+             counts_toward_supported_coverage=False,missing_inputs=[])
+    def blocked(*flags):
+        out['missing_inputs']=list(flags);return out
+    title=str(row.get('security_title') or '')
+    industry=str(row.get('industry') or '')
+    sector=str(row.get('sector') or '')
+    if (row.get('country')!='United States' or row.get('exchange') not in ('NASDAQ','NYSE','NYSE_AMERICAN')
+        or row.get('security_type')!='EQUITY' or row.get('issuer_listed_tickers')!=1
+        or not re.search(r'\bcommon (stock|shares)\b',title,re.I)
+        or re.search(r'\b(class|preferred|warrant|unit|rights|depositary|adr)\b',title,re.I)):
+        return blocked('VERIFIED_DOMESTIC_SINGLE_COMMON_SHARE_BASIS_REQUIRED')
+    if (sector not in ('Technology','Industrials','Consumer Discretionary','Consumer Staples','Telecommunications')
+        or industry in ('','UNKNOWN') or re.search(r'biotech|pharma|bank|insurance|financial|reit|real estate|mining|oil|gas|exploration|asset management|holding compan',industry,re.I)):
+        return blocked('SPECIALIST_OR_UNVERIFIED_SECTOR_MODEL_REQUIRED')
+    if (not series or str(series.get('cik'))!=str(row.get('cik')) or series.get('ticker')!=row.get('ticker')
+        or not recent(series.get('observed_utc'),now,cfg['sec_refresh_days']+4)
+        or series.get('status')!='OFFICIAL_SEC_COMPANYFACTS_RETRIEVED'
+        or not re.fullmatch(r'[a-f0-9]{64}',series.get('evidence_hash_sha256') or '')):
+        return blocked('CURRENT_IDENTITY_MATCHED_PRIMARY_SERIES_REQUIRED')
+    if any(f.get('form') not in ('10-K','10-K/A') for k,facts in series.get('annual_facts',{}).items()
+           if k not in ('shares','equity','assets','liabilities') for f in facts):
+        return blocked('DOMESTIC_ANNUAL_FILING_BASIS_REQUIRED')
+    if quote.get('currency')!='USD' or not quote.get('price') or not recent((quote.get('as_of_utc') or '')[:10],now,7):
+        return blocked('CURRENT_DATED_USD_PRICE_REQUIRED')
+    normalized,audit=reconcile(series,'USD',None,None,now)
+    if not normalized:return blocked(*audit['flags'])
+    vals,assumptions,flags=scenario_values('NORMALIZED_EARNINGS_AND_DCF',combine_periods(normalized),normalized,cfg,now)
+    if not vals or flags:return blocked(*(flags or ['HISTORICAL_MODEL_UNAVAILABLE']))
+    return dict(status='PRIMARY_INPUTS_RECONCILED_FORECASTS_HYPOTHETICAL',scenarios=vals,
+        assumptions=assumptions,reconciliation=audit,source_url=series['source_url'],
+        evidence_hash_sha256=series['evidence_hash_sha256'],financial_observed_utc=series['observed_utc'],
+        price=quote['price'],currency='USD',entry_limit=None,buy_signal=False,orders_enabled=False,
+        counts_toward_supported_coverage=True,missing_inputs=[],
+        limitations='Historical scenario only; forward guidance, current capital structure and execution review remain required.')
+
 def market_session_windows(now):
     """Use actual exchange holidays and session close times; unknown venues stay unknown."""
     import exchange_calendars as xc
@@ -402,7 +446,18 @@ def run(root=ROOT, screen_count=2000,budget=900):
         valuation_status='EXISTING_RESEARCH_RETAINED' if r['ticker'] in models else 'PRIMARY_EVIDENCE_REQUIRED',entry_limit=None) for r in detailed]
     evidence,evidence_health=detailed_evidence(root,detailed,models,now)
     evidence_by={r['ticker']:r for r in evidence}
-    for r in detailed: r['primary_research']=evidence_by[r['ticker']]
+    from championship_60 import validate_cfg, DEFAULT_ASSUMPTIONS
+    config_path=root/'settings/championship_60.json'
+    cfg=validate_cfg(json.loads(config_path.read_text()) if config_path.exists() else DEFAULT_ASSUMPTIONS)
+    issuer_counts=Counter(str(r['cik']) for r in rows if r.get('cik'))
+    for r in detailed:
+        r['primary_research']=evidence_by[r['ticker']]
+        if r['ticker'] not in models:
+            r['issuer_listed_tickers']=issuer_counts.get(str(r.get('cik')),0)
+            r['historical_model']=global_historical_model(r,r['primary_research'],prices.get(r['ticker'],{}),NOW(),cfg)
+            if r['historical_model']['counts_toward_supported_coverage']:
+                r['valuation_status']='NEW_PRIMARY_HISTORICAL_SCENARIO_SUPPORTED'
+    newly_supported=sum(bool((r.get('historical_model') or {}).get('counts_toward_supported_coverage')) for r in detailed)
     out=root/'reports/global';out.mkdir(parents=True,exist_ok=True)
     for name in ('universe','screen','valuation_500'):
         for old in out.glob(name+'.[0-9][0-9][0-9].json'): old.unlink()
@@ -427,7 +482,7 @@ def run(root=ROOT, screen_count=2000,budget=900):
             key=r.get(dimension) or 'UNKNOWN';c=coverage[dimension].setdefault(key,Counter())
             c['screened']+=1;c['retrieved']+=bool(r['quote'].get('price'));c['fresh_24h']+=bool(r['quote'].get('fresh_24h'))
     retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
-    metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99,'fresh_24h_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),freshness_target_met=fresh/len(selected)>=.99,detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=0,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99,'fresh_24h_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),freshness_target_met=fresh/len(selected)>=.99,detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=newly_supported+sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=newly_supported,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations; new historical scenarios are not forward guidance or buy limits','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
     metrics['session_freshness']={'as_of_utc':measured_at.isoformat(),'counts':dict(session_counts),
         'current_count':session_counts['CURRENT_OPEN_SESSION']+session_counts['LATEST_COMPLETED_SESSION'],
         'denominator':len(screened),'note':'Separate from literal 24-hour metric; unknown venues not counted as fresh. US regular-session calendar proxy for NASDAQ and NYSE American.'}

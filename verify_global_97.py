@@ -38,6 +38,11 @@ def verify(ref=None):
     assert metrics['universe_count']==len(universe)
     assert metrics['price_retrieved']==sum(bool(r['quote'].get('price')) for r in screen)
     assert metrics['fresh_24h_count']==sum(bool(r['quote'].get('fresh_24h')) for r in screen)
+    new_models=[r for r in detailed if (r.get('historical_model') or {}).get('counts_toward_supported_coverage')]
+    assert metrics['new_supported_valuations']==len(new_models)
+    for r in new_models:
+        model=r['historical_model'];assert model['scenarios'] and model['entry_limit'] is None and model['buy_signal'] is False
+        assert model['evidence_hash_sha256']==r['primary_research']['series']['evidence_hash_sha256']
     print(json.dumps({k:metrics[k] for k in ('universe_count','screened_count','price_retrieved','price_retrieval_pct','fresh_24h_count','detailed_research_count','new_supported_valuations')},indent=2))
 
 if __name__=='__main__':
