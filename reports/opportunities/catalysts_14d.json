@@ -1,19 +1,23 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-03T23:19:31.442692+00:00",
+  "published_at_utc": "2026-12-04T01:41:30.457146+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
     "Americas": {
       "google": {
-        "status": "OK",
-        "count": 2
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       }
     },
     "Europe": {
       "google": {
-        "status": "EMPTY_VALID_FEED",
-        "count": 0
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -22,8 +26,8 @@
     },
     "Asia_Pacific": {
       "google": {
-        "status": "EMPTY_VALID_FEED",
-        "count": 0
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -32,8 +36,8 @@
     },
     "BIOTECH_READOUTS": {
       "google": {
-        "status": "OK",
-        "count": 10
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -42,8 +46,8 @@
     },
     "BIOTECH_FDA": {
       "google": {
-        "status": "OK",
-        "count": 2
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -52,8 +56,8 @@
     },
     "ISSUER_EVENTS": {
       "google": {
-        "status": "OK",
-        "count": 15
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -62,8 +66,8 @@
     },
     "EARNINGS_CATALYSTS": {
       "google": {
-        "status": "EMPTY_VALID_FEED",
-        "count": 0
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -72,8 +76,8 @@
     },
     "SMMT_WATCH": {
       "google": {
-        "status": "OK",
-        "count": 30
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -82,8 +86,8 @@
     },
     "NVDA_WATCH": {
       "google": {
-        "status": "OK",
-        "count": 14
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -96,9 +100,11 @@
       "source_url": "https://www.globenewswire.com/rssfeed"
     },
     "fda_calendar": {
-      "status": "UNAVAILABLE",
+      "status": "NO_PARSED_EVENTS_REVIEW_COVERAGE",
+      "count": 0,
       "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
-      "error": "HTTPError"
+      "response_sha256": "ad84f0f16b028c0836dd505e66d1d64c93f717a0d89ed281b4a133c40982ed5f",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
     },
     "clinicaltrials_phase3": {
       "status": "OK",
@@ -124,7 +130,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 9
+      "days_ahead": 8
     },
     {
       "ticker": "VNDA",
@@ -138,7 +144,7 @@
       "newer_update_or_early_decision_check_required": true,
       "source_url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026053308/vnda8-k852026exhibit991.htm",
       "validation_status": "REVIEWED_PRIMARY_EVENT",
-      "days_ahead": 9
+      "days_ahead": 8
     },
     {
       "event_id": "NCT03241537",
@@ -153,7 +159,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 11
+      "days_ahead": 10
     },
     {
       "event_id": "NCT05678673",
@@ -168,7 +174,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 12
+      "days_ahead": 11
     },
     {
       "event_id": "NCT05796401",
@@ -183,7 +189,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 12
+      "days_ahead": 11
     },
     {
       "event_id": "NCT06740422",
@@ -198,7 +204,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 12
+      "days_ahead": 11
     },
     {
       "ticker": "CORT",
@@ -212,7 +218,7 @@
       "newer_update_or_early_decision_check_required": true,
       "source_url": "https://ir.corcept.com/news-releases/news-release-details/corcept-therapeutics-announces-third-quarter-financial-results-5/",
       "validation_status": "REVIEWED_PRIMARY_EVENT",
-      "days_ahead": 14
+      "days_ahead": 13
     }
   ],
   "coverage": "Official FDA meetings and registered phase 3 completion estimates; issuer dates only when reviewed. Not all PDUFA or readout dates are publicly announced."

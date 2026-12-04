@@ -1,19 +1,23 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-03T23:19:31.442692+00:00",
+  "published_at_utc": "2026-12-04T01:41:30.457146+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
     "Americas": {
       "google": {
-        "status": "OK",
-        "count": 2
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       }
     },
     "Europe": {
       "google": {
-        "status": "EMPTY_VALID_FEED",
-        "count": 0
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -22,8 +26,8 @@
     },
     "Asia_Pacific": {
       "google": {
-        "status": "EMPTY_VALID_FEED",
-        "count": 0
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -32,8 +36,8 @@
     },
     "BIOTECH_READOUTS": {
       "google": {
-        "status": "OK",
-        "count": 10
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -42,8 +46,8 @@
     },
     "BIOTECH_FDA": {
       "google": {
-        "status": "OK",
-        "count": 2
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -52,8 +56,8 @@
     },
     "ISSUER_EVENTS": {
       "google": {
-        "status": "OK",
-        "count": 15
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -62,8 +66,8 @@
     },
     "EARNINGS_CATALYSTS": {
       "google": {
-        "status": "EMPTY_VALID_FEED",
-        "count": 0
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -72,8 +76,8 @@
     },
     "SMMT_WATCH": {
       "google": {
-        "status": "OK",
-        "count": 30
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -82,8 +86,8 @@
     },
     "NVDA_WATCH": {
       "google": {
-        "status": "OK",
-        "count": 14
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -96,9 +100,11 @@
       "source_url": "https://www.globenewswire.com/rssfeed"
     },
     "fda_calendar": {
-      "status": "UNAVAILABLE",
+      "status": "NO_PARSED_EVENTS_REVIEW_COVERAGE",
+      "count": 0,
       "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
-      "error": "HTTPError"
+      "response_sha256": "ad84f0f16b028c0836dd505e66d1d64c93f717a0d89ed281b4a133c40982ed5f",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
     },
     "clinicaltrials_phase3": {
       "status": "OK",
@@ -117,12 +123,12 @@
       "www.sec.gov:success": 15,
       "query1.finance.yahoo.com:requests": 24,
       "query1.finance.yahoo.com:success": 24,
-      "data.sec.gov:requests": 5,
-      "data.sec.gov:success": 5
+      "data.sec.gov:requests": 3,
+      "data.sec.gov:success": 3
     },
     "asx": {
       "status": "PARSED_POINTERS",
-      "count": 276,
+      "count": 400,
       "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do"
     },
     "excluded_security_records": 10,
@@ -136,11 +142,11 @@
     "with_preliminary_sensitivities": 0,
     "with_validated_buy_limits": 0,
     "with_ttm_observations": 12,
-    "with_ttm_fcf": 10,
+    "with_ttm_fcf": 11,
     "decision_plan_counts": {
       "EVIDENCE_BLOCKED": 12
     },
-    "distinct_timestamp_comparisons": 9
+    "distinct_timestamp_comparisons": 5
   },
   "limitations": "Primary financial observations and historical sensitivities only; no automatic buy signal or verified spread.",
   "candidates": [
@@ -164,7 +170,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 0,
-      "last_researched_at_utc": "2026-12-03T23:19:31.442692+00:00",
+      "last_researched_at_utc": "2026-12-04T01:41:30.457146+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "VNDA",
@@ -831,12 +837,12 @@
         "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
       },
       "quote": {
-        "price": 4.25,
-        "as_of_utc": "2026-12-03T23:07:12+00:00",
+        "price": 4.29,
+        "as_of_utc": "2026-12-04T00:50:05+00:00",
         "currency": "USD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true",
         "session": "AFTER_HOURS_CHART_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 750,
+        "age_seconds": 3098,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -864,7 +870,7 @@
             "session": "PRE_MARKET",
             "session_start_utc": "2026-12-03T09:00:00+00:00",
             "session_end_utc": "2026-12-03T14:30:00+00:00",
-            "sample_age_seconds": 34602.3,
+            "sample_age_seconds": 43123.0,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true"
@@ -877,21 +883,21 @@
             "session": "REGULAR",
             "session_start_utc": "2026-12-03T14:30:00+00:00",
             "session_end_utc": "2026-12-03T21:00:00+00:00",
-            "sample_age_seconds": 8442.3,
+            "sample_age_seconds": 16963.0,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true"
           },
           "after_hours": {
-            "price": 4.25,
+            "price": 4.29,
             "currency": "USD",
-            "as_of_utc": "2026-12-03T23:07:12+00:00",
-            "provider_epoch": 1796339232,
+            "as_of_utc": "2026-12-04T00:50:05+00:00",
+            "provider_epoch": 1796345405,
             "session": "AFTER_HOURS",
             "session_start_utc": "2026-12-03T21:00:00+00:00",
             "session_end_utc": "2026-12-04T01:00:00+00:00",
-            "sample_age_seconds": 750.3,
-            "freshness": "RECENT_AT_RETRIEVAL_NOT_LIVE",
+            "sample_age_seconds": 3098.0,
+            "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true"
           }
@@ -940,22 +946,22 @@
       },
       "catalyst_economics_hurdle": {
         "status": "PRICE_IMPLIED_EQUITY_CASHFLOW_HURDLE_NOT_FAIR_VALUE",
-        "market_cap": 256996169.75,
+        "market_cap": 259414957.23,
         "assumption_sensitivities": {
           "6": {
             "assumed_equity_cashflow_yield_pct": 6,
-            "required_annual_equity_cashflow": 15419770.18,
-            "gap_vs_observed_ttm_fcf": 155383770.19
+            "required_annual_equity_cashflow": 15564897.43,
+            "gap_vs_observed_ttm_fcf": 155528897.43
           },
           "10": {
             "assumed_equity_cashflow_yield_pct": 10,
-            "required_annual_equity_cashflow": 25699616.98,
-            "gap_vs_observed_ttm_fcf": 165663616.97
+            "required_annual_equity_cashflow": 25941495.72,
+            "gap_vs_observed_ttm_fcf": 165905495.72
           },
           "15": {
             "assumed_equity_cashflow_yield_pct": 15,
-            "required_annual_equity_cashflow": 38549425.46,
-            "gap_vs_observed_ttm_fcf": 178513425.46
+            "required_annual_equity_cashflow": 38912243.58,
+            "gap_vs_observed_ttm_fcf": 178876243.58
           }
         },
         "missing_inputs": [
@@ -971,7 +977,7 @@
         "share_as_of": "2026-10-22",
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001347178.json",
         "financial_hash": "f0a20f91b9cca44a1b4ee66f4a4fb652b926497a88cdf548e71d38949781d81c",
-        "price_at_utc": "2026-12-03T23:07:12+00:00",
+        "price_at_utc": "2026-12-04T00:50:05+00:00",
         "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true",
         "historical_ttm_fcf": -139964000.0,
         "limitation": "Issued-share market cap, not fully diluted; yield assumptions are illustrative. Cash flow gap is not program NPV or forecast."
@@ -1015,7 +1021,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 0,
-      "last_researched_at_utc": "2026-12-03T23:19:31.442692+00:00",
+      "last_researched_at_utc": "2026-12-04T01:41:30.457146+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "CORT",
@@ -1686,7 +1692,7 @@
         "currency": "USD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1d&interval=1m&includePrePost=true",
         "session": "AFTER_HOURS_CHART_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 8371,
+        "age_seconds": 16891,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -1714,7 +1720,7 @@
             "session": "PRE_MARKET",
             "session_start_utc": "2026-12-03T09:00:00+00:00",
             "session_end_utc": "2026-12-03T14:30:00+00:00",
-            "sample_age_seconds": 32082.5,
+            "sample_age_seconds": 40603.1,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1d&interval=1m&includePrePost=true"
@@ -1727,7 +1733,7 @@
             "session": "REGULAR",
             "session_start_utc": "2026-12-03T14:30:00+00:00",
             "session_end_utc": "2026-12-03T21:00:00+00:00",
-            "sample_age_seconds": 8442.5,
+            "sample_age_seconds": 16963.1,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1d&interval=1m&includePrePost=true"
@@ -1740,7 +1746,7 @@
             "session": "AFTER_HOURS",
             "session_start_utc": "2026-12-03T21:00:00+00:00",
             "session_end_utc": "2026-12-04T01:00:00+00:00",
-            "sample_age_seconds": 8370.5,
+            "sample_age_seconds": 16891.1,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1d&interval=1m&includePrePost=true"

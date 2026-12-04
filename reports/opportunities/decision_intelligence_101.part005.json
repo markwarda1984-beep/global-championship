@@ -1,19 +1,23 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-03T23:19:31.442692+00:00",
+  "published_at_utc": "2026-12-04T01:41:30.457146+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
     "Americas": {
       "google": {
-        "status": "OK",
-        "count": 2
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       }
     },
     "Europe": {
       "google": {
-        "status": "EMPTY_VALID_FEED",
-        "count": 0
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -22,8 +26,8 @@
     },
     "Asia_Pacific": {
       "google": {
-        "status": "EMPTY_VALID_FEED",
-        "count": 0
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -32,8 +36,8 @@
     },
     "BIOTECH_READOUTS": {
       "google": {
-        "status": "OK",
-        "count": 10
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -42,8 +46,8 @@
     },
     "BIOTECH_FDA": {
       "google": {
-        "status": "OK",
-        "count": 2
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -52,8 +56,8 @@
     },
     "ISSUER_EVENTS": {
       "google": {
-        "status": "OK",
-        "count": 15
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -62,8 +66,8 @@
     },
     "EARNINGS_CATALYSTS": {
       "google": {
-        "status": "EMPTY_VALID_FEED",
-        "count": 0
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -72,8 +76,8 @@
     },
     "SMMT_WATCH": {
       "google": {
-        "status": "OK",
-        "count": 30
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -82,8 +86,8 @@
     },
     "NVDA_WATCH": {
       "google": {
-        "status": "OK",
-        "count": 14
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -96,9 +100,11 @@
       "source_url": "https://www.globenewswire.com/rssfeed"
     },
     "fda_calendar": {
-      "status": "UNAVAILABLE",
+      "status": "NO_PARSED_EVENTS_REVIEW_COVERAGE",
+      "count": 0,
       "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
-      "error": "HTTPError"
+      "response_sha256": "ad84f0f16b028c0836dd505e66d1d64c93f717a0d89ed281b4a133c40982ed5f",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
     },
     "clinicaltrials_phase3": {
       "status": "OK",
@@ -117,12 +123,12 @@
       "www.sec.gov:success": 15,
       "query1.finance.yahoo.com:requests": 24,
       "query1.finance.yahoo.com:success": 24,
-      "data.sec.gov:requests": 5,
-      "data.sec.gov:success": 5
+      "data.sec.gov:requests": 3,
+      "data.sec.gov:success": 3
     },
     "asx": {
       "status": "PARSED_POINTERS",
-      "count": 276,
+      "count": 400,
       "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do"
     },
     "excluded_security_records": 10,
@@ -136,84 +142,66 @@
     "with_preliminary_sensitivities": 0,
     "with_validated_buy_limits": 0,
     "with_ttm_observations": 12,
-    "with_ttm_fcf": 10,
+    "with_ttm_fcf": 11,
     "decision_plan_counts": {
       "EVIDENCE_BLOCKED": 12
     },
-    "distinct_timestamp_comparisons": 9
+    "distinct_timestamp_comparisons": 5
   },
   "limitations": "Primary financial observations and historical sensitivities only; no automatic buy signal or verified spread.",
   "candidates": [
     {
-      "ticker": "JNJ",
-      "source_url": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxPTFRjU0FtUTE0eWItSmpBczNpZ19LeGl5SDRhMHU1QWtqSldLV180ZjdwVmFJNFVKdF8yXzRSNU5FRzdNdkFOSnNsaEVKd25tQy0xVjZraHA2ckNvZUptdGdqX3FrZXhuemVnV2k2TGkyX21XdU91N1I0ekZoRTd2NEpzYmVwTFRnQlR3NmhXdDRjRUV3Rzg3V2RHYlpLQUNaUU5rN1ozQ184YzFibkV1NnBKekl3cGRQTHZwSm9TOHZsdGNpWENJaTBaTFE3VHh1NDFPdXFRcDNaRGoycVotbEwxMHFPTDVOcl9mRmxFTHFsSVM4TDJxcHpZMUoxbGs2dklqUHdVSTJER21aWTZxVkI0YVBaUWh5Nk0tU2dnMWVPY3RiUkxGMW1pNnA1LTNtRENOZDVJLVNaRHVsamM5a0RiU1g0LWlyVTdqRkpraURGQQ?oc=5",
-      "headline": "Johnson & Johnson announces ICOTYDE (icotrokinra) study met primary endpoint in first Crohn's disease data readout with nearly 70% of patients achieving clinical response at Week 12 - PR Newswire",
+      "ticker": "PCVX",
+      "source_url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxNcEtTTURzaUZaQ2xhU1JEbkJmd3oxLUZoY0oxU2RjbjUwT2toWmhBbHN6SG5XdjZscnF2YUhaVlpyMUExcF9ycE1oOUhLVE9MNm45anZyWjdXVWpZbjJFZVdOd0wwaWo0QmplTTZKdWVEeUl5SG0xN0owc0RaSEloQ2J6TmN4UzhfbXpwSUIwZ21Ea0JHTmpzOTZScTViZE41ZmRweHM0akdpODN0N2F4Tng3OFp4Tks2MkJCSFo1bUVScUQzTnZ5aUJhSlYzZUV2UUgtQmVMclJERlhzbGRZQ3YyOUR6ZTVmTldkdFVCcFJCRzU2ZnNyZnYxNW85LVVUeVVNVzcxa2xrcDVzNkZTdmhTbWFveDdHMnNrYkF0NjZ4bnVVdEh3?oc=5",
+      "headline": "Vaxcyte Announces Positive Topline Safety, Tolerability and - GlobeNewswire",
       "catalyst": null,
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 1,
-      "last_researched_at_utc": "2026-12-03T23:19:31.442692+00:00",
-      "outside_original_200": false,
+      "last_researched_at_utc": "2026-12-04T01:41:30.457146+00:00",
+      "outside_original_200": true,
       "financials": {
-        "ticker": "JNJ",
-        "cik": 200406,
-        "issuer": "Johnson & Johnson",
-        "observed_at_utc": "2026-12-03T09:41:39.484333+00:00",
-        "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
-        "source_document_sha256": "16219d877e6b446b89690c3ab39600a219424b32377abb6dd165e17cc91d3a22",
+        "ticker": "PCVX",
+        "cik": 1649094,
+        "issuer": "VAXCYTE, INC.",
+        "observed_at_utc": "2026-12-04T01:41:44.695649+00:00",
+        "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
+        "source_document_sha256": "69ac6d61e2813ae0888a11bbb5431323dc5058d50da03abc98cfdbd8c64719f0",
         "status": "PRIMARY_XBRL_OBSERVATIONS_NOT_FULLY_RECONCILED",
         "snapshot_schema": 2,
         "annual": {
-          "revenue": {
-            "metric": "revenue",
-            "value": 94193000000.0,
+          "revenue": null,
+          "net_income": {
+            "metric": "net_income",
+            "value": -766628000.0,
             "unit": "USD",
             "currency": "USD",
-            "period_start": "2024-12-30",
-            "period_end": "2025-12-28",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
             "period_type": "ANNUAL",
-            "filed": "2026-02-11",
-            "accession": "0000200406-26-000016",
+            "filed": "2026-02-24",
+            "accession": "0001649094-26-000007",
             "form": "10-K",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
-            "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "concept": "NetIncomeLossAvailableToCommonStockholdersBasic",
             "accounting_basis": "US_GAAP",
             "is_management_forecast": false,
             "source_type": "PRIMARY_ISSUER_XBRL",
             "concept_preference": 0
           },
-          "net_income": {
-            "metric": "net_income",
-            "value": 26804000000.0,
-            "unit": "USD",
-            "currency": "USD",
-            "period_start": "2024-12-30",
-            "period_end": "2025-12-28",
-            "period_type": "ANNUAL",
-            "filed": "2026-02-11",
-            "accession": "0000200406-26-000016",
-            "form": "10-K",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
-            "taxonomy": "us-gaap",
-            "concept": "NetIncomeLoss",
-            "accounting_basis": "US_GAAP",
-            "is_management_forecast": false,
-            "source_type": "PRIMARY_ISSUER_XBRL",
-            "concept_preference": 1
-          },
           "eps_diluted": {
             "metric": "eps_diluted",
-            "value": 11.03,
+            "value": -5.63,
             "unit": "USD/shares",
             "currency": "USD",
-            "period_start": "2024-12-30",
-            "period_end": "2025-12-28",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
             "period_type": "ANNUAL",
-            "filed": "2026-02-11",
-            "accession": "0000200406-26-000016",
+            "filed": "2026-02-24",
+            "accession": "0001649094-26-000007",
             "form": "10-K",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
             "concept": "EarningsPerShareDiluted",
             "accounting_basis": "US_GAAP",
@@ -223,16 +211,16 @@
           },
           "diluted_weighted_shares": {
             "metric": "diluted_weighted_shares",
-            "value": 2429400000.0,
+            "value": 136089506.0,
             "unit": "shares",
             "currency": null,
-            "period_start": "2024-12-30",
-            "period_end": "2025-12-28",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
             "period_type": "ANNUAL",
-            "filed": "2026-02-11",
-            "accession": "0000200406-26-000016",
+            "filed": "2026-02-24",
+            "accession": "0001649094-26-000007",
             "form": "10-K",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
             "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
             "accounting_basis": "US_GAAP",
@@ -242,16 +230,16 @@
           },
           "operating_cash_flow": {
             "metric": "operating_cash_flow",
-            "value": 24530000000.0,
+            "value": -655577000.0,
             "unit": "USD",
             "currency": "USD",
-            "period_start": "2024-12-30",
-            "period_end": "2025-12-28",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
             "period_type": "ANNUAL",
-            "filed": "2026-02-11",
-            "accession": "0000200406-26-000016",
+            "filed": "2026-02-24",
+            "accession": "0001649094-26-000007",
             "form": "10-K",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
             "concept": "NetCashProvidedByUsedInOperatingActivities",
             "accounting_basis": "US_GAAP",
@@ -261,16 +249,16 @@
           },
           "capex": {
             "metric": "capex",
-            "value": 4832000000.0,
+            "value": 13713000.0,
             "unit": "USD",
             "currency": "USD",
-            "period_start": "2024-12-30",
-            "period_end": "2025-12-28",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
             "period_type": "ANNUAL",
-            "filed": "2026-02-11",
-            "accession": "0000200406-26-000016",
+            "filed": "2026-02-24",
+            "accession": "0001649094-26-000007",
             "form": "10-K",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
             "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
             "accounting_basis": "US_GAAP",
@@ -280,16 +268,16 @@
           },
           "stock_based_compensation": {
             "metric": "stock_based_compensation",
-            "value": 1354000000.0,
+            "value": 138845000.0,
             "unit": "USD",
             "currency": "USD",
-            "period_start": "2024-12-30",
-            "period_end": "2025-12-28",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
             "period_type": "ANNUAL",
-            "filed": "2026-02-11",
-            "accession": "0000200406-26-000016",
+            "filed": "2026-02-24",
+            "accession": "0001649094-26-000007",
             "form": "10-K",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
             "concept": "ShareBasedCompensation",
             "accounting_basis": "US_GAAP",
@@ -301,16 +289,16 @@
         "balance": {
           "cash": {
             "metric": "cash",
-            "value": 16910000000.0,
+            "value": 125470000.0,
             "unit": "USD",
             "currency": "USD",
             "period_start": null,
-            "period_end": "2026-09-27",
+            "period_end": "2026-09-30",
             "period_type": "INSTANT",
-            "filed": "2026-10-21",
-            "accession": "0000200406-26-000197",
+            "filed": "2026-11-04",
+            "accession": "0001649094-26-000054",
             "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
             "concept": "CashAndCashEquivalentsAtCarryingValue",
             "accounting_basis": "US_GAAP",
@@ -319,57 +307,39 @@
             "concept_preference": 0
           },
           "debt_current": null,
-          "debt_noncurrent": {
-            "metric": "debt_noncurrent",
-            "value": 35799000000.0,
+          "debt_noncurrent": null,
+          "debt_total": null,
+          "short_term_investments": {
+            "metric": "short_term_investments",
+            "value": 1166759000.0,
             "unit": "USD",
             "currency": "USD",
             "period_start": null,
-            "period_end": "2026-09-27",
+            "period_end": "2026-09-30",
             "period_type": "INSTANT",
-            "filed": "2026-10-21",
-            "accession": "0000200406-26-000197",
+            "filed": "2026-11-04",
+            "accession": "0001649094-26-000054",
             "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
-            "concept": "LongTermDebtNoncurrent",
+            "concept": "ShortTermInvestments",
             "accounting_basis": "US_GAAP",
             "is_management_forecast": false,
             "source_type": "PRIMARY_ISSUER_XBRL",
             "concept_preference": 0
           },
-          "debt_total": null,
-          "short_term_investments": {
-            "metric": "short_term_investments",
-            "value": 318000000.0,
-            "unit": "USD",
-            "currency": "USD",
-            "period_start": null,
-            "period_end": "2026-09-27",
-            "period_type": "INSTANT",
-            "filed": "2026-10-21",
-            "accession": "0000200406-26-000197",
-            "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
-            "taxonomy": "us-gaap",
-            "concept": "MarketableSecuritiesCurrent",
-            "accounting_basis": "US_GAAP",
-            "is_management_forecast": false,
-            "source_type": "PRIMARY_ISSUER_XBRL",
-            "concept_preference": 2
-          },
           "liabilities": {
             "metric": "liabilities",
-            "value": 115896000000.0,
+            "value": 499918000.0,
             "unit": "USD",
             "currency": "USD",
             "period_start": null,
-            "period_end": "2026-09-27",
+            "period_end": "2026-09-30",
             "period_type": "INSTANT",
-            "filed": "2026-10-21",
-            "accession": "0000200406-26-000197",
+            "filed": "2026-11-04",
+            "accession": "0001649094-26-000054",
             "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
             "concept": "Liabilities",
             "accounting_basis": "US_GAAP",
@@ -379,16 +349,16 @@
           },
           "issued_shares": {
             "metric": "issued_shares",
-            "value": 2407310266.0,
+            "value": 158299981.0,
             "unit": "shares",
             "currency": null,
             "period_start": null,
-            "period_end": "2026-10-15",
+            "period_end": "2026-11-02",
             "period_type": "INSTANT",
-            "filed": "2026-10-21",
-            "accession": "0000200406-26-000197",
+            "filed": "2026-11-04",
+            "accession": "0001649094-26-000054",
             "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "dei",
             "concept": "EntityCommonStockSharesOutstanding",
             "accounting_basis": "REGULATORY_SHARE_COUNT",
@@ -398,16 +368,16 @@
           },
           "equity": {
             "metric": "equity",
-            "value": 81529000000.0,
+            "value": 2489218000.0,
             "unit": "USD",
             "currency": "USD",
             "period_start": null,
-            "period_end": "2026-09-27",
+            "period_end": "2026-09-30",
             "period_type": "INSTANT",
-            "filed": "2026-10-21",
-            "accession": "0000200406-26-000197",
+            "filed": "2026-11-04",
+            "accession": "0001649094-26-000054",
             "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
             "concept": "StockholdersEquity",
             "accounting_basis": "US_GAAP",
@@ -417,56 +387,38 @@
           }
         },
         "latest_quarter": {
-          "revenue": {
-            "metric": "revenue",
-            "value": 25399000000.0,
+          "revenue": null,
+          "net_income": {
+            "metric": "net_income",
+            "value": -297062000.0,
             "unit": "USD",
             "currency": "USD",
-            "period_start": "2026-06-29",
-            "period_end": "2026-09-27",
+            "period_start": "2026-07-01",
+            "period_end": "2026-09-30",
             "period_type": "QUARTER",
-            "filed": "2026-10-21",
-            "accession": "0000200406-26-000197",
+            "filed": "2026-11-04",
+            "accession": "0001649094-26-000054",
             "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
-            "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "concept": "NetIncomeLossAvailableToCommonStockholdersBasic",
             "accounting_basis": "US_GAAP",
             "is_management_forecast": false,
             "source_type": "PRIMARY_ISSUER_XBRL",
             "concept_preference": 0
           },
-          "net_income": {
-            "metric": "net_income",
-            "value": 210000000.0,
-            "unit": "USD",
-            "currency": "USD",
-            "period_start": "2026-06-29",
-            "period_end": "2026-09-27",
-            "period_type": "QUARTER",
-            "filed": "2026-10-21",
-            "accession": "0000200406-26-000197",
-            "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
-            "taxonomy": "us-gaap",
-            "concept": "NetIncomeLoss",
-            "accounting_basis": "US_GAAP",
-            "is_management_forecast": false,
-            "source_type": "PRIMARY_ISSUER_XBRL",
-            "concept_preference": 1
-          },
           "eps_diluted": {
             "metric": "eps_diluted",
-            "value": 0.09,
+            "value": -1.99,
             "unit": "USD/shares",
             "currency": "USD",
-            "period_start": "2026-06-29",
-            "period_end": "2026-09-27",
+            "period_start": "2026-07-01",
+            "period_end": "2026-09-30",
             "period_type": "QUARTER",
-            "filed": "2026-10-21",
-            "accession": "0000200406-26-000197",
+            "filed": "2026-11-04",
+            "accession": "0001649094-26-000054",
             "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
             "concept": "EarningsPerShareDiluted",
             "accounting_basis": "US_GAAP",
@@ -476,16 +428,16 @@
           },
           "operating_cash_flow": {
             "metric": "operating_cash_flow",
-            "value": 2514000000.0,
+            "value": -280625000.0,
             "unit": "USD",
             "currency": "USD",
-            "period_start": "2025-12-29",
-            "period_end": "2026-03-29",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
             "period_type": "QUARTER",
-            "filed": "2026-04-22",
-            "accession": "0000200406-26-000087",
+            "filed": "2026-05-06",
+            "accession": "0001649094-26-000017",
             "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
             "concept": "NetCashProvidedByUsedInOperatingActivities",
             "accounting_basis": "US_GAAP",
@@ -495,56 +447,37 @@
           }
         },
         "prior_year_quarter": {
-          "revenue": {
-            "metric": "revenue",
-            "value": 23993000000.0,
+          "net_income": {
+            "metric": "net_income",
+            "value": -212830000.0,
             "unit": "USD",
             "currency": "USD",
-            "period_start": "2025-06-30",
-            "period_end": "2025-09-28",
+            "period_start": "2025-07-01",
+            "period_end": "2025-09-30",
             "period_type": "QUARTER",
-            "filed": "2026-10-21",
-            "accession": "0000200406-26-000197",
+            "filed": "2026-11-04",
+            "accession": "0001649094-26-000054",
             "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
-            "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "concept": "NetIncomeLossAvailableToCommonStockholdersBasic",
             "accounting_basis": "US_GAAP",
             "is_management_forecast": false,
             "source_type": "PRIMARY_ISSUER_XBRL",
             "concept_preference": 0
           },
-          "net_income": {
-            "metric": "net_income",
-            "value": 5152000000.0,
-            "unit": "USD",
-            "currency": "USD",
-            "period_start": "2025-06-30",
-            "period_end": "2025-09-28",
-            "period_type": "QUARTER",
-            "filed": "2026-10-21",
-            "accession": "0000200406-26-000197",
-            "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
-            "taxonomy": "us-gaap",
-            "concept": "NetIncomeLoss",
-            "accounting_basis": "US_GAAP",
-            "is_management_forecast": false,
-            "source_type": "PRIMARY_ISSUER_XBRL",
-            "concept_preference": 1
-          },
           "eps_diluted": {
             "metric": "eps_diluted",
-            "value": 2.12,
+            "value": -1.56,
             "unit": "USD/shares",
             "currency": "USD",
-            "period_start": "2025-06-30",
-            "period_end": "2025-09-28",
+            "period_start": "2025-07-01",
+            "period_end": "2025-09-30",
             "period_type": "QUARTER",
-            "filed": "2026-10-21",
-            "accession": "0000200406-26-000197",
+            "filed": "2026-11-04",
+            "accession": "0001649094-26-000054",
             "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
             "concept": "EarningsPerShareDiluted",
             "accounting_basis": "US_GAAP",
@@ -554,16 +487,16 @@
           },
           "operating_cash_flow": {
             "metric": "operating_cash_flow",
-            "value": 4174000000.0,
+            "value": -166274000.0,
             "unit": "USD",
             "currency": "USD",
-            "period_start": "2024-12-30",
-            "period_end": "2025-03-30",
+            "period_start": "2025-01-01",
+            "period_end": "2025-03-31",
             "period_type": "QUARTER",
-            "filed": "2026-04-22",
-            "accession": "0000200406-26-000087",
+            "filed": "2026-05-06",
+            "accession": "0001649094-26-000017",
             "form": "10-Q",
-            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
             "taxonomy": "us-gaap",
             "concept": "NetCashProvidedByUsedInOperatingActivities",
             "accounting_basis": "US_GAAP",
@@ -574,236 +507,197 @@
         },
         "financial_acceleration": {
           "observations": {
-            "revenue": {
-              "current": 25399000000.0,
-              "prior": 23993000000.0,
-              "change": 1406000000.0,
-              "growth_pct": 5.860042512399444,
-              "current_filed": "2026-10-21",
-              "prior_filed": "2026-10-21"
-            },
             "net_income": {
-              "current": 210000000.0,
-              "prior": 5152000000.0,
-              "change": -4942000000.0,
-              "growth_pct": -95.92391304347827,
-              "current_filed": "2026-10-21",
-              "prior_filed": "2026-10-21"
+              "current": -297062000.0,
+              "prior": -212830000.0,
+              "change": -84232000.0,
+              "growth_pct": null,
+              "current_filed": "2026-11-04",
+              "prior_filed": "2026-11-04"
             },
             "eps_diluted": {
-              "current": 0.09,
-              "prior": 2.12,
-              "change": -2.0300000000000002,
-              "growth_pct": -95.75471698113208,
-              "current_filed": "2026-10-21",
-              "prior_filed": "2026-10-21"
+              "current": -1.99,
+              "prior": -1.56,
+              "change": -0.42999999999999994,
+              "growth_pct": null,
+              "current_filed": "2026-11-04",
+              "prior_filed": "2026-11-04"
             },
             "operating_cash_flow": {
-              "current": 2514000000.0,
-              "prior": 4174000000.0,
-              "change": -1660000000.0,
-              "growth_pct": -39.77000479156684,
-              "current_filed": "2026-04-22",
-              "prior_filed": "2026-04-22"
+              "current": -280625000.0,
+              "prior": -166274000.0,
+              "change": -114351000.0,
+              "growth_pct": null,
+              "current_filed": "2026-05-06",
+              "prior_filed": "2026-05-06"
             }
           },
           "status": "COMPARABLE_PERIODS"
         },
         "ttm": {
-          "revenue": {
-            "value": 99335000000.0,
-            "currency": "USD",
-            "period_end": "2026-09-27",
-            "inputs": [
-              {
-                "value": 94193000000.0,
-                "period_start": "2024-12-30",
-                "period_end": "2025-12-28",
-                "filed": "2026-02-11",
-                "accession": "0000200406-26-000016",
-                "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
-              },
-              {
-                "value": 74771000000.0,
-                "period_start": "2025-12-29",
-                "period_end": "2026-09-27",
-                "filed": "2026-10-21",
-                "accession": "0000200406-26-000197",
-                "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
-              },
-              {
-                "value": 69629000000.0,
-                "period_start": "2024-12-30",
-                "period_end": "2025-09-28",
-                "filed": "2026-10-21",
-                "accession": "0000200406-26-000197",
-                "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
-              }
-            ]
-          },
           "net_income": {
-            "value": 16095000000.0,
+            "value": -1148493000.0,
             "currency": "USD",
-            "period_end": "2026-09-27",
+            "period_end": "2026-09-30",
             "inputs": [
               {
-                "value": 26804000000.0,
-                "period_start": "2024-12-30",
-                "period_end": "2025-12-28",
-                "filed": "2026-02-11",
-                "accession": "0000200406-26-000016",
-                "concept": "NetIncomeLoss",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+                "value": -766628000.0,
+                "period_start": "2025-01-01",
+                "period_end": "2025-12-31",
+                "filed": "2026-02-24",
+                "accession": "0001649094-26-000007",
+                "concept": "NetIncomeLossAvailableToCommonStockholdersBasic",
+                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json"
               },
               {
-                "value": 10979000000.0,
-                "period_start": "2025-12-29",
-                "period_end": "2026-09-27",
-                "filed": "2026-10-21",
-                "accession": "0000200406-26-000197",
-                "concept": "NetIncomeLoss",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+                "value": -901986000.0,
+                "period_start": "2026-01-01",
+                "period_end": "2026-09-30",
+                "filed": "2026-11-04",
+                "accession": "0001649094-26-000054",
+                "concept": "NetIncomeLossAvailableToCommonStockholdersBasic",
+                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json"
               },
               {
-                "value": 21688000000.0,
-                "period_start": "2024-12-30",
-                "period_end": "2025-09-28",
-                "filed": "2026-10-21",
-                "accession": "0000200406-26-000197",
-                "concept": "NetIncomeLoss",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+                "value": -520121000.0,
+                "period_start": "2025-01-01",
+                "period_end": "2025-09-30",
+                "filed": "2026-11-04",
+                "accession": "0001649094-26-000054",
+                "concept": "NetIncomeLossAvailableToCommonStockholdersBasic",
+                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json"
               }
             ]
           },
           "operating_cash_flow": {
-            "value": 26159000000.0,
+            "value": -962009000.0,
             "currency": "USD",
-            "period_end": "2026-09-27",
+            "period_end": "2026-09-30",
             "inputs": [
               {
-                "value": 24530000000.0,
-                "period_start": "2024-12-30",
-                "period_end": "2025-12-28",
-                "filed": "2026-02-11",
-                "accession": "0000200406-26-000016",
+                "value": -655577000.0,
+                "period_start": "2025-01-01",
+                "period_end": "2025-12-31",
+                "filed": "2026-02-24",
+                "accession": "0001649094-26-000007",
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json"
               },
               {
-                "value": 18850000000.0,
-                "period_start": "2025-12-29",
-                "period_end": "2026-09-27",
-                "filed": "2026-10-21",
-                "accession": "0000200406-26-000197",
+                "value": -737177000.0,
+                "period_start": "2026-01-01",
+                "period_end": "2026-09-30",
+                "filed": "2026-11-04",
+                "accession": "0001649094-26-000054",
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json"
               },
               {
-                "value": 17221000000.0,
-                "period_start": "2024-12-30",
-                "period_end": "2025-09-28",
-                "filed": "2026-10-21",
-                "accession": "0000200406-26-000197",
+                "value": -430745000.0,
+                "period_start": "2025-01-01",
+                "period_end": "2025-09-30",
+                "filed": "2026-11-04",
+                "accession": "0001649094-26-000054",
                 "concept": "NetCashProvidedByUsedInOperatingActivities",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json"
               }
             ]
           },
           "capex": {
-            "value": 5569000000.0,
+            "value": 12415000.0,
             "currency": "USD",
-            "period_end": "2026-09-27",
+            "period_end": "2026-09-30",
             "inputs": [
               {
-                "value": 4832000000.0,
-                "period_start": "2024-12-30",
-                "period_end": "2025-12-28",
-                "filed": "2026-02-11",
-                "accession": "0000200406-26-000016",
+                "value": 13713000.0,
+                "period_start": "2025-01-01",
+                "period_end": "2025-12-31",
+                "filed": "2026-02-24",
+                "accession": "0001649094-26-000007",
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json"
               },
               {
-                "value": 3732000000.0,
-                "period_start": "2025-12-29",
-                "period_end": "2026-09-27",
-                "filed": "2026-10-21",
-                "accession": "0000200406-26-000197",
+                "value": 9761000.0,
+                "period_start": "2026-01-01",
+                "period_end": "2026-09-30",
+                "filed": "2026-11-04",
+                "accession": "0001649094-26-000054",
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json"
               },
               {
-                "value": 2995000000.0,
-                "period_start": "2024-12-30",
-                "period_end": "2025-09-28",
-                "filed": "2026-10-21",
-                "accession": "0000200406-26-000197",
+                "value": 11059000.0,
+                "period_start": "2025-01-01",
+                "period_end": "2025-09-30",
+                "filed": "2026-11-04",
+                "accession": "0001649094-26-000054",
                 "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json"
               }
             ]
           },
           "stock_based_compensation": {
-            "value": 1424000000.0,
+            "value": 156302000.0,
             "currency": "USD",
-            "period_end": "2026-09-27",
+            "period_end": "2026-09-30",
             "inputs": [
               {
-                "value": 1354000000.0,
-                "period_start": "2024-12-30",
-                "period_end": "2025-12-28",
-                "filed": "2026-02-11",
-                "accession": "0000200406-26-000016",
+                "value": 138845000.0,
+                "period_start": "2025-01-01",
+                "period_end": "2025-12-31",
+                "filed": "2026-02-24",
+                "accession": "0001649094-26-000007",
                 "concept": "ShareBasedCompensation",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json"
               },
               {
-                "value": 1115000000.0,
-                "period_start": "2025-12-29",
-                "period_end": "2026-09-27",
-                "filed": "2026-10-21",
-                "accession": "0000200406-26-000197",
+                "value": 120305000.0,
+                "period_start": "2026-01-01",
+                "period_end": "2026-09-30",
+                "filed": "2026-11-04",
+                "accession": "0001649094-26-000054",
                 "concept": "ShareBasedCompensation",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json"
               },
               {
-                "value": 1045000000.0,
-                "period_start": "2024-12-30",
-                "period_end": "2025-09-28",
-                "filed": "2026-10-21",
-                "accession": "0000200406-26-000197",
+                "value": 102848000.0,
+                "period_start": "2025-01-01",
+                "period_end": "2025-09-30",
+                "filed": "2026-11-04",
+                "accession": "0001649094-26-000054",
                 "concept": "ShareBasedCompensation",
-                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+                "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json"
               }
             ]
           }
         },
         "financial_risk": {
-          "ttm_free_cash_flow": 20590000000.0,
-          "cash_only_burn_months": null,
+          "ttm_free_cash_flow": -974424000.0,
+          "cash_only_burn_months": 1.55,
           "reported_net_debt": null,
-          "issued_vs_annual_weighted_share_change_pct": -0.91,
+          "issued_vs_annual_weighted_share_change_pct": 16.32,
           "missing": [
             "SAME_PERIOD_EXPLICIT_DEBT_AND_CASH",
             "FULLY_DILUTED_CAP_TABLE_AND_FINANCING_COMMITMENTS",
             "CURRENT_CATALYST_ECONOMICS"
           ],
           "currency": "USD",
-          "reported_cash_plus_short_term_investments": 17228000000.0,
+          "reported_cash_plus_short_term_investments": 1292229000.0,
           "liquid_asset_basis": {
-            "period_end": "2026-09-27",
+            "period_end": "2026-09-30",
             "currency": "USD",
             "cash_concept": "CashAndCashEquivalentsAtCarryingValue",
-            "investments_concept": "MarketableSecuritiesCurrent"
+            "investments_concept": "ShortTermInvestments"
           },
-          "reported_total_liabilities": 115896000000.0
+          "cash_only_operating_burn_months": 1.57,
+          "liquid_assets_operating_burn_months": 16.12,
+          "liquid_assets_fcf_burn_months": 15.91,
+          "reported_total_liabilities": 499918000.0
         },
-        "annual_cfo_less_reported_capex": 19698000000.0,
+        "annual_cfo_less_reported_capex": -669290000.0,
         "reported_debt_components_sum": null,
-        "historical_operating_burn_months_sensitivity": null,
+        "historical_operating_burn_months_sensitivity": 2.296663854894238,
         "limitations": [
           "Cash runway sensitivity uses historical annual operating burn only; excludes future spending, capex and financing.",
           "Missing debt is not zero; debt sum may exclude leases and other obligations.",
@@ -811,72 +705,73 @@
         ]
       },
       "financial_source_attempt": {
-        "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
+        "status": "EXTRACTED",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json"
       },
       "quote": {
-        "price": 264.44,
-        "as_of_utc": "2026-12-03T23:06:17+00:00",
+        "price": 53.06,
+        "as_of_utc": "2026-12-04T00:02:46+00:00",
         "currency": "USD",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1d&interval=1m&includePrePost=true",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PCVX?range=1d&interval=1m&includePrePost=true",
         "session": "AFTER_HOURS_CHART_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 808,
+        "age_seconds": 5938,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
         "ask": null,
-        "prior_5_session_low": 265.7099914550781,
-        "prior_5_session_high": 279.8800048828125,
-        "prior_5_session_close_low": 265.80999755859375,
-        "median_daily_dollar_volume": 2463863178.4606934,
-        "daily_bar_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1mo&interval=1d",
+        "prior_5_session_low": 47.09000015258789,
+        "prior_5_session_high": 65.1500015258789,
+        "prior_5_session_close_low": 50.0,
+        "median_daily_dollar_volume": 84382693.12286377,
+        "daily_bar_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PCVX?range=1mo&interval=1d",
         "daily_sample_count": 20,
         "daily_policy": "Last returned bar excluded; date-only history, not an executable quote.",
         "regular_market_reference": {
-          "price": 264.38,
+          "price": 52.87,
           "currency": "USD",
-          "as_of_utc": "2026-12-03T21:00:02+00:00",
-          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1mo&interval=1d",
+          "as_of_utc": "2026-12-03T21:00:00+00:00",
+          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PCVX?range=1mo&interval=1d",
           "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE"
         },
         "session_samples": {
           "pre_market": {
-            "price": 267.15,
+            "price": 50.03,
             "currency": "USD",
-            "as_of_utc": "2026-12-03T14:05:00+00:00",
-            "provider_epoch": 1796306700,
+            "as_of_utc": "2026-12-03T13:17:00+00:00",
+            "provider_epoch": 1796303820,
             "session": "PRE_MARKET",
             "session_start_utc": "2026-12-03T09:00:00+00:00",
             "session_end_utc": "2026-12-03T14:30:00+00:00",
-            "sample_age_seconds": 33284.7,
+            "sample_age_seconds": 44684.5,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
-            "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1d&interval=1m&includePrePost=true"
+            "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PCVX?range=1d&interval=1m&includePrePost=true"
           },
           "regular": {
-            "price": 264.29998779296875,
+            "price": 52.88999938964844,
             "currency": "USD",
             "as_of_utc": "2026-12-03T20:59:00+00:00",
             "provider_epoch": 1796331540,
             "session": "REGULAR",
             "session_start_utc": "2026-12-03T14:30:00+00:00",
             "session_end_utc": "2026-12-03T21:00:00+00:00",
-            "sample_age_seconds": 8444.7,
+            "sample_age_seconds": 16964.5,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
-            "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1d&interval=1m&includePrePost=true"
+            "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PCVX?range=1d&interval=1m&includePrePost=true"
           },
           "after_hours": {
-            "price": 264.44,
+            "price": 53.06,
             "currency": "USD",
-            "as_of_utc": "2026-12-03T23:06:17+00:00",
-            "provider_epoch": 1796339177,
+            "as_of_utc": "2026-12-04T00:02:46+00:00",
+            "provider_epoch": 1796342566,
             "session": "AFTER_HOURS",
             "session_start_utc": "2026-12-03T21:00:00+00:00",
             "session_end_utc": "2026-12-04T01:00:00+00:00",
-            "sample_age_seconds": 807.7,
-            "freshness": "RECENT_AT_RETRIEVAL_NOT_LIVE",
+            "sample_age_seconds": 5938.5,
+            "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
-            "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1d&interval=1m&includePrePost=true"
+            "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PCVX?range=1d&interval=1m&includePrePost=true"
           }
         },
         "attempts": [],
@@ -887,14 +782,14 @@
         "scenarios": null,
         "provisional_research_limit": null,
         "missing": [
-          "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS"
+          "SECTOR_AND_SHARE_CLASS_REVIEW"
         ]
       },
       "sector_research_scenarios": null,
       "decision": {
         "classification": "URGENT_RESEARCH_BLOCKED",
         "blockers": [
-          "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+          "SECTOR_AND_SHARE_CLASS_REVIEW",
           "BROKER_BID_ASK_AND_EXECUTION",
           "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
           "DEBT_AND_FUNDING_RECONCILIATION"
@@ -917,7 +812,7 @@
         "orders_enabled": false,
         "buy_signal": false,
         "blockers": [
-          "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+          "SECTOR_AND_SHARE_CLASS_REVIEW",
           "BROKER_BID_ASK_AND_EXECUTION",
           "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
           "DEBT_AND_FUNDING_RECONCILIATION"
@@ -925,22 +820,22 @@
       },
       "catalyst_economics_hurdle": {
         "status": "PRICE_IMPLIED_EQUITY_CASHFLOW_HURDLE_NOT_FAIR_VALUE",
-        "market_cap": 636589126741.04,
+        "market_cap": 8399396991.86,
         "assumption_sensitivities": {
           "6": {
             "assumed_equity_cashflow_yield_pct": 6,
-            "required_annual_equity_cashflow": 38195347604.46,
-            "gap_vs_observed_ttm_fcf": 17605347604.46
+            "required_annual_equity_cashflow": 503963819.51,
+            "gap_vs_observed_ttm_fcf": 1478387819.51
           },
           "10": {
             "assumed_equity_cashflow_yield_pct": 10,
-            "required_annual_equity_cashflow": 63658912674.1,
-            "gap_vs_observed_ttm_fcf": 43068912674.1
+            "required_annual_equity_cashflow": 839939699.19,
+            "gap_vs_observed_ttm_fcf": 1814363699.19
           },
           "15": {
             "assumed_equity_cashflow_yield_pct": 15,
-            "required_annual_equity_cashflow": 95488369011.16,
-            "gap_vs_observed_ttm_fcf": 74898369011.16
+            "required_annual_equity_cashflow": 1259909548.78,
+            "gap_vs_observed_ttm_fcf": 2234333548.78
           }
         },
         "missing_inputs": [
@@ -952,13 +847,13 @@
         "buy_signal": false,
         "orders_enabled": false,
         "currency": "USD",
-        "issued_shares": 2407310266.0,
-        "share_as_of": "2026-10-15",
-        "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
-        "financial_hash": "16219d877e6b446b89690c3ab39600a219424b32377abb6dd165e17cc91d3a22",
-        "price_at_utc": "2026-12-03T23:06:17+00:00",
-        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1d&interval=1m&includePrePost=true",
-        "historical_ttm_fcf": 20590000000.0,
+        "issued_shares": 158299981.0,
+        "share_as_of": "2026-11-02",
+        "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649094.json",
+        "financial_hash": "69ac6d61e2813ae0888a11bbb5431323dc5058d50da03abc98cfdbd8c64719f0",
+        "price_at_utc": "2026-12-04T00:02:46+00:00",
+        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/PCVX?range=1d&interval=1m&includePrePost=true",
+        "historical_ttm_fcf": -974424000.0,
         "limitation": "Issued-share market cap, not fully diluted; yield assumptions are illustrative. Cash flow gap is not program NPV or forecast."
       },
       "commercial_guidance_sensitivity": {
@@ -971,6 +866,7 @@
         "missing_inputs": [
           "TWO_SIDED_CURRENT_ISSUER_REVENUE_GUIDANCE",
           "ACTIVE_GUIDANCE_PERIOD",
+          "POSITIVE_MATCHED_TTM_REVENUE_FCF_AND_STOCK_COMPENSATION",
           "ISSUED_AND_DILUTED_SHARE_FLOOR"
         ]
       },
@@ -988,7 +884,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-03T23:19:31.442692+00:00",
       "research_rank": 2,
-      "last_researched_at_utc": "2026-12-03T23:19:31.442692+00:00",
+      "last_researched_at_utc": "2026-12-04T01:41:30.457146+00:00",
       "outside_original_200": false,
       "financials": {
         "ticker": "CP",
@@ -1572,8 +1468,7 @@
         ]
       },
       "financial_source_attempt": {
-        "status": "EXTRACTED",
-        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000016875.json"
+        "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
       },
       "quote": {
         "price": 96.0,
@@ -1581,7 +1476,7 @@
         "currency": "USD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CP?range=1d&interval=1m&includePrePost=true",
         "session": "AFTER_HOURS_CHART_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 3197,
+        "age_seconds": 11717,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -1609,7 +1504,7 @@
             "session": "PRE_MARKET",
             "session_start_utc": "2026-12-03T09:00:00+00:00",
             "session_end_utc": "2026-12-03T14:30:00+00:00",
-            "sample_age_seconds": 40784.8,
+            "sample_age_seconds": 49304.8,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CP?range=1d&interval=1m&includePrePost=true"
@@ -1622,7 +1517,7 @@
             "session": "REGULAR",
             "session_start_utc": "2026-12-03T14:30:00+00:00",
             "session_end_utc": "2026-12-03T21:00:00+00:00",
-            "sample_age_seconds": 8444.8,
+            "sample_age_seconds": 16964.8,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CP?range=1d&interval=1m&includePrePost=true"
@@ -1635,7 +1530,7 @@
             "session": "AFTER_HOURS",
             "session_start_utc": "2026-12-03T21:00:00+00:00",
             "session_end_utc": "2026-12-04T01:00:00+00:00",
-            "sample_age_seconds": 3196.8,
+            "sample_age_seconds": 11716.8,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CP?range=1d&interval=1m&includePrePost=true"
