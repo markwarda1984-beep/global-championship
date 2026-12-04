@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-04T05:37:08.945563+00:00",
+  "published_at_utc": "2026-12-04T06:36:37.197257+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -33,7 +33,7 @@
     "BIOTECH_READOUTS": {
       "google": {
         "status": "OK",
-        "count": 7
+        "count": 10
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -53,7 +53,7 @@
     "ISSUER_EVENTS": {
       "google": {
         "status": "OK",
-        "count": 16
+        "count": 30
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -73,7 +73,7 @@
     "SMMT_WATCH": {
       "google": {
         "status": "OK",
-        "count": 22
+        "count": 21
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -117,12 +117,12 @@
       "www.sec.gov:success": 15,
       "query1.finance.yahoo.com:requests": 24,
       "query1.finance.yahoo.com:success": 24,
-      "data.sec.gov:requests": 3,
-      "data.sec.gov:success": 3
+      "data.sec.gov:requests": 4,
+      "data.sec.gov:success": 4
     },
     "asx": {
       "status": "PARSED_POINTERS",
-      "count": 707,
+      "count": 745,
       "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do"
     },
     "excluded_security_records": 10,
@@ -148,7 +148,7 @@
     "with_automatic_reverse_economics": 8,
     "with_commercial_guidance_scenarios": 1,
     "with_ttm_observations": 10,
-    "with_ttm_fcf": 9,
+    "with_ttm_fcf": 8,
     "decision_plan_counts": {
       "EVIDENCE_BLOCKED": 12
     },
@@ -176,7 +176,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 0,
-      "last_researched_at_utc": "2026-12-04T05:37:08.945563+00:00",
+      "last_researched_at_utc": "2026-12-04T06:36:37.197257+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "MLYS",
@@ -771,7 +771,7 @@
         "currency": "USD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 31035,
+        "age_seconds": 34603,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -881,20 +881,111 @@
         ]
       },
       "automatic_economics": {
-        "status": "EVIDENCE_BLOCKED",
+        "status": "AUTOMATIC_REVERSE_ECONOMICS_NOT_FAIR_VALUE",
         "orders_enabled": false,
         "buy_signal": false,
         "entry_limit": null,
         "scenarios": null,
         "missing_inputs": [
-          "DATED_SAME_CURRENCY_PRIMARY_FINANCIALS_AND_PRICE"
+          "CURRENT_FULLY_DILUTED_CAPITAL_STRUCTURE",
+          "FORWARD_COMPANY_CASHFLOW_AND_EVENT_ECONOMICS",
+          "BROKER_EXECUTION_COSTS_AND_REMAINING_CAPITAL"
         ],
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001933414.json",
         "financial_hash": "88a0d24dc4c5a0e7ab5a615ec3850f7fc09261160cfe09ea0afe522e37a244c0",
         "quote_at_utc": "2026-12-03T21:00:01+00:00",
         "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1mo&interval=1d",
         "ticker": "MLYS",
-        "currency": "USD"
+        "currency": "USD",
+        "issued_shares": 88557097.0,
+        "stress_share_basis": 97928699,
+        "observed_market_cap": 1323043029.18,
+        "historical_fcf": null,
+        "owner_fcf_proxy": null,
+        "assumptions": {
+          "equity_cashflow_yields": [
+            0.06,
+            0.1,
+            0.15
+          ],
+          "extra_share_stress": [
+            0,
+            0.1,
+            0.25
+          ],
+          "incremental_after_cost_cashflow_margins": [
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "severe_downside_per_share": 0,
+        "reverse_scenarios": [
+          {
+            "assumed_yield": 0.06,
+            "additional_dilution_stress": 0,
+            "required_total_annual_equity_cashflow": 87783285.78,
+            "incremental_annual_cashflow_vs_historical_proxy": null,
+            "incremental_sales_if_after_all_cost_margin": null
+          },
+          {
+            "assumed_yield": 0.06,
+            "additional_dilution_stress": 0.1,
+            "required_total_annual_equity_cashflow": 96561614.36,
+            "incremental_annual_cashflow_vs_historical_proxy": null,
+            "incremental_sales_if_after_all_cost_margin": null
+          },
+          {
+            "assumed_yield": 0.06,
+            "additional_dilution_stress": 0.25,
+            "required_total_annual_equity_cashflow": 109729107.23,
+            "incremental_annual_cashflow_vs_historical_proxy": null,
+            "incremental_sales_if_after_all_cost_margin": null
+          },
+          {
+            "assumed_yield": 0.1,
+            "additional_dilution_stress": 0,
+            "required_total_annual_equity_cashflow": 146305476.31,
+            "incremental_annual_cashflow_vs_historical_proxy": null,
+            "incremental_sales_if_after_all_cost_margin": null
+          },
+          {
+            "assumed_yield": 0.1,
+            "additional_dilution_stress": 0.1,
+            "required_total_annual_equity_cashflow": 160936023.94,
+            "incremental_annual_cashflow_vs_historical_proxy": null,
+            "incremental_sales_if_after_all_cost_margin": null
+          },
+          {
+            "assumed_yield": 0.1,
+            "additional_dilution_stress": 0.25,
+            "required_total_annual_equity_cashflow": 182881845.38,
+            "incremental_annual_cashflow_vs_historical_proxy": null,
+            "incremental_sales_if_after_all_cost_margin": null
+          },
+          {
+            "assumed_yield": 0.15,
+            "additional_dilution_stress": 0,
+            "required_total_annual_equity_cashflow": 219458214.46,
+            "incremental_annual_cashflow_vs_historical_proxy": null,
+            "incremental_sales_if_after_all_cost_margin": null
+          },
+          {
+            "assumed_yield": 0.15,
+            "additional_dilution_stress": 0.1,
+            "required_total_annual_equity_cashflow": 241404035.9,
+            "incremental_annual_cashflow_vs_historical_proxy": null,
+            "incremental_sales_if_after_all_cost_margin": null
+          },
+          {
+            "assumed_yield": 0.15,
+            "additional_dilution_stress": 0.25,
+            "required_total_annual_equity_cashflow": 274322768.07,
+            "incremental_annual_cashflow_vs_historical_proxy": null,
+            "incremental_sales_if_after_all_cost_margin": null
+          }
+        ],
+        "limitations": "Reverse cash-flow requirements are explicit hypothetical policy sensitivities, not forecasts, fair values or success probabilities. Share stress is not fully diluted capital. A zero severe downside represents possible total loss. Historical cash flow may not persist."
       },
       "priority_filing_evidence": null,
       "issuer_metadata_source": "https://data.sec.gov/submissions/CIK0001933414.json",
@@ -922,7 +1013,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 0,
-      "last_researched_at_utc": "2026-12-04T05:37:08.945563+00:00",
+      "last_researched_at_utc": "2026-12-04T06:36:37.197257+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "PRAX",
@@ -1495,7 +1586,7 @@
         "currency": "USD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 31036,
+        "age_seconds": 34604,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -1761,9 +1852,9 @@
       "headline": "Bendigo-Ophir Project Receives Draft Development Approval 2\n\t\t\t\t\t\t\n                            pages 317.6KB",
       "catalyst": null,
       "primary_content_screen": null,
-      "first_detected_at_utc": "2026-12-04T05:37:08.945563+00:00",
+      "first_detected_at_utc": "2026-12-04T06:36:37.197257+00:00",
       "research_rank": 1,
-      "last_researched_at_utc": "2026-12-04T05:37:08.945563+00:00",
+      "last_researched_at_utc": "2026-12-04T06:36:37.197257+00:00",
       "outside_original_200": true,
       "financials": null,
       "financial_source_attempt": {
@@ -1776,7 +1867,7 @@
         "currency": "AUD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SMI.AX?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 5049,
+        "age_seconds": 8617,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -1798,7 +1889,7 @@
             "session": "REGULAR",
             "session_start_utc": "2026-12-03T23:00:00+00:00",
             "session_end_utc": "2026-12-04T05:12:00+00:00",
-            "sample_age_seconds": 5056.4,
+            "sample_age_seconds": 8623.8,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SMI.AX?range=1d&interval=1m&includePrePost=true"
@@ -1905,9 +1996,9 @@
       "headline": "EXL Withdraws from Proposed Vitables Acquisition 1\n\t\t\t\t\t\t\n                            \n                            \n                                page 65.5KB",
       "catalyst": null,
       "primary_content_screen": null,
-      "first_detected_at_utc": "2026-12-04T05:37:08.945563+00:00",
+      "first_detected_at_utc": "2026-12-04T06:36:37.197257+00:00",
       "research_rank": 1,
-      "last_researched_at_utc": "2026-12-04T05:37:08.945563+00:00",
+      "last_researched_at_utc": "2026-12-04T06:36:37.197257+00:00",
       "outside_original_200": true,
       "financials": null,
       "financial_source_attempt": {
@@ -1920,7 +2011,7 @@
         "currency": "AUD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/EXL.AX?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 97656,
+        "age_seconds": 101224,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
