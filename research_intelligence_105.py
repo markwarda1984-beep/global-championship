@@ -426,8 +426,13 @@ def automatic_economics(row,now,program=None):
     """
     f=row.get("financials") or {}; q=row.get("quote") or {}
     risk=f.get("financial_risk") or {}; t=f.get("ttm") or {}
-    issued=(f.get("balance",{}).get("issued_shares") or {}).get("value")
+    share_record=(f.get("balance") or {}).get("issued_shares") or {}
+    issued=share_record.get("value")
     px=q.get("price"); ts=stamp(q.get("as_of_utc")); currency=q.get("currency")
+    # A pre-revenue issuer can lack matched FCF while having a dated USD balance.
+    # Use explicit balance provenance, never substitute zero for absent cash flow.
+    liquid_basis=risk.get("liquid_asset_basis") or {}
+    financial_currency=risk.get("currency") or (liquid_basis.get("currency") if liquid_basis.get("period_end") and risk.get("reviewed_balance_source") else None)
     out={"status":"EVIDENCE_BLOCKED","orders_enabled":False,"buy_signal":False,
          "entry_limit":None,"scenarios":None,"missing_inputs":[],
          "financial_source":f.get("source_url"),"financial_hash":f.get("source_document_sha256"),
@@ -435,7 +440,7 @@ def automatic_economics(row,now,program=None):
          "ticker":row.get("ticker"),"currency":currency}
     if not (f.get("source_document_sha256") and f.get("source_url") and
             positive(issued) and positive(px) and ts and timedelta(0)<=now-ts<=timedelta(hours=24)
-            and q.get("source_url") and currency==risk.get("currency") and currency=="USD"):
+            and q.get("source_url") and currency==financial_currency and currency=="USD"):
         out["missing_inputs"]=["DATED_SAME_CURRENCY_PRIMARY_FINANCIALS_AND_PRICE"]
         return out
     stress=risk.get("filed_share_stress") or {}
@@ -447,7 +452,7 @@ def automatic_economics(row,now,program=None):
     revenue=t.get("revenue") or {}
     owner_fcf=None
     if (finite_number(fcf) and finite_number(sbc.get("value")) and sbc["value"]>=0
-            and sbc.get("currency")==currency and revenue.get("period_end")==sbc.get("period_end")
+            and risk.get("currency")==currency and sbc.get("currency")==currency and revenue.get("period_end")==sbc.get("period_end")
             and revenue.get("period_end")):
         owner_fcf=fcf-sbc["value"]
     out.update(status="AUTOMATIC_REVERSE_ECONOMICS_NOT_FAIR_VALUE",issued_shares=issued,
