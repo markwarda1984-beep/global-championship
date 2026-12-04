@@ -1,13 +1,13 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-04T11:35:10.235774+00:00",
+  "published_at_utc": "2026-12-04T16:35:50.751525+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
     "Americas": {
       "google": {
         "status": "OK",
-        "count": 2
+        "count": 1
       }
     },
     "Europe": {
@@ -33,7 +33,7 @@
     "BIOTECH_READOUTS": {
       "google": {
         "status": "OK",
-        "count": 6
+        "count": 9
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -42,8 +42,8 @@
     },
     "BIOTECH_FDA": {
       "google": {
-        "status": "OK",
-        "count": 2
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -53,7 +53,7 @@
     "ISSUER_EVENTS": {
       "google": {
         "status": "OK",
-        "count": 15
+        "count": 17
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -83,7 +83,7 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 9
+        "count": 14
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -91,9 +91,10 @@
       }
     },
     "global_newswire_fallback": {
-      "status": "UNAVAILABLE",
-      "error": "HTTPError",
-      "source_url": "https://www.globenewswire.com/rssfeed"
+      "status": "OK",
+      "count": 20,
+      "source_url": "https://www.globenewswire.com/rssfeed",
+      "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
     },
     "fda_calendar": {
       "status": "UNAVAILABLE",
@@ -102,9 +103,9 @@
     },
     "clinicaltrials_phase3": {
       "status": "OK",
-      "count": 79,
+      "count": 76,
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "response_sha256": "5b0b5ce73726d88ec1829f1cb6d0acceb732e7281b43102e41b13de1f097d0e0",
+      "response_sha256": "4c884b732204cff69d47d76af487becd8157868468dfc174c9e54473e9cfcebd",
       "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
     }
   },
@@ -113,24 +114,24 @@
     "provider_attempts": {
       "www.asx.com.au:requests": 1,
       "www.asx.com.au:success": 1,
-      "www.sec.gov:requests": 14,
-      "www.sec.gov:success": 14,
+      "www.sec.gov:requests": 16,
+      "www.sec.gov:success": 16,
       "query1.finance.yahoo.com:requests": 24,
       "query1.finance.yahoo.com:success": 24,
-      "data.sec.gov:requests": 5,
-      "data.sec.gov:success": 5
+      "data.sec.gov:requests": 7,
+      "data.sec.gov:success": 7
     },
     "asx": {
-      "status": "PARSED_POINTERS",
-      "count": 880,
+      "status": "NO_PARSEABLE_ROWS_COVERAGE_UNVERIFIED",
+      "count": 0,
       "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do"
     },
-    "excluded_security_records": 10,
+    "excluded_security_records": 13,
     "primary_documents_screened": 8,
     "conditional_review_limits": 0,
     "selected": 12,
     "outside_original_200": 9,
-    "with_primary_financials": 10,
+    "with_primary_financials": 12,
     "with_prices": 12,
     "with_spreads": 0,
     "with_preliminary_sensitivities": 0,
@@ -147,12 +148,12 @@
     },
     "with_automatic_reverse_economics": 9,
     "with_commercial_guidance_scenarios": 1,
-    "with_ttm_observations": 9,
+    "with_ttm_observations": 10,
     "with_ttm_fcf": 8,
     "decision_plan_counts": {
       "EVIDENCE_BLOCKED": 12
     },
-    "distinct_timestamp_comparisons": 4
+    "distinct_timestamp_comparisons": 8
   },
   "limitations": "Primary financial observations and historical sensitivities only; no automatic buy signal or verified spread.",
   "candidates": [
@@ -164,7 +165,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:52:26.910776+00:00",
       "research_rank": 1,
-      "last_researched_at_utc": "2026-12-04T11:35:10.235774+00:00",
+      "last_researched_at_utc": "2026-12-04T16:35:50.751525+00:00",
       "outside_original_200": false,
       "financials": {
         "ticker": "SNOW",
@@ -765,45 +766,50 @@
         "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
       },
       "quote": {
-        "price": 277.5,
-        "as_of_utc": "2026-12-04T11:33:48+00:00",
+        "price": 298.295,
+        "as_of_utc": "2026-12-04T16:35:54+00:00",
         "currency": "USD",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1d&interval=1m&includePrePost=true",
-        "session": "PRE_MARKET_CHART_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 90,
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1mo&interval=1d",
+        "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
+        "age_seconds": 3,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
         "ask": null,
-        "prior_5_session_low": 251.0800018310547,
-        "prior_5_session_high": 306.57000732421875,
-        "prior_5_session_close_low": 267.7200012207031,
+        "prior_5_session_low": 267.8450012207031,
+        "prior_5_session_high": 307.9800109863281,
+        "prior_5_session_close_low": 276.2900085449219,
         "median_daily_dollar_volume": 1151187461.9232178,
         "daily_bar_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1mo&interval=1d",
-        "daily_sample_count": 20,
+        "daily_sample_count": 21,
         "daily_policy": "Last returned bar excluded; date-only history, not an executable quote.",
-        "regular_market_reference": {
-          "price": 283.61,
-          "currency": "USD",
-          "as_of_utc": "2026-12-03T21:00:03+00:00",
-          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1mo&interval=1d",
-          "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE"
-        },
         "session_samples": {
           "pre_market": {
-            "price": 277.5,
+            "price": 279.53,
             "currency": "USD",
-            "as_of_utc": "2026-12-04T11:33:48+00:00",
-            "provider_epoch": 1796384028,
+            "as_of_utc": "2026-12-04T14:14:00+00:00",
+            "provider_epoch": 1796393640,
             "session": "PRE_MARKET",
             "session_start_utc": "2026-12-04T09:00:00+00:00",
             "session_end_utc": "2026-12-04T14:30:00+00:00",
-            "sample_age_seconds": 90.1,
+            "sample_age_seconds": 8517.5,
+            "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
+            "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
+            "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1d&interval=1m&includePrePost=true"
+          },
+          "regular": {
+            "price": 298.2950134277344,
+            "currency": "USD",
+            "as_of_utc": "2026-12-04T16:35:54+00:00",
+            "provider_epoch": 1796402154,
+            "session": "REGULAR",
+            "session_start_utc": "2026-12-04T14:30:00+00:00",
+            "session_end_utc": "2026-12-04T21:00:00+00:00",
+            "sample_age_seconds": 3.5,
             "freshness": "RECENT_AT_RETRIEVAL_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1d&interval=1m&includePrePost=true"
           },
-          "regular": null,
           "after_hours": null
         },
         "attempts": [],
@@ -852,22 +858,22 @@
       },
       "catalyst_economics_hurdle": {
         "status": "PRICE_IMPLIED_EQUITY_CASHFLOW_HURDLE_NOT_FAIR_VALUE",
-        "market_cap": 97902000000.0,
+        "market_cap": 105238476000.0,
         "assumption_sensitivities": {
           "6": {
             "assumed_equity_cashflow_yield_pct": 6,
-            "required_annual_equity_cashflow": 5874120000.0,
-            "gap_vs_observed_ttm_fcf": 4678846000.0
+            "required_annual_equity_cashflow": 6314308560.0,
+            "gap_vs_observed_ttm_fcf": 5119034560.0
           },
           "10": {
             "assumed_equity_cashflow_yield_pct": 10,
-            "required_annual_equity_cashflow": 9790200000.0,
-            "gap_vs_observed_ttm_fcf": 8594926000.0
+            "required_annual_equity_cashflow": 10523847600.0,
+            "gap_vs_observed_ttm_fcf": 9328573600.0
           },
           "15": {
             "assumed_equity_cashflow_yield_pct": 15,
-            "required_annual_equity_cashflow": 14685300000.0,
-            "gap_vs_observed_ttm_fcf": 13490026000.0
+            "required_annual_equity_cashflow": 15785771400.0,
+            "gap_vs_observed_ttm_fcf": 14590497400.0
           }
         },
         "missing_inputs": [
@@ -883,8 +889,8 @@
         "share_as_of": "2026-08-21",
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001640147.json",
         "financial_hash": "33dd9b2cefa1ad95082b5910086d2ef8f0f2fc63bb956eb5550ef2f51e77f071",
-        "price_at_utc": "2026-12-04T11:33:48+00:00",
-        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1d&interval=1m&includePrePost=true",
+        "price_at_utc": "2026-12-04T16:35:54+00:00",
+        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1mo&interval=1d",
         "historical_ttm_fcf": 1195274000.0,
         "limitation": "Issued-share market cap, not fully diluted; yield assumptions are illustrative. Cash flow gap is not program NPV or forecast."
       },
@@ -915,13 +921,13 @@
         ],
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001640147.json",
         "financial_hash": "33dd9b2cefa1ad95082b5910086d2ef8f0f2fc63bb956eb5550ef2f51e77f071",
-        "quote_at_utc": "2026-12-04T11:33:48+00:00",
-        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1d&interval=1m&includePrePost=true",
+        "quote_at_utc": "2026-12-04T16:35:54+00:00",
+        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1mo&interval=1d",
         "ticker": "SNOW",
         "currency": "USD",
         "issued_shares": 352800000.0,
         "stress_share_basis": 352800000.0,
-        "observed_market_cap": 97902000000.0,
+        "observed_market_cap": 105238476000.0,
         "historical_fcf": 1195274000.0,
         "owner_fcf_proxy": -446648000.0,
         "assumptions": {
@@ -946,100 +952,100 @@
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 5874120000.0,
-            "incremental_annual_cashflow_vs_historical_proxy": 6320768000.0,
+            "required_total_annual_equity_cashflow": 6314308560.0,
+            "incremental_annual_cashflow_vs_historical_proxy": 6760956560.0,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 63207680000.0,
-              "0.2": 31603840000.0,
-              "0.3": 21069226666.67
+              "0.1": 67609565600.0,
+              "0.2": 33804782800.0,
+              "0.3": 22536521866.67
             }
           },
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 6461532000.0,
-            "incremental_annual_cashflow_vs_historical_proxy": 6908180000.0,
+            "required_total_annual_equity_cashflow": 6945739416.0,
+            "incremental_annual_cashflow_vs_historical_proxy": 7392387416.0,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 69081800000.0,
-              "0.2": 34540900000.0,
-              "0.3": 23027266666.67
+              "0.1": 73923874160.0,
+              "0.2": 36961937080.0,
+              "0.3": 24641291386.67
             }
           },
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 7342650000.0,
-            "incremental_annual_cashflow_vs_historical_proxy": 7789298000.0,
+            "required_total_annual_equity_cashflow": 7892885700.0,
+            "incremental_annual_cashflow_vs_historical_proxy": 8339533700.0,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 77892980000.0,
-              "0.2": 38946490000.0,
-              "0.3": 25964326666.67
+              "0.1": 83395337000.0,
+              "0.2": 41697668500.0,
+              "0.3": 27798445666.67
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 9790200000.0,
-            "incremental_annual_cashflow_vs_historical_proxy": 10236848000.0,
+            "required_total_annual_equity_cashflow": 10523847600.0,
+            "incremental_annual_cashflow_vs_historical_proxy": 10970495600.0,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 102368480000.0,
-              "0.2": 51184240000.0,
-              "0.3": 34122826666.67
+              "0.1": 109704956000.0,
+              "0.2": 54852478000.0,
+              "0.3": 36568318666.67
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 10769220000.0,
-            "incremental_annual_cashflow_vs_historical_proxy": 11215868000.0,
+            "required_total_annual_equity_cashflow": 11576232360.0,
+            "incremental_annual_cashflow_vs_historical_proxy": 12022880360.0,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 112158680000.0,
-              "0.2": 56079340000.0,
-              "0.3": 37386226666.67
+              "0.1": 120228803600.0,
+              "0.2": 60114401800.0,
+              "0.3": 40076267866.67
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 12237750000.0,
-            "incremental_annual_cashflow_vs_historical_proxy": 12684398000.0,
+            "required_total_annual_equity_cashflow": 13154809500.0,
+            "incremental_annual_cashflow_vs_historical_proxy": 13601457500.0,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 126843980000.0,
-              "0.2": 63421990000.0,
-              "0.3": 42281326666.67
+              "0.1": 136014575000.0,
+              "0.2": 68007287500.0,
+              "0.3": 45338191666.67
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 14685300000.0,
-            "incremental_annual_cashflow_vs_historical_proxy": 15131948000.0,
+            "required_total_annual_equity_cashflow": 15785771400.0,
+            "incremental_annual_cashflow_vs_historical_proxy": 16232419400.0,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 151319480000.0,
-              "0.2": 75659740000.0,
-              "0.3": 50439826666.67
+              "0.1": 162324194000.0,
+              "0.2": 81162097000.0,
+              "0.3": 54108064666.67
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 16153830000.0,
-            "incremental_annual_cashflow_vs_historical_proxy": 16600478000.0,
+            "required_total_annual_equity_cashflow": 17364348540.0,
+            "incremental_annual_cashflow_vs_historical_proxy": 17810996540.0,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 166004780000.0,
-              "0.2": 83002390000.0,
-              "0.3": 55334926666.67
+              "0.1": 178109965400.0,
+              "0.2": 89054982700.0,
+              "0.3": 59369988466.67
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 18356625000.0,
-            "incremental_annual_cashflow_vs_historical_proxy": 18803273000.0,
+            "required_total_annual_equity_cashflow": 19732214250.0,
+            "incremental_annual_cashflow_vs_historical_proxy": 20178862250.0,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 188032730000.0,
-              "0.2": 94016365000.0,
-              "0.3": 62677576666.67
+              "0.1": 201788622500.0,
+              "0.2": 100894311250.0,
+              "0.3": 67262874166.67
             }
           }
         ],
@@ -1059,13 +1065,13 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:52:26.910776+00:00",
       "research_rank": 1,
-      "last_researched_at_utc": "2026-12-04T11:35:10.235774+00:00",
+      "last_researched_at_utc": "2026-12-04T16:35:50.751525+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "IMNM",
         "cik": 1472012,
         "issuer": "Immunome Inc.",
-        "observed_at_utc": "2026-12-03T17:38:04.315623+00:00",
+        "observed_at_utc": "2026-12-04T16:35:57.808780+00:00",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001472012.json",
         "source_document_sha256": "1bb9d3f1c20732daef6d506fe7fee296fdd7893acb8c15c100aaf3c58d620bfa",
         "status": "PRIMARY_XBRL_OBSERVATIONS_NOT_FULLY_RECONCILED",
@@ -1676,29 +1682,42 @@
         ]
       },
       "financial_source_attempt": {
-        "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
+        "status": "EXTRACTED",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001472012.json"
       },
       "quote": {
-        "price": 19.88,
-        "as_of_utc": "2026-12-03T21:00:01+00:00",
+        "price": 19.76,
+        "as_of_utc": "2026-12-04T16:34:41+00:00",
         "currency": "USD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/IMNM?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 52517,
+        "age_seconds": 77,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
         "ask": null,
-        "prior_5_session_low": 17.34000015258789,
-        "prior_5_session_high": 20.020000457763672,
-        "prior_5_session_close_low": 18.389999389648438,
-        "median_daily_dollar_volume": 22206526.35202408,
+        "prior_5_session_low": 18.3700008392334,
+        "prior_5_session_high": 20.100000381469727,
+        "prior_5_session_close_low": 18.8799991607666,
+        "median_daily_dollar_volume": 21196180.64031601,
         "daily_bar_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/IMNM?range=1mo&interval=1d",
-        "daily_sample_count": 20,
+        "daily_sample_count": 21,
         "daily_policy": "Last returned bar excluded; date-only history, not an executable quote.",
         "session_samples": {
           "pre_market": null,
-          "regular": null,
+          "regular": {
+            "price": 19.760000228881836,
+            "currency": "USD",
+            "as_of_utc": "2026-12-04T16:34:41+00:00",
+            "provider_epoch": 1796402081,
+            "session": "REGULAR",
+            "session_start_utc": "2026-12-04T14:30:00+00:00",
+            "session_end_utc": "2026-12-04T21:00:00+00:00",
+            "sample_age_seconds": 76.6,
+            "freshness": "RECENT_AT_RETRIEVAL_NOT_LIVE",
+            "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
+            "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/IMNM?range=1d&interval=1m&includePrePost=true"
+          },
           "after_hours": null
         },
         "attempts": [],
@@ -1747,22 +1766,22 @@
       },
       "catalyst_economics_hurdle": {
         "status": "PRICE_IMPLIED_EQUITY_CASHFLOW_HURDLE_NOT_FAIR_VALUE",
-        "market_cap": 2347290106.84,
+        "market_cap": 2333121353.68,
         "assumption_sensitivities": {
           "6": {
             "assumed_equity_cashflow_yield_pct": 6,
-            "required_annual_equity_cashflow": 140837406.41,
-            "gap_vs_observed_ttm_fcf": 379537406.41
+            "required_annual_equity_cashflow": 139987281.22,
+            "gap_vs_observed_ttm_fcf": 378687281.22
           },
           "10": {
             "assumed_equity_cashflow_yield_pct": 10,
-            "required_annual_equity_cashflow": 234729010.68,
-            "gap_vs_observed_ttm_fcf": 473429010.68
+            "required_annual_equity_cashflow": 233312135.37,
+            "gap_vs_observed_ttm_fcf": 472012135.37
           },
           "15": {
             "assumed_equity_cashflow_yield_pct": 15,
-            "required_annual_equity_cashflow": 352093516.03,
-            "gap_vs_observed_ttm_fcf": 590793516.03
+            "required_annual_equity_cashflow": 349968203.05,
+            "gap_vs_observed_ttm_fcf": 588668203.05
           }
         },
         "missing_inputs": [
@@ -1778,7 +1797,7 @@
         "share_as_of": "2026-11-04",
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001472012.json",
         "financial_hash": "1bb9d3f1c20732daef6d506fe7fee296fdd7893acb8c15c100aaf3c58d620bfa",
-        "price_at_utc": "2026-12-03T21:00:01+00:00",
+        "price_at_utc": "2026-12-04T16:34:41+00:00",
         "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/IMNM?range=1mo&interval=1d",
         "historical_ttm_fcf": -238700000.0,
         "limitation": "Issued-share market cap, not fully diluted; yield assumptions are illustrative. Cash flow gap is not program NPV or forecast."
@@ -1810,13 +1829,13 @@
         ],
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001472012.json",
         "financial_hash": "1bb9d3f1c20732daef6d506fe7fee296fdd7893acb8c15c100aaf3c58d620bfa",
-        "quote_at_utc": "2026-12-03T21:00:01+00:00",
+        "quote_at_utc": "2026-12-04T16:34:41+00:00",
         "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/IMNM?range=1mo&interval=1d",
         "ticker": "IMNM",
         "currency": "USD",
         "issued_shares": 118072943.0,
         "stress_share_basis": 118072943.0,
-        "observed_market_cap": 2347290106.8399997,
+        "observed_market_cap": 2333121353.6800003,
         "historical_fcf": -238700000.0,
         "owner_fcf_proxy": -276106000.0,
         "assumptions": {
@@ -1841,100 +1860,100 @@
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 140837406.41,
-            "incremental_annual_cashflow_vs_historical_proxy": 416943406.41,
+            "required_total_annual_equity_cashflow": 139987281.22,
+            "incremental_annual_cashflow_vs_historical_proxy": 416093281.22,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 4169434064.1,
-              "0.2": 2084717032.05,
-              "0.3": 1389811354.7
+              "0.1": 4160932812.21,
+              "0.2": 2080466406.1,
+              "0.3": 1386977604.07
             }
           },
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 154921147.05,
-            "incremental_annual_cashflow_vs_historical_proxy": 431027147.05,
+            "required_total_annual_equity_cashflow": 153986009.34,
+            "incremental_annual_cashflow_vs_historical_proxy": 430092009.34,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 4310271470.51,
-              "0.2": 2155135735.26,
-              "0.3": 1436757156.84
+              "0.1": 4300920093.43,
+              "0.2": 2150460046.71,
+              "0.3": 1433640031.14
             }
           },
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 176046758.01,
-            "incremental_annual_cashflow_vs_historical_proxy": 452152758.01,
+            "required_total_annual_equity_cashflow": 174984101.53,
+            "incremental_annual_cashflow_vs_historical_proxy": 451090101.53,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 4521527580.13,
-              "0.2": 2260763790.07,
-              "0.3": 1507175860.04
+              "0.1": 4510901015.26,
+              "0.2": 2255450507.63,
+              "0.3": 1503633671.75
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 234729010.68,
-            "incremental_annual_cashflow_vs_historical_proxy": 510835010.68,
+            "required_total_annual_equity_cashflow": 233312135.37,
+            "incremental_annual_cashflow_vs_historical_proxy": 509418135.37,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 5108350106.84,
-              "0.2": 2554175053.42,
-              "0.3": 1702783368.95
+              "0.1": 5094181353.68,
+              "0.2": 2547090676.84,
+              "0.3": 1698060451.23
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 258201911.75,
-            "incremental_annual_cashflow_vs_historical_proxy": 534307911.75,
+            "required_total_annual_equity_cashflow": 256643348.9,
+            "incremental_annual_cashflow_vs_historical_proxy": 532749348.9,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 5343079117.52,
-              "0.2": 2671539558.76,
-              "0.3": 1781026372.51
+              "0.1": 5327493489.05,
+              "0.2": 2663746744.52,
+              "0.3": 1775831163.02
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 293411263.35,
-            "incremental_annual_cashflow_vs_historical_proxy": 569517263.36,
+            "required_total_annual_equity_cashflow": 291640169.21,
+            "incremental_annual_cashflow_vs_historical_proxy": 567746169.21,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 5695172633.55,
-              "0.2": 2847586316.78,
-              "0.3": 1898390877.85
+              "0.1": 5677461692.1,
+              "0.2": 2838730846.05,
+              "0.3": 1892487230.7
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 352093516.03,
-            "incremental_annual_cashflow_vs_historical_proxy": 628199516.03,
+            "required_total_annual_equity_cashflow": 349968203.05,
+            "incremental_annual_cashflow_vs_historical_proxy": 626074203.05,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 6281995160.26,
-              "0.2": 3140997580.13,
-              "0.3": 2093998386.75
+              "0.1": 6260742030.52,
+              "0.2": 3130371015.26,
+              "0.3": 2086914010.17
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 387302867.63,
-            "incremental_annual_cashflow_vs_historical_proxy": 663408867.63,
+            "required_total_annual_equity_cashflow": 384965023.36,
+            "incremental_annual_cashflow_vs_historical_proxy": 661071023.36,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 6634088676.29,
-              "0.2": 3317044338.14,
-              "0.3": 2211362892.1
+              "0.1": 6610710233.57,
+              "0.2": 3305355116.79,
+              "0.3": 2203570077.86
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 440116895.03,
-            "incremental_annual_cashflow_vs_historical_proxy": 716222895.03,
+            "required_total_annual_equity_cashflow": 437460253.82,
+            "incremental_annual_cashflow_vs_historical_proxy": 713566253.82,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 7162228950.32,
-              "0.2": 3581114475.16,
-              "0.3": 2387409650.11
+              "0.1": 7135662538.15,
+              "0.2": 3567831269.08,
+              "0.3": 2378554179.38
             }
           }
         ],

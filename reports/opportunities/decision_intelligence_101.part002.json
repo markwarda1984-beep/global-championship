@@ -1,13 +1,13 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-04T11:35:10.235774+00:00",
+  "published_at_utc": "2026-12-04T16:35:50.751525+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
     "Americas": {
       "google": {
         "status": "OK",
-        "count": 2
+        "count": 1
       }
     },
     "Europe": {
@@ -33,7 +33,7 @@
     "BIOTECH_READOUTS": {
       "google": {
         "status": "OK",
-        "count": 6
+        "count": 9
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -42,8 +42,8 @@
     },
     "BIOTECH_FDA": {
       "google": {
-        "status": "OK",
-        "count": 2
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -53,7 +53,7 @@
     "ISSUER_EVENTS": {
       "google": {
         "status": "OK",
-        "count": 15
+        "count": 17
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -83,7 +83,7 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 9
+        "count": 14
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -91,9 +91,10 @@
       }
     },
     "global_newswire_fallback": {
-      "status": "UNAVAILABLE",
-      "error": "HTTPError",
-      "source_url": "https://www.globenewswire.com/rssfeed"
+      "status": "OK",
+      "count": 20,
+      "source_url": "https://www.globenewswire.com/rssfeed",
+      "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
     },
     "fda_calendar": {
       "status": "UNAVAILABLE",
@@ -102,9 +103,9 @@
     },
     "clinicaltrials_phase3": {
       "status": "OK",
-      "count": 79,
+      "count": 76,
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "response_sha256": "5b0b5ce73726d88ec1829f1cb6d0acceb732e7281b43102e41b13de1f097d0e0",
+      "response_sha256": "4c884b732204cff69d47d76af487becd8157868468dfc174c9e54473e9cfcebd",
       "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
     }
   },
@@ -113,24 +114,24 @@
     "provider_attempts": {
       "www.asx.com.au:requests": 1,
       "www.asx.com.au:success": 1,
-      "www.sec.gov:requests": 14,
-      "www.sec.gov:success": 14,
+      "www.sec.gov:requests": 16,
+      "www.sec.gov:success": 16,
       "query1.finance.yahoo.com:requests": 24,
       "query1.finance.yahoo.com:success": 24,
-      "data.sec.gov:requests": 5,
-      "data.sec.gov:success": 5
+      "data.sec.gov:requests": 7,
+      "data.sec.gov:success": 7
     },
     "asx": {
-      "status": "PARSED_POINTERS",
-      "count": 880,
+      "status": "NO_PARSEABLE_ROWS_COVERAGE_UNVERIFIED",
+      "count": 0,
       "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do"
     },
-    "excluded_security_records": 10,
+    "excluded_security_records": 13,
     "primary_documents_screened": 8,
     "conditional_review_limits": 0,
     "selected": 12,
     "outside_original_200": 9,
-    "with_primary_financials": 10,
+    "with_primary_financials": 12,
     "with_prices": 12,
     "with_spreads": 0,
     "with_preliminary_sensitivities": 0,
@@ -147,12 +148,12 @@
     },
     "with_automatic_reverse_economics": 9,
     "with_commercial_guidance_scenarios": 1,
-    "with_ttm_observations": 9,
+    "with_ttm_observations": 10,
     "with_ttm_fcf": 8,
     "decision_plan_counts": {
       "EVIDENCE_BLOCKED": 12
     },
-    "distinct_timestamp_comparisons": 4
+    "distinct_timestamp_comparisons": 8
   },
   "limitations": "Primary financial observations and historical sensitivities only; no automatic buy signal or verified spread.",
   "candidates": [
@@ -176,7 +177,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 0,
-      "last_researched_at_utc": "2026-12-04T11:35:10.235774+00:00",
+      "last_researched_at_utc": "2026-12-04T16:35:50.751525+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "PRAX",
@@ -744,45 +745,50 @@
         "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
       },
       "quote": {
-        "price": 409.57,
-        "as_of_utc": "2026-12-04T09:34:48+00:00",
+        "price": 391.67,
+        "as_of_utc": "2026-12-04T16:35:28+00:00",
         "currency": "USD",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1d&interval=1m&includePrePost=true",
-        "session": "PRE_MARKET_CHART_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 7229,
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
+        "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
+        "age_seconds": 29,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
         "ask": null,
-        "prior_5_session_low": 325.07000732421875,
+        "prior_5_session_low": 347.5,
         "prior_5_session_high": 408.739990234375,
-        "prior_5_session_close_low": 347.0899963378906,
-        "median_daily_dollar_volume": 195798718.0633545,
+        "prior_5_session_close_low": 359.6400146484375,
+        "median_daily_dollar_volume": 201937447.40600586,
         "daily_bar_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
-        "daily_sample_count": 20,
+        "daily_sample_count": 21,
         "daily_policy": "Last returned bar excluded; date-only history, not an executable quote.",
-        "regular_market_reference": {
-          "price": 387.12,
-          "currency": "USD",
-          "as_of_utc": "2026-12-03T21:00:00+00:00",
-          "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
-          "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE"
-        },
         "session_samples": {
           "pre_market": {
-            "price": 409.57,
+            "price": 393.0,
             "currency": "USD",
-            "as_of_utc": "2026-12-04T09:34:48+00:00",
-            "provider_epoch": 1796376888,
+            "as_of_utc": "2026-12-04T12:01:00+00:00",
+            "provider_epoch": 1796385660,
             "session": "PRE_MARKET",
             "session_start_utc": "2026-12-04T09:00:00+00:00",
             "session_end_utc": "2026-12-04T14:30:00+00:00",
-            "sample_age_seconds": 7228.9,
+            "sample_age_seconds": 16496.7,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1d&interval=1m&includePrePost=true"
           },
-          "regular": null,
+          "regular": {
+            "price": 391.6700134277344,
+            "currency": "USD",
+            "as_of_utc": "2026-12-04T16:35:28+00:00",
+            "provider_epoch": 1796402128,
+            "session": "REGULAR",
+            "session_start_utc": "2026-12-04T14:30:00+00:00",
+            "session_end_utc": "2026-12-04T21:00:00+00:00",
+            "sample_age_seconds": 28.7,
+            "freshness": "RECENT_AT_RETRIEVAL_NOT_LIVE",
+            "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
+            "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1d&interval=1m&includePrePost=true"
+          },
           "after_hours": null
         },
         "attempts": [],
@@ -829,22 +835,22 @@
       },
       "catalyst_economics_hurdle": {
         "status": "PRICE_IMPLIED_EQUITY_CASHFLOW_HURDLE_NOT_FAIR_VALUE",
-        "market_cap": 11448117562.21,
+        "market_cap": 10947784763.51,
         "assumption_sensitivities": {
           "6": {
             "assumed_equity_cashflow_yield_pct": 6,
-            "required_annual_equity_cashflow": 686887053.73,
-            "gap_vs_observed_ttm_fcf": 1010503053.73
+            "required_annual_equity_cashflow": 656867085.81,
+            "gap_vs_observed_ttm_fcf": 980483085.81
           },
           "10": {
             "assumed_equity_cashflow_yield_pct": 10,
-            "required_annual_equity_cashflow": 1144811756.22,
-            "gap_vs_observed_ttm_fcf": 1468427756.22
+            "required_annual_equity_cashflow": 1094778476.35,
+            "gap_vs_observed_ttm_fcf": 1418394476.35
           },
           "15": {
             "assumed_equity_cashflow_yield_pct": 15,
-            "required_annual_equity_cashflow": 1717217634.33,
-            "gap_vs_observed_ttm_fcf": 2040833634.33
+            "required_annual_equity_cashflow": 1642167714.53,
+            "gap_vs_observed_ttm_fcf": 1965783714.53
           }
         },
         "missing_inputs": [
@@ -860,8 +866,8 @@
         "share_as_of": "2026-11-04",
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001689548.json",
         "financial_hash": "89336f06d2283042c8f80a6cb1eee8ece36443909253e5fbf5890418ebe3894c",
-        "price_at_utc": "2026-12-04T09:34:48+00:00",
-        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1d&interval=1m&includePrePost=true",
+        "price_at_utc": "2026-12-04T16:35:28+00:00",
+        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
         "historical_ttm_fcf": -323616000.0,
         "limitation": "Issued-share market cap, not fully diluted; yield assumptions are illustrative. Cash flow gap is not program NPV or forecast."
       },
@@ -892,13 +898,13 @@
         ],
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001689548.json",
         "financial_hash": "89336f06d2283042c8f80a6cb1eee8ece36443909253e5fbf5890418ebe3894c",
-        "quote_at_utc": "2026-12-04T09:34:48+00:00",
-        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1d&interval=1m&includePrePost=true",
+        "quote_at_utc": "2026-12-04T16:35:28+00:00",
+        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
         "ticker": "PRAX",
         "currency": "USD",
         "issued_shares": 27951553.0,
         "stress_share_basis": 27951553.0,
-        "observed_market_cap": 11448117562.21,
+        "observed_market_cap": 10947784763.51,
         "historical_fcf": -323616000.0,
         "owner_fcf_proxy": null,
         "assumptions": {
@@ -923,100 +929,100 @@
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 686887053.73,
-            "incremental_annual_cashflow_vs_historical_proxy": 1010503053.73,
+            "required_total_annual_equity_cashflow": 656867085.81,
+            "incremental_annual_cashflow_vs_historical_proxy": 980483085.81,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 10105030537.33,
-              "0.2": 5052515268.66,
-              "0.3": 3368343512.44
+              "0.1": 9804830858.11,
+              "0.2": 4902415429.05,
+              "0.3": 3268276952.7
             }
           },
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 755575759.11,
-            "incremental_annual_cashflow_vs_historical_proxy": 1079191759.11,
+            "required_total_annual_equity_cashflow": 722553794.39,
+            "incremental_annual_cashflow_vs_historical_proxy": 1046169794.39,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 10791917591.06,
-              "0.2": 5395958795.53,
-              "0.3": 3597305863.69
+              "0.1": 10461697943.92,
+              "0.2": 5230848971.96,
+              "0.3": 3487232647.97
             }
           },
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 858608817.17,
-            "incremental_annual_cashflow_vs_historical_proxy": 1182224817.17,
+            "required_total_annual_equity_cashflow": 821083857.26,
+            "incremental_annual_cashflow_vs_historical_proxy": 1144699857.26,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 11822248171.66,
-              "0.2": 5911124085.83,
-              "0.3": 3940749390.55
+              "0.1": 11446998572.63,
+              "0.2": 5723499286.32,
+              "0.3": 3815666190.88
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 1144811756.22,
-            "incremental_annual_cashflow_vs_historical_proxy": 1468427756.22,
+            "required_total_annual_equity_cashflow": 1094778476.35,
+            "incremental_annual_cashflow_vs_historical_proxy": 1418394476.35,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 14684277562.21,
-              "0.2": 7342138781.1,
-              "0.3": 4894759187.4
+              "0.1": 14183944763.51,
+              "0.2": 7091972381.76,
+              "0.3": 4727981587.84
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 1259292931.84,
-            "incremental_annual_cashflow_vs_historical_proxy": 1582908931.84,
+            "required_total_annual_equity_cashflow": 1204256323.99,
+            "incremental_annual_cashflow_vs_historical_proxy": 1527872323.99,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 15829089318.43,
-              "0.2": 7914544659.22,
-              "0.3": 5276363106.14
+              "0.1": 15278723239.86,
+              "0.2": 7639361619.93,
+              "0.3": 5092907746.62
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 1431014695.28,
-            "incremental_annual_cashflow_vs_historical_proxy": 1754630695.28,
+            "required_total_annual_equity_cashflow": 1368473095.44,
+            "incremental_annual_cashflow_vs_historical_proxy": 1692089095.44,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 17546306952.76,
-              "0.2": 8773153476.38,
-              "0.3": 5848768984.25
+              "0.1": 16920890954.39,
+              "0.2": 8460445477.19,
+              "0.3": 5640296984.8
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 1717217634.33,
-            "incremental_annual_cashflow_vs_historical_proxy": 2040833634.33,
+            "required_total_annual_equity_cashflow": 1642167714.53,
+            "incremental_annual_cashflow_vs_historical_proxy": 1965783714.53,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 20408336343.31,
-              "0.2": 10204168171.66,
-              "0.3": 6802778781.1
+              "0.1": 19657837145.26,
+              "0.2": 9828918572.63,
+              "0.3": 6552612381.76
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 1888939397.76,
-            "incremental_annual_cashflow_vs_historical_proxy": 2212555397.76,
+            "required_total_annual_equity_cashflow": 1806384485.98,
+            "incremental_annual_cashflow_vs_historical_proxy": 2130000485.98,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 22125553977.65,
-              "0.2": 11062776988.82,
-              "0.3": 7375184659.22
+              "0.1": 21300004859.79,
+              "0.2": 10650002429.9,
+              "0.3": 7100001619.93
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 2146522042.91,
-            "incremental_annual_cashflow_vs_historical_proxy": 2470138042.91,
+            "required_total_annual_equity_cashflow": 2052709643.16,
+            "incremental_annual_cashflow_vs_historical_proxy": 2376325643.16,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 24701380429.14,
-              "0.2": 12350690214.57,
-              "0.3": 8233793476.38
+              "0.1": 23763256431.58,
+              "0.2": 11881628215.79,
+              "0.3": 7921085477.19
             }
           }
         ],
@@ -1029,52 +1035,226 @@
       "orders_enabled": false
     },
     {
-      "ticker": "SMI.AX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03175248",
-      "headline": "Bendigo-Ophir Project Receives Draft Development Approval 2\n\t\t\t\t\t\t\n                            pages 317.6KB",
+      "ticker": "ALVOW",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1898416/000117184326007899/0001171843-26-007899-index.htm",
+      "headline": "6-K - Alvotech (0001898416) (Filer)",
       "catalyst": null,
-      "primary_content_screen": null,
-      "first_detected_at_utc": "2026-12-04T11:35:10.235774+00:00",
+      "primary_content_screen": {
+        "ticker": "ALVOW",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1898416/000117184326007899/0001171843-26-007899-index.htm",
+        "status": "PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED",
+        "issuer_windows": [
+          {
+            "issuer_window_text": "fourth quarter of 2026",
+            "excerpt": " sustained growth for our business.\u201d Under the previously announced settlement and license agreement with Regeneron Pharmaceuticals Inc., Alvotech and Teva secured a licensed market entry date for AVT06 in the fourth quarter of 2026. With FDA approval now secured, the companies are progressing plans for the U.S. commercial launch of JYELEI. For further information, contact: Med",
+            "date_status": "UNREVIEWED_ISSUER_WINDOW_EXACT_DATE_UNKNOWN",
+            "event_date": null,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1898416/000117184326007899/exh_991.htm",
+            "source_document_sha256": "4a4ee475cfcec4cfa3e9611a4e5ef0ffd8226a6e13a2410ccb5d08ed76c148e7"
+          }
+        ],
+        "material_flags": [
+          "commercial launch",
+          "fda"
+        ],
+        "risk_flags": [],
+        "primary_event_validated": false,
+        "documents": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1898416/000117184326007899/f6k_120426.htm",
+            "sha256": "e17592e08def2bf62d1454381128d9b2f69393be1bcc7b89877e52c5db99a7ea"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1898416/000117184326007899/exh_991.htm",
+            "sha256": "4a4ee475cfcec4cfa3e9611a4e5ef0ffd8226a6e13a2410ccb5d08ed76c148e7"
+          }
+        ],
+        "observed_at_utc": "2026-12-04T16:35:55.984056+00:00"
+      },
+      "first_detected_at_utc": "2026-12-04T16:35:50.751525+00:00",
       "research_rank": 1,
-      "last_researched_at_utc": "2026-12-04T11:35:10.235774+00:00",
+      "last_researched_at_utc": "2026-12-04T16:35:50.751525+00:00",
       "outside_original_200": true,
-      "financials": null,
+      "financials": {
+        "ticker": "ALVOW",
+        "cik": 1898416,
+        "issuer": "Alvotech",
+        "observed_at_utc": "2026-12-04T16:35:57.107132+00:00",
+        "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001898416.json",
+        "source_document_sha256": "4636fc27689e9180f7f6024dcb9bb8ecbb96266fdbcb96bb305fbf7aaa5ad0a6",
+        "status": "PRIMARY_XBRL_OBSERVATIONS_NOT_FULLY_RECONCILED",
+        "snapshot_schema": 2,
+        "annual": {
+          "revenue": null,
+          "net_income": {
+            "metric": "net_income",
+            "value": 27919000.0,
+            "unit": "USD",
+            "currency": "USD",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "period_type": "ANNUAL",
+            "filed": "2026-03-31",
+            "accession": "0001898416-26-000004",
+            "form": "20-F",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001898416.json",
+            "taxonomy": "ifrs-full",
+            "concept": "ProfitLoss",
+            "accounting_basis": "IFRS",
+            "is_management_forecast": false,
+            "source_type": "PRIMARY_ISSUER_XBRL",
+            "concept_preference": 4
+          },
+          "eps_diluted": {
+            "metric": "eps_diluted",
+            "value": 0.1,
+            "unit": "USD/shares",
+            "currency": "USD",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "period_type": "ANNUAL",
+            "filed": "2026-03-31",
+            "accession": "0001898416-26-000004",
+            "form": "20-F",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001898416.json",
+            "taxonomy": "ifrs-full",
+            "concept": "DilutedEarningsLossPerShare",
+            "accounting_basis": "IFRS",
+            "is_management_forecast": false,
+            "source_type": "PRIMARY_ISSUER_XBRL",
+            "concept_preference": 1
+          },
+          "diluted_weighted_shares": {
+            "metric": "diluted_weighted_shares",
+            "value": 291342475.0,
+            "unit": "shares",
+            "currency": null,
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "period_type": "ANNUAL",
+            "filed": "2026-03-31",
+            "accession": "0001898416-26-000004",
+            "form": "20-F",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001898416.json",
+            "taxonomy": "ifrs-full",
+            "concept": "AdjustedWeightedAverageShares",
+            "accounting_basis": "IFRS",
+            "is_management_forecast": false,
+            "source_type": "PRIMARY_ISSUER_XBRL",
+            "concept_preference": 1
+          },
+          "operating_cash_flow": {
+            "metric": "operating_cash_flow",
+            "value": -50197000.0,
+            "unit": "USD",
+            "currency": "USD",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "period_type": "ANNUAL",
+            "filed": "2026-03-31",
+            "accession": "0001898416-26-000004",
+            "form": "20-F",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001898416.json",
+            "taxonomy": "ifrs-full",
+            "concept": "CashFlowsFromUsedInOperatingActivities",
+            "accounting_basis": "IFRS",
+            "is_management_forecast": false,
+            "source_type": "PRIMARY_ISSUER_XBRL",
+            "concept_preference": 1
+          },
+          "capex": {
+            "metric": "capex",
+            "value": 64470000.0,
+            "unit": "USD",
+            "currency": "USD",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "period_type": "ANNUAL",
+            "filed": "2026-03-31",
+            "accession": "0001898416-26-000004",
+            "form": "20-F",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001898416.json",
+            "taxonomy": "ifrs-full",
+            "concept": "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+            "accounting_basis": "IFRS",
+            "is_management_forecast": false,
+            "source_type": "PRIMARY_ISSUER_XBRL",
+            "concept_preference": 2
+          },
+          "stock_based_compensation": null
+        },
+        "balance": {
+          "cash": null,
+          "debt_current": null,
+          "debt_noncurrent": null,
+          "debt_total": null,
+          "short_term_investments": null,
+          "liabilities": null,
+          "issued_shares": null,
+          "equity": null
+        },
+        "latest_quarter": {
+          "revenue": null,
+          "net_income": null,
+          "eps_diluted": null,
+          "operating_cash_flow": null
+        },
+        "prior_year_quarter": {},
+        "financial_acceleration": {
+          "observations": {},
+          "status": "PRIOR_COMPARABLE_QUARTER_REQUIRED"
+        },
+        "ttm": {},
+        "financial_risk": {
+          "ttm_free_cash_flow": null,
+          "cash_only_burn_months": null,
+          "reported_net_debt": null,
+          "issued_vs_annual_weighted_share_change_pct": null,
+          "missing": [
+            "MATCHED_TTM_CFO_AND_CAPEX",
+            "SAME_PERIOD_EXPLICIT_DEBT_AND_CASH",
+            "FULLY_DILUTED_CAP_TABLE_AND_FINANCING_COMMITMENTS",
+            "CURRENT_CATALYST_ECONOMICS"
+          ]
+        },
+        "annual_cfo_less_reported_capex": -114667000.0,
+        "reported_debt_components_sum": null,
+        "historical_operating_burn_months_sensitivity": null,
+        "limitations": [
+          "Cash runway sensitivity uses historical annual operating burn only; excludes future spending, capex and financing.",
+          "Missing debt is not zero; debt sum may exclude leases and other obligations.",
+          "Issued and weighted diluted shares are not a fully diluted cap table; options, warrants and financing need review."
+        ]
+      },
       "financial_source_attempt": {
-        "status": "NO_SEC_IDENTITY_OR_OFFLINE",
-        "next_action": "Retrieve issuer annual and interim report"
+        "status": "EXTRACTED",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001898416.json"
       },
       "quote": {
-        "price": 0.61,
-        "as_of_utc": "2026-12-04T04:13:07+00:00",
-        "currency": "AUD",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SMI.AX?range=1mo&interval=1d",
+        "price": 0.1201,
+        "as_of_utc": "2026-12-04T14:55:18+00:00",
+        "currency": "USD",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/ALVOW?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 26530,
+        "age_seconds": 6039,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
         "ask": null,
-        "prior_5_session_low": 0.5199999809265137,
-        "prior_5_session_high": 0.6100000143051147,
-        "prior_5_session_close_low": 0.5299999713897705,
-        "median_daily_dollar_volume": 550029.958322823,
-        "daily_bar_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SMI.AX?range=1mo&interval=1d",
-        "daily_sample_count": 22,
-        "daily_policy": "Last returned bar excluded; date-only history, not an executable quote.",
         "session_samples": {
           "pre_market": null,
           "regular": {
-            "price": 0.6100000143051147,
-            "currency": "AUD",
-            "as_of_utc": "2026-12-04T04:13:00+00:00",
-            "provider_epoch": 1796357580,
+            "price": 0.1200999990105629,
+            "currency": "USD",
+            "as_of_utc": "2026-12-04T14:55:18+00:00",
+            "provider_epoch": 1796396118,
             "session": "REGULAR",
-            "session_start_utc": "2026-12-03T23:00:00+00:00",
-            "session_end_utc": "2026-12-04T05:12:00+00:00",
-            "sample_age_seconds": 26537.0,
+            "session_start_utc": "2026-12-04T14:30:00+00:00",
+            "session_end_utc": "2026-12-04T21:00:00+00:00",
+            "sample_age_seconds": 6038.8,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
-            "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SMI.AX?range=1d&interval=1m&includePrePost=true"
+            "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/ALVOW?range=1d&interval=1m&includePrePost=true"
           },
           "after_hours": null
         },
@@ -1086,146 +1266,14 @@
         "scenarios": null,
         "provisional_research_limit": null,
         "missing": [
-          "PRIMARY_ANNUAL_FINANCIALS"
+          "SECTOR_AND_SHARE_CLASS_REVIEW"
         ]
       },
       "sector_research_scenarios": null,
       "decision": {
         "classification": "URGENT_RESEARCH_BLOCKED",
         "blockers": [
-          "PRIMARY_ANNUAL_FINANCIALS",
-          "BROKER_BID_ASK_AND_EXECUTION",
-          "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
-          "DEBT_AND_FUNDING_RECONCILIATION"
-        ],
-        "max_aud_allocation": null,
-        "validated_entry_limit": null,
-        "next_action": "Review specific missing evidence before conditional or immediate recommendation.",
-        "orders_enabled": false
-      },
-      "decision_plan": {
-        "disposition": "EVIDENCE_BLOCKED",
-        "execution_status": "MANUAL_BROKER_CONFIRMATION_REQUIRED",
-        "entry_limit": null,
-        "max_aud_allocation": null,
-        "remaining_trial_capital_verified": false,
-        "upside_downside_pct": null,
-        "break_even_binary_probability_excluding_costs": null,
-        "exit_plan": null,
-        "invalidation": null,
-        "orders_enabled": false,
-        "buy_signal": false,
-        "blockers": [
-          "PRIMARY_ANNUAL_FINANCIALS",
-          "BROKER_BID_ASK_AND_EXECUTION",
-          "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
-          "DEBT_AND_FUNDING_RECONCILIATION"
-        ]
-      },
-      "catalyst_economics_hurdle": {
-        "status": "EVIDENCE_BLOCKED",
-        "market_cap": null,
-        "assumption_sensitivities": null,
-        "missing_inputs": [
-          "PROGRAM_CASHFLOW_AND_LAUNCH_COSTS",
-          "CLINICAL_AND_REGULATORY_PROBABILITY_EVIDENCE",
-          "FULLY_DILUTED_SHARES_AND_FUNDING",
-          "DATED_MATCHED_USD_PRICE_AND_ISSUED_SHARES"
-        ],
-        "entry_limit": null,
-        "buy_signal": false,
-        "orders_enabled": false
-      },
-      "commercial_guidance_sensitivity": {
-        "status": "EVIDENCE_BLOCKED",
-        "scenarios": null,
-        "entry_limit": null,
-        "buy_signal": false,
-        "orders_enabled": false,
-        "counts_toward_supported_forward_coverage": false,
-        "missing_inputs": [
-          "TWO_SIDED_CURRENT_ISSUER_REVENUE_GUIDANCE",
-          "ACTIVE_GUIDANCE_PERIOD",
-          "POSITIVE_MATCHED_TTM_REVENUE_FCF_AND_STOCK_COMPENSATION",
-          "ISSUED_AND_DILUTED_SHARE_FLOOR"
-        ]
-      },
-      "automatic_economics": {
-        "status": "EVIDENCE_BLOCKED",
-        "orders_enabled": false,
-        "buy_signal": false,
-        "entry_limit": null,
-        "scenarios": null,
-        "missing_inputs": [
-          "DATED_SAME_CURRENCY_PRIMARY_FINANCIALS_AND_PRICE"
-        ],
-        "financial_source": null,
-        "financial_hash": null,
-        "quote_at_utc": "2026-12-04T04:13:07+00:00",
-        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/SMI.AX?range=1mo&interval=1d",
-        "ticker": "SMI.AX",
-        "currency": "AUD"
-      },
-      "priority_filing_evidence": null,
-      "issuer_metadata_source": null,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
-      "ticker": "EXL.AX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03175151",
-      "headline": "EXL Withdraws from Proposed Vitables Acquisition 1\n\t\t\t\t\t\t\n                            \n                            \n                                page 65.5KB",
-      "catalyst": null,
-      "primary_content_screen": null,
-      "first_detected_at_utc": "2026-12-04T11:35:10.235774+00:00",
-      "research_rank": 1,
-      "last_researched_at_utc": "2026-12-04T11:35:10.235774+00:00",
-      "outside_original_200": true,
-      "financials": null,
-      "financial_source_attempt": {
-        "status": "NO_SEC_IDENTITY_OR_OFFLINE",
-        "next_action": "Retrieve issuer annual and interim report"
-      },
-      "quote": {
-        "price": 0.005,
-        "as_of_utc": "2026-12-03T02:29:40+00:00",
-        "currency": "AUD",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/EXL.AX?range=1mo&interval=1d",
-        "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 119137,
-        "spread_pct": null,
-        "market_cap": null,
-        "bid": null,
-        "ask": null,
-        "prior_5_session_low": 0.004999999888241291,
-        "prior_5_session_high": 0.006000000052154064,
-        "prior_5_session_close_low": 0.004999999888241291,
-        "median_daily_dollar_volume": 0.0,
-        "daily_bar_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/EXL.AX?range=1mo&interval=1d",
-        "daily_sample_count": 22,
-        "daily_policy": "Last returned bar excluded; date-only history, not an executable quote.",
-        "session_samples": {
-          "pre_market": null,
-          "regular": null,
-          "after_hours": null
-        },
-        "attempts": [],
-        "execution_status": "BROKER_BID_ASK_NOT_VERIFIED"
-      },
-      "valuation_preview": {
-        "status": "BLOCKED",
-        "scenarios": null,
-        "provisional_research_limit": null,
-        "missing": [
-          "PRIMARY_ANNUAL_FINANCIALS"
-        ]
-      },
-      "sector_research_scenarios": null,
-      "decision": {
-        "classification": "URGENT_RESEARCH_BLOCKED",
-        "blockers": [
-          "PRIMARY_ANNUAL_FINANCIALS",
+          "SECTOR_AND_SHARE_CLASS_REVIEW",
           "BROKER_BID_ASK_AND_EXECUTION",
           "MEDIAN_DAILY_DOLLAR_VOLUME",
           "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
@@ -1249,7 +1297,7 @@
         "orders_enabled": false,
         "buy_signal": false,
         "blockers": [
-          "PRIMARY_ANNUAL_FINANCIALS",
+          "SECTOR_AND_SHARE_CLASS_REVIEW",
           "BROKER_BID_ASK_AND_EXECUTION",
           "MEDIAN_DAILY_DOLLAR_VOLUME",
           "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
@@ -1293,12 +1341,12 @@
         "missing_inputs": [
           "DATED_SAME_CURRENCY_PRIMARY_FINANCIALS_AND_PRICE"
         ],
-        "financial_source": null,
-        "financial_hash": null,
-        "quote_at_utc": "2026-12-03T02:29:40+00:00",
-        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/EXL.AX?range=1mo&interval=1d",
-        "ticker": "EXL.AX",
-        "currency": "AUD"
+        "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001898416.json",
+        "financial_hash": "4636fc27689e9180f7f6024dcb9bb8ecbb96266fdbcb96bb305fbf7aaa5ad0a6",
+        "quote_at_utc": "2026-12-04T14:55:18+00:00",
+        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/ALVOW?range=1mo&interval=1d",
+        "ticker": "ALVOW",
+        "currency": "USD"
       },
       "priority_filing_evidence": null,
       "issuer_metadata_source": null,
