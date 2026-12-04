@@ -427,6 +427,9 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
     by_cik={v["ticker"]:(k,v) for k,v in directory.items()}
     packets=read(root/"settings/fast_entry_packets_96.json",{}).get("companies",{})
     sector_packets=read(root/"settings/sector_packets_96.json",{}).get("companies",{})
+    program_terms=read(root/"settings/reviewed_program_terms_105.json",{}).get("companies",{})
+    registry_health={name:{"status":"AVAILABLE" if (root/"settings"/name).is_file() else "MISSING_OPTIONAL_REVIEWED_REGISTRY",
+        "company_count":len(registry)} for name,registry in (("fast_entry_packets_96.json",packets),("sector_packets_96.json",sector_packets))}
     from sector_models_96 import assess as assess_sector
     eligible=[dict(r,last_researched_at_utc=(prior.get(r.get("ticker")) or {}).get("last_researched_at_utc")) for r in rows+asx if not excluded_instrument(r,meta.get(r.get("ticker"),{}))]
     # Bounded primary-document sampling; preserve uninspected leads, never assert no news.
@@ -498,12 +501,14 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
         plan=decision_plan({"quote":q,"decision":decision,"financials":fin},utcnow())
         hurdle=catalyst_economics_hurdle({"quote":q,"financials":fin},utcnow())
         commercial=commercial_guidance_sensitivity(fin,q,utcnow())
+        from research_intelligence_105 import automatic_economics
+        economics=automatic_economics({"ticker":ticker,"financials":fin,"quote":q,"catalyst":event},utcnow(),program_terms.get(ticker))
         enriched.append({"ticker":ticker,"source_url":row.get("source_url") or event.get("source_url"),
             "headline":row.get("headline"),"catalyst":event or None,"primary_content_screen":row.get("primary_content_screen"),
             "first_detected_at_utc":row.get("first_detected_at_utc") or now.isoformat(),"research_rank":rank(row,now)[0],
             "last_researched_at_utc":now.isoformat(),"outside_original_200":ticker not in original,
             "financials":fin,"financial_source_attempt":attempt,"quote":q,"valuation_preview":v,"sector_research_scenarios":sector_review,
-            "decision":decision,"decision_plan":plan,"catalyst_economics_hurdle":hurdle,"commercial_guidance_sensitivity":commercial,"priority_filing_evidence":filing_evidence,"issuer_metadata_source":m.get("issuer_identity_source"),"entry_limit":None,"buy_signal":False,"orders_enabled":False})
+            "decision":decision,"decision_plan":plan,"catalyst_economics_hurdle":hurdle,"commercial_guidance_sensitivity":commercial,"automatic_economics":economics,"priority_filing_evidence":filing_evidence,"issuer_metadata_source":m.get("issuer_identity_source"),"entry_limit":None,"buy_signal":False,"orders_enabled":False})
     comparisons=compare_observations(previous,enriched)
     return enriched,comparisons,asx,{"provider_attempts":dict(sources.health),"asx":asx_health,
         "excluded_security_records":len(rows+asx)-len(eligible),"primary_documents_screened":sum(x["status"]=="PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED" for x in screens),
@@ -513,6 +518,8 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
         "with_prices":sum(bool(r["quote"].get("price")) for r in enriched),
         "with_spreads":sum(r["quote"].get("spread_pct") is not None for r in enriched),
         "with_preliminary_sensitivities":sum(r["valuation_preview"]["scenarios"] is not None for r in enriched),
-        "with_validated_buy_limits":0,"with_ttm_observations":sum(bool((r.get("financials") or {}).get("ttm")) for r in enriched),
+        "with_validated_buy_limits":0,"reviewed_registry_health":registry_health,
+        "with_automatic_reverse_economics":sum(bool(r["automatic_economics"].get("reverse_scenarios")) for r in enriched),
+        "with_commercial_guidance_scenarios":sum(bool(r["commercial_guidance_sensitivity"].get("scenarios")) for r in enriched),"with_ttm_observations":sum(bool((r.get("financials") or {}).get("ttm")) for r in enriched),
         "with_ttm_fcf":sum((r.get("financials") or {}).get("financial_risk",{}).get("ttm_free_cash_flow") is not None for r in enriched),
         "decision_plan_counts":dict(Counter(r["decision_plan"]["disposition"] for r in enriched)),"distinct_timestamp_comparisons":len(comparisons)},screens
