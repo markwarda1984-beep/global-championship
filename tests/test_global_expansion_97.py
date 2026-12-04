@@ -233,3 +233,27 @@ class CoverageReconciliationTests(unittest.TestCase):
         now=datetime.now(timezone.utc)
         self.assertEqual(session_freshness({}, "OTC", now, {}), "PRICE_MISSING")
         self.assertEqual(session_freshness({"price": 10}, "OTC", now, {}), "EXCHANGE_CALENDAR_UNVERIFIED")
+
+
+class IndependentASXRecoveryTests(unittest.TestCase):
+    def test_stale_timestamp_does_not_skip_independent_asx_snapshot(self):
+        from unittest.mock import patch
+        from global_expansion_97 import quotes
+        import json
+        from datetime import timedelta
+        now=datetime(2026,12,4,4,tzinfo=timezone.utc)
+        class FakeClient:
+            def get(self,url,ttl):
+                if "spark" in url:return "{}"
+                if "finance/chart" in url:
+                    return json.dumps({"chart":{"result":[{"meta":{"symbol":"TEST.AX","currency":"AUD","regularMarketPrice":10,"regularMarketTime":(now-timedelta(days=2)).timestamp()}}]}})
+                if "asx.com.au" in url:
+                    return json.dumps({"primary_share":{"code":"TEST","last_price":11,"last_trade_date":"2026-12-04","suspended":False}})
+                raise AssertionError(url)
+        with patch("global_expansion_97.NOW",return_value=now):
+            prices,_=quotes(FakeClient(),[{"ticker":"TEST.AX","exchange":"ASX","security_type":"EQUITY"}],now)
+        row=prices["TEST.AX"]
+        self.assertEqual(row["price"],10)
+        self.assertFalse(row["fresh_24h"])
+        self.assertEqual(row["exchange_date_only_observation"]["price"],11)
+        self.assertIsNone(row["exchange_date_only_observation"]["as_of_utc"])
