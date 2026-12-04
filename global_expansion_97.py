@@ -270,15 +270,20 @@ def quotes(client, selected, now):
                     if best.get('fresh_24h'):return ticker,best
                     nasdaq_snapshot=q
             except Exception:pass
-        # A dated stale quote remains better evidence than an undated fallback.
-        if best.get('as_of_utc'):return ticker,best
+        # Query ASX even when Yahoo has a stale trade. Retain both observations
+        # when the exchange supplies only a newer trading date, never invent time.
         if ticker.endswith('.AX') and row.get('exchange')=='ASX':
             from urllib.parse import quote
             url='https://www.asx.com.au/asx/1/company/'+quote(ticker[:-3],safe='')+'?fields=primary_share'
             try:
                 aq=asx_public_quote(json.loads(client.get(url,300)),ticker,NOW())
-                if aq:return ticker,dict(aq,source_url=url)
+                if aq:
+                    aq=dict(aq,source_url=url)
+                    if not best.get('price'):return ticker,aq
+                    best['exchange_date_only_observation']=aq
             except Exception:pass
+        # Preserve timestamped observation even if the exchange snapshot is newer.
+        if best.get('as_of_utc'):return ticker,best
         # Stooq fallback has a day, not an intraday timestamp. Never label it fresh.
         symbol=ticker[:-3]+'.au' if ticker.endswith('.AX') else ticker.lower()+'.us'
         url=f'https://stooq.com/q/l/?s={symbol}&f=sd2t2ohlcv&h&e=csv'
@@ -288,6 +293,7 @@ def quotes(client, selected, now):
             if math.isfinite(p) and p>0 and day<=now.date():
                 return ticker,dict(price=p,quote_date=str(day),as_of_utc=None,fresh_24h=False,recent_96h=False,source='stooq',source_url=url,session='DAILY_DATE_ONLY_FRESHNESS_UNVERIFIED',currency=None)
         except Exception: pass
+        if best.get('price'):return ticker,best
         if nasdaq_snapshot:return ticker,nasdaq_snapshot
         snapshot=row.get('untimestamped_last_sale_snapshot')
         if snapshot:
