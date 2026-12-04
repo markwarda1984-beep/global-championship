@@ -285,3 +285,31 @@ class IntervalHealthRegressionTests(unittest.TestCase):
         self.assertEqual(interval_source_health("HPE",state,{},{"HPE":["all failed"]},now)["status"],"SOURCE_ERROR")
         state={"BTC-USD":{"cursor":(now-timedelta(minutes=30)).isoformat()}}
         self.assertEqual(interval_source_health("BTC-USD",state,{"BTC-USD":"kraken"},{},now)["status"],"STALE_CONTINUOUS_MARKET_BAR")
+
+
+class AutomaticEconomicsTests(unittest.TestCase):
+    def test_historical_loss_and_dilution_raise_cashflow_hurdle(self):
+        from research_intelligence_105 import automatic_economics
+        now=datetime(2026,12,4,4,tzinfo=timezone.utc)
+        fin={"source_url":"https://data.sec.gov/fixture","source_document_sha256":"a"*64,
+             "balance":{"issued_shares":{"value":100}},"financial_risk":{"currency":"USD","ttm_free_cash_flow":-20,
+             "quarter_antidilutive_securities_excluded_from_eps":10}}
+        q={"price":10,"currency":"USD","source_url":"https://example.test","as_of_utc":now.isoformat()}
+        result=automatic_economics({"ticker":"TEST","financials":fin,"quote":q},now)
+        self.assertEqual(result["stress_share_basis"],110)
+        self.assertEqual(result["reverse_scenarios"][0]["required_total_annual_equity_cashflow"],66)
+        self.assertEqual(result["reverse_scenarios"][0]["incremental_annual_cashflow_vs_historical_proxy"],86)
+        self.assertIsNone(result["entry_limit"])
+        self.assertFalse(result["buy_signal"])
+        self.assertIsNone(result["scenarios"])
+    def test_missing_or_stale_inputs_are_not_invented(self):
+        from research_intelligence_105 import automatic_economics
+        now=datetime(2026,12,4,4,tzinfo=timezone.utc)
+        self.assertEqual(automatic_economics({"ticker":"TEST"},now)["status"],"EVIDENCE_BLOCKED")
+        fin={"source_url":"https://data.sec.gov/fixture","source_document_sha256":"a"*64,
+             "balance":{"issued_shares":{"value":100}},"financial_risk":{"currency":"USD"}}
+        q={"price":10,"currency":"USD","source_url":"https://example.test","as_of_utc":now.isoformat()}
+        result=automatic_economics({"ticker":"TEST","financials":fin,"quote":q},now)
+        self.assertIsNone(result["reverse_scenarios"][0]["incremental_annual_cashflow_vs_historical_proxy"])
+        q["as_of_utc"]=(now-timedelta(days=2)).isoformat()
+        self.assertEqual(automatic_economics({"financials":fin,"quote":q},now)["status"],"EVIDENCE_BLOCKED")
