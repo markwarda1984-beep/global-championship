@@ -417,3 +417,75 @@ def pathway(row):
     c=row.get("catalyst") or {}
     if c.get("validation_status")=="REVIEWED_PRIMARY_EVENT":return "PRE_CATALYST"
     return "EMERGING_OPPORTUNITY" if row.get("outside_original_200") else "GENERAL_RESEARCH"
+
+
+def automatic_economics(row,now,program=None):
+    """Automatically calculate sourced financial hurdles, never certify assumptions.
+    Reverse valuation is a diagnostic, not an estimated commercial forecast.
+    No missing balance, dilution, cost, or probability is imputed.
+    """
+    f=row.get("financials") or {}; q=row.get("quote") or {}
+    risk=f.get("financial_risk") or {}; t=f.get("ttm") or {}
+    issued=(f.get("balance",{}).get("issued_shares") or {}).get("value")
+    px=q.get("price"); ts=stamp(q.get("as_of_utc")); currency=q.get("currency")
+    out={"status":"EVIDENCE_BLOCKED","orders_enabled":False,"buy_signal":False,
+         "entry_limit":None,"scenarios":None,"missing_inputs":[],
+         "financial_source":f.get("source_url"),"financial_hash":f.get("source_document_sha256"),
+         "quote_at_utc":q.get("as_of_utc"),"quote_source":q.get("source_url"),
+         "ticker":row.get("ticker"),"currency":currency}
+    if not (f.get("source_document_sha256") and f.get("source_url") and
+            positive(issued) and positive(px) and ts and timedelta(0)<=now-ts<=timedelta(hours=24)
+            and q.get("source_url") and currency==risk.get("currency") and currency=="USD"):
+        out["missing_inputs"]=["DATED_SAME_CURRENCY_PRIMARY_FINANCIALS_AND_PRICE"]
+        return out
+    stress=risk.get("filed_share_stress") or {}
+    known_share_stress=stress.get("gross_share_count_if_all_outstanding_awards_convert")
+    diluted_proxy=risk.get("quarter_weighted_diluted_shares")
+    excluded=risk.get("quarter_antidilutive_securities_excluded_from_eps")
+    share_basis=max([issued]+[x for x in (known_share_stress,diluted_proxy,issued+excluded if finite_number(excluded) and excluded>=0 else None) if positive(x)])
+    fcf=risk.get("ttm_free_cash_flow"); sbc=(t.get("stock_based_compensation") or {})
+    revenue=t.get("revenue") or {}
+    owner_fcf=None
+    if (finite_number(fcf) and finite_number(sbc.get("value")) and sbc["value"]>=0
+            and sbc.get("currency")==currency and revenue.get("period_end")==sbc.get("period_end")
+            and revenue.get("period_end")):
+        owner_fcf=fcf-sbc["value"]
+    out.update(status="AUTOMATIC_REVERSE_ECONOMICS_NOT_FAIR_VALUE",issued_shares=issued,
+               stress_share_basis=share_basis,observed_market_cap=issued*px,
+               historical_fcf=fcf,owner_fcf_proxy=owner_fcf,
+               assumptions={"equity_cashflow_yields":[.06,.10,.15],"extra_share_stress":[0,.10,.25],
+                            "incremental_after_cost_cashflow_margins":[.10,.20,.30]},
+               severe_downside_per_share=0,
+               missing_inputs=["CURRENT_FULLY_DILUTED_CAPITAL_STRUCTURE","FORWARD_COMPANY_CASHFLOW_AND_EVENT_ECONOMICS",
+                               "BROKER_EXECUTION_COSTS_AND_REMAINING_CAPITAL"])
+    # The hypothetical funding and revenue requirements are not predictions.
+    # For loss makers, quantify the hurdle including the historical cash deficit.
+    baseline=owner_fcf if owner_fcf is not None else fcf if finite_number(fcf) else None
+    grid=[]
+    for y in (.06,.10,.15):
+        for dilution in (0,.10,.25):
+            target=px*share_basis*(1+dilution)*y
+            gap=max(0,target-baseline) if baseline is not None else None
+            grid.append({"assumed_yield":y,"additional_dilution_stress":dilution,
+                         "required_total_annual_equity_cashflow":round(target,2),
+                         "incremental_annual_cashflow_vs_historical_proxy":round(gap,2) if gap is not None else None,
+                         "incremental_sales_if_after_all_cost_margin":{str(m):round(gap/m,2) for m in (.10,.20,.30)} if gap is not None else None})
+    out["reverse_scenarios"]=grid
+    if program and program.get("ticker")==row.get("ticker") and str(program.get("cik","")).lstrip("0")==str(f.get("cik","")).lstrip("0"):
+        c=row.get("catalyst") or {}
+        if c.get("validation_status")=="REVIEWED_PRIMARY_EVENT" and c.get("event_date")==program.get("event_date"):
+            try:
+                filed=datetime.fromisoformat(program["filed"]).date()
+                event=datetime.fromisoformat(program["event_date"]).date()
+                valid=filed<=now.date()<=event and (now.date()-filed).days<=120 and program["source_url"].startswith("https://www.sec.gov/Archives/edgar/data/")
+            except (KeyError,ValueError,TypeError):valid=False
+            if valid:
+                out["reviewed_program_terms"]=program
+                out["missing_inputs"].append("PROGRAM_ADOPTION_NET_PRICE_LAUNCH_COSTS_AND_FUNDING")
+                # Cash impact of contingent milestones; do not subtract from a historical flow twice.
+                cash=risk.get("reported_cash_plus_short_term_investments")
+                milestone=program.get("us_approval_milestone")
+                if finite_number(cash) and finite_number(milestone) and milestone>=0:
+                    out["reported_liquid_assets_after_us_milestone_sensitivity"]=cash-milestone
+    out["limitations"]="Reverse cash-flow requirements are explicit hypothetical policy sensitivities, not forecasts, fair values or success probabilities. Share stress is not fully diluted capital. A zero severe downside represents possible total loss. Historical cash flow may not persist."
+    return out
