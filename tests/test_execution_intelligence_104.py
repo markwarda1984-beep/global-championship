@@ -313,3 +313,17 @@ class AutomaticEconomicsTests(unittest.TestCase):
         self.assertIsNone(result["reverse_scenarios"][0]["incremental_annual_cashflow_vs_historical_proxy"])
         q["as_of_utc"]=(now-timedelta(days=2)).isoformat()
         self.assertEqual(automatic_economics({"financials":fin,"quote":q},now)["status"],"EVIDENCE_BLOCKED")
+
+    def test_pre_revenue_balance_currency_does_not_impute_missing_fcf(self):
+        from research_intelligence_105 import automatic_economics
+        now=datetime(2026,12,4,4,tzinfo=timezone.utc)
+        fin={"source_url":"https://data.sec.gov/fixture","source_document_sha256":"a"*64,
+             "balance":{"issued_shares":{"value":100}},"financial_risk":{
+             "liquid_asset_basis":{"currency":"USD","period_end":"2026-09-30"},
+             "reviewed_balance_source":"https://www.sec.gov/fixture"}}
+        q={"price":10,"currency":"USD","source_url":"https://example.test","as_of_utc":now.isoformat()}
+        result=automatic_economics({"ticker":"TEST","financials":fin,"quote":q},now)
+        self.assertEqual(result["status"],"AUTOMATIC_REVERSE_ECONOMICS_NOT_FAIR_VALUE")
+        self.assertEqual(result["reverse_scenarios"][0]["required_total_annual_equity_cashflow"],60)
+        self.assertIsNone(result["reverse_scenarios"][0]["incremental_annual_cashflow_vs_historical_proxy"])
+        self.assertIsNone(result["entry_limit"])
