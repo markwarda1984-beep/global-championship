@@ -29,7 +29,7 @@ class Client:
     """Bounded requests, persisted TTL cache, host cooldown and explicit telemetry."""
     def __init__(self, root, budget=900):
         self.root=root; self.deadline=time.monotonic()+budget
-        self.health={}; self.cooldowns={}; self.lock=Lock()
+        self.health={}; self.cooldowns={}; self.network_failures=Counter(); self.lock=Lock()
     def cache_observed_at(self,url):
         path=self.root/'data/global_cache_97'/hashlib.sha256(url.encode()).hexdigest()
         return datetime.fromtimestamp(path.stat().st_mtime,timezone.utc) if path.exists() else None
@@ -42,7 +42,9 @@ class Client:
             if path.exists() and time.time()-path.stat().st_mtime<ttl:
                 h['cache_hits']+=1; return path.read_text()
             if time.monotonic()>self.deadline or self.cooldowns.get(host,0)>time.monotonic():
-                h['budget_or_cooldown_skips']+=1; raise RuntimeError('BUDGET_OR_RATE_LIMIT_COOLDOWN')
+                h['budget_or_cooldown_skips']+=1
+                h['budget_skips' if time.monotonic()>self.deadline else 'cooldown_skips']+=1
+                raise RuntimeError('BUDGET_OR_RATE_LIMIT_COOLDOWN')
             h['requests']+=1
         try:
             agent=os.environ.get('SEC_USER_AGENT') if host.endswith('sec.gov') else None
@@ -55,12 +57,20 @@ class Client:
             path.parent.mkdir(parents=True,exist_ok=True)
             temporary=path.with_name(path.name+f'.{get_ident()}.tmp')
             temporary.write_text(r.text);temporary.replace(path)
-            with self.lock: h['successes']+=1; h['response_bytes']+=len(r.content)
+            with self.lock:
+                h['successes']+=1; h['response_bytes']+=len(r.content)
+                self.network_failures[host]=0
             return r.text
         except Exception as exc:
             with self.lock:
                 h['failures']+=1;h['error_'+type(exc).__name__]+=1
-                if isinstance(exc,requests.exceptions.ProxyError): self.cooldowns[host]=time.monotonic()+60
+                if isinstance(exc,(requests.exceptions.Timeout,requests.exceptions.ConnectionError)):
+                    self.network_failures[host]+=1
+                    if self.network_failures[host]>=3:
+                        self.cooldowns[host]=max(self.cooldowns.get(host,0),time.monotonic()+120)
+                        h['network_circuit_breaker_trips']+=1
+                if isinstance(exc,requests.exceptions.HTTPError) and exc.response is not None:
+                    h['http_status_'+str(exc.response.status_code)]+=1
             if ttl>=86400 and path.exists():
                 with self.lock: h['stale_directory_cache_fallbacks']+=1
                 return path.read_text()
@@ -230,7 +240,14 @@ def quotes(client, selected, now):
         for found,failed in pool.map(batch_job,batches):
             result.update(found);attempts['spark_batch_failures']+=failed
     # Retry missing or stale market samples in batches before individual provider calls.
-    unresolved=[r for r in selected if not result.get(r['ticker'],{}).get('fresh_24h')]
+    windows=market_session_windows(NOW())
+    def needs_recovery(row):
+        q=result.get(row['ticker'],{})
+        # A verified last completed regular session does not need repeated
+        # weekend/holiday requests solely to satisfy a literal 24-hour clock.
+        return not q.get('fresh_24h') and session_freshness(q,row.get('exchange'),NOW(),windows)!='LATEST_COMPLETED_SESSION'
+    unresolved=[r for r in selected if needs_recovery(r)]
+    attempts['closed_session_retries_avoided']=sum(not result.get(r['ticker'],{}).get('fresh_24h') and not needs_recovery(r) for r in selected)
     recovery_batches=[unresolved[i:i+20] for i in range(0,len(unresolved),20)]
     with ThreadPoolExecutor(max_workers=4) as pool:
         for found,failed in pool.map(lambda batch:batch_job(batch,'query2.finance.yahoo.com'),recovery_batches):
@@ -303,7 +320,7 @@ def quotes(client, selected, now):
                 missing_inputs=['MARKET_TIMESTAMP','EXECUTABLE_QUOTE_CONFIRMATION'])
         return ticker,{'price':None,'as_of_utc':None,'fresh_24h':False,'recent_96h':False,'source':None,'missing_reason':'ALL_FREE_PROVIDERS_UNAVAILABLE_OR_BUDGET_EXHAUSTED'}
     # Prioritise completely missing prices, then stale prices; each has a bounded provider budget.
-    pending=[r for r in selected if not result.get(r['ticker'],{}).get('fresh_24h')]
+    pending=[r for r in selected if needs_recovery(r)]
     pending.sort(key=lambda r:bool(result.get(r['ticker'],{}).get('price')))
     attempts['individual_stale_recovery_candidates']=sum(bool(result.get(r['ticker'],{}).get('price')) for r in pending)
     # Do not mutate the dictionary read by concurrent fallback tasks.
@@ -531,6 +548,17 @@ def run(root=ROOT, screen_count=0,budget=900):
         selected=select(rows,[r['ticker'] for r in original],priority,screen_count)
     prices,attempts=quotes(client,selected,now)
     screened=[dict(r,quote=prices[r['ticker']],screen_status='PRICE_RETRIEVED_RESEARCH_REQUIRED' if prices[r['ticker']].get('price') else 'DATA_UNAVAILABLE',entry_limit=None,buy_signal=False) for r in selected]
+    # Retain last sourced observations separately from current-run retrieval.
+    # Never substitute a previous price into current coverage or buy inputs.
+    for r in screened:
+        old=prior_screen.get(r['ticker'],{}); q=old.get('quote') or {}
+        if r['quote'].get('price') or not q.get('source_url') or old.get('exchange')!=r.get('exchange') or old.get('security_type')!=r.get('security_type') or old.get('cik')!=r.get('cik'):continue
+        try:
+            ts=datetime.fromisoformat(q['as_of_utc']); age=(NOW()-ts).total_seconds()
+            p=float(q['price'])
+            if math.isfinite(p) and p>0 and 0<=age<=7*86400:
+                r['prior_quote_observation']={'price':p,'as_of_utc':q['as_of_utc'],'currency':q.get('currency'),'source_url':q['source_url'],'age_seconds':round(age),'status':'CARRIED_FORWARD_NOT_CURRENT_RETRIEVAL_NOT_EXECUTABLE'}
+        except (KeyError,ValueError,TypeError):pass
     detailed=select(rows,[r['ticker'] for r in original],priority,500)
     existing=json.loads((root/'reports/dynamic_earnings_92_latest.json').read_text()).get('companies',[])
     models={r['ticker']:r for r in existing}
@@ -591,6 +619,8 @@ def run(root=ROOT, screen_count=0,budget=900):
     retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
     if session_counts['PRICE_MISSING']!=len(screened)-retrieved:raise ValueError('PRICE_MISSING_COUNT_MISMATCH')
     metrics=dict(base,targets={'universe':10000,'active_screen':len(rows) if full_universe_mode else screen_count,'detailed_research':500,'price_retrieval_pct':99,'fresh_24h_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),freshness_target_met=fresh/len(selected)>=.99,detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=newly_supported+sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=newly_supported,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations; new historical scenarios are not forward guidance or buy limits','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    retained=sum('prior_quote_observation' in r for r in screened)
+    metrics['prior_quote_observations_separate']={'retained_missing_current_price':retained,'current_or_prior_observation_count':retrieved+retained,'note':'Prior observations are not counted as current retrieval or freshness and cannot establish entry.'}
     metrics['screen_scope']='FULL_DISCOVERY_UNIVERSE' if full_universe_mode else 'BOUNDED_EQUITY_SELECTION'
     metrics['full_universe_screened']=len(selected)==len(rows)
     metrics['supplemental_historical_recovery']=supplemental_metrics
