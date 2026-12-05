@@ -501,7 +501,7 @@ def session_freshness(quote,venue,now,windows):
     if ts>=window["required_since"]:return "CURRENT_OPEN_SESSION" if window["open"] else "LATEST_COMPLETED_SESSION"
     return "STALE_FOR_SESSION"
 
-def run(root=ROOT, screen_count=2000,budget=900):
+def run(root=ROOT, screen_count=0,budget=900):
     now=NOW();client=Client(root,budget)
     original=list(csv.DictReader((root/'watchlist.csv').open(encoding='utf-8-sig')))
     rows,health=universe(client,original)
@@ -517,7 +517,18 @@ def run(root=ROOT, screen_count=2000,budget=900):
             for part in json.loads(previous_index.read_text()).get('parts',[]):
                 for item in json.loads((previous_index.parent/part).read_text()).get('rows',[]):prior_screen[item['ticker']]=item
         except (OSError,ValueError,KeyError):prior_screen={}
-    selected=select(rows,[r['ticker'] for r in original],priority,screen_count)
+    # Zero means the entire current discovery universe, including instruments
+    # that can be monitored but must never enter discretionary equity selection.
+    full_universe_mode=screen_count==0
+    if screen_count<0: raise ValueError('SCREEN_COUNT_MUST_BE_NONNEGATIVE')
+    if full_universe_mode:
+        preferred=select(rows,[r['ticker'] for r in original],priority,2000)
+        seen={r['ticker'] for r in preferred}
+        selected=preferred+[r for r in sorted(rows,key=lambda x:x['ticker']) if r['ticker'] not in seen]
+        if len(selected)!=len(rows) or len({r['ticker'] for r in selected})!=len(rows):
+            raise ValueError('FULL_UNIVERSE_SCREEN_NOT_COMPLETE')
+    else:
+        selected=select(rows,[r['ticker'] for r in original],priority,screen_count)
     prices,attempts=quotes(client,selected,now)
     screened=[dict(r,quote=prices[r['ticker']],screen_status='PRICE_RETRIEVED_RESEARCH_REQUIRED' if prices[r['ticker']].get('price') else 'DATA_UNAVAILABLE',entry_limit=None,buy_signal=False) for r in selected]
     detailed=select(rows,[r['ticker'] for r in original],priority,500)
@@ -579,7 +590,9 @@ def run(root=ROOT, screen_count=2000,budget=900):
     if len(prices)!=len(screened):raise ValueError('DUPLICATE_SCREEN_TICKERS')
     retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
     if session_counts['PRICE_MISSING']!=len(screened)-retrieved:raise ValueError('PRICE_MISSING_COUNT_MISMATCH')
-    metrics=dict(base,targets={'universe':10000,'active_screen':2000,'detailed_research':500,'price_retrieval_pct':99,'fresh_24h_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),freshness_target_met=fresh/len(selected)>=.99,detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=newly_supported+sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=newly_supported,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations; new historical scenarios are not forward guidance or buy limits','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    metrics=dict(base,targets={'universe':10000,'active_screen':len(rows) if full_universe_mode else screen_count,'detailed_research':500,'price_retrieval_pct':99,'fresh_24h_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),freshness_target_met=fresh/len(selected)>=.99,detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=newly_supported+sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=newly_supported,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations; new historical scenarios are not forward guidance or buy limits','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    metrics['screen_scope']='FULL_DISCOVERY_UNIVERSE' if full_universe_mode else 'BOUNDED_EQUITY_SELECTION'
+    metrics['full_universe_screened']=len(selected)==len(rows)
     metrics['supplemental_historical_recovery']=supplemental_metrics
     metrics['supported_historical_valuations_all_reviewed']=metrics['supported_historical_valuations']+supplemental_metrics['current_supported']
     metrics['historical_valuation_blockers']=dict(model_gaps)
@@ -603,5 +616,5 @@ def run(root=ROOT, screen_count=2000,budget=900):
     return metrics
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--screen-count',type=int,default=2000);p.add_argument('--budget-seconds',type=int,default=900);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--screen-count',type=int,default=0,help='0 screens the entire current discovery universe; positive values retain bounded equity selection');p.add_argument('--budget-seconds',type=int,default=900);a=p.parse_args()
     print(json.dumps(run(screen_count=a.screen_count,budget=a.budget_seconds),indent=2))
