@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-04T22:30:46.491748+00:00",
+  "published_at_utc": "2026-12-05T00:34:12.878488+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -12,8 +12,8 @@
     },
     "Europe": {
       "google": {
-        "status": "UNAVAILABLE",
-        "error": "HTTPError"
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -33,7 +33,7 @@
     "BIOTECH_READOUTS": {
       "google": {
         "status": "OK",
-        "count": 9
+        "count": 10
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -83,7 +83,7 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 13
+        "count": 15
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -102,9 +102,9 @@
     },
     "clinicaltrials_phase3": {
       "status": "OK",
-      "count": 76,
+      "count": 75,
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "response_sha256": "4c884b732204cff69d47d76af487becd8157868468dfc174c9e54473e9cfcebd",
+      "response_sha256": "0c13a87b6e2da7c518661d50a1b64341b097f10cc00223f789a96f78d9d3324c",
       "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
     }
   },
@@ -113,12 +113,12 @@
     "provider_attempts": {
       "www.asx.com.au:requests": 1,
       "www.asx.com.au:success": 1,
-      "www.sec.gov:requests": 11,
-      "www.sec.gov:success": 11,
+      "www.sec.gov:requests": 12,
+      "www.sec.gov:success": 12,
       "query1.finance.yahoo.com:requests": 24,
       "query1.finance.yahoo.com:success": 24,
-      "data.sec.gov:requests": 12,
-      "data.sec.gov:success": 12
+      "data.sec.gov:requests": 4,
+      "data.sec.gov:success": 4
     },
     "asx": {
       "status": "NO_PARSEABLE_ROWS_COVERAGE_UNVERIFIED",
@@ -147,12 +147,12 @@
     },
     "with_automatic_reverse_economics": 9,
     "with_commercial_guidance_scenarios": 1,
-    "with_ttm_observations": 10,
+    "with_ttm_observations": 11,
     "with_ttm_fcf": 8,
     "decision_plan_counts": {
       "EVIDENCE_BLOCKED": 12
     },
-    "distinct_timestamp_comparisons": 8
+    "distinct_timestamp_comparisons": 7
   },
   "limitations": "Primary financial observations and historical sensitivities only; no automatic buy signal or verified spread.",
   "candidates": [
@@ -176,7 +176,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 0,
-      "last_researched_at_utc": "2026-12-04T22:30:46.491748+00:00",
+      "last_researched_at_utc": "2026-12-05T00:34:12.878488+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "VNDA",
@@ -840,16 +840,15 @@
         }
       },
       "financial_source_attempt": {
-        "status": "EXTRACTED",
-        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001347178.json"
+        "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
       },
       "quote": {
-        "price": 4.3801,
-        "as_of_utc": "2026-12-04T21:41:00+00:00",
+        "price": 4.31,
+        "as_of_utc": "2026-12-04T23:01:27+00:00",
         "currency": "USD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true",
         "session": "AFTER_HOURS_CHART_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 2993,
+        "age_seconds": 5573,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -877,7 +876,7 @@
             "session": "PRE_MARKET",
             "session_start_utc": "2026-12-04T09:00:00+00:00",
             "session_end_utc": "2026-12-04T14:30:00+00:00",
-            "sample_age_seconds": 29333.4,
+            "sample_age_seconds": 36739.5,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true"
@@ -890,20 +889,20 @@
             "session": "REGULAR",
             "session_start_utc": "2026-12-04T14:30:00+00:00",
             "session_end_utc": "2026-12-04T21:00:00+00:00",
-            "sample_age_seconds": 5513.4,
+            "sample_age_seconds": 12919.5,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true"
           },
           "after_hours": {
-            "price": 4.3801,
+            "price": 4.31,
             "currency": "USD",
-            "as_of_utc": "2026-12-04T21:41:00+00:00",
-            "provider_epoch": 1796420460,
+            "as_of_utc": "2026-12-04T23:01:27+00:00",
+            "provider_epoch": 1796425287,
             "session": "AFTER_HOURS",
             "session_start_utc": "2026-12-04T21:00:00+00:00",
             "session_end_utc": "2026-12-05T01:00:00+00:00",
-            "sample_age_seconds": 2993.4,
+            "sample_age_seconds": 5572.5,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true"
@@ -953,22 +952,22 @@
       },
       "catalyst_economics_hurdle": {
         "status": "PRICE_IMPLIED_EQUITY_CASHFLOW_HURDLE_NOT_FAIR_VALUE",
-        "market_cap": 264863276.03,
+        "market_cap": 260624350.97,
         "assumption_sensitivities": {
           "6": {
             "assumed_equity_cashflow_yield_pct": 6,
-            "required_annual_equity_cashflow": 15891796.56,
-            "gap_vs_observed_ttm_fcf": 155855796.56
+            "required_annual_equity_cashflow": 15637461.06,
+            "gap_vs_observed_ttm_fcf": 155601461.06
           },
           "10": {
             "assumed_equity_cashflow_yield_pct": 10,
-            "required_annual_equity_cashflow": 26486327.6,
-            "gap_vs_observed_ttm_fcf": 166450327.6
+            "required_annual_equity_cashflow": 26062435.1,
+            "gap_vs_observed_ttm_fcf": 166026435.1
           },
           "15": {
             "assumed_equity_cashflow_yield_pct": 15,
-            "required_annual_equity_cashflow": 39729491.4,
-            "gap_vs_observed_ttm_fcf": 179693491.4
+            "required_annual_equity_cashflow": 39093652.65,
+            "gap_vs_observed_ttm_fcf": 179057652.65
           }
         },
         "missing_inputs": [
@@ -984,7 +983,7 @@
         "share_as_of": "2026-10-22",
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001347178.json",
         "financial_hash": "f0a20f91b9cca44a1b4ee66f4a4fb652b926497a88cdf548e71d38949781d81c",
-        "price_at_utc": "2026-12-04T21:41:00+00:00",
+        "price_at_utc": "2026-12-04T23:01:27+00:00",
         "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true",
         "historical_ttm_fcf": -139964000.0,
         "limitation": "Issued-share market cap, not fully diluted; yield assumptions are illustrative. Cash flow gap is not program NPV or forecast."
@@ -1016,13 +1015,13 @@
         ],
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001347178.json",
         "financial_hash": "f0a20f91b9cca44a1b4ee66f4a4fb652b926497a88cdf548e71d38949781d81c",
-        "quote_at_utc": "2026-12-04T21:41:00+00:00",
+        "quote_at_utc": "2026-12-04T23:01:27+00:00",
         "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true",
         "ticker": "VNDA",
         "currency": "USD",
         "issued_shares": 60469687.0,
         "stress_share_basis": 66587211.0,
-        "observed_market_cap": 264863276.0287,
+        "observed_market_cap": 260624350.96999997,
         "historical_fcf": -139964000.0,
         "owner_fcf_proxy": -149258000.0,
         "assumptions": {
@@ -1047,100 +1046,100 @@
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 17499518.57,
-            "incremental_annual_cashflow_vs_historical_proxy": 166757518.57,
+            "required_total_annual_equity_cashflow": 17219452.76,
+            "incremental_annual_cashflow_vs_historical_proxy": 166477452.76,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 1667575185.74,
-              "0.2": 833787592.87,
-              "0.3": 555858395.25
+              "0.1": 1664774527.65,
+              "0.2": 832387263.82,
+              "0.3": 554924842.55
             }
           },
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 19249470.43,
-            "incremental_annual_cashflow_vs_historical_proxy": 168507470.43,
+            "required_total_annual_equity_cashflow": 18941398.04,
+            "incremental_annual_cashflow_vs_historical_proxy": 168199398.04,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 1685074704.31,
-              "0.2": 842537352.16,
-              "0.3": 561691568.1
+              "0.1": 1681993980.41,
+              "0.2": 840996990.21,
+              "0.3": 560664660.14
             }
           },
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 21874398.22,
-            "incremental_annual_cashflow_vs_historical_proxy": 171132398.22,
+            "required_total_annual_equity_cashflow": 21524315.96,
+            "incremental_annual_cashflow_vs_historical_proxy": 170782315.96,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 1711323982.18,
-              "0.2": 855661991.09,
-              "0.3": 570441327.39
+              "0.1": 1707823159.56,
+              "0.2": 853911579.78,
+              "0.3": 569274386.52
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 29165864.29,
-            "incremental_annual_cashflow_vs_historical_proxy": 178423864.29,
+            "required_total_annual_equity_cashflow": 28699087.94,
+            "incremental_annual_cashflow_vs_historical_proxy": 177957087.94,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 1784238642.9,
-              "0.2": 892119321.45,
-              "0.3": 594746214.3
+              "0.1": 1779570879.41,
+              "0.2": 889785439.7,
+              "0.3": 593190293.14
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 32082450.72,
-            "incremental_annual_cashflow_vs_historical_proxy": 181340450.72,
+            "required_total_annual_equity_cashflow": 31568996.74,
+            "incremental_annual_cashflow_vs_historical_proxy": 180826996.74,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 1813404507.19,
-              "0.2": 906702253.6,
-              "0.3": 604468169.06
+              "0.1": 1808269967.35,
+              "0.2": 904134983.68,
+              "0.3": 602756655.78
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 36457330.36,
-            "incremental_annual_cashflow_vs_historical_proxy": 185715330.36,
+            "required_total_annual_equity_cashflow": 35873859.93,
+            "incremental_annual_cashflow_vs_historical_proxy": 185131859.93,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 1857153303.63,
-              "0.2": 928576651.81,
-              "0.3": 619051101.21
+              "0.1": 1851318599.26,
+              "0.2": 925659299.63,
+              "0.3": 617106199.75
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 43748796.44,
-            "incremental_annual_cashflow_vs_historical_proxy": 193006796.44,
+            "required_total_annual_equity_cashflow": 43048631.91,
+            "incremental_annual_cashflow_vs_historical_proxy": 192306631.91,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 1930067964.35,
-              "0.2": 965033982.18,
-              "0.3": 643355988.12
+              "0.1": 1923066319.11,
+              "0.2": 961533159.56,
+              "0.3": 641022106.37
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 48123676.08,
-            "incremental_annual_cashflow_vs_historical_proxy": 197381676.08,
+            "required_total_annual_equity_cashflow": 47353495.1,
+            "incremental_annual_cashflow_vs_historical_proxy": 196611495.1,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 1973816760.79,
-              "0.2": 986908380.39,
-              "0.3": 657938920.26
+              "0.1": 1966114951.03,
+              "0.2": 983057475.51,
+              "0.3": 655371650.34
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 54685995.54,
-            "incremental_annual_cashflow_vs_historical_proxy": 203943995.54,
+            "required_total_annual_equity_cashflow": 53810789.89,
+            "incremental_annual_cashflow_vs_historical_proxy": 203068789.89,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 2039439955.44,
-              "0.2": 1019719977.72,
-              "0.3": 679813318.48
+              "0.1": 2030687898.89,
+              "0.2": 1015343949.45,
+              "0.3": 676895966.3
             }
           }
         ],
