@@ -72,7 +72,10 @@ def completion(row, now):
     disposition="NO_ENTRY_EVIDENCE_BLOCKED" if blockers or not positive(validated) else "MANUAL_VALIDATED_ENTRY_REVIEW"
     from research_intelligence_105 import decision_plan
     plan=decision_plan(row,now)
-    return {"ticker":row["ticker"],"decision_plan":plan,"financial_risk":f.get("financial_risk"),"catalyst_economics_hurdle":row.get("catalyst_economics_hurdle"),"commercial_guidance_sensitivity":row.get("commercial_guidance_sensitivity"),"automatic_economics":row.get("automatic_economics"),"financial_source_attempt":row.get("financial_source_attempt"),"priority_filing_evidence":row.get("priority_filing_evidence"),"outside_original_200":bool(row.get("outside_original_200")),
+    commercial=row.get("commercial_guidance_sensitivity") or {}
+    values=commercial.get("scenarios") or {}
+    commercial_disposition=("NO_BUY_ON_EXISTING_COMMERCIAL_CASHFLOW_SCENARIO" if fresh and positive(values.get("bull")) and q.get("currency")==commercial.get("currency") and q["price"]>values["bull"] else "UNRESOLVED_OR_NOT_APPLICABLE")
+    return {"ticker":row["ticker"],"commercial_path_disposition":commercial_disposition,"decision_plan":plan,"financial_risk":f.get("financial_risk"),"catalyst_economics_hurdle":row.get("catalyst_economics_hurdle"),"commercial_guidance_sensitivity":row.get("commercial_guidance_sensitivity"),"automatic_economics":row.get("automatic_economics"),"financial_source_attempt":row.get("financial_source_attempt"),"priority_filing_evidence":row.get("priority_filing_evidence"),"outside_original_200":bool(row.get("outside_original_200")),
         "decision":disposition,"upstream_decision":d.get("classification"),"blockers":blockers,
         "next_evidence_task":blockers[0] if blockers else "VERIFY_MANUAL_EXECUTION_AND_RISK",
         "review_due_utc":(now+timedelta(hours=1)).isoformat(),"event_date":c.get("event_date"),
@@ -164,6 +167,31 @@ def priority_history(root):
     except (OSError,subprocess.TimeoutExpired):pass
     return result
 
+def focus_order(ranked, prior, now):
+    """Keep two urgent leads; reserve one slot for an alternative when all
+    three prior decisions are overdue and evidence-blocked. Never bury an
+    immediately reviewed conditional entry or imminent verified event."""
+    candidates=[]; seen=set()
+    for row in ranked:
+        t=row.get("ticker")
+        if t and t not in seen:
+            candidates.append(row);seen.add(t)
+    reviewed=[r for r in candidates if positive((r.get("decision") or {}).get("conditional_research_limit")) or positive((r.get("decision") or {}).get("validated_entry_limit"))]
+    ordered=reviewed+[r for r in candidates if r not in reviewed]
+    previous=prior.get("priority_decisions",[])
+    blocked={r.get("ticker") for r in previous if r.get("decision")=="NO_ENTRY_EVIDENCE_BLOCKED" and stamp(r.get("review_due_utc")) and stamp(r["review_due_utc"])<now}
+    if len(ordered)<4 or reviewed or len(blocked)<3 or not all(r["ticker"] in blocked for r in ordered[:3]):
+        return ordered
+    third=ordered[2]; event=(third.get("catalyst") or {})
+    try: imminent=event.get("validation_status")=="REVIEWED_PRIMARY_EVENT" and 0<=(datetime.fromisoformat(event["event_date"]).date()-now.date()).days<=7
+    except (ValueError,TypeError,KeyError): imminent=False
+    if imminent:return ordered
+    alternatives=[r for r in ordered[3:] if r["ticker"] not in blocked and r.get("outside_original_200") and (r.get("financials") or {}).get("source_document_sha256") and positive((r.get("quote") or {}).get("price")) and r.get("research_rank",999)<=1]
+    if alternatives:
+        alternative=alternatives[0]
+        ordered=ordered[:2]+[alternative]+[r for r in ordered[2:] if r["ticker"]!=alternative["ticker"]]
+    return ordered
+
 def refresh_priority_candidates(root, ranked, now, enrich_fn=None):
     """Re-run evidence extraction for the same three leading issuers, not merely their labels."""
     if enrich_fn is None:
@@ -196,6 +224,7 @@ def run(root=ROOT, now=None, offline=False):
     prior=read(out/"execution_intelligence_104.json") or read(research/"execution_intelligence_104.json")
     candidates=rows(research/"decision_intelligence_101.json","candidates")
     ranked=sorted((r for r in candidates if r.get("ticker")),key=lambda r:priority_key(r,now))
+    ranked=focus_order(ranked,prior,now)
     refreshed,refresh_health=({},{"status":"OFFLINE","attempted":0,"refreshed":0}) if offline else refresh_priority_candidates(root,ranked,now)
     ranked=[refreshed.get(r["ticker"],r) for r in ranked]
     decision_now=now if offline else datetime.now(timezone.utc)
@@ -351,7 +380,7 @@ def run(root=ROOT, now=None, offline=False):
         "audit_summary":audit_summary,"observed_replay":observed[:10]+[r for r in observed[-10:] if r not in observed[:10]],
         "loser_research_queue":screen[:10],
         "limitations":["Threshold crossings are between observed timestamped samples, not verified executable fills.",
-                       "Coverage uses published global report, not an hourly refresh of all 2000 prices.",
+                       "Coverage uses the published dynamic full-universe report, not a fresh retrieval at execution report time.",
                        "Primary financial evidence and broker execution blockers remain explicit; no automatic trade."]}
     raw=json.dumps(result,allow_nan=False,separators=(",",":")).encode()
     if len(raw)>=100000:raise ValueError("10.4 compact report size limit")
