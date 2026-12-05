@@ -19,8 +19,8 @@ MATERIAL=re.compile(r"\b(material definitive agreement|clinical results|topline|
 
 def excluded_instrument(row,metadata):
     # Do not infer a warrant from a ticker suffix alone; use issuer or instrument name.
-    names=" ".join(str(v or "") for v in (row.get("issuer"),metadata.get("name")))
-    if EXCLUDED.search(names) or str(metadata.get("security_type","")).upper() in {"ETF","WARRANT","RIGHT","UNIT","PREFERRED","FUND","DEBT"}:
+    names=" ".join(str(v or "") for v in (row.get("issuer"),metadata.get("name"),metadata.get("security_title"),row.get("security_title")))
+    if EXCLUDED.search(names) or str(metadata.get("security_type","")).upper() in {"ETF","WARRANT","RIGHT","UNIT","PREFERRED","FUND","DEBT","RIGHT_OR_COMPOSITE_UNIT","DEBT_SECURITY","NON_OPERATING_AGENCY"}:
         return True
     return False
 
