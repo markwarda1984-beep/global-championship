@@ -158,15 +158,25 @@ def collect(now, fetch=None):
         for region, found, statuses in pool.map(region_job, jobs):
             leads.extend(found); health[region] = statuses
     if any(not any(p.get('count',0)>0 for p in health.get(region,{}).values()) for region in REGIONS):
-        url='https://www.globenewswire.com/rssfeed'
-        try:
-            body=fetch(url,None)
-            found=rss_leads(body,'GLOBAL_ISSUER_DISTRIBUTION','globenewswire',now)
-            leads.extend(found)
-            health['global_newswire_fallback']={'status':'OK' if found else 'EMPTY_VALID_FEED','count':len(found),'source_url':url,
-                'coverage':'Direct issuer distribution leads; identity and statement contents require primary reconciliation'}
-        except Exception as exc:
-            health['global_newswire_fallback']={'status':'UNAVAILABLE','error':type(exc).__name__,'source_url':url}
+        endpoints=[
+            'https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies',
+            'https://www.globenewswire.com/RssFeed/subjectcode/17-Press%20Releases',
+            'https://www.globenewswire.com/rssfeed']
+        attempts=[]; unique={}
+        for url in endpoints:
+            try:
+                body=fetch(url,None)
+                found=rss_leads(body,'GLOBAL_ISSUER_DISTRIBUTION','globenewswire',now)
+                attempts.append({'status':'OK' if found else 'EMPTY_VALID_FEED','count':len(found),'source_url':url})
+                for lead in found:unique[lead['lead_id']]=lead
+                if found:break
+            except Exception as exc:
+                attempts.append({'status':'UNAVAILABLE','error':type(exc).__name__,'source_url':url,
+                    'http_status':getattr(getattr(exc,'response',None),'status_code',None)})
+        leads.extend(unique.values())
+        health['global_newswire_fallback']={'status':'OK' if unique else 'COVERAGE_UNVERIFIED','count':len(unique),
+            'source_url':attempts[-1]['source_url'],'attempts':attempts,
+            'coverage':'Direct issuer distribution leads; identity and statement contents require primary reconciliation'}
     for name, url, params, parser in (
         ('fda_calendar', FDA, None, fda_events),
         ('clinicaltrials_phase3', TRIALS, {'format':'json', 'pageSize':100,
@@ -182,6 +192,34 @@ def collect(now, fetch=None):
                 'coverage':'Bounded first page; not exhaustive; zero parsed events does not establish no events'}
         except Exception as exc:
             health[name] = {'status':'UNAVAILABLE', 'source_url':url, 'error':type(exc).__name__}
+    # Federal Register notices are primary discovery evidence, not PDUFA dates.
+    # An advisory meeting notice's publication date must never become its event date.
+    if health.get('fda_calendar',{}).get('status')!='OK':
+        url='https://www.federalregister.gov/api/v1/documents.json'
+        try:
+            body=fetch(url,{'conditions[agencies][]':'food-and-drug-administration',
+                'conditions[term]':'advisory committee meeting',
+                'conditions[publication_date][gte]':(now.date()-timedelta(days=45)).isoformat(),
+                'per_page':50,'order':'newest'})
+            payload=json.loads(body);found=[]
+            for doc in payload.get('results',[]):
+                title=doc.get('title') or '';source=doc.get('html_url') or ''
+                try:day=date.fromisoformat(doc['publication_date'])
+                except (ValueError,KeyError,TypeError):continue
+                if not now.date()-timedelta(days=45)<=day<=now.date() or urlparse(source).hostname not in ('www.federalregister.gov','federalregister.gov') or urlparse(source).scheme!='https':continue
+                if not re.search(r'advisory committee|advisory panel',title,re.I):continue
+                found.append({'lead_id':hashlib.sha256(source.encode()).hexdigest()[:20],
+                    'title':title,'source_url':source,'publication_date':day.isoformat(),
+                    'published_at_utc':None,'first_observed_at_utc':now.isoformat(),'region':'BIOTECH_FDA',
+                    'provider':'federal_register','ticker_pointers':[],
+                    'validation_status':'OFFICIAL_NOTICE_MEETING_DATE_REVIEW_REQUIRED',
+                    'valuation_required_for_discovery':False,'buy_signal':False})
+            leads.extend(found)
+            health['fda_notice_fallback']={'status':'OK' if found else 'NO_PARSED_NOTICES_COVERAGE_UNVERIFIED',
+                'count':len(found),'source_url':url,'coverage':'Official notice pointers only; no inferred meeting or approval date'}
+        except Exception as exc:
+            health['fda_notice_fallback']={'status':'UNAVAILABLE','source_url':url,'error':type(exc).__name__,
+                'http_status':getattr(getattr(exc,'response',None),'status_code',None)}
     return events, leads, health
 
 
