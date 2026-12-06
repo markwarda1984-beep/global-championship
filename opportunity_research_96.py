@@ -177,6 +177,16 @@ def collect(now, fetch=None):
         health['global_newswire_fallback']={'status':'OK' if unique else 'COVERAGE_UNVERIFIED','count':len(unique),
             'source_url':attempts[-1]['source_url'],'attempts':attempts,
             'coverage':'Direct issuer distribution leads; identity and statement contents require primary reconciliation'}
+    if health.get('global_newswire_fallback',{}).get('status')!='OK' and any(not any(p.get('count',0)>0 for p in health.get(region,{}).values()) for region in REGIONS):
+        url='https://www.prnewswire.com/rss/news-releases-list.rss'
+        try:
+            found=rss_leads(fetch(url,None),'GLOBAL_ISSUER_DISTRIBUTION','prnewswire',now)
+            leads.extend(found)
+            health['independent_newswire_fallback']={'status':'OK' if found else 'EMPTY_VALID_FEED','count':len(found),'source_url':url,
+                'coverage':'Bounded general issuer distribution leads; ticker and materiality unverified'}
+        except Exception as exc:
+            health['independent_newswire_fallback']={'status':'UNAVAILABLE','source_url':url,'error':type(exc).__name__,
+                'http_status':getattr(getattr(exc,'response',None),'status_code',None)}
     for name, url, params, parser in (
         ('fda_calendar', FDA, None, fda_events),
         ('clinicaltrials_phase3', TRIALS, {'format':'json', 'pageSize':100,
