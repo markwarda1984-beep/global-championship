@@ -270,7 +270,7 @@ def global_metadata(root):
             if row.get("ticker"):result[row["ticker"]]=row
     return result
 
-def asx_rows(html,now):
+def asx_rows(html,now,source_url=ASX_URL):
     from bs4 import BeautifulSoup
     soup=BeautifulSoup(html,"html.parser")
     rows=[]
@@ -280,17 +280,17 @@ def asx_rows(html,now):
         vals=[" ".join(c.stripped_strings) for c in cells]
         # ASX v2 table: code, combined release datetime, price-sensitive image, headline.
         if re.fullmatch(r"[A-Z0-9]{3}",vals[0]):
-            code=vals[0];company=None;textdate=vals[1]
+            code=vals[0];company=None;textdate=" ".join(vals[1].split())
             sensitive=bool(cells[2].find("img",alt=re.compile("price sensitive",re.I)))
             sensitive=sensitive or bool(cells[2].find("img",title=re.compile("price sensitive",re.I)))
             sensitive=sensitive or "price sensitive" in str(cells[2]).lower()
             link=cells[3].find("a",href=True)
         elif len(cells)>=6 and re.fullmatch(r"[A-Z0-9]{3}",vals[2]):
-            code=vals[2];company=vals[3];textdate=vals[0]+" "+vals[1]
+            code=vals[2];company=vals[3];textdate=" ".join((vals[0]+" "+vals[1]).split())
             sensitive=vals[4].lower()=="yes";link=cells[-1].find("a",href=True)
         else:continue
         if not link:continue
-        url=urljoin(ASX_URL,link.get("href",""))
+        url=urljoin(source_url,link.get("href",""))
         if urlparse(url).scheme!="https" or urlparse(url).hostname not in ("asx.com.au","www.asx.com.au","announcements.asx.com.au"):continue
         if "/asxpdf/" not in url and ".pdf" not in url.lower() and "displayAnnouncement" not in url:continue
         headline=" ".join(link.stripped_strings)
@@ -300,7 +300,7 @@ def asx_rows(html,now):
             try:published=datetime.strptime(textdate,fmt).replace(tzinfo=ZoneInfo("Australia/Sydney")).astimezone(timezone.utc);break
             except ValueError:continue
         if published is None or published>now:continue
-        rows.append({"lead_id":hashlib.sha256(url.encode()).hexdigest()[:20],"ticker":code+".AX",
+        rows.append({"lead_id":hashlib.sha256((code+":"+url).encode()).hexdigest()[:20],"ticker":code+".AX",
             "issuer":company,"exchange":"ASX","source_url":url,"headline":headline,
             "published_at_utc":published.isoformat(),"identity_status":"ASX_ANNOUNCEMENT_TABLE_POINTER",
             "status":"PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
@@ -310,10 +310,27 @@ def asx_rows(html,now):
     return rows
 
 def asx_discovery(sources,now):
-    try:
-        rows=asx_rows(sources.get(ASX_URL).text,now)
-        return rows,{"status":"PARSED_POINTERS" if rows else "NO_PARSEABLE_ROWS_COVERAGE_UNVERIFIED","count":len(rows),"source_url":ASX_URL}
-    except Exception as exc:return [],{"status":"UNAVAILABLE","error":type(exc).__name__,"source_url":ASX_URL}
+    # Today's table may legitimately be empty before opening or on a weekend.
+    # Fetch the previous trading day independently; preserve exact dated records.
+    endpoints=[ASX_URL,"https://www.asx.com.au/asx/v2/statistics/prevBusDayAnns.do",
+               "https://www.asx.com.au/markets/trade-our-cash-market/announcements"]
+    attempts=[];found={}
+    for url in endpoints:
+        if url==endpoints[-1] and found:break
+        try:
+            response=sources.get(url)
+            parsed=asx_rows(response.text,now,url)
+            attempts.append({"source_url":url,"count":len(parsed),"status":"PARSED_POINTERS" if parsed else "NO_PARSEABLE_ROWS_COVERAGE_UNVERIFIED"})
+            for row in parsed:
+                found[(row["ticker"],row["source_url"])]=row
+        except Exception as exc:
+            attempts.append({"source_url":url,"status":"UNAVAILABLE","error":type(exc).__name__,
+                             "http_status":getattr(getattr(exc,"response",None),"status_code",None)})
+    rows=sorted(found.values(),key=lambda r:r["published_at_utc"],reverse=True)
+    return rows,{"status":"PARSED_POINTERS" if rows else "NO_PARSEABLE_ROWS_COVERAGE_UNVERIFIED",
+                 "count":len(rows),"source_url":ASX_URL,"source_attempts":attempts,
+                 "latest_release_at_utc":rows[0]["published_at_utc"] if rows else None,
+                 "coverage":"Current and previous trading day pointers; documents and economics still require review."}
 
 def rank(row,now):
     event=row.get("catalyst") or {}; when=None
