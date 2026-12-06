@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-06T16:25:57.900179+00:00",
+  "published_at_utc": "2026-12-06T21:25:48.465832+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -66,8 +66,8 @@
     },
     "EARNINGS_CATALYSTS": {
       "google": {
-        "status": "EMPTY_VALID_FEED",
-        "count": 0
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -115,26 +115,40 @@
   "valuation_completion_required": false,
   "coverage": {
     "provider_attempts": {
-      "www.asx.com.au:requests": 1,
-      "www.asx.com.au:success": 1,
+      "www.asx.com.au:requests": 2,
+      "www.asx.com.au:success": 2,
       "www.sec.gov:requests": 11,
       "www.sec.gov:success": 11,
       "query1.finance.yahoo.com:requests": 24,
       "query1.finance.yahoo.com:success": 24,
-      "data.sec.gov:requests": 11,
-      "data.sec.gov:success": 11
+      "data.sec.gov:requests": 2,
+      "data.sec.gov:success": 2
     },
     "asx": {
-      "status": "NO_PARSEABLE_ROWS_COVERAGE_UNVERIFIED",
-      "count": 0,
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do"
+      "status": "PARSED_POINTERS",
+      "count": 953,
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do",
+      "source_attempts": [
+        {
+          "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do",
+          "count": 73,
+          "status": "PARSED_POINTERS"
+        },
+        {
+          "source_url": "https://www.asx.com.au/asx/v2/statistics/prevBusDayAnns.do",
+          "count": 880,
+          "status": "PARSED_POINTERS"
+        }
+      ],
+      "latest_release_at_utc": "2026-12-06T21:23:00+00:00",
+      "coverage": "Current and previous trading day pointers; documents and economics still require review."
     },
-    "excluded_security_records": 75,
+    "excluded_security_records": 109,
     "primary_documents_screened": 8,
     "conditional_review_limits": 0,
     "selected": 12,
     "outside_original_200": 9,
-    "with_primary_financials": 12,
+    "with_primary_financials": 11,
     "with_prices": 12,
     "with_spreads": 0,
     "with_preliminary_sensitivities": 0,
@@ -151,8 +165,8 @@
     },
     "with_automatic_reverse_economics": 0,
     "with_commercial_guidance_scenarios": 1,
-    "with_ttm_observations": 12,
-    "with_ttm_fcf": 9,
+    "with_ttm_observations": 9,
+    "with_ttm_fcf": 6,
     "decision_plan_counts": {
       "EVIDENCE_BLOCKED": 12
     },
@@ -180,7 +194,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 0,
-      "last_researched_at_utc": "2026-12-06T16:25:57.900179+00:00",
+      "last_researched_at_utc": "2026-12-06T21:25:48.465832+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "VNDA",
@@ -844,8 +858,7 @@
         }
       },
       "financial_source_attempt": {
-        "status": "EXTRACTED",
-        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001347178.json"
+        "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
       },
       "quote": {
         "price": 4.36,
@@ -853,7 +866,7 @@
         "currency": "USD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 156363,
+        "age_seconds": 174355,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -874,7 +887,7 @@
             "session": "PRE_MARKET",
             "session_start_utc": "2026-12-04T09:00:00+00:00",
             "session_end_utc": "2026-12-04T14:30:00+00:00",
-            "sample_age_seconds": 180243.4,
+            "sample_age_seconds": 198234.9,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true"
@@ -887,7 +900,7 @@
             "session": "REGULAR",
             "session_start_utc": "2026-12-04T14:30:00+00:00",
             "session_end_utc": "2026-12-04T21:00:00+00:00",
-            "sample_age_seconds": 156423.4,
+            "sample_age_seconds": 174414.9,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true"
@@ -900,7 +913,7 @@
             "session": "AFTER_HOURS",
             "session_start_utc": "2026-12-04T21:00:00+00:00",
             "session_end_utc": "2026-12-05T01:00:00+00:00",
-            "sample_age_seconds": 141975.4,
+            "sample_age_seconds": 159966.9,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true"
@@ -1017,7 +1030,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
       "research_rank": 0,
-      "last_researched_at_utc": "2026-12-06T16:25:57.900179+00:00",
+      "last_researched_at_utc": "2026-12-06T21:25:48.465832+00:00",
       "outside_original_200": true,
       "financials": {
         "ticker": "CORT",
@@ -1680,8 +1693,7 @@
         }
       },
       "financial_source_attempt": {
-        "status": "EXTRACTED",
-        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001088856.json"
+        "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
       },
       "quote": {
         "price": 74.05,
@@ -1689,7 +1701,7 @@
         "currency": "USD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 156363,
+        "age_seconds": 174354,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -1711,7 +1723,7 @@
             "session": "REGULAR",
             "session_start_utc": "2026-12-04T14:30:00+00:00",
             "session_end_utc": "2026-12-04T21:00:00+00:00",
-            "sample_age_seconds": 156423.7,
+            "sample_age_seconds": 174415.0,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1d&interval=1m&includePrePost=true"
@@ -1724,7 +1736,7 @@
             "session": "AFTER_HOURS",
             "session_start_utc": "2026-12-04T21:00:00+00:00",
             "session_end_utc": "2026-12-05T01:00:00+00:00",
-            "sample_age_seconds": 148399.7,
+            "sample_age_seconds": 166391.0,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1d&interval=1m&includePrePost=true"
