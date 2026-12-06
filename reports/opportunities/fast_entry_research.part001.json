@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-06T21:25:48.465832+00:00",
+  "published_at_utc": "2026-12-06T21:27:37.522453+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -66,8 +66,8 @@
     },
     "EARNINGS_CATALYSTS": {
       "google": {
-        "status": "UNAVAILABLE",
-        "error": "HTTPError"
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -95,9 +95,30 @@
       }
     },
     "global_newswire_fallback": {
-      "status": "UNAVAILABLE",
-      "error": "HTTPError",
-      "source_url": "https://www.globenewswire.com/rssfeed"
+      "status": "COVERAGE_UNVERIFIED",
+      "count": 0,
+      "source_url": "https://www.globenewswire.com/rssfeed",
+      "attempts": [
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/subjectcode/17-Press%20Releases",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/rssfeed",
+          "http_status": 403
+        }
+      ],
+      "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
     },
     "fda_calendar": {
       "status": "UNAVAILABLE",
@@ -110,18 +131,26 @@
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
       "response_sha256": "0c13a87b6e2da7c518661d50a1b64341b097f10cc00223f789a96f78d9d3324c",
       "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 1,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
     }
   },
   "valuation_completion_required": false,
   "candidates": [
     {
-      "lead_id": "23c9b5dc969ba66e30b2",
+      "lead_id": "67993c2f32a15184f64b",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPNDlQbURWVERiVXJKd01DXzVwbjhMaFFYTENHd0tTcldFSmJkMnFFM2JJekd2aHBndEdCbHE2S2dSdlBkcUY0cXhPVEw4cEY5MVJNZ2M1UlBhR1llM2FvRUNndlkwZWFZcDhEUlhfczc0bmkycnFOQmVBcjRfTTNPV9IBlAFBVV95cUxNMTJ3anZlN1luVjRHUk1neURReGt5c0paZkhOc1diNFRrUHdvR1pmeXdTSHlBb3JXSHVUTjd5WFI4Z1BZclhhekdvUjVTeVJyOGtTdml2TkZHYWF6b3NYTTJNV1ZoVHpJdWlNNEtsdnNXbXNpd25adEMtRjc2d3diZ1dCR3YzN3dnYlNhckJ5ZEFuSVda?oc=5",
-      "headline": "Ivonescimab trial success spotlights Korea's next-generation cancer drug - Chosunbiz",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-03T00:59:00+00:00",
+      "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNRThrbjJ5SkF6R3B2S0RhTmxEeWlRUFBzMmxlRjNPNmljSG83dWpIVE1TSHd2QlZ3NEQ0RTFXLTNxaXozeVFKTTlQOUN5UkxHRDlENnU3SHM1QXNVZ0o2ajRxaWZJOXlJam5selV3ME9tZ0RBTW5mYzh5WXpJeDlhWDduNnNVajYxT1VN?oc=5",
+      "headline": "Summit Therapeutics Inc Stock (SMMT) Moved Up by 16.01% on Dec 2: Facts Behind the Movement - TradingKey",
+      "ticker_pointers": [
+        "SMMT"
+      ],
+      "published_at_utc": "2026-12-02T18:15:26+00:00",
       "region": "SMMT_WATCH",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -134,13 +163,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "1a1c8bb41fdfb6ba1113",
+      "lead_id": "a557d8e23b052c561dae",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQT1hHZV9aNkxkVk95S1hiamNLTDR2V0VmNGZHLUVEc19qMXlTR3lGcHk1YjRUeUlmMVpXOTI1NEVuWEFEeVFmLWlDeWRvR1VQejR0aHRMcElZLVNlOWh3cG1zakpUVkp0c0NFX0ozQ2NGXzBJSHV1UDBpNkpvT1hOMjBkTFNVVDJrTU9TLVFETjZQWV9VZWlNZEdUWVJ4eksyUV9MblB3UmxJYlBIallzYmtJRHNkcV8yTTlRLW45MU95STVGanhjb2pOUEo0SmJBdW1yR2p2MFFURUZhbHNHcmFyOTJIcW5YcWR4bkFRTXl0ZmpfeTBYVktmYmdqTWhGLTBMa0RCNA?oc=5",
-      "headline": "SMMT - Summit Therapeutics Inc. | News - OTC Markets",
+      "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQMk9NR1RMX1BqSzZwb2JUaXdVaWN6ZnZ3S3Bpd3FFNkcyQTlkRlRiMzVOTXdVM2Y0enRpX29pRjREczRlLUJGeVVENWVxdlUzQUF4ZEl3a09UTWM4MFlzSnlnVW5jWjZXUm00eng3XzVPTUVRVTNaMlp1Nlk5TTljcTRTMTMybnEwZWc?oc=5",
+      "headline": "Summit Shares Surge 91% After Lung Cancer Trial Results - Demokratis.co.id",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-04T08:00:00+00:00",
+      "published_at_utc": "2026-11-30T23:15:00+00:00",
       "region": "SMMT_WATCH",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -172,15 +201,32 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "67993c2f32a15184f64b",
+      "lead_id": "410862d4aba754102cec",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNRThrbjJ5SkF6R3B2S0RhTmxEeWlRUFBzMmxlRjNPNmljSG83dWpIVE1TSHd2QlZ3NEQ0RTFXLTNxaXozeVFKTTlQOUN5UkxHRDlENnU3SHM1QXNVZ0o2ajRxaWZJOXlJam5selV3ME9tZ0RBTW5mYzh5WXpJeDlhWDduNnNVajYxT1VN?oc=5",
-      "headline": "Summit Therapeutics Inc Stock (SMMT) Moved Up by 16.01% on Dec 2: Facts Behind the Movement - TradingKey",
-      "ticker_pointers": [
-        "SMMT"
+      "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9mRTI1amliVXRKeXBjTG5pYkU4U0xDOXZ3TWVTdVM2NVlFTWxib3UzdGQ0aVdicW80dmVRZC1fRlhSa3BPczJzNEF3OUUwVm1SZUMtUnEtbVBlNERDc0tNTld2Z1VzZlhjLXdOd0hIcw?oc=5",
+      "headline": "Summit Reports Safety Findings in Ivonescimab Lung Cancer Trial - Demokratis.co.id",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-11-30T17:19:00+00:00",
+      "region": "SMMT_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
       ],
-      "published_at_utc": "2026-12-02T18:15:26+00:00",
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "ec4844a8e457af5adf83",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOdlp1VGRNcmYyNmFBTUR1akNXa2xZMTVmQl9rYnZiZklEUXUyWS1yZEtzZ1ZsR3lzVjVISzRuQ2VNU3N2bXFtaUc3Y2VTYTRBSmJWTWFWQlMybkpPYjJFZU1EeWhJZDlDQVRmR0k1NWk1R3JtYU9DTXVIcFhnUFJwN09UUUFvaDdHNXhXWlRiZXR5d2lnTURNTHBCOFBfTWZNRm03RzBhMXliaWtI?oc=5",
+      "headline": "SMMT: Summit Therapeutics Inc. filed SEC Form 8-K: Other Events, Financial Statements and Exhibits - Quantisnow",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-11-30T14:46:12+00:00",
       "region": "SMMT_WATCH",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -437,6 +483,25 @@
       "ticker_pointers": [],
       "published_at_utc": "2026-12-02T08:00:00+00:00",
       "region": "NVDA_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "41a030980de32c30b253",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.federalregister.gov/documents/2026/11/23/2026-23750/tobacco-products-scientific-advisory-committee-notice-of-meeting-establishment-of-a-public-docket",
+      "headline": "Tobacco Products Scientific Advisory Committee; Notice of Meeting; Establishment of a Public Docket; Request for Comments",
+      "ticker_pointers": [],
+      "published_at_utc": null,
+      "region": "BIOTECH_FDA",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
       ],

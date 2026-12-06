@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-06T21:25:48.465832+00:00",
+  "published_at_utc": "2026-12-06T21:27:37.522453+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -66,8 +66,8 @@
     },
     "EARNINGS_CATALYSTS": {
       "google": {
-        "status": "UNAVAILABLE",
-        "error": "HTTPError"
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -95,9 +95,30 @@
       }
     },
     "global_newswire_fallback": {
-      "status": "UNAVAILABLE",
-      "error": "HTTPError",
-      "source_url": "https://www.globenewswire.com/rssfeed"
+      "status": "COVERAGE_UNVERIFIED",
+      "count": 0,
+      "source_url": "https://www.globenewswire.com/rssfeed",
+      "attempts": [
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/subjectcode/17-Press%20Releases",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/rssfeed",
+          "http_status": 403
+        }
+      ],
+      "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
     },
     "fda_calendar": {
       "status": "UNAVAILABLE",
@@ -110,6 +131,12 @@
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
       "response_sha256": "0c13a87b6e2da7c518661d50a1b64341b097f10cc00223f789a96f78d9d3324c",
       "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 1,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
     }
   },
   "valuation_completion_required": false,
@@ -133,6 +160,63 @@
     "coverage": "Current and previous trading day pointers; documents and economics still require review."
   },
   "candidates": [
+    {
+      "lead_id": "c226fabb84b5c5c5a146",
+      "ticker": "AIN.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03175240",
+      "headline": "QUARTERLY EXIT PERIODIC STATEMENT 3\n                                                        \n                                                            pages 259.6KB",
+      "published_at_utc": "2026-12-04T05:19:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "b61ff7a31392ad28a438",
+      "ticker": "RSS.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03175240",
+      "headline": "QUARTERLY EXIT PERIODIC STATEMENT 3\n                                                        \n                                                            pages 259.6KB",
+      "published_at_utc": "2026-12-04T05:19:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "57f379518b8291e3f36e",
+      "ticker": "GOL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03175240",
+      "headline": "QUARTERLY EXIT PERIODIC STATEMENT 3\n                                                        \n                                                            pages 259.6KB",
+      "published_at_utc": "2026-12-04T05:19:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
     {
       "lead_id": "3da218f687b7f13b601f",
       "ticker": "ETP.AX",
@@ -1775,82 +1859,6 @@
       "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03175187",
       "headline": "Options Prospectus 21\n                                                        \n                                                            pages 771.5KB",
       "published_at_utc": "2026-12-04T03:45:00+00:00",
-      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-      "research_priority": "STANDARD_RESEARCH",
-      "price_sensitive_pointer": false,
-      "missing_inputs": [
-        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
-      ],
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
-      "lead_id": "f7f096d592bcaf26f2f0",
-      "ticker": "FHE.AX",
-      "issuer": null,
-      "exchange": "ASX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03175186",
-      "headline": "Resignation of director 2\n                                                        \n                                                            pages 368.1KB",
-      "published_at_utc": "2026-12-04T03:45:00+00:00",
-      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-      "research_priority": "STANDARD_RESEARCH",
-      "price_sensitive_pointer": false,
-      "missing_inputs": [
-        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
-      ],
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
-      "lead_id": "19933a4d27b47bab5bac",
-      "ticker": "ATX.AX",
-      "issuer": null,
-      "exchange": "ASX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03175185",
-      "headline": "Proposed issue of securities - ATX 5\n                                                        \n                                                            pages 13.3KB",
-      "published_at_utc": "2026-12-04T03:42:00+00:00",
-      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-      "research_priority": "STANDARD_RESEARCH",
-      "price_sensitive_pointer": false,
-      "missing_inputs": [
-        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
-      ],
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
-      "lead_id": "d126b69e3211e9746057",
-      "ticker": "FPC.AX",
-      "issuer": null,
-      "exchange": "ASX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03175184",
-      "headline": "Weekly NAV 2\n                                                        \n                                                            pages 502.2KB",
-      "published_at_utc": "2026-12-04T03:42:00+00:00",
-      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-      "research_priority": "STANDARD_RESEARCH",
-      "price_sensitive_pointer": false,
-      "missing_inputs": [
-        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
-      ],
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
-      "lead_id": "97724501e610b0299c49",
-      "ticker": "RCK.AX",
-      "issuer": null,
-      "exchange": "ASX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03175183",
-      "headline": "Units on Issue Disclosure - November 2026 3\n                                                        \n                                                            pages 385.2KB",
-      "published_at_utc": "2026-12-04T03:40:00+00:00",
       "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
       "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
       "research_priority": "STANDARD_RESEARCH",

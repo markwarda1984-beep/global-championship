@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-06T21:25:48.465832+00:00",
+  "published_at_utc": "2026-12-06T21:27:37.522453+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -66,8 +66,8 @@
     },
     "EARNINGS_CATALYSTS": {
       "google": {
-        "status": "UNAVAILABLE",
-        "error": "HTTPError"
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -95,9 +95,30 @@
       }
     },
     "global_newswire_fallback": {
-      "status": "UNAVAILABLE",
-      "error": "HTTPError",
-      "source_url": "https://www.globenewswire.com/rssfeed"
+      "status": "COVERAGE_UNVERIFIED",
+      "count": 0,
+      "source_url": "https://www.globenewswire.com/rssfeed",
+      "attempts": [
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/subjectcode/17-Press%20Releases",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/rssfeed",
+          "http_status": 403
+        }
+      ],
+      "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
     },
     "fda_calendar": {
       "status": "UNAVAILABLE",
@@ -110,6 +131,12 @@
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
       "response_sha256": "0c13a87b6e2da7c518661d50a1b64341b097f10cc00223f789a96f78d9d3324c",
       "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 1,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
     }
   },
   "valuation_completion_required": false,
@@ -1984,25 +2011,6 @@
       "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03175383",
       "headline": "Application for quotation of securities - AS1 6\n                                                        \n                                                            pages 14.9KB",
       "published_at_utc": "2026-12-04T08:06:00+00:00",
-      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-      "research_priority": "STANDARD_RESEARCH",
-      "price_sensitive_pointer": false,
-      "missing_inputs": [
-        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
-      ],
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
-      "lead_id": "c181a27d03dac3859fa1",
-      "ticker": "MHC.AX",
-      "issuer": null,
-      "exchange": "ASX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03175382",
-      "headline": "Change in Director's Interest Notice - D Kelly 2\n                                                        \n                                                            pages 323.5KB",
-      "published_at_utc": "2026-12-04T08:03:00+00:00",
       "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
       "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
       "research_priority": "STANDARD_RESEARCH",

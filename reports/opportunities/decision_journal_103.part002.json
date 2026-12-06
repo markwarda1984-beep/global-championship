@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-06T21:25:48.465832+00:00",
+  "published_at_utc": "2026-12-06T21:27:37.522453+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -66,8 +66,8 @@
     },
     "EARNINGS_CATALYSTS": {
       "google": {
-        "status": "UNAVAILABLE",
-        "error": "HTTPError"
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -95,9 +95,30 @@
       }
     },
     "global_newswire_fallback": {
-      "status": "UNAVAILABLE",
-      "error": "HTTPError",
-      "source_url": "https://www.globenewswire.com/rssfeed"
+      "status": "COVERAGE_UNVERIFIED",
+      "count": 0,
+      "source_url": "https://www.globenewswire.com/rssfeed",
+      "attempts": [
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/subjectcode/17-Press%20Releases",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/rssfeed",
+          "http_status": 403
+        }
+      ],
+      "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
     },
     "fda_calendar": {
       "status": "UNAVAILABLE",
@@ -110,14 +131,97 @@
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
       "response_sha256": "0c13a87b6e2da7c518661d50a1b64341b097f10cc00223f789a96f78d9d3324c",
       "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 1,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
     }
   },
   "valuation_completion_required": false,
   "coverage": {
     "rolling_days": 90,
-    "rows": 492
+    "rows": 504
   },
   "candidates": [
+    {
+      "ticker": "PRAX",
+      "observed_at_utc": "2026-12-03T09:35:35.343129+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-02T21:00:00+00:00",
+      "price": 401.71,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
+      "event_id": "PRAX-PDUFA-2026-12-27",
+      "event_date": "2026-12-27",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://investors.praxismedicines.com/news-releases/news-release-details/praxis-precision-medicines-provides-corporate-update-and-21",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_AND_SHARE_CLASS_REVIEW",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "RCE.AX",
+      "observed_at_utc": "2026-12-03T09:35:35.343129+00:00",
+      "first_detected_at_utc": "2026-12-03T09:35:27.196817+00:00",
+      "quote_at_utc": "2026-12-03T05:10:21+00:00",
+      "price": 0.36,
+      "currency": "AUD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/RCE.AX?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03174556",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "PRIMARY_ANNUAL_FINANCIALS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "SNOW",
+      "observed_at_utc": "2026-12-03T09:35:35.343129+00:00",
+      "first_detected_at_utc": "2026-12-02T23:52:26.910776+00:00",
+      "quote_at_utc": "2026-12-02T21:00:02+00:00",
+      "price": 298.75,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcXR6bUJKZjVHdVBvX3hIMnE4RURiYmxxOWotdVlxRWR5UWRkODNieUhNMWNDb2dzM1NSd19vUWgtd1NtSG04cHQtZi0zeng1aS1OR3NiRDB0M1Zhejk1bHd2OV91aFhQNVdScHktcWJYWEhlaEtPR29GZmpZaExlZVJINmJ6R0tLRmE3SFkxVlhNYVEtckR6MzROanJVV0xyd1JkeTRpZXpYWDRZOFBSdmhKb3VXZm1UemZsRVBUSHVMbUUzdkgwV2ZjRVc2SzdVaUZ5WENmcU10dw?oc=5",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "POSITIVE_EARNINGS_AND_CASH_CONVERSION_OR_SECTOR_SPECIFIC_MODEL",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
     {
       "ticker": "SU",
       "observed_at_utc": "2026-12-03T09:35:35.343129+00:00",
@@ -1906,81 +2010,6 @@
       "validated_entry_limit": null,
       "blockers": [
         "SECTOR_AND_SHARE_CLASS_REVIEW",
-        "BROKER_BID_ASK_AND_EXECUTION",
-        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
-        "DEBT_AND_FUNDING_RECONCILIATION"
-      ],
-      "execution_verified": false,
-      "actual_fill": null,
-      "orders_enabled": false
-    },
-    {
-      "ticker": "MLYS",
-      "observed_at_utc": "2026-12-03T17:38:05.531088+00:00",
-      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
-      "quote_at_utc": "2026-12-03T17:37:32+00:00",
-      "price": 15.74,
-      "currency": "USD",
-      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1mo&interval=1d",
-      "event_id": "MLYS-PDUFA-2026-12-22",
-      "event_date": "2026-12-22",
-      "event_status": "REVIEWED_PRIMARY_EVENT",
-      "source_url": "https://ir.mineralystx.com/news-events/press-releases/detail/111/mineralys-therapeutics-reports-second-quarter-2026",
-      "decision": "URGENT_RESEARCH_BLOCKED",
-      "financial_disposition": "EVIDENCE_BLOCKED",
-      "conditional_limit": null,
-      "validated_entry_limit": null,
-      "blockers": [
-        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
-        "BROKER_BID_ASK_AND_EXECUTION"
-      ],
-      "execution_verified": false,
-      "actual_fill": null,
-      "orders_enabled": false
-    },
-    {
-      "ticker": "PRAX",
-      "observed_at_utc": "2026-12-03T17:38:05.531088+00:00",
-      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
-      "quote_at_utc": "2026-12-03T17:37:45+00:00",
-      "price": 402.48,
-      "currency": "USD",
-      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
-      "event_id": "PRAX-PDUFA-2026-12-27",
-      "event_date": "2026-12-27",
-      "event_status": "REVIEWED_PRIMARY_EVENT",
-      "source_url": "https://investors.praxismedicines.com/news-releases/news-release-details/praxis-precision-medicines-provides-corporate-update-and-21",
-      "decision": "URGENT_RESEARCH_BLOCKED",
-      "financial_disposition": "EVIDENCE_BLOCKED",
-      "conditional_limit": null,
-      "validated_entry_limit": null,
-      "blockers": [
-        "SECTOR_AND_SHARE_CLASS_REVIEW",
-        "BROKER_BID_ASK_AND_EXECUTION",
-        "DEBT_AND_FUNDING_RECONCILIATION"
-      ],
-      "execution_verified": false,
-      "actual_fill": null,
-      "orders_enabled": false
-    },
-    {
-      "ticker": "SNOW",
-      "observed_at_utc": "2026-12-03T17:38:05.531088+00:00",
-      "first_detected_at_utc": "2026-12-02T23:52:26.910776+00:00",
-      "quote_at_utc": "2026-12-03T17:38:00+00:00",
-      "price": 286.45,
-      "currency": "USD",
-      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1mo&interval=1d",
-      "event_id": null,
-      "event_date": null,
-      "event_status": null,
-      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcXR6bUJKZjVHdVBvX3hIMnE4RURiYmxxOWotdVlxRWR5UWRkODNieUhNMWNDb2dzM1NSd19vUWgtd1NtSG04cHQtZi0zeng1aS1OR3NiRDB0M1Zhejk1bHd2OV91aFhQNVdScHktcWJYWEhlaEtPR29GZmpZaExlZVJINmJ6R0tLRmE3SFkxVlhNYVEtckR6MzROanJVV0xyd1JkeTRpZXpYWDRZOFBSdmhKb3VXZm1UemZsRVBUSHVMbUUzdkgwV2ZjRVc2SzdVaUZ5WENmcU10dw?oc=5",
-      "decision": "URGENT_RESEARCH_BLOCKED",
-      "financial_disposition": "EVIDENCE_BLOCKED",
-      "conditional_limit": null,
-      "validated_entry_limit": null,
-      "blockers": [
-        "POSITIVE_EARNINGS_AND_CASH_CONVERSION_OR_SECTOR_SPECIFIC_MODEL",
         "BROKER_BID_ASK_AND_EXECUTION",
         "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
         "DEBT_AND_FUNDING_RECONCILIATION"

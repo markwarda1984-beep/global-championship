@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-06T21:25:48.465832+00:00",
+  "published_at_utc": "2026-12-06T21:27:37.522453+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -66,8 +66,8 @@
     },
     "EARNINGS_CATALYSTS": {
       "google": {
-        "status": "UNAVAILABLE",
-        "error": "HTTPError"
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -95,9 +95,30 @@
       }
     },
     "global_newswire_fallback": {
-      "status": "UNAVAILABLE",
-      "error": "HTTPError",
-      "source_url": "https://www.globenewswire.com/rssfeed"
+      "status": "COVERAGE_UNVERIFIED",
+      "count": 0,
+      "source_url": "https://www.globenewswire.com/rssfeed",
+      "attempts": [
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/subjectcode/17-Press%20Releases",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/rssfeed",
+          "http_status": 403
+        }
+      ],
+      "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
     },
     "fda_calendar": {
       "status": "UNAVAILABLE",
@@ -110,6 +131,12 @@
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
       "response_sha256": "0c13a87b6e2da7c518661d50a1b64341b097f10cc00223f789a96f78d9d3324c",
       "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 1,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
     }
   },
   "valuation_completion_required": false,
@@ -682,14 +709,14 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "223c3458d8ce58523a31",
+      "lead_id": "2712c5d178ff0a6040b7",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB1N2d4NnYwN0JiU181Tm9vV0dUM1c1NWVMUHNCdlZFVmRSZXpmRFp3TnBQUVJXYnFYV1VlNVBIZXU0TzY4bE5BNTd4NGpIT21aYlZHMy1qSW1HWDFH?oc=5",
-      "headline": "Layoff Tracker: Heron, Ardelyx cut workforces as part of strategic business changes - BioSpace",
+      "source_url": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxPTFRjU0FtUTE0eWItSmpBczNpZ19LeGl5SDRhMHU1QWtqSldLV180ZjdwVmFJNFVKdF8yXzRSNU5FRzdNdkFOSnNsaEVKd25tQy0xVjZraHA2ckNvZUptdGdqX3FrZXhuemVnV2k2TGkyX21XdU91N1I0ekZoRTd2NEpzYmVwTFRnQlR3NmhXdDRjRUV3Rzg3V2RHYlpLQUNaUU5rN1ozQ184YzFibkV1NnBKekl3cGRQTHZwSm9TOHZsdGNpWENJaTBaTFE3VHh1NDFPdXFRcDNaRGoycVotbEwxMHFPTDVOcl9mRmxFTHFsSVM4TDJxcHpZMUoxbGs2dklqUHdVSTJER21aWTZxVkI0YVBaUWh5Nk0tU2dnMWVPY3RiUkxGMW1pNnA1LTNtRENOZDVJLVNaRHVsamM5a0RiU1g0LWlyVTdqRkpraURGQQ?oc=5",
+      "headline": "Johnson & Johnson announces ICOTYDE (icotrokinra) study met primary endpoint in first Crohn's disease data readout with nearly 70% of patients achieving clinical response at Week 12 - PR Newswire",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-03T08:00:00+00:00",
-      "region": "ISSUER_EVENTS",
+      "published_at_utc": "2026-12-01T12:30:00+00:00",
+      "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
       ],
@@ -701,14 +728,14 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "2712c5d178ff0a6040b7",
+      "lead_id": "223c3458d8ce58523a31",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxPTFRjU0FtUTE0eWItSmpBczNpZ19LeGl5SDRhMHU1QWtqSldLV180ZjdwVmFJNFVKdF8yXzRSNU5FRzdNdkFOSnNsaEVKd25tQy0xVjZraHA2ckNvZUptdGdqX3FrZXhuemVnV2k2TGkyX21XdU91N1I0ekZoRTd2NEpzYmVwTFRnQlR3NmhXdDRjRUV3Rzg3V2RHYlpLQUNaUU5rN1ozQ184YzFibkV1NnBKekl3cGRQTHZwSm9TOHZsdGNpWENJaTBaTFE3VHh1NDFPdXFRcDNaRGoycVotbEwxMHFPTDVOcl9mRmxFTHFsSVM4TDJxcHpZMUoxbGs2dklqUHdVSTJER21aWTZxVkI0YVBaUWh5Nk0tU2dnMWVPY3RiUkxGMW1pNnA1LTNtRENOZDVJLVNaRHVsamM5a0RiU1g0LWlyVTdqRkpraURGQQ?oc=5",
-      "headline": "Johnson & Johnson announces ICOTYDE (icotrokinra) study met primary endpoint in first Crohn's disease data readout with nearly 70% of patients achieving clinical response at Week 12 - PR Newswire",
+      "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB1N2d4NnYwN0JiU181Tm9vV0dUM1c1NWVMUHNCdlZFVmRSZXpmRFp3TnBQUVJXYnFYV1VlNVBIZXU0TzY4bE5BNTd4NGpIT21aYlZHMy1qSW1HWDFH?oc=5",
+      "headline": "Layoff Tracker: Heron, Ardelyx cut workforces as part of strategic business changes - BioSpace",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-01T12:30:00+00:00",
-      "region": "BIOTECH_READOUTS",
+      "published_at_utc": "2026-12-03T08:00:00+00:00",
+      "region": "ISSUER_EVENTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
       ],
@@ -1509,6 +1536,25 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
+      "lead_id": "120b9c05b65bd72025ee",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5aSkkxc1RHeVpEMVE4TjE0Y1kwNTRKVTEzYmRTQWJSYnMwZG1DMlN1YUQtSWZwQjRibmRkaHBJYmM3SDVhUExnanpRUkNyZEw4eUtMOUxPUTlRbTdsbUQ2a21idVVIcEJGamZv?oc=5",
+      "headline": "Summit Reports Ivonescimab Gains in Late-Stage Lung Cancer Trial - cwibc.co.id",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-11-30T16:49:20+00:00",
+      "region": "SMMT_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
       "lead_id": "4a9df6cc780bfc71be9b",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
@@ -1547,13 +1593,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "120b9c05b65bd72025ee",
+      "lead_id": "87f382cbfd60873f5fca",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5aSkkxc1RHeVpEMVE4TjE0Y1kwNTRKVTEzYmRTQWJSYnMwZG1DMlN1YUQtSWZwQjRibmRkaHBJYmM3SDVhUExnanpRUkNyZEw4eUtMOUxPUTlRbTdsbUQ2a21idVVIcEJGamZv?oc=5",
-      "headline": "Summit Reports Ivonescimab Gains in Late-Stage Lung Cancer Trial - cwibc.co.id",
+      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNU28yNGlnX3NNV21vU2JkTTdYcTJWSFNGRGE0R0JzeW90MS04V1hJSkM0OU51ZkRzUmNPbEdEWTZPVHV4MTNPeDlzck9RbjFzVHZ0R2pLeUo0UXFhYWVSM1VHMy0yYXUwSnd5M3JNRzBqZVhWUE1VanJqdFQtdFVyTnEwUkprbUk5NEVPN1JQODFpcnlZLVE1amMzVm1ENldIRUlPVXpWc2dPWl9N?oc=5",
+      "headline": "Why is Summit Therapeutics stock surging today? - Investing.com",
       "ticker_pointers": [],
-      "published_at_utc": "2026-11-30T16:49:20+00:00",
+      "published_at_utc": "2026-11-30T12:52:46+00:00",
       "region": "SMMT_WATCH",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1573,25 +1619,6 @@
       "headline": "Summit shares rise 70% as ivonescimab beats Keytruda in lung cancer survival - BioSpace",
       "ticker_pointers": [],
       "published_at_utc": "2026-11-30T15:40:04+00:00",
-      "region": "SMMT_WATCH",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "87f382cbfd60873f5fca",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNU28yNGlnX3NNV21vU2JkTTdYcTJWSFNGRGE0R0JzeW90MS04V1hJSkM0OU51ZkRzUmNPbEdEWTZPVHV4MTNPeDlzck9RbjFzVHZ0R2pLeUo0UXFhYWVSM1VHMy0yYXUwSnd5M3JNRzBqZVhWUE1VanJqdFQtdFVyTnEwUkprbUk5NEVPN1JQODFpcnlZLVE1amMzVm1ENldIRUlPVXpWc2dPWl9N?oc=5",
-      "headline": "Why is Summit Therapeutics stock surging today? - Investing.com",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-11-30T12:52:46+00:00",
       "region": "SMMT_WATCH",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1699,27 +1726,6 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "5fcb55c455650961f2d2",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPQm1iZ1lnbjlNaktFZTdtcDZxNzdPLUJWaEprQ3pCVXdoYzQ4SzNkblhTUVhkVDJMWlRFY0xHR2J3emY3QzVNVGI3T2Y3QThmZkhhdzR6Z3plMjlvdVpIOHgxM290cWNncUZvd08tTk41YVZPYXI4Tk0zSDZQX1lteWowUlpYZWVBVTVrS3dSWktMUy1ET1ZPVjFVQlZKMmc3bGVDYnNzS3pJY0ZVSi02c0x2ZUJBU29oNjVYM2E3WHZUSUxCNVh3Zkg3UWNIRmJVb1V4cGFqQnk1R2lWWHQtYkVUeVBNMEJpTlRGUk1PeE80Q0RUeHc?oc=5",
-      "headline": "Biopharma Stock Summit Therapeutics (NASDAQ: SMMT) Lands Top Gainer List on Positive Results for Ivonescimab - Investorideas.com",
-      "ticker_pointers": [
-        "SMMT"
-      ],
-      "published_at_utc": "2026-11-30T16:20:00+00:00",
-      "region": "SMMT_WATCH",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
       "lead_id": "ff0de8501b701cbefa34",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
@@ -1739,13 +1745,15 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "bc6fc950701a45a5b9c7",
+      "lead_id": "5fcb55c455650961f2d2",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQYXItZ1RHUHVPdHRmX0VMWHNyb3ZtcmNQR2VOQ2NwMnBEQUlyaGN2THBrLVM0ZFI0U1NVWllPamJWX2pWT0dRVUtRcEdOdVJHcS1TNExQclp5RUd4cG1pdENLbUlZQ21MR3RBQ05Nc0Zmd2Q5TWR6YVgxZmk0a3JUWW1fX0JXeXdtOXRrUFFR?oc=5",
-      "headline": "Summit Therapeutics Shares Surge on Lung Cancer Trial Results - Peradaban.id",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-11-30T17:16:00+00:00",
+      "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPQm1iZ1lnbjlNaktFZTdtcDZxNzdPLUJWaEprQ3pCVXdoYzQ4SzNkblhTUVhkVDJMWlRFY0xHR2J3emY3QzVNVGI3T2Y3QThmZkhhdzR6Z3plMjlvdVpIOHgxM290cWNncUZvd08tTk41YVZPYXI4Tk0zSDZQX1lteWowUlpYZWVBVTVrS3dSWktMUy1ET1ZPVjFVQlZKMmc3bGVDYnNzS3pJY0ZVSi02c0x2ZUJBU29oNjVYM2E3WHZUSUxCNVh3Zkg3UWNIRmJVb1V4cGFqQnk1R2lWWHQtYkVUeVBNMEJpTlRGUk1PeE80Q0RUeHc?oc=5",
+      "headline": "Biopharma Stock Summit Therapeutics (NASDAQ: SMMT) Lands Top Gainer List on Positive Results for Ivonescimab - Investorideas.com",
+      "ticker_pointers": [
+        "SMMT"
+      ],
+      "published_at_utc": "2026-11-30T16:20:00+00:00",
       "region": "SMMT_WATCH",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1777,13 +1785,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "359d5ca78f2520ceac0e",
+      "lead_id": "1a1c8bb41fdfb6ba1113",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBZUXQtVnNvbnNfeVM2QTA2dnhIUGhYeU5JNk16aFBzVllxUE1JU0h0eXprUmlxVDEzRUVpQ2VmWS1Yb0tLaDRhQ3d3WlNFLVpxMjFEOUdrTGNoQWp4dU1xVnVNY2VINTFqalRacA?oc=5",
-      "headline": "Summit Drug Cuts Lung Cancer Progression Risk by 30 Percent - Limapagi",
+      "source_url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQT1hHZV9aNkxkVk95S1hiamNLTDR2V0VmNGZHLUVEc19qMXlTR3lGcHk1YjRUeUlmMVpXOTI1NEVuWEFEeVFmLWlDeWRvR1VQejR0aHRMcElZLVNlOWh3cG1zakpUVkp0c0NFX0ozQ2NGXzBJSHV1UDBpNkpvT1hOMjBkTFNVVDJrTU9TLVFETjZQWV9VZWlNZEdUWVJ4eksyUV9MblB3UmxJYlBIallzYmtJRHNkcV8yTTlRLW45MU95STVGanhjb2pOUEo0SmJBdW1yR2p2MFFURUZhbHNHcmFyOTJIcW5YcWR4bkFRTXl0ZmpfeTBYVktmYmdqTWhGLTBMa0RCNA?oc=5",
+      "headline": "SMMT - Summit Therapeutics Inc. | News - OTC Markets",
       "ticker_pointers": [],
-      "published_at_utc": "2026-11-30T23:10:00+00:00",
+      "published_at_utc": "2026-12-04T08:00:00+00:00",
       "region": "SMMT_WATCH",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1796,13 +1804,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "fea2bc49c9200a29fe5f",
+      "lead_id": "23c9b5dc969ba66e30b2",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPVVBveXhEVWNwUTE0dU53R0wxbVNmN29WNVpRcnJPSHpjYTlnZ3dlVlhMZkNkREM2ajduZUphNXFGX2Nfd0JLbl80TGNhR0YwRFJyVWdtM2kzYlZkVDRyTWhRSlBXTUN6RjBIZklxME1uQ0xMZ2lqamVkenhlcnpCZWFZdHBzd3BMWkJ4ZA?oc=5",
-      "headline": "Summit Therapeutics Reports 30% Lower Cancer Progression Risk - Peradaban.id",
+      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPNDlQbURWVERiVXJKd01DXzVwbjhMaFFYTENHd0tTcldFSmJkMnFFM2JJekd2aHBndEdCbHE2S2dSdlBkcUY0cXhPVEw4cEY5MVJNZ2M1UlBhR1llM2FvRUNndlkwZWFZcDhEUlhfczc0bmkycnFOQmVBcjRfTTNPV9IBlAFBVV95cUxNMTJ3anZlN1luVjRHUk1neURReGt5c0paZkhOc1diNFRrUHdvR1pmeXdTSHlBb3JXSHVUTjd5WFI4Z1BZclhhekdvUjVTeVJyOGtTdml2TkZHYWF6b3NYTTJNV1ZoVHpJdWlNNEtsdnNXbXNpd25adEMtRjc2d3diZ1dCR3YzN3dnYlNhckJ5ZEFuSVda?oc=5",
+      "headline": "Ivonescimab trial success spotlights Korea's next-generation cancer drug - Chosunbiz",
       "ticker_pointers": [],
-      "published_at_utc": "2026-11-30T23:27:00+00:00",
+      "published_at_utc": "2026-12-03T00:59:00+00:00",
       "region": "SMMT_WATCH",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
