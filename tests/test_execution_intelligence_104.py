@@ -365,3 +365,22 @@ class BitcoinRecoveryTests(unittest.TestCase):
         self.assertIn("STALE_COMPLETED_BARS",a["blockers"])
         b=btc_recovery_decision(self.payload(now,"USD"),self.payload(now,"USD"),{},now)
         self.assertIn("KRAKEN_PAIR_MISMATCH_AUD",b["blockers"])
+
+
+    def test_recovery_persists_beyond_24h(self):
+        from research_intelligence_105 import btc_recovery_decision
+        now=datetime(2026,12,6,14,0,tzinfo=timezone.utc)
+        def p(currency,scale):
+            rows=[]
+            for i in range(200):
+                ts=now-timedelta(minutes=15*(200-i))
+                price=(50000 if i<65 else 35000 if i==65 else 39000)*scale
+                rows.append([int(ts.timestamp()),price,price*1.001,price*.999,price,price,10,1])
+            rows.append([int(now.timestamp()),1,1,1,1,1,100,1])
+            return {"error":[],"result":{"XBT"+currency:rows}}
+        a=btc_recovery_decision(p("USD",1),p("AUD",1.5),
+            {"error":[],"result":{"XBTAUD":{"b":["58490"],"a":["58500"]}}},now)
+        self.assertTrue(a["research_trigger"])
+        self.assertEqual(a["phase"],"RECOVERY_EXTENDED")
+        self.assertGreater(a["usd"]["recovery_rebound_pct"],10)
+        self.assertFalse(a["buy_signal"])

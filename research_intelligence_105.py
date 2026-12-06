@@ -535,7 +535,17 @@ def btc_recovery_decision(usd,aud,ticker,now,prior=None):
             old=lookup.get(t-timedelta(hours=n))
             changes[str(n)]=round(100*(c/old-1),3) if old else None
         vol=median([x[4] for x in window[:-1]])
-        return {"bar_start_utc":t.isoformat(),"close":c,"low_24h":low[2],"low_at_utc":low[0].isoformat(),
+        # Carry a sell-off across the 24h reporting boundary; the reference high
+        # must precede the trough, never a subsequent recovery high.
+        recovery_window=[x for x in b if t-timedelta(hours=48)<=x[0]<=t]
+        trough=min(recovery_window,key=lambda x:x[2])
+        recovery_high=max((x[1] for x in b if trough[0]-timedelta(hours=72)<=x[0]<trough[0]),default=None)
+        return {"recovery_low":trough[2],"recovery_low_at_utc":trough[0].isoformat(),
+                "recovery_pre_low_high":recovery_high,
+                "recovery_drawdown_pct":100*(trough[2]/recovery_high-1) if recovery_high else None,
+                "recovery_rebound_pct":100*(c/trough[2]-1),
+                "recovery_lookback_hours":48,
+                "bar_start_utc":t.isoformat(),"close":c,"low_24h":low[2],"low_at_utc":low[0].isoformat(),
                 "pre_low_high_24h":high,"drawdown_pct":100*(low[2]/high-1) if high else None,
                 "rebound_pct":100*(c/low[2]-1),"change_pct":changes,"volume_ratio":v/vol if vol>0 else None}
     try:
@@ -545,10 +555,10 @@ def btc_recovery_decision(usd,aud,ticker,now,prior=None):
             raise ValueError("PAIR_TIMESTAMPS_MISMATCH")
     except (ValueError,TypeError,KeyError) as e:
         out["blockers"].append(str(e));return out
-    d=u["drawdown_pct"];r=u["rebound_pct"]
+    d=u["recovery_drawdown_pct"];r=u["recovery_rebound_pct"]
     active=d is not None and d<=-8
     phase=("CAPITULATION" if r<2 else "EARLY_RECOVERY" if r<8 else "RECOVERY_EXTENDED") if active else "NO_RECENT_CAPITULATION"
-    out.update(phase=phase,research_trigger=active,event_id=u["low_at_utc"] if active else None)
+    out.update(phase=phase,research_trigger=active,event_id=u["recovery_low_at_utc"] if active else None)
     out["new_material_event"]=active and (prior.get("event_id")!=out["event_id"] or prior.get("phase")!=phase)
     if not active:
         out["disposition"]="NO_CURRENT_RECOVERY_SETUP";return out
@@ -561,7 +571,7 @@ def btc_recovery_decision(usd,aud,ticker,now,prior=None):
         out.update(bid_aud=bid,ask_aud=ask,spread_pct=100*spread,book_retrieved_at_utc=now.isoformat())
     except (ValueError,TypeError,KeyError,IndexError) as e:
         out["blockers"].append(str(e));return out
-    bull=a["pre_low_high_24h"];bear=a["low_24h"]*.95
+    bull=a["recovery_pre_low_high"];bear=a["recovery_low"]*.95
     if not bull or bull<=bear:
         out["blockers"].append("AUD_RECOVERY_REFERENCE_REQUIRED");return out
     # Illustrative fee and tax assumptions, not the account's confirmed tier or liability.
