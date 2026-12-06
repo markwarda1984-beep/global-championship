@@ -494,3 +494,92 @@ def automatic_economics(row,now,program=None):
                     out["reported_liquid_assets_after_us_milestone_sensitivity"]=cash-milestone
     out["limitations"]="Reverse cash-flow requirements are explicit hypothetical policy sensitivities, not forecasts, fair values or success probabilities. Share stress is not fully diluted capital. A zero severe downside represents possible total loss. Historical cash flow may not persist."
     return out
+
+
+def btc_recovery_decision(usd,aud,ticker,now,prior=None):
+    """Research-only recovery decision, using completed Kraken 15-minute spot bars."""
+    from statistics import median
+    prior=prior or {}
+    out={"ticker":"BTC-AUD","strategy":"EARLY_RECOVERY","disposition":"EVIDENCE_BLOCKED",
+         "buy_signal":False,"orders_enabled":False,"execution_verified":False,
+         "entry_limit_aud":None,"max_aud_allocation":0,"blockers":[],"observed_at_utc":now.isoformat(),
+         "sources":{"usd":"https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=15",
+                    "aud":"https://api.kraken.com/0/public/OHLC?pair=XBTAUD&interval=15",
+                    "book":"https://api.kraken.com/0/public/Ticker?pair=XBTAUD"}}
+    def pair(payload,currency):
+        if payload.get("error"):raise ValueError("KRAKEN_RESPONSE_ERROR")
+        r=payload.get("result") or {}
+        keys=[k for k in r if k in ("XBT"+currency,"XXBT"+currency,"XXBTZ"+currency)]
+        if len(keys)!=1:raise ValueError("KRAKEN_PAIR_MISMATCH_"+currency)
+        return r[keys[0]]
+    def metrics(payload,currency):
+        rows={}
+        for x in pair(payload,currency)[:-1]:
+            try:
+                t=datetime.fromtimestamp(int(x[0]),timezone.utc)
+                h,l,c,v=map(float,(x[2],x[3],x[4],x[6]))
+                if all(positive(y) for y in (h,l,c)) and l<=c<=h and math.isfinite(v) and v>=0 and t+timedelta(minutes=15)<=now:
+                    rows[t]=(t,h,l,c,v)
+            except (ValueError,TypeError,IndexError,OverflowError):continue
+        b=sorted(rows.values())
+        if not b:raise ValueError("NO_COMPLETED_BARS")
+        t,h,l,c,v=b[-1]
+        if now-t>timedelta(minutes=35):raise ValueError("STALE_COMPLETED_BARS")
+        window=[x for x in b if t-timedelta(hours=24)<=x[0]<=t]
+        if len(window)<90:raise ValueError("INCOMPLETE_24H_BARS")
+        low=min(window,key=lambda x:x[2])
+        high=max((x[1] for x in window if x[0]<low[0]),default=None)
+        lookup={x[0]:x[3] for x in b}
+        changes={}
+        for n in (1,4,24,168):
+            old=lookup.get(t-timedelta(hours=n))
+            changes[str(n)]=round(100*(c/old-1),3) if old else None
+        vol=median([x[4] for x in window[:-1]])
+        return {"bar_start_utc":t.isoformat(),"close":c,"low_24h":low[2],"low_at_utc":low[0].isoformat(),
+                "pre_low_high_24h":high,"drawdown_pct":100*(low[2]/high-1) if high else None,
+                "rebound_pct":100*(c/low[2]-1),"change_pct":changes,"volume_ratio":v/vol if vol>0 else None}
+    try:
+        u=metrics(usd,"USD");a=metrics(aud,"AUD")
+        out.update(usd=u,aud=a)
+        if abs((datetime.fromisoformat(u["bar_start_utc"])-datetime.fromisoformat(a["bar_start_utc"])).total_seconds())>900:
+            raise ValueError("PAIR_TIMESTAMPS_MISMATCH")
+    except (ValueError,TypeError,KeyError) as e:
+        out["blockers"].append(str(e));return out
+    d=u["drawdown_pct"];r=u["rebound_pct"]
+    active=d is not None and d<=-8
+    phase=("CAPITULATION" if r<2 else "EARLY_RECOVERY" if r<8 else "RECOVERY_EXTENDED") if active else "NO_RECENT_CAPITULATION"
+    out.update(phase=phase,research_trigger=active,event_id=u["low_at_utc"] if active else None)
+    out["new_material_event"]=active and (prior.get("event_id")!=out["event_id"] or prior.get("phase")!=phase)
+    if not active:
+        out["disposition"]="NO_CURRENT_RECOVERY_SETUP";return out
+    try:
+        book=pair(ticker,"AUD")
+        bid,ask=float(book["b"][0]),float(book["a"][0])
+        if not positive(bid) or not positive(ask) or bid>ask:raise ValueError("INVALID_BOOK")
+        if abs(ask/a["close"]-1)>.05:raise ValueError("BOOK_CANDLE_DIVERGENCE")
+        spread=ask/bid-1
+        out.update(bid_aud=bid,ask_aud=ask,spread_pct=100*spread,book_retrieved_at_utc=now.isoformat())
+    except (ValueError,TypeError,KeyError,IndexError) as e:
+        out["blockers"].append(str(e));return out
+    bull=a["pre_low_high_24h"];bear=a["low_24h"]*.95
+    if not bull or bull<=bear:
+        out["blockers"].append("AUD_RECOVERY_REFERENCE_REQUIRED");return out
+    # Illustrative fee and tax assumptions, not the account's confirmed tier or liability.
+    fee=.004;tax=.39;offset=.0601*30/365
+    cost=2*fee+spread+offset
+    reward=(bull/ask-1)*(1-tax)-cost
+    loss=max(0,1-bear/ask)+cost
+    limit=((1-tax)*bull+2*bear)/((1-tax)+2+3*cost)
+    out["scenario"]={"bear_aud":bear,"base_aud":(bear+bull)/2,"bull_aud":bull,
+                     "net_upside_fraction":reward,"stress_loss_fraction":loss,
+                     "break_even_probability":loss/(loss+reward) if reward>0 else None,
+                     "research_limit_aud":limit,"assumed_fee_each_side":fee,"assumed_tax_rate":tax,
+                     "offset_30d_fraction":offset,"basis":"PRIOR_HIGH_AND_5PCT_BELOW_LOW_STRESS_NOT_FORECAST",
+                     "severe_loss_possible":True}
+    # A research heuristic, not a veto on independent alternative theses.
+    if ask>limit or reward<=0:
+        out["disposition"]="NO_BUY_THIS_RECOVERY_SCENARIO";return out
+    out["disposition"]="URGENT_RECOVERY_RESEARCH"
+    out["indicative_starter_cap_aud"]=100
+    out["blockers"]=["INDEPENDENT_SPOT_VOLUME_CATALYST_AND_DOWNSIDE_REVIEW","ACTUAL_KRAKEN_FEES_MINIMUM_AND_AVAILABLE_CAPITAL"]
+    return out

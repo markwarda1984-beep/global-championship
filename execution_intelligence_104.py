@@ -222,6 +222,24 @@ def run(root=ROOT, now=None, offline=False):
     out=root/"reports/execution_104"; out.mkdir(parents=True,exist_ok=True)
     research=root/"reports/opportunities"
     prior=read(out/"execution_intelligence_104.json") or read(research/"execution_intelligence_104.json")
+    # BTC is assessed independently, before equity research.
+    btc_prior=prior.get("btc_recovery_decision",{})
+    btc={"ticker":"BTC-AUD","disposition":"EVIDENCE_BLOCKED","blockers":["OFFLINE"],"orders_enabled":False,"buy_signal":False}
+    if not offline:
+        from decision_intelligence_101 import Sources
+        from research_intelligence_105 import btc_recovery_decision
+        btc_src=Sources()
+        try:
+            usd=btc_src.get("https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=15").json()
+            aud=btc_src.get("https://api.kraken.com/0/public/OHLC?pair=XBTAUD&interval=15").json()
+            book=btc_src.get("https://api.kraken.com/0/public/Ticker?pair=XBTAUD").json()
+            btc=btc_recovery_decision(usd,aud,book,datetime.now(timezone.utc),btc_prior)
+        except Exception as exc:
+            btc["blockers"]=["KRAKEN_RECOVERY_DATA:"+type(exc).__name__]
+    btc_history=list(prior.get("btc_recovery_history",[]))
+    if btc.get("new_material_event"):
+        btc_history.append({k:btc.get(k) for k in ("event_id","phase","observed_at_utc","disposition","usd","aud")})
+    btc_history=btc_history[-5:]
     candidates=rows(research/"decision_intelligence_101.json","candidates")
     ranked=sorted((r for r in candidates if r.get("ticker")),key=lambda r:priority_key(r,now))
     ranked=focus_order(ranked,prior,now)
@@ -353,6 +371,7 @@ def run(root=ROOT, now=None, offline=False):
     result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
         "valuation_completion_required":False,"priority_evidence_refresh":refresh_health,
         "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"intrinsic_priority_decisions":intrinsic,
+        "btc_recovery_decision":btc,"btc_recovery_history":btc_history,
         "threshold_state":state,"new_threshold_events":alerts,
         "historical_breaches":historical_breaches,
         "interval_state":interval_state,"new_interval_events":interval_alerts[-100:],

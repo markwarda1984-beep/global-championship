@@ -327,3 +327,41 @@ class AutomaticEconomicsTests(unittest.TestCase):
         self.assertEqual(result["reverse_scenarios"][0]["required_total_annual_equity_cashflow"],60)
         self.assertIsNone(result["reverse_scenarios"][0]["incremental_annual_cashflow_vs_historical_proxy"])
         self.assertIsNone(result["entry_limit"])
+
+
+class BitcoinRecoveryTests(unittest.TestCase):
+    def payload(self,now,currency,scale=1,stale=False,rebound=1.03):
+        # Synthetic regression fixture; not historical market data.
+        end=now-timedelta(minutes=90 if stale else 15)
+        rows=[]
+        for i in range(100):
+            t=end-timedelta(minutes=15*(99-i))
+            p=(50000 if i<93 else 35000 if i==93 else 35000*rebound)*scale
+            rows.append([int(t.timestamp()),p,p*1.001,p*.999,p,p,10,1])
+        rows.append([int(now.timestamp()),1,1,1,1,1,100,1])
+        return {"error":[],"result":{"XBT"+currency:rows,"last":0}}
+    def test_early_recovery_research_not_trade(self):
+        from research_intelligence_105 import btc_recovery_decision
+        now=datetime(2026,12,6,14,0,tzinfo=timezone.utc)
+        def run(rebound,prior=None):
+            p=35000*rebound*1.5
+            return btc_recovery_decision(self.payload(now,"USD",rebound=rebound),
+                self.payload(now,"AUD",1.5,rebound=rebound),
+                {"error":[],"result":{"XBTAUD":{"b":[str(p*.999)],"a":[str(p)]}}},now,prior)
+        a=run(1.03)
+        self.assertEqual(a["phase"],"EARLY_RECOVERY")
+        self.assertEqual(a["disposition"],"URGENT_RECOVERY_RESEARCH")
+        self.assertFalse(a["buy_signal"])
+        self.assertTrue(a["new_material_event"])
+        self.assertFalse(run(1.03,a)["new_material_event"])
+        b=run(1.15,a)
+        self.assertEqual(b["phase"],"RECOVERY_EXTENDED")
+        self.assertEqual(b["disposition"],"NO_BUY_THIS_RECOVERY_SCENARIO")
+    def test_stale_and_wrong_pair_block(self):
+        from research_intelligence_105 import btc_recovery_decision
+        now=datetime(2026,12,6,14,0,tzinfo=timezone.utc)
+        a=btc_recovery_decision(self.payload(now,"USD",stale=True),self.payload(now,"AUD",1.5),{},now)
+        self.assertEqual(a["disposition"],"EVIDENCE_BLOCKED")
+        self.assertIn("STALE_COMPLETED_BARS",a["blockers"])
+        b=btc_recovery_decision(self.payload(now,"USD"),self.payload(now,"USD"),{},now)
+        self.assertIn("KRAKEN_PAIR_MISMATCH_AUD",b["blockers"])
