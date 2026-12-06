@@ -236,6 +236,18 @@ def run(root=ROOT, now=None, offline=False):
             btc=btc_recovery_decision(usd,aud,book,datetime.now(timezone.utc),btc_prior)
         except Exception as exc:
             btc["blockers"]=["KRAKEN_RECOVERY_DATA:"+type(exc).__name__]
+    # Preserve replay identity across rolling-window expiry and provider outages.
+    seen_recovery_ids=list(prior.get("btc_recovery_seen_ids",[]))
+    if not seen_recovery_ids:
+        seen_recovery_ids=list(btc_prior.get("recovery_replay",{}).get("event_ids",[]))
+    replay_events=btc.get("recovery_replay",{}).get("events",[])
+    seen_set=set(seen_recovery_ids)
+    new_replay=[e for e in replay_events if e["event_id"] not in seen_set]
+    btc["new_recovery_replay_events"]=new_replay
+    if replay_events:
+        btc["new_material_event"]=bool(new_replay or (btc.get("research_trigger") and
+            (btc.get("event_id")!=btc_prior.get("event_id") or btc.get("phase")!=btc_prior.get("phase"))))
+    seen_recovery_ids=list(dict.fromkeys(seen_recovery_ids+[e["event_id"] for e in replay_events]))[-256:]
     btc_history=list(prior.get("btc_recovery_history",[]))
     if btc.get("new_material_event"):
         btc_history.append({k:btc.get(k) for k in ("event_id","phase","observed_at_utc","disposition","usd","aud")})
@@ -371,7 +383,7 @@ def run(root=ROOT, now=None, offline=False):
     result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
         "valuation_completion_required":False,"priority_evidence_refresh":refresh_health,
         "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"intrinsic_priority_decisions":intrinsic,
-        "btc_recovery_decision":btc,"btc_recovery_history":btc_history,
+        "btc_recovery_decision":btc,"btc_recovery_history":btc_history,"btc_recovery_seen_ids":seen_recovery_ids,
         "threshold_state":state,"new_threshold_events":alerts,
         "historical_breaches":historical_breaches,
         "interval_state":interval_state,"new_interval_events":interval_alerts[-100:],
