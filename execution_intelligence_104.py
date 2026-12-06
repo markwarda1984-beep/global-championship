@@ -74,7 +74,11 @@ def completion(row, now):
     plan=decision_plan(row,now)
     commercial=row.get("commercial_guidance_sensitivity") or {}
     values=commercial.get("scenarios") or {}
-    commercial_disposition=("NO_BUY_ON_EXISTING_COMMERCIAL_CASHFLOW_SCENARIO" if fresh and positive(values.get("bull")) and q.get("currency")==commercial.get("currency") and q["price"]>values["bull"] else "UNRESOLVED_OR_NOT_APPLICABLE")
+    # A stale but sourced observed price may reject the modeled economics at
+    # that observation, never establish a current executable decision.
+    dated_observation=bool(ts and timedelta(0)<=now-ts<=timedelta(days=7) and positive(q.get("price")) and q.get("source_url"))
+    commercial_above=dated_observation and positive(values.get("bull")) and q.get("currency")==commercial.get("currency") and q["price"]>values["bull"]
+    commercial_disposition=("NO_BUY_ON_EXISTING_COMMERCIAL_CASHFLOW_SCENARIO" if fresh else "NO_BUY_AT_LAST_OBSERVED_PRICE_ON_COMMERCIAL_SCENARIO") if commercial_above else "UNRESOLVED_OR_NOT_APPLICABLE"
     return {"ticker":row["ticker"],"commercial_path_disposition":commercial_disposition,"decision_plan":plan,"financial_risk":f.get("financial_risk"),"catalyst_economics_hurdle":row.get("catalyst_economics_hurdle"),"commercial_guidance_sensitivity":row.get("commercial_guidance_sensitivity"),"automatic_economics":row.get("automatic_economics"),"financial_source_attempt":row.get("financial_source_attempt"),"priority_filing_evidence":row.get("priority_filing_evidence"),"outside_original_200":bool(row.get("outside_original_200")),
         "decision":disposition,"upstream_decision":d.get("classification"),"blockers":blockers,
         "next_evidence_task":blockers[0] if blockers else "VERIFY_MANUAL_EXECUTION_AND_RISK",
@@ -186,8 +190,13 @@ def focus_order(ranked, prior, now):
     try: imminent=event.get("validation_status")=="REVIEWED_PRIMARY_EVENT" and 0<=(datetime.fromisoformat(event["event_date"]).date()-now.date()).days<=7
     except (ValueError,TypeError,KeyError): imminent=False
     if imminent:return ordered
-    alternatives=[r for r in ordered[3:] if r["ticker"] not in blocked and r.get("outside_original_200") and (r.get("financials") or {}).get("source_document_sha256") and positive((r.get("quote") or {}).get("price")) and r.get("research_rank",999)<=1]
+    alternatives=[r for r in ordered[3:] if r["ticker"] not in blocked and r.get("outside_original_200") and (r.get("financials") or {}).get("source_document_sha256") and positive((r.get("quote") or {}).get("price")) ]
     if alternatives:
+        # Prefer independently priced commercial/operating paths with economic
+        # evidence, but do not discard lesser-ranked funded candidates forever.
+        alternatives.sort(key=lambda r:(not bool((r.get("commercial_guidance_sensitivity") or {}).get("scenarios")),
+            not bool((r.get("automatic_economics") or {}).get("reverse_scenarios")),
+            r.get("last_researched_at_utc") or "",r.get("research_rank",999),r["ticker"]))
         alternative=alternatives[0]
         ordered=ordered[:2]+[alternative]+[r for r in ordered[2:] if r["ticker"]!=alternative["ticker"]]
     return ordered
