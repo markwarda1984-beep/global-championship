@@ -560,6 +560,13 @@ def btc_recovery_decision(usd,aud,ticker,now,prior=None):
     phase=("CAPITULATION" if r<2 else "EARLY_RECOVERY" if r<8 else "RECOVERY_EXTENDED") if active else "NO_RECENT_CAPITULATION"
     out.update(phase=phase,research_trigger=active,event_id=u["recovery_low_at_utc"] if active else None)
     out["new_material_event"]=active and (prior.get("event_id")!=out["event_id"] or prior.get("phase")!=phase)
+    # Replay every completed matched bar, not just the latest polling snapshot.
+    # Historic closes are observations, never executable quotes or assumed fills.
+    out["recovery_replay"]=btc_recovery_replay(usd,aud,now)
+    previous_ids=set(prior.get("recovery_replay",{}).get("event_ids",[]))
+    out["new_recovery_replay_events"]=[e for e in out["recovery_replay"]["events"] if e["event_id"] not in previous_ids]
+    if out["new_recovery_replay_events"]:out["new_material_event"]=True
+
     if not active:
         out["disposition"]="NO_CURRENT_RECOVERY_SETUP";return out
     try:
@@ -593,3 +600,60 @@ def btc_recovery_decision(usd,aud,ticker,now,prior=None):
     out["indicative_starter_cap_aud"]=100
     out["blockers"]=["INDEPENDENT_SPOT_VOLUME_CATALYST_AND_DOWNSIDE_REVIEW","ACTUAL_KRAKEN_FEES_MINIMUM_AND_AVAILABLE_CAPITAL"]
     return out
+
+def btc_recovery_replay(usd,aud,now):
+    """Causal, matched completed-bar replay; no retrospective book or fill."""
+    from datetime import datetime, timezone, timedelta
+    from statistics import median
+    def parse(payload,ccy):
+        if payload.get("error"):return {}
+        keys=[k for k in payload.get("result",{}) if k in ("XBT"+ccy,"XXBT"+ccy,"XXBTZ"+ccy)]
+        if len(keys)!=1:return {}
+        out={}
+        for x in payload["result"][keys[0]][:-1]:
+            try:
+                t=datetime.fromtimestamp(int(x[0]),timezone.utc)
+                h,l,c,v=map(float,(x[2],x[3],x[4],x[6]))
+                if t+timedelta(minutes=15)<=now and all(finite_number(y) for y in (h,l,c,v)) and 0<l<=c<=h and v>=0:
+                    out[t]=(h,l,c,v)
+            except (ValueError,TypeError,IndexError,OverflowError):continue
+        return out
+    u,a=parse(usd,"USD"),parse(aud,"AUD")
+    times=sorted(set(u)&set(a)); events=[];seen=set()
+    for i,t in enumerate(times):
+        if t<now-timedelta(hours=48) or i<96:continue
+        history=[p for p in times[max(0,i-192):i+1] if p>=t-timedelta(hours=48)]
+        recent=history[-9:]
+        if len(recent)!=9 or any(y-x!=timedelta(minutes=15) for x,y in zip(recent,recent[1:])):continue
+        trough=min(history,key=lambda p:u[p][1])
+        before=[p for p in times[max(0,i-480):i] if trough-timedelta(hours=72)<=p<trough]
+        if not before:continue
+        high=max(u[p][0] for p in before)
+        drawdown=u[trough][1]/high-1
+        rebound=u[t][2]/u[trough][1]-1
+        if drawdown>-.08:continue
+        # 1% early turn plus both currencies rising over the last hour;
+        # no mature breakout, ETF data or high readiness prerequisite.
+        if rebound<.01 or u[t][2]<=u[recent[-5]][2] or a[t][2]<=a[recent[-5]][2]:continue
+        phase="EARLY_TURN" if rebound<.03 else "RECOVERY_DEVELOPING" if rebound<.08 else "RECOVERY_EXTENDED"
+        eid=trough.isoformat()+":"+phase
+        if eid in seen:continue
+        seen.add(eid)
+        aud_low=min(a[p][1] for p in history)
+        aud_high=max(a[p][0] for p in before)
+        price=a[t][2]
+        # Explicit sensitivity only: unknown historic spread and actual fees.
+        fee=.004; tax=.39; offset=.0601*30/365
+        cost=2*fee+offset
+        bear=aud_low*.95
+        reward=(aud_high/price-1)*(1-tax)-cost
+        loss=max(0,1-bear/price)+cost
+        events.append({"event_id":eid,"phase":phase,"bar_completed_at_utc":(t+timedelta(minutes=15)).isoformat(),
+            "usd_close":u[t][2],"aud_close":price,"drawdown_pct":100*drawdown,"rebound_pct":100*rebound,
+            "aud_volume_ratio":a[t][3]/median([a[p][3] for p in recent[:-1]]) if median([a[p][3] for p in recent[:-1]])>0 else None,
+            "scenario_net_upside":reward,"scenario_stress_loss":loss,
+            "scenario_break_even_probability":loss/(loss+reward) if reward>0 else None,
+            "status":"OBSERVED_HISTORICAL_RESEARCH_TRIGGER_NOT_FILL","execution_verified":False,"buy_signal":False,"orders_enabled":False})
+    return {"events":events[-30:],"event_ids":[e["event_id"] for e in events[-30:]],
+            "matched_completed_bars":len(times),"lookback_hours":48,"source":"KRAKEN_15M_COMPLETED_SPOT_BARS",
+            "limitations":"Historical spread and executable ask unavailable; replay is not a buy, fill, or proof an alert was delivered."}
