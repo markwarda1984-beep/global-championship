@@ -245,7 +245,7 @@ def quotes(client, selected, now):
         q=result.get(row['ticker'],{})
         # A verified last completed regular session does not need repeated
         # weekend/holiday requests solely to satisfy a literal 24-hour clock.
-        return not q.get('fresh_24h') and session_freshness(q,row.get('exchange'),NOW(),windows)!='LATEST_COMPLETED_SESSION'
+        return not q.get('fresh_24h') and session_freshness(q,row.get('exchange'),NOW(),windows) not in ('LATEST_COMPLETED_SESSION','CURRENT_OPEN_SESSION')
     unresolved=[r for r in selected if needs_recovery(r)]
     attempts['closed_session_retries_avoided']=sum(not result.get(r['ticker'],{}).get('fresh_24h') and not needs_recovery(r) for r in selected)
     recovery_batches=[unresolved[i:i+20] for i in range(0,len(unresolved),20)]
@@ -321,7 +321,18 @@ def quotes(client, selected, now):
         return ticker,{'price':None,'as_of_utc':None,'fresh_24h':False,'recent_96h':False,'source':None,'missing_reason':'ALL_FREE_PROVIDERS_UNAVAILABLE_OR_BUDGET_EXHAUSTED'}
     # Prioritise completely missing prices, then stale prices; each has a bounded provider budget.
     pending=[r for r in selected if needs_recovery(r)]
-    pending.sort(key=lambda r:bool(result.get(r['ticker'],{}).get('price')))
+    missing=[r for r in pending if not result.get(r['ticker'],{}).get('price')]
+    stale=[r for r in pending if result.get(r['ticker'],{}).get('price')]
+    # Unknown-calendar stale rows rotate rather than monopolising provider budget.
+    stale.sort(key=lambda r:(r.get('exchange') not in windows,r['ticker']))
+    unknown=[r for r in stale if r.get('exchange') not in windows]
+    known=[r for r in stale if r.get('exchange') in windows]
+    if unknown:
+        offset=(int(now.timestamp()//3600)*200)%len(unknown)
+        unknown=(unknown[offset:]+unknown[:offset])[:200]
+    attempts['individual_unknown_calendar_deferred']=len(stale)-len(known)-len(unknown)
+    pending=missing+known+unknown
+    attempts['individual_missing_price_candidates']=len(missing)
     attempts['individual_stale_recovery_candidates']=sum(bool(result.get(r['ticker'],{}).get('price')) for r in pending)
     # Do not mutate the dictionary read by concurrent fallback tasks.
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -496,7 +507,7 @@ def market_session_windows(now):
     import exchange_calendars as xc
     import pandas as pd
     result={}
-    for venue,name in (("NYSE","XNYS"),("ASX","XASX"),("NASDAQ","XNYS"),("NYSE_AMERICAN","XNYS")):
+    for venue,name in (("NYSE","XNYS"),("ASX","XASX"),("NASDAQ","XNYS"),("NYSE_AMERICAN","XNYS"),("NYSE_ARCA","XNYS"),("CBOE","XNYS"),("IEX","XNYS")):
         try:
             cal=xc.get_calendar(name)
             days=cal.sessions_in_range(pd.Timestamp((now-timedelta(days=14)).date()),pd.Timestamp((now+timedelta(days=1)).date()))
@@ -638,7 +649,7 @@ def run(root=ROOT, screen_count=0,budget=900):
         'note':'Original and priority instruments preserved; only explicitly identified non-equities excluded from discretionary stock selection. Prior/current freshness measured at respective run times.'}
     metrics['session_freshness']={'as_of_utc':measured_at.isoformat(),'counts':dict(session_counts),
         'current_count':session_counts['CURRENT_OPEN_SESSION']+session_counts['LATEST_COMPLETED_SESSION'],
-        'denominator':len(screened),'unknown_calendar_total':sum(r.get('exchange') not in windows for r in screened),'missing_price_unknown_calendar_overlap':sum(not r['quote'].get('price') and r.get('exchange') not in windows for r in screened),'note':'Missing prices take precedence; calendar unknown totals and overlap are separate. Separate from literal 24-hour metric; unknown venues not counted as fresh. US regular-session calendar proxy for NASDAQ and NYSE American.'}
+        'denominator':len(screened),'unknown_calendar_total':sum(r.get('exchange') not in windows for r in screened),'missing_price_unknown_calendar_overlap':sum(not r['quote'].get('price') and r.get('exchange') not in windows for r in screened),'note':'Missing prices take precedence; calendar unknown totals and overlap are separate. Separate from literal 24-hour metric; unknown venues not counted as fresh. US regular-session calendar proxy for NASDAQ, NYSE American, NYSE Arca, Cboe and IEX; OTC and unknown venues remain unverified.'}
     dump(out/'coverage.json',metrics)
     files=[{'path':'reports/global/'+p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.glob('*.json')) if p.name!='manifest.json']
     dump(out/'manifest.json',dict(base,files=files))
