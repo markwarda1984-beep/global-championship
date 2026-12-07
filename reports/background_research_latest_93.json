@@ -1,48 +1,326 @@
 {
   "schema_version": "9.3-background-research-1",
-  "run_started_utc": "2026-12-07T10:55:27.789643+00:00",
-  "run_finished_utc": "2026-12-07T10:57:58.423869+00:00",
-  "workflow_run_url": "https://github.com/markwarda1984-beep/global-championship/actions/runs/47804801280",
+  "run_started_utc": "2026-12-07T14:51:17.725591+00:00",
+  "run_finished_utc": "2026-12-07T14:53:34.355337+00:00",
+  "workflow_run_url": "https://github.com/markwarda1984-beep/global-championship/actions/runs/47846676983",
   "schedule_description": "Six bounded batches daily at 00:45, 04:45, 08:45, 12:45, 16:45 and 20:45 Australia/Sydney",
   "batch_limit": 20,
   "selected_count": 20,
   "processed_count": 20,
-  "http_requests": 95,
-  "successful_source_retrievals": 95,
+  "http_requests": 71,
+  "successful_source_retrievals": 71,
   "original_200_supported_before": 103,
   "original_200_supported_after": 103,
   "original_200_still_unsupported": 97,
   "newly_supported_this_batch": [],
   "results": [
     {
-      "ticker": "CEG",
+      "ticker": "HPE",
       "universe": "ORIGINAL_200",
+      "missing_inputs_before": [],
+      "orders_enabled": false,
+      "sources": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001645590.json",
+          "sha256": "e2800dcac4b3530c289f7494e3fcf9be38378fba1ef9172483f50976ae0568d1"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000080/hpe-20260731.htm",
+          "sha256": "060b392dd851a054b27c9786f3eb14d82420278315dc56539d1dd47f1fdce0bc",
+          "filed": "2026-09-03",
+          "form": "10-Q"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559025000130/hpe-20251031.htm",
+          "sha256": "94f1928223e05131f5c6c0387224208b5f69b19deaa956eccb6556a6bc14c10a",
+          "filed": "2025-12-18",
+          "form": "10-K"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm",
+          "sha256": "38289acefc52878163f9c9960eee630337d27d7242d1c89a8764f97d7cb60afe",
+          "accession": "0001645590-26-000097",
+          "filed": "2026-11-23"
+        }
+      ],
+      "parsed_observations": 2,
+      "document_errors": [],
+      "unreviewed_documents": 3,
+      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
+      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
+      "http_requests": 6,
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
+      "attempt_count": 13,
+      "retry_interval_hours": 24,
+      "next_attempt_utc": "2026-12-08T14:51:17.725591+00:00",
+      "supported_after": true,
+      "missing_inputs_after": []
+    },
+    {
+      "ticker": "DUG.AX",
+      "universe": "DISCOVERY",
       "missing_inputs_before": [
-        "CYCLICAL_FULL_CYCLE_SEVEN_YEARS_NOT_EVIDENCED"
+        "MINIMUM_FOUR_YEAR_PRIMARY_EARNINGS_AND_FCF_HISTORY_MISSING"
       ],
       "orders_enabled": false,
       "sources": [
         {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001868275.json",
-          "sha256": "a8687375ee9f368b8d024f1541f8aafbb4f082c1f0b27dfea8abf79fa7e16a08"
+          "url": "https://www.asx.com.au/asx/v2/statistics/announcements.do?asxCode=DUG&by=asxCode&period=M6&timeframe=D",
+          "sha256": "d8e385f3cfdd77324247d19cda3936a2e1a658bf2d4eac852527bd8dbd7ae7cb"
+        }
+      ],
+      "filings": [
+        {
+          "title": "Annual Report FY26 97 pages 18.1MB",
+          "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03131224"
+        }
+      ],
+      "parsed_observations": 0,
+      "research_status": "ISSUER_TABLE_EXTRACTION_REVIEW_REQUIRED",
+      "remaining_work": "Verify issuer-hosted annual report tables and a reviewed parser. ASX acknowledgement terms are not automatically accepted. Index links are not financial inputs.",
+      "collection_status": "ISSUER_TABLE_EXTRACTION_REVIEW_REQUIRED",
+      "http_requests": 1,
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
+      "attempt_count": 42,
+      "retry_interval_hours": 4,
+      "next_attempt_utc": "2026-12-07T18:51:17.725591+00:00",
+      "supported_after": false,
+      "missing_inputs_after": [
+        "MINIMUM_FOUR_YEAR_PRIMARY_EARNINGS_AND_FCF_HISTORY_MISSING"
+      ]
+    },
+    {
+      "ticker": "CSL.AX",
+      "universe": "ORIGINAL_200",
+      "missing_inputs_before": [
+        "CURRENT_PRIMARY_STATEMENT_SERIES_REQUIRED"
+      ],
+      "orders_enabled": false,
+      "sources": [
+        {
+          "url": "https://www.asx.com.au/asx/v2/statistics/announcements.do?asxCode=CSL&by=asxCode&period=M6&timeframe=D",
+          "sha256": "c897fc5e252a041f7e5e34c57f0c97761eb0cfc93c3e03b7b04349cfbea557b1"
+        }
+      ],
+      "filings": [],
+      "parsed_observations": 0,
+      "research_status": "ISSUER_TABLE_EXTRACTION_REVIEW_REQUIRED",
+      "remaining_work": "Verify issuer-hosted annual report tables and a reviewed parser. ASX acknowledgement terms are not automatically accepted. Index links are not financial inputs.",
+      "collection_status": "ISSUER_TABLE_EXTRACTION_REVIEW_REQUIRED",
+      "http_requests": 1,
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
+      "attempt_count": 9,
+      "retry_interval_hours": 4,
+      "next_attempt_utc": "2026-12-07T18:51:17.725591+00:00",
+      "supported_after": false,
+      "missing_inputs_after": [
+        "CURRENT_PRIMARY_STATEMENT_SERIES_REQUIRED"
+      ]
+    },
+    {
+      "ticker": "DXN.AX",
+      "universe": "DISCOVERY",
+      "missing_inputs_before": [
+        "CURRENT_PRIMARY_STATEMENT_SERIES_REQUIRED"
+      ],
+      "orders_enabled": false,
+      "sources": [
+        {
+          "url": "https://www.asx.com.au/asx/v2/statistics/announcements.do?asxCode=DXN&by=asxCode&period=M6&timeframe=D",
+          "sha256": "8355858088ceb466c16e4a88da6ec3036a566fd899c2dd7b7d52d42e42be12db"
+        }
+      ],
+      "filings": [
+        {
+          "title": "Appendix 4E and Annual Report 92 pages 4.9MB",
+          "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03132947"
+        }
+      ],
+      "parsed_observations": 0,
+      "research_status": "ISSUER_TABLE_EXTRACTION_REVIEW_REQUIRED",
+      "remaining_work": "Verify issuer-hosted annual report tables and a reviewed parser. ASX acknowledgement terms are not automatically accepted. Index links are not financial inputs.",
+      "collection_status": "ISSUER_TABLE_EXTRACTION_REVIEW_REQUIRED",
+      "http_requests": 1,
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
+      "attempt_count": 5,
+      "retry_interval_hours": 4,
+      "next_attempt_utc": "2026-12-07T18:51:17.725591+00:00",
+      "supported_after": false,
+      "missing_inputs_after": [
+        "CURRENT_PRIMARY_STATEMENT_SERIES_REQUIRED"
+      ]
+    },
+    {
+      "ticker": "EOG",
+      "universe": "ORIGINAL_200",
+      "missing_inputs_before": [],
+      "orders_enabled": false,
+      "sources": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000821189.json",
+          "sha256": "fa2e9b2550a36481305e3a627fcc9e4540a9387f8c8e8249ba6e5b0c499d5786"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm",
-          "sha256": "795d73df0f914abb13d530e34c39e9a401508629c3740bb38e88523fa4d1b6f9",
-          "filed": "2026-11-09",
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000227/eog-20260930.htm",
+          "sha256": "8a465d089056d6d68a24505ee9490067b339e3e5e1e149575b13b934b1cee5cb",
+          "filed": "2026-11-05",
           "form": "10-Q"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000032/ceg-20251231.htm",
-          "sha256": "564c13d964d4257962dbd21e370cdeb8903815f3fcd986dc0e09f06090cb1c24",
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm",
+          "sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25",
           "filed": "2026-02-24",
           "form": "10-K"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000116/ceg-20261109991.htm",
-          "sha256": "40c1733f67d2de14f8ed2c8f15ea71518a442fd24587cd890757c64e429bd154",
-          "accession": "0001868275-26-000116",
-          "filed": "2026-11-09"
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000226/exh99-1110526.htm",
+          "sha256": "895de45acc47296851b97278f510435c2ac57d27a9aa940970cff6cfad3fa4f3",
+          "accession": "0000821189-26-000226",
+          "filed": "2026-11-05"
+        }
+      ],
+      "parsed_observations": 2,
+      "document_errors": [],
+      "unreviewed_documents": 3,
+      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
+      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
+      "http_requests": 6,
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
+      "attempt_count": 9,
+      "retry_interval_hours": 24,
+      "next_attempt_utc": "2026-12-08T14:51:17.725591+00:00",
+      "supported_after": true,
+      "missing_inputs_after": []
+    },
+    {
+      "ticker": "EOS.AX",
+      "universe": "DISCOVERY",
+      "missing_inputs_before": [
+        "CURRENT_PRIMARY_STATEMENT_SERIES_REQUIRED"
+      ],
+      "orders_enabled": false,
+      "sources": [
+        {
+          "url": "https://www.asx.com.au/asx/v2/statistics/announcements.do?asxCode=EOS&by=asxCode&period=M6&timeframe=D",
+          "sha256": "d962a29a3866d59ca3f661c393dc2328d09edde66f9eb2114c627d5f36a04ec1"
+        }
+      ],
+      "filings": [
+        {
+          "title": "Appendix 4D, Half-year Financial Report and Revenue Update 44 pages 2.4MB",
+          "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03129388"
+        }
+      ],
+      "parsed_observations": 0,
+      "research_status": "ISSUER_TABLE_EXTRACTION_REVIEW_REQUIRED",
+      "remaining_work": "Verify issuer-hosted annual report tables and a reviewed parser. ASX acknowledgement terms are not automatically accepted. Index links are not financial inputs.",
+      "collection_status": "ISSUER_TABLE_EXTRACTION_REVIEW_REQUIRED",
+      "http_requests": 1,
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
+      "attempt_count": 9,
+      "retry_interval_hours": 4,
+      "next_attempt_utc": "2026-12-07T18:51:17.725591+00:00",
+      "supported_after": false,
+      "missing_inputs_after": [
+        "CURRENT_PRIMARY_STATEMENT_SERIES_REQUIRED"
+      ]
+    },
+    {
+      "ticker": "EQNR",
+      "universe": "ORIGINAL_200",
+      "missing_inputs_before": [
+        "PRIMARY_SHARE_BASIS_CHANGE_OVER_15PCT_SPLIT_OR_DILUTION_REVIEW"
+      ],
+      "orders_enabled": false,
+      "sources": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001140625.json",
+          "sha256": "9cbd4386f061e369ebbd7d88bb77eb100d4436a242e911262a4be74589569b7c"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1140625/000114062526000013/eqnr-20251231.htm",
+          "sha256": "26a081699474acd71e40a32cc4dd9a8684f807fbdeb8028bbdd1c1bd0f93f60b",
+          "filed": "2026-03-19",
+          "form": "20-F"
+        }
+      ],
+      "parsed_observations": 1,
+      "document_errors": [],
+      "unreviewed_documents": 1,
+      "research_status": "REVIEW_REQUIRED_AFTER_PRIMARY_REFRESH",
+      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
+      "http_requests": 3,
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
+      "attempt_count": 9,
+      "retry_interval_hours": 4,
+      "next_attempt_utc": "2026-12-07T18:51:17.725591+00:00",
+      "supported_after": false,
+      "missing_inputs_after": [
+        "PRIMARY_SHARE_BASIS_CHANGE_OVER_15PCT_SPLIT_OR_DILUTION_REVIEW"
+      ]
+    },
+    {
+      "ticker": "FMG.AX",
+      "universe": "ORIGINAL_200",
+      "missing_inputs_before": [
+        "CURRENT_PRIMARY_STATEMENT_SERIES_REQUIRED"
+      ],
+      "orders_enabled": false,
+      "sources": [
+        {
+          "url": "https://www.asx.com.au/asx/v2/statistics/announcements.do?asxCode=FMG&by=asxCode&period=M6&timeframe=D",
+          "sha256": "304f2f0eac9aa828677fa93eb3e63a5cc46d0044f5f67f87f6133aa749ca903b"
+        }
+      ],
+      "filings": [
+        {
+          "title": "FY26 Annual Report and Appendix 4E 284 pages 19.8MB",
+          "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03127319"
+        }
+      ],
+      "parsed_observations": 0,
+      "research_status": "ISSUER_TABLE_EXTRACTION_REVIEW_REQUIRED",
+      "remaining_work": "Verify issuer-hosted annual report tables and a reviewed parser. ASX acknowledgement terms are not automatically accepted. Index links are not financial inputs.",
+      "collection_status": "ISSUER_TABLE_EXTRACTION_REVIEW_REQUIRED",
+      "http_requests": 1,
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
+      "attempt_count": 9,
+      "retry_interval_hours": 4,
+      "next_attempt_utc": "2026-12-07T18:51:17.725591+00:00",
+      "supported_after": false,
+      "missing_inputs_after": [
+        "CURRENT_PRIMARY_STATEMENT_SERIES_REQUIRED"
+      ]
+    },
+    {
+      "ticker": "FSLR",
+      "universe": "ORIGINAL_200",
+      "missing_inputs_before": [
+        "NORMALIZED_CYCLE_NONPOSITIVE"
+      ],
+      "orders_enabled": false,
+      "sources": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001274494.json",
+          "sha256": "f06c3b11399700b05057db8a105b3417c4503c2a4db88d2f67e115f7f20d5244"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1274494/000127449426000212/fslr-20260930.htm",
+          "sha256": "16f284c12d3ba9c5d5fb0c0882fc6c3bbea9ce0a89288afb4014a4fa4882d566",
+          "filed": "2026-10-29",
+          "form": "10-Q"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1274494/000127449426000021/fslr-20251231.htm",
+          "sha256": "01ca383bd94412cd7e9b4f673d6b9f226cbb955d2f6c241320a34f5056d210a2",
+          "filed": "2026-02-24",
+          "form": "10-K"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1274494/000127449426000211/ex991pressreleaseq3-2026.htm",
+          "sha256": "48771e72581d041820f0f4b0186b37640f8569f9365285e8908e85bd24ecd642",
+          "accession": "0001274494-26-000211",
+          "filed": "2026-10-29"
         }
       ],
       "parsed_observations": 2,
@@ -51,133 +329,17 @@
       "research_status": "REVIEW_REQUIRED_AFTER_PRIMARY_REFRESH",
       "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
       "http_requests": 6,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
       "attempt_count": 9,
       "retry_interval_hours": 4,
-      "next_attempt_utc": "2026-12-07T14:55:27.789643+00:00",
+      "next_attempt_utc": "2026-12-07T18:51:17.725591+00:00",
       "supported_after": false,
       "missing_inputs_after": [
-        "CYCLICAL_FULL_CYCLE_SEVEN_YEARS_NOT_EVIDENCED"
+        "NORMALIZED_CYCLE_NONPOSITIVE"
       ]
     },
     {
-      "ticker": "CME",
-      "universe": "ORIGINAL_200",
-      "missing_inputs_before": [],
-      "orders_enabled": false,
-      "sources": [
-        {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001156375.json",
-          "sha256": "8b12c0ae5c33f2d035d7d0c0c17a2fd1f23849c155f69f9e1fc6d98e19f62914"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1156375/000115637522000076/cme-2021123110kex411.htm",
-          "sha256": "1e0cb6342475405f5a7b99e2d382fd2620293441e661a61cb112f190c57c9bb7"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1156375/000115637526000068/cme-20260930.htm",
-          "sha256": "204f30d6fda018cef86b24e33baf64c53c9bf616e2fd2304391ea94e6560ee89",
-          "filed": "2026-10-23",
-          "form": "10-Q"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1156375/000115637526000009/cme-20251231.htm",
-          "sha256": "ad30e33c0ff4340e3aa588b3d1416a806d8defaa4e8c2edf077566253b59c87f",
-          "filed": "2026-02-26",
-          "form": "10-K"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1156375/000115637526000020/cme-20260331.htm",
-          "sha256": "c9da9192d02af2d9d1834d24bc4b31099a39cf89fa670572327e2b893fa56d20",
-          "filed": "2026-04-24",
-          "form": "10-Q"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1156375/000115637526000065/exhibit9919302026.htm",
-          "sha256": "99fabf283e6cf9b239dc35d0604fac3d55efc0f708da8fb40e2624a11da0d4c5",
-          "accession": "0001156375-26-000065",
-          "filed": "2026-10-21"
-        }
-      ],
-      "parsed_observations": 0,
-      "document_errors": [],
-      "unreviewed_documents": 5,
-      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
-      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
-      "http_requests": 8,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
-      "attempt_count": 9,
-      "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
-      "supported_after": true,
-      "missing_inputs_after": []
-    },
-    {
-      "ticker": "CNI",
-      "universe": "ORIGINAL_200",
-      "missing_inputs_before": [],
-      "orders_enabled": false,
-      "sources": [
-        {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000016868.json",
-          "sha256": "6ccf0b631dedd75ff5bad530ce5b0e22ed5e864515e2447709366fcb24b8ec40"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/16868/000110465926010352/tm261145d1_40f.htm",
-          "sha256": "09b0c9cd8ac60fd18946ec461825f0f60e75d5267543dd434107dcdcf1b1d1bf",
-          "filed": "2026-02-04",
-          "form": "40-F"
-        }
-      ],
-      "parsed_observations": 1,
-      "document_errors": [],
-      "unreviewed_documents": 1,
-      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
-      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
-      "http_requests": 3,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
-      "attempt_count": 9,
-      "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
-      "supported_after": true,
-      "missing_inputs_after": []
-    },
-    {
-      "ticker": "CNQ",
-      "universe": "ORIGINAL_200",
-      "missing_inputs_before": [
-        "CYCLICAL_FULL_CYCLE_SEVEN_YEARS_NOT_EVIDENCED"
-      ],
-      "orders_enabled": false,
-      "sources": [
-        {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001017413.json",
-          "sha256": "5fb96f54baabe2811f0bd38aed0a08e5f7671e88b3ca82b09fe58e75c23db5ec"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1017413/000101741326000018/cnq-20251231.htm",
-          "sha256": "a4b0b27465a36b387e5bd5dc78a492bd5f82cbb07a1491a35dadd82e3e54a90f",
-          "filed": "2026-03-26",
-          "form": "40-F"
-        }
-      ],
-      "parsed_observations": 1,
-      "document_errors": [],
-      "unreviewed_documents": 1,
-      "research_status": "REVIEW_REQUIRED_AFTER_PRIMARY_REFRESH",
-      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
-      "http_requests": 3,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
-      "attempt_count": 9,
-      "retry_interval_hours": 4,
-      "next_attempt_utc": "2026-12-07T14:55:27.789643+00:00",
-      "supported_after": false,
-      "missing_inputs_after": [
-        "CYCLICAL_FULL_CYCLE_SEVEN_YEARS_NOT_EVIDENCED"
-      ]
-    },
-    {
-      "ticker": "COH.AX",
+      "ticker": "GG8.AX",
       "universe": "ORIGINAL_200",
       "missing_inputs_before": [
         "CURRENT_PRIMARY_STATEMENT_SERIES_REQUIRED"
@@ -185,18 +347,14 @@
       "orders_enabled": false,
       "sources": [
         {
-          "url": "https://www.asx.com.au/asx/v2/statistics/announcements.do?asxCode=COH&by=asxCode&period=M6&timeframe=D",
-          "sha256": "6452d1bd3a5d243deeef77b439fa33cd5e08cbce3aa242693cafb21889660a65"
+          "url": "https://www.asx.com.au/asx/v2/statistics/announcements.do?asxCode=GG8&by=asxCode&period=M6&timeframe=D",
+          "sha256": "0acc942f6e306fabaf847fbebd4840673964cebe76cad34198a7a9d79f349751"
         }
       ],
       "filings": [
         {
-          "title": "Annual Report 203 pages 11.9MB",
-          "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03126043"
-        },
-        {
-          "title": "Appendix 4E 2 pages 171.1KB",
-          "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03126040"
+          "title": "Annual Report 30 June 2026 104 pages 12.6MB",
+          "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03138630"
         }
       ],
       "parsed_observations": 0,
@@ -204,73 +362,72 @@
       "remaining_work": "Verify issuer-hosted annual report tables and a reviewed parser. ASX acknowledgement terms are not automatically accepted. Index links are not financial inputs.",
       "collection_status": "ISSUER_TABLE_EXTRACTION_REVIEW_REQUIRED",
       "http_requests": 1,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
       "attempt_count": 9,
       "retry_interval_hours": 4,
-      "next_attempt_utc": "2026-12-07T14:55:27.789643+00:00",
+      "next_attempt_utc": "2026-12-07T18:51:17.725591+00:00",
       "supported_after": false,
       "missing_inputs_after": [
         "CURRENT_PRIMARY_STATEMENT_SERIES_REQUIRED"
       ]
     },
     {
-      "ticker": "COIN",
+      "ticker": "GMG.AX",
       "universe": "ORIGINAL_200",
       "missing_inputs_before": [
-        "PROPERTY_APPRAISAL_OR_AFFO_OR_RESERVE_VALUE_NOT_VERIFIED",
-        "SECTOR_PRIMARY_DOCUMENT_ADAPTER_REQUIRED",
-        "SPECIALIST_ASSET_OR_PIPELINE_EVIDENCE_REQUIRED"
+        "CURRENT_PRIMARY_STATEMENT_SERIES_REQUIRED",
+        "SECTOR_PRIMARY_DOCUMENT_ADAPTER_REQUIRED"
       ],
       "orders_enabled": false,
       "sources": [
         {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001679788.json",
-          "sha256": "0206e8a8e19418d06a025c32266b284709920daf85bfece27f6e83734856a182"
+          "url": "https://www.asx.com.au/asx/v2/statistics/announcements.do?asxCode=GMG&by=asxCode&period=M6&timeframe=D",
+          "sha256": "5f7417048605125db5b93714ef23d5ae8432098aa47afc7479ca4ed5cc95434c"
+        }
+      ],
+      "filings": [
+        {
+          "title": "Goodman Group dispatch of 2026 Annual Report & AGM key dates 2 pages 192.7KB",
+          "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03140019"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm",
-          "sha256": "c2bda0170c408f04acbc6c0a052735bef628212503371d70ea6db320c0012ae2",
-          "filed": "2026-10-29",
-          "form": "10-Q"
+          "title": "Goodman 2026 Annual Report 292 pages 36.3MB",
+          "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03127333"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
-          "sha256": "e405c6359ce4a79d43f34c549bede9872ac0d7e3b6fc4bb393be53bdee17eac7",
-          "filed": "2026-02-12",
-          "form": "10-K"
+          "title": "Appendix 4E 2 pages 205.2KB",
+          "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03127287"
         }
       ],
       "parsed_observations": 0,
-      "document_errors": [],
-      "unreviewed_documents": 2,
-      "research_status": "REVIEW_REQUIRED_AFTER_PRIMARY_REFRESH",
-      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
-      "http_requests": 5,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
+      "research_status": "ISSUER_TABLE_EXTRACTION_REVIEW_REQUIRED",
+      "remaining_work": "Verify issuer-hosted annual report tables and a reviewed parser. ASX acknowledgement terms are not automatically accepted. Index links are not financial inputs.",
+      "collection_status": "ISSUER_TABLE_EXTRACTION_REVIEW_REQUIRED",
+      "http_requests": 1,
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
       "attempt_count": 9,
       "retry_interval_hours": 4,
-      "next_attempt_utc": "2026-12-07T14:55:27.789643+00:00",
+      "next_attempt_utc": "2026-12-07T18:51:17.725591+00:00",
       "supported_after": false,
       "missing_inputs_after": [
-        "PROPERTY_APPRAISAL_OR_AFFO_OR_RESERVE_VALUE_NOT_VERIFIED",
-        "SECTOR_PRIMARY_DOCUMENT_ADAPTER_REQUIRED",
-        "SPECIALIST_ASSET_OR_PIPELINE_EVIDENCE_REQUIRED"
+        "CURRENT_PRIMARY_STATEMENT_SERIES_REQUIRED",
+        "SECTOR_PRIMARY_DOCUMENT_ADAPTER_REQUIRED"
       ]
     },
     {
-      "ticker": "NVS",
+      "ticker": "SAP",
       "universe": "ORIGINAL_200",
       "missing_inputs_before": [],
       "orders_enabled": false,
       "sources": [
         {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001114448.json",
-          "sha256": "5cbc819f39d5ded8f47eb71706040a94e2f4fc7cb7444618fc0874460780fa6d"
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001000184.json",
+          "sha256": "db2192295bd053afe068c587088c670429ca588a9e5b5da023e5765a2c211c15"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1114448/000111444826000004/nvs-20251231.htm",
-          "sha256": "a51a6c8b3f56dfee184650302b253a38758bff406b04e148551eb991c8c5072e",
-          "filed": "2026-02-04",
+          "url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/sap-20251231x20f.htm",
+          "sha256": "4b5cc0e24c5a6bd4750559508ea1fff9cfbf63ee310406fa5ffd9c6a7eb61f66",
+          "filed": "2026-02-26",
           "form": "20-F"
         }
       ],
@@ -280,40 +437,40 @@
       "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
       "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
       "http_requests": 3,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
       "attempt_count": 8,
       "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
+      "next_attempt_utc": "2026-12-08T14:51:17.725591+00:00",
       "supported_after": true,
       "missing_inputs_after": []
     },
     {
-      "ticker": "OXY",
+      "ticker": "SLB",
       "universe": "ORIGINAL_200",
       "missing_inputs_before": [],
       "orders_enabled": false,
       "sources": [
         {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000797468.json",
-          "sha256": "e619e346707090702d29bef82bec25e59a97905bdd05fa29d0381cf01471e32d"
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000087347.json",
+          "sha256": "d5b4b3ed52883c18109b18edb7c44e71cd2e963b7fd6b8e1a6ccdd09e8a306f6"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/797468/000162828026072198/oxy-20260930.htm",
-          "sha256": "f85dc4d396c5a23480cf2fcf2bdd486ec49ad6a1f1e32911a0fc629283ed6180",
-          "filed": "2026-11-09",
+          "url": "https://www.sec.gov/Archives/edgar/data/87347/000119312526435577/slb-20260930.htm",
+          "sha256": "3afce119ec5e16e3197f79224b5713e990b5a300dd5c7e7213b745c467d6bdfa",
+          "filed": "2026-10-28",
           "form": "10-Q"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/797468/000162828026009059/oxy-20251231.htm",
-          "sha256": "69db821c3ed131d95dce0555bef9150ac24039167760996198273315689d87d2",
-          "filed": "2026-02-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/87347/000119312526021017/slb-20251231.htm",
+          "sha256": "992b28817fe60e61016613a919b7c2ae9da76349446c4595e811a2e273b60d8e",
+          "filed": "2026-01-23",
           "form": "10-K"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/797468/000162828026072193/oxyex9919-30x26earningsrel.htm",
-          "sha256": "78c51e2f4c0be8bcfb1d7488ec23ca9a9f371f71664837063d8e5c0264ca3af1",
-          "accession": "0001628280-26-072193",
-          "filed": "2026-11-09"
+          "url": "https://www.sec.gov/Archives/edgar/data/87347/000119312526429435/d151271dex99.htm",
+          "sha256": "cb158f8643808570118b42c5f813d5165ee1bdd707d418a87af272a0d4d18b22",
+          "accession": "0001193125-26-429435",
+          "filed": "2026-10-23"
         }
       ],
       "parsed_observations": 2,
@@ -322,338 +479,56 @@
       "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
       "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
       "http_requests": 6,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
       "attempt_count": 8,
       "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
+      "next_attempt_utc": "2026-12-08T14:51:17.725591+00:00",
       "supported_after": true,
       "missing_inputs_after": []
     },
     {
-      "ticker": "PANW",
+      "ticker": "SPOT",
       "universe": "ORIGINAL_200",
       "missing_inputs_before": [],
       "orders_enabled": false,
       "sources": [
         {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
-          "sha256": "a1e58d53a63189c6a2ff057acc503008366212e312d0eb429c0cdea613c5561c"
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001639920.json",
+          "sha256": "cc022970e9b216233a25843b42f2a8a528dd92feb38500f9759c0109fccf84e0"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/panw-20261031.htm",
-          "sha256": "d394382e5fb23fd1a2986245d8c92152656b7ce4cd1e9563813663e245a96c98",
-          "filed": "2026-11-19",
-          "form": "10-Q"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
-          "sha256": "c8e575712d1694b21fbb8bcf49a8e835975ad1e6695587dce9c4605be0c70d10",
-          "filed": "2026-09-10",
-          "form": "10-K"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000030/ex991q127earningsrelease.htm",
-          "sha256": "0a9acb73076d51b1520fdf99b9ed8ed3ae21aed139e5695cc4f7604213ad337e",
-          "accession": "0001327567-26-000030",
-          "filed": "2026-11-18"
-        }
-      ],
-      "parsed_observations": 2,
-      "document_errors": [],
-      "unreviewed_documents": 3,
-      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
-      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
-      "http_requests": 6,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
-      "attempt_count": 8,
-      "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
-      "supported_after": true,
-      "missing_inputs_after": []
-    },
-    {
-      "ticker": "PFE",
-      "universe": "ORIGINAL_200",
-      "missing_inputs_before": [],
-      "orders_enabled": false,
-      "sources": [
-        {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000078003.json",
-          "sha256": "8f379293683cf844f7305fbf11e15716090a9cfe2a2af9cc0ef35bb4d77c6bce"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm",
-          "sha256": "b341d7c50398255acb6ad3709fb4a4c5e70b5893593e2b6f6538aa40b2804e21",
-          "filed": "2026-11-03",
-          "form": "10-Q"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm",
-          "sha256": "aca4a8f2aad1b3386e16518f4233c67ad900c42800f5794453db24a0312cca6e",
-          "filed": "2026-02-26",
-          "form": "10-K"
-        }
-      ],
-      "parsed_observations": 2,
-      "document_errors": [],
-      "unreviewed_documents": 2,
-      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
-      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
-      "http_requests": 5,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
-      "attempt_count": 8,
-      "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
-      "supported_after": true,
-      "missing_inputs_after": []
-    },
-    {
-      "ticker": "PGR",
-      "universe": "ORIGINAL_200",
-      "missing_inputs_before": [],
-      "orders_enabled": false,
-      "sources": [
-        {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000080661.json",
-          "sha256": "26495558eb833e768e3b0b2d280b15bd7452acfb8fa027ea5c20e93cf7257a18"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/80661/000008066126000379/pgr-20260930.htm",
-          "sha256": "1642517b1ced323ce427529df602113336b603ebc3b20379df8cfc76663d1b43",
-          "filed": "2026-11-02",
-          "form": "10-Q"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/80661/000008066126000086/pgr-20251231.htm",
-          "sha256": "e5c2c8a876740a43f60c69ab93349010acf4980323dda7ef5c30beefeaa74bed",
-          "filed": "2026-03-02",
-          "form": "10-K"
-        }
-      ],
-      "parsed_observations": 2,
-      "document_errors": [],
-      "unreviewed_documents": 2,
-      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
-      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
-      "http_requests": 5,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
-      "attempt_count": 8,
-      "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
-      "supported_after": true,
-      "missing_inputs_after": []
-    },
-    {
-      "ticker": "PLTR",
-      "universe": "ORIGINAL_200",
-      "missing_inputs_before": [],
-      "orders_enabled": false,
-      "sources": [
-        {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001321655.json",
-          "sha256": "2065b0809667e777bd4d328054beef84f271da4ec2f29481765a63009f19f7f8"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm",
-          "sha256": "7f1badcb51227257faee484eb5b4cfa90ec8b4442880a65ddbc2fdd55311d008",
-          "filed": "2026-11-03",
-          "form": "10-Q"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm",
-          "sha256": "f2e61ba5352ae04af64ac1fb529ec736e9d0ea1fb7e6579db30311dbbc16411c",
-          "filed": "2026-02-17",
-          "form": "10-K"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm",
-          "sha256": "fd396ff038655072b526fabcae986916910b4dd147251aacbc30b0bad01937e5",
-          "accession": "0001321655-26-000045",
-          "filed": "2026-11-02"
-        }
-      ],
-      "parsed_observations": 0,
-      "document_errors": [],
-      "unreviewed_documents": 3,
-      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
-      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
-      "http_requests": 6,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
-      "attempt_count": 8,
-      "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
-      "supported_after": true,
-      "missing_inputs_after": []
-    },
-    {
-      "ticker": "PWR",
-      "universe": "ORIGINAL_200",
-      "missing_inputs_before": [],
-      "orders_enabled": false,
-      "sources": [
-        {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001050915.json",
-          "sha256": "3209aeb6ae940090ef8f4908a9c1c057b4e2d1ed747f602207de61785878a868"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1050915/000105091526000041/pwr-20260930.htm",
-          "sha256": "d38437c6d4df3b8fb8b670f04f524ade4cd149f898824215eca7e31f9548f954",
-          "filed": "2026-10-29",
-          "form": "10-Q"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1050915/000105091526000006/pwr-20251231.htm",
-          "sha256": "523ea56972762cdca4dbc591f38c6526fbf3b5e101b2991d4c75036bb288d02a",
-          "filed": "2026-02-19",
-          "form": "10-K"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1050915/000119312526436949/d77812dex991.htm",
-          "sha256": "704a51d9d8c4b4a8842d5135e5a44bef5e9914d682404936930c8100834009ef",
-          "accession": "0001193125-26-436949",
-          "filed": "2026-10-29"
-        }
-      ],
-      "parsed_observations": 2,
-      "document_errors": [],
-      "unreviewed_documents": 3,
-      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
-      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
-      "http_requests": 6,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
-      "attempt_count": 8,
-      "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
-      "supported_after": true,
-      "missing_inputs_after": []
-    },
-    {
-      "ticker": "PYPL",
-      "universe": "ORIGINAL_200",
-      "missing_inputs_before": [],
-      "orders_enabled": false,
-      "sources": [
-        {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001633917.json",
-          "sha256": "629b6b2b1214630c1da3bff44fb1edf7187d3f61c97ece88d10982fecf3843e1"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
-          "sha256": "4a3b071e4863d84320519a3d92354710ceec74c3c28929c125a31da4dc6cf76b",
-          "filed": "2026-10-27",
-          "form": "10-Q"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
-          "sha256": "09c0ef91022bca98ea95cd8b20e622a382c84c2c8cbabb797db92200bc68acdd",
-          "filed": "2026-02-03",
-          "form": "10-K"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000086/pypl3q-26earningsrelease.htm",
-          "sha256": "8903fe4a928b59619a4a4bc568923c4c9125d4f16db9d60bc3b9ea0e68c05b20",
-          "accession": "0001633917-26-000086",
-          "filed": "2026-10-27"
-        }
-      ],
-      "parsed_observations": 2,
-      "document_errors": [],
-      "unreviewed_documents": 3,
-      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
-      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
-      "http_requests": 6,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
-      "attempt_count": 8,
-      "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
-      "supported_after": true,
-      "missing_inputs_after": []
-    },
-    {
-      "ticker": "QCOM",
-      "universe": "ORIGINAL_200",
-      "missing_inputs_before": [],
-      "orders_enabled": false,
-      "sources": [
-        {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
-          "sha256": "8815957bbed4b0e3fedfd885ab4f8eba03cecf735a67aca37f6e7c0467541fbe"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm",
-          "sha256": "1bfca0d6a20a215ebb928ef6ef3b91c9150e6a1543e8459c823fa9107c508fea",
-          "filed": "2026-11-04",
-          "form": "10-K"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000127/qcom092726erex991.htm",
-          "sha256": "18eb2a39efa9843cd4edfdc862c1a199a117c43069b40dd3260aef72fd1255e1",
-          "accession": "0000804328-26-000127",
-          "filed": "2026-11-04"
+          "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm",
+          "sha256": "bc71c8151ebba8b0cfe2599b4c50f388ac78e2c551b950f18908c79a7e5248de",
+          "filed": "2026-02-10",
+          "form": "20-F"
         }
       ],
       "parsed_observations": 1,
       "document_errors": [],
-      "unreviewed_documents": 2,
+      "unreviewed_documents": 1,
       "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
       "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
-      "http_requests": 5,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
+      "http_requests": 3,
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
       "attempt_count": 8,
       "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
+      "next_attempt_utc": "2026-12-08T14:51:17.725591+00:00",
       "supported_after": true,
       "missing_inputs_after": []
     },
     {
-      "ticker": "RTX",
+      "ticker": "TD",
       "universe": "ORIGINAL_200",
       "missing_inputs_before": [],
       "orders_enabled": false,
       "sources": [
         {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000101829.json",
-          "sha256": "24494083f9c3c39826a9fe6ce29da4dcd4777701e72c59b507e8e2dd15d15ed5"
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000947263.json",
+          "sha256": "e955e27c85472cf4277eceff482dd8486a248f68f9500dbf3596862ca9d73092"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000031/rtx-20260930.htm",
-          "sha256": "7fd16fce0dadbd6c9569bebc1cc41a42ed224a11bb2e98eff9a11e4c197f433b",
-          "filed": "2026-10-20",
-          "form": "10-Q"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
-          "sha256": "ff538c5b67a37757b41bf939e7435b1909036a8900b737d93c7912b11f8cb9e1",
-          "filed": "2026-02-06",
-          "form": "10-K"
-        }
-      ],
-      "parsed_observations": 2,
-      "document_errors": [],
-      "unreviewed_documents": 2,
-      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
-      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
-      "http_requests": 5,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
-      "attempt_count": 8,
-      "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
-      "supported_after": true,
-      "missing_inputs_after": []
-    },
-    {
-      "ticker": "RY",
-      "universe": "ORIGINAL_200",
-      "missing_inputs_before": [],
-      "orders_enabled": false,
-      "sources": [
-        {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001000275.json",
-          "sha256": "41c5093160518f064ce55e58f00b29eb43b7e05f08d1d32bff2019bdf3ef192e"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1000275/000119312526485878/d103274d40f.htm",
-          "sha256": "372d5548230f967f69f3132d44cb7e88fce9d9282709d6435ed526c6577d8f8a",
+          "url": "https://www.sec.gov/Archives/edgar/data/947263/000094726326000100/40f20261031.htm",
+          "sha256": "0f83e0362ffb597d7d70ea2bb5b15c98c13a0105b24dda578b5d49e8fcec1c4b",
           "filed": "2026-12-03",
           "form": "40-F"
         }
@@ -664,122 +539,210 @@
       "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
       "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
       "http_requests": 3,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
       "attempt_count": 8,
       "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
+      "next_attempt_utc": "2026-12-08T14:51:17.725591+00:00",
       "supported_after": true,
       "missing_inputs_after": []
     },
     {
-      "ticker": "COL.AX",
+      "ticker": "TMO",
       "universe": "ORIGINAL_200",
       "missing_inputs_before": [],
       "orders_enabled": false,
       "sources": [
         {
-          "url": "https://www.colesgroup.com.au/FormBuilder/_Resource/_module/ir5sKeTxxEOndzdh00hWJw/file/Annual_Report_Print_2024.pdf",
-          "sha256": "0db489d5520bf547b9a391dcdf7d82b74b49c4638d23b8d4f9ecd746fcd38555"
-        }
-      ],
-      "parsed_observations": 8,
-      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
-      "collection_status": "REVIEWED_PRIMARY_PDF_ADAPTER_APPLIED",
-      "http_requests": 1,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
-      "attempt_count": 9,
-      "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
-      "supported_after": true,
-      "missing_inputs_after": []
-    },
-    {
-      "ticker": "COP",
-      "universe": "ORIGINAL_200",
-      "missing_inputs_before": [],
-      "orders_enabled": false,
-      "sources": [
-        {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001163165.json",
-          "sha256": "ff9fe5718463fb92148c7a1c1d8d55118337258af6533d896723d4935729b4c2"
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097745.json",
+          "sha256": "c1702c20855e7f135eaea324dd0f46468bcd51f5a4f6846cc3f62e36cc71cf69"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000045/cop-20260930.htm",
-          "sha256": "d0909494b74f8ec76a82c592c13dc576e7d8b06031c9c08ebe835004d39d8e83",
-          "filed": "2026-11-05",
+          "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000179/tmo-20260926.htm",
+          "sha256": "b99747cf486b17007efe2cec25df6ebf6c9b05a0fce7490870c2198bb6ed3d83",
+          "filed": "2026-10-30",
           "form": "10-Q"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000009/cop-20251231.htm",
-          "sha256": "72f77f966a69be99f525fdfed48231ed5be719014bf43f791615678faa705009",
-          "filed": "2026-02-17",
+          "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000018/tmo-20251231.htm",
+          "sha256": "fb113a55a77f065de4951a80b20184426c696a7fa000e73edb1e253bee8db74c",
+          "filed": "2026-02-26",
           "form": "10-K"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000043/cop-20261105x8kexx991.htm",
-          "sha256": "4e7970b6bd1c67a12eba1a63ed9ec58853664a06e8adc0e73956a51adc5da5d5",
-          "accession": "0001163165-26-000043",
-          "filed": "2026-11-05"
+          "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000173/q32026earnings8kex99_1.htm",
+          "sha256": "ce808e6348901f968e88682f641349b1f14fce0cd398e5cfe034a9e392ef44e7",
+          "accession": "0000097745-26-000173",
+          "filed": "2026-10-21"
         }
       ],
-      "parsed_observations": 5,
+      "parsed_observations": 2,
       "document_errors": [],
       "unreviewed_documents": 3,
       "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
       "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
       "http_requests": 6,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
-      "attempt_count": 9,
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
+      "attempt_count": 8,
       "retry_interval_hours": 24,
-      "next_attempt_utc": "2026-12-08T10:55:27.789643+00:00",
+      "next_attempt_utc": "2026-12-08T14:51:17.725591+00:00",
       "supported_after": true,
       "missing_inputs_after": []
     },
     {
-      "ticker": "CRWD",
+      "ticker": "TSLA",
       "universe": "ORIGINAL_200",
-      "missing_inputs_before": [
-        "PRIMARY_SHARE_BASIS_CHANGE_OVER_15PCT_SPLIT_OR_DILUTION_REVIEW"
-      ],
+      "missing_inputs_before": [],
       "orders_enabled": false,
       "sources": [
         {
-          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
-          "sha256": "548a35b1b41837c602b93c13d7d3b7ede62aef1ed15a943f543aa00aafd82ed8"
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001318605.json",
+          "sha256": "c951e0ae2402dd8cf8f39319928adccc4196b997941fe40b0d4d6b8060802db1"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm",
-          "sha256": "7d3bdbbe2191139d343ff16d69a8c3570851c3f3b1f0f210c511a9b5de7b617c",
-          "filed": "2026-11-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+          "sha256": "dae476e3e7fdaecc06f18724188291ea433f3d94abe0db4427a790f090aea9e8",
+          "filed": "2026-10-22",
           "form": "10-Q"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000010/crwd-20260131.htm",
-          "sha256": "fa59f4746e6f8458713961799e539562eb31fb302be59f4bf7c122dac4165781",
-          "filed": "2026-03-05",
+          "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+          "sha256": "81337085ca243b8a67bebaffb12c87ecdbe21f3d809d8fdd6d271004ef4a79d5",
+          "filed": "2026-01-29",
           "form": "10-K"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000035/crwd-20261123xex991.htm",
-          "sha256": "190b3fef2e3159097b13382a36624224b6e162fb50d4259e14cc2f06a601eafb",
-          "accession": "0001535527-26-000035",
-          "filed": "2026-11-23"
+          "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/exhibit9914.htm",
+          "sha256": "7265603dcb2ff3b80266f925ad71d378cad24fcdaeb56f62a415db7981a9e6d9",
+          "accession": "0001628280-26-066738",
+          "filed": "2026-10-21"
+        }
+      ],
+      "parsed_observations": 2,
+      "document_errors": [],
+      "unreviewed_documents": 3,
+      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
+      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
+      "http_requests": 6,
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
+      "attempt_count": 8,
+      "retry_interval_hours": 24,
+      "next_attempt_utc": "2026-12-08T14:51:17.725591+00:00",
+      "supported_after": true,
+      "missing_inputs_after": []
+    },
+    {
+      "ticker": "UBER",
+      "universe": "ORIGINAL_200",
+      "missing_inputs_before": [],
+      "orders_enabled": false,
+      "sources": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001543151.json",
+          "sha256": "0bab135a40ee6e9c564e1eab82b9951bce782bdaa4cb13eacdc091f251ed8529"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "sha256": "669990635a50d9d400e2f3551ddc28472d8098bf32502283859bdc15a77bf656",
+          "filed": "2026-11-04",
+          "form": "10-Q"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "sha256": "6203efdb35a73e8fe1300a51a1692b61fb62e7fcadd7a5ce6117cde5d8932450",
+          "filed": "2026-02-13",
+          "form": "10-K"
+        }
+      ],
+      "parsed_observations": 2,
+      "document_errors": [],
+      "unreviewed_documents": 2,
+      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
+      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
+      "http_requests": 5,
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
+      "attempt_count": 8,
+      "retry_interval_hours": 24,
+      "next_attempt_utc": "2026-12-08T14:51:17.725591+00:00",
+      "supported_after": true,
+      "missing_inputs_after": []
+    },
+    {
+      "ticker": "AAPL",
+      "universe": "ORIGINAL_200",
+      "missing_inputs_before": [],
+      "orders_enabled": false,
+      "sources": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "sha256": "9e6a63eef285575c85af41fe17aeb3694e5a3bcccd0c531c7ec59a0a926e073a",
+          "filed": "2026-11-03",
+          "form": "10-K"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
+          "sha256": "cec69a9896738f20f475477c078d4fbfa41943591d622947adbee22675fdb936",
+          "accession": "0000320193-26-000024",
+          "filed": "2026-11-02"
         }
       ],
       "parsed_observations": 1,
       "document_errors": [],
+      "unreviewed_documents": 2,
+      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
+      "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
+      "http_requests": 5,
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
+      "attempt_count": 9,
+      "retry_interval_hours": 24,
+      "next_attempt_utc": "2026-12-08T14:51:17.725591+00:00",
+      "supported_after": true,
+      "missing_inputs_after": []
+    },
+    {
+      "ticker": "ABBV",
+      "universe": "ORIGINAL_200",
+      "missing_inputs_before": [],
+      "orders_enabled": false,
+      "sources": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001551152.json",
+          "sha256": "6ec0b9f0faeeb8ec745ed192956acb87604fe695b36755173727c0c789411ff6"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+          "sha256": "2d227e83a19aaf81b5b702dde38a3421be82c0abdc0ce318534d44cc72b6c3d9",
+          "filed": "2026-11-03",
+          "form": "10-Q"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm",
+          "sha256": "bd82274760d14276f8356c4cacdb8f1bfeab1d2c1b7d074c7d555f277e0d1ffd",
+          "filed": "2026-02-20",
+          "form": "10-K"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
+          "sha256": "6e47ce61981b32eca16d55e8bcbfab628944e1c9c0eaa8ef098db05c9f6c858e",
+          "accession": "0001551152-26-000033",
+          "filed": "2026-10-30"
+        }
+      ],
+      "parsed_observations": 2,
+      "document_errors": [],
       "unreviewed_documents": 3,
-      "research_status": "REVIEW_REQUIRED_AFTER_PRIMARY_REFRESH",
+      "research_status": "SUPPORTED_BY_EXISTING_REVIEWED_MODEL",
       "collection_status": "PRIMARY_SERIES_REFRESHED_REASSESSMENT_PENDING",
       "http_requests": 6,
-      "last_attempt_utc": "2026-12-07T10:55:27.789643+00:00",
+      "last_attempt_utc": "2026-12-07T14:51:17.725591+00:00",
       "attempt_count": 9,
-      "retry_interval_hours": 4,
-      "next_attempt_utc": "2026-12-07T14:55:27.789643+00:00",
-      "supported_after": false,
-      "missing_inputs_after": [
-        "PRIMARY_SHARE_BASIS_CHANGE_OVER_15PCT_SPLIT_OR_DILUTION_REVIEW"
-      ]
+      "retry_interval_hours": 24,
+      "next_attempt_utc": "2026-12-08T14:51:17.725591+00:00",
+      "supported_after": true,
+      "missing_inputs_after": []
     }
   ],
   "source_health": "AVAILABLE_FOR_PROCESSED_BATCH",
