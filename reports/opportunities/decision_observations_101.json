@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-06T22:25:35.347874+00:00",
+  "published_at_utc": "2026-12-07T00:22:49.504496+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -47,7 +47,7 @@
     "BIOTECH_FDA": {
       "google": {
         "status": "OK",
-        "count": 1
+        "count": 2
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -87,7 +87,7 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 13
+        "count": 12
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -95,17 +95,36 @@
       }
     },
     "global_newswire_fallback": {
-      "status": "OK",
-      "count": 20,
-      "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies",
+      "status": "COVERAGE_UNVERIFIED",
+      "count": 0,
+      "source_url": "https://www.globenewswire.com/rssfeed",
       "attempts": [
         {
-          "status": "OK",
-          "count": 20,
-          "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies"
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/subjectcode/17-Press%20Releases",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/rssfeed",
+          "http_status": 403
         }
       ],
       "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
+    },
+    "independent_newswire_fallback": {
+      "status": "OK",
+      "count": 20,
+      "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+      "coverage": "Bounded general issuer distribution leads; ticker and materiality unverified"
     },
     "fda_calendar": {
       "status": "UNAVAILABLE",
@@ -127,9 +146,24 @@
     }
   },
   "valuation_completion_required": false,
-  "candidates": [],
+  "candidates": [
+    {
+      "ticker": "EAU.AX",
+      "prior_quote_at_utc": "2026-12-04T02:34:04+00:00",
+      "later_quote_at_utc": "2026-12-06T23:54:34+00:00",
+      "prior_price": 0.074,
+      "later_price": 0.095,
+      "currency": "AUD",
+      "observed_price_change_pct": 28.378,
+      "direction": "UP",
+      "prior_recorded_decision": "URGENT_RESEARCH_BLOCKED",
+      "split_dividend_and_execution_adjustment": "NOT_VERIFIED",
+      "realised_return": null,
+      "missed_executable_trade_verified": false
+    }
+  ],
   "coverage": {
-    "comparisons": 0
+    "comparisons": 1
   },
   "limitations": "Successive timestamped observations including losses; not backtested or realised trades."
 }
