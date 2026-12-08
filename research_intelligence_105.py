@@ -238,6 +238,24 @@ def reconcile_reviewed_balance(fin,record,now):
     elif positive(record.get("quarter_weighted_diluted_shares")):
         risk["quarter_weighted_diluted_shares"]=record["quarter_weighted_diluted_shares"]
         risk["quarter_weighted_basic_shares"]=record.get("quarter_weighted_basic_shares")
+    # Aggregate filed awards are preferable to the smaller anti-dilutive EPS
+    # exclusion. This is filing-date share stress, not current fully diluted shares.
+    issued=record.get("period_end_issued_shares")
+    awards=record.get("aggregate_outstanding_equity_awards")
+    if positive(issued) and finite_number(awards) and awards>=0:
+        risk["filed_share_stress"]={"period_end":record["period_end"],"issued":issued,
+            "aggregate_outstanding_equity_awards":awards,
+            "gross_share_count_if_all_outstanding_awards_convert":issued+awards,
+            "potential_share_increase_pct":round(100*awards/issued,2),
+            "limitations":"Reported aggregate awards only; post-period issuance, other securities and funding remain subject to review."}
+    lease_keys=("finance_lease_current","finance_lease_noncurrent","operating_lease_current","operating_lease_noncurrent")
+    if all(finite_number(record.get(k)) and record[k]>=0 for k in lease_keys):
+        total=sum(record[k] for k in lease_keys)
+        if total<=record["total_liabilities"]:
+            risk["filed_lease_obligations"]={k:record[k] for k in lease_keys}
+            risk["filed_lease_obligations"]["total"]=total
+            risk["filed_lease_obligations"]["period_end"]=record["period_end"]
+            risk["filed_lease_obligations"]["source_url"]=record["source_url"]
     # Separately display known one-time investing outflows. Do not silently treat
     # historical operating burn as total cash expenditure or forecast future burn.
     payment=record.get("license_upfront_payment_ytd")
@@ -351,7 +369,7 @@ def decision_plan(row,now):
           "upside_downside_pct":None,"break_even_binary_probability_excluding_costs":None,
           "exit_plan":None,"invalidation":None,"orders_enabled":False,"buy_signal":False,
           "blockers":blockers}
-    if reviewed and positive(conditional) and isinstance(scenarios,dict) and all(finite_number(scenarios.get(k)) for k in ("bear","base","bull")) and d.get("currency") and d.get("exit_plan") and d.get("invalidation"):
+    if reviewed and positive(conditional) and isinstance(scenarios,dict) and all(finite_number(scenarios.get(k)) for k in ("bear","base","bull")) and 0<=scenarios["bear"]<=scenarios["base"]<=scenarios["bull"] and d.get("currency") and d.get("exit_plan") and d.get("invalidation"):
         plan.update(entry_limit=conditional,exit_plan=d["exit_plan"],invalidation=d["invalidation"])
         allocation=d.get("max_aud_allocation")
         if positive(allocation) and allocation<=300:plan["max_aud_allocation"]=allocation

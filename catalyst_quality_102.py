@@ -108,7 +108,10 @@ def reviewed_decision(packet,ticker,quote,now):
     if allocation>200 and f.get("exceptional_conviction_reviewed") is not True:
         out["blockers"]=["EXCEPTIONAL_CONVICTION_REVIEW"];return out
     out.update(classification="CONDITIONAL_ENTRY_REVIEW_BROKER_CHECK_REQUIRED",
-               conditional_research_limit=limit,max_aud_allocation=allocation,
+               conditional_research_limit=limit,financial_entry_limit=limit,
+               financial_validation_status="REVIEWED_FINANCIAL_SCENARIO_NOT_EXECUTION",
+               scenario_source=preview.get("source_url"),scenario_facts_sha256=preview.get("facts_sha256"),
+               max_aud_allocation=allocation,
                currency=preview.get("currency"),scenarios=preview.get("scenarios"),
                invalidation=f["invalidation"],exit_plan=f["exit_plan"],
                blockers=["CONFIRM_EXECUTABLE_BID_ASK_BROKER_MINIMUMS_FEES_FX_TAX_REMAINING_CAPITAL"])

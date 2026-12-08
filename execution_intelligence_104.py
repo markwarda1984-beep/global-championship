@@ -74,6 +74,11 @@ def completion(row, now):
     disposition="NO_ENTRY_EVIDENCE_BLOCKED" if blockers or not positive(validated) else "MANUAL_VALIDATED_ENTRY_REVIEW"
     from research_intelligence_105 import decision_plan
     plan=decision_plan(row,now)
+    # Decision-complete financial scenarios do not certify execution.
+    if plan["disposition"]=="CONDITIONAL_ENTRY":
+        disposition="CONDITIONAL_ENTRY_MANUAL_CONFIRMATION"
+    elif plan["disposition"]=="NO_BUY_ABOVE_REVIEWED_LIMIT":
+        disposition="NO_BUY_ABOVE_REVIEWED_LIMIT"
     commercial=row.get("commercial_guidance_sensitivity") or {}
     values=commercial.get("scenarios") or {}
     # A stale but sourced observed price may reject the modeled economics at
@@ -81,6 +86,11 @@ def completion(row, now):
     dated_observation=bool(ts and timedelta(0)<=now-ts<=timedelta(days=7) and positive(q.get("price")) and q.get("source_url"))
     commercial_above=dated_observation and positive(values.get("bull")) and q.get("currency")==commercial.get("currency") and q["price"]>values["bull"]
     commercial_disposition=("NO_BUY_ON_EXISTING_COMMERCIAL_CASHFLOW_SCENARIO" if fresh else "NO_BUY_AT_LAST_OBSERVED_PRICE_ON_COMMERCIAL_SCENARIO") if commercial_above else "UNRESOLVED_OR_NOT_APPLICABLE"
+    if plan["disposition"]=="EVIDENCE_BLOCKED" and commercial_above and fresh:
+        disposition="NO_BUY_ON_EXISTING_COMMERCIAL_SCENARIO"
+        plan["disposition"]="NO_BUY_ON_EXISTING_COMMERCIAL_SCENARIO"
+        plan["remaining_catalyst_blockers"]=list(plan["blockers"])
+        plan["blockers"]=[]
     return {"ticker":row["ticker"],"commercial_path_disposition":commercial_disposition,"decision_plan":plan,"financial_risk":f.get("financial_risk"),"catalyst_economics_hurdle":row.get("catalyst_economics_hurdle"),"commercial_guidance_sensitivity":row.get("commercial_guidance_sensitivity"),"automatic_economics":row.get("automatic_economics"),"financial_source_attempt":row.get("financial_source_attempt"),"priority_filing_evidence":row.get("priority_filing_evidence"),"outside_original_200":bool(row.get("outside_original_200")),
         "decision":disposition,"upstream_decision":d.get("classification"),"blockers":blockers,
         "next_evidence_task":blockers[0] if blockers else "VERIFY_MANUAL_EXECUTION_AND_RISK",
@@ -89,7 +99,8 @@ def completion(row, now):
         "first_detected_at_utc":row.get("first_detected_at_utc"),"price":q.get("price") if positive(q.get("price")) else None,
         "quote_at_utc":q.get("as_of_utc"),"quote_source":q.get("source_url"),"currency":q.get("currency"),
         "financial_source":f.get("source_url"),"financial_hash":f.get("source_document_sha256"),
-        "conditional_research_limit":d.get("conditional_research_limit"),"validated_entry_limit":validated,
+        "conditional_research_limit":d.get("conditional_research_limit"),"financial_entry_limit":d.get("financial_entry_limit"),
+        "financial_validation_status":d.get("financial_validation_status"),"validated_entry_limit":validated,
         "orders_enabled":False,"buy_signal":False,"execution_verified":False}
 
 def replay(journal, now=None):
@@ -494,7 +505,9 @@ def run(root=ROOT, now=None, offline=False):
             "legacy_execution_blocked":sum(x["decision"]=="NO_ENTRY_EVIDENCE_BLOCKED" for x in chosen),
             "overdue":sum(x["overdue"] for x in chosen),
             "manual_validated_review":sum(x["decision"]=="MANUAL_VALIDATED_ENTRY_REVIEW" for x in chosen),
-            "financial_dispositions":{k:sum(x["decision_plan"]["disposition"]==k for x in chosen) for k in ("EVIDENCE_BLOCKED","CONDITIONAL_ENTRY","NO_BUY_ABOVE_REVIEWED_LIMIT")},
+            "financial_dispositions":{k:sum(x["decision_plan"]["disposition"]==k for x in chosen) for k in ("EVIDENCE_BLOCKED","CONDITIONAL_ENTRY","NO_BUY_ABOVE_REVIEWED_LIMIT","NO_BUY_ON_EXISTING_COMMERCIAL_SCENARIO")},
+            "reviewed_financial_limits":sum(positive(x.get("financial_entry_limit")) for x in chosen),
+            "conditional_manual_entries":sum(x["decision_plan"]["disposition"]=="CONDITIONAL_ENTRY" for x in chosen),
             "intrinsic_reviewed":len(intrinsic),"intrinsic_financial_dispositions":{k:sum(x["disposition"]==k for x in intrinsic) for k in ("EVIDENCE_BLOCKED","CONDITIONAL_ENTRY","NO_BUY_ABOVE_REVIEWED_LIMIT")},
             "journal_observations":len(journal),"observed_comparisons":len(observed),
             "negative_comparisons":sum(x["observed_change_pct"]<0 for x in observed),

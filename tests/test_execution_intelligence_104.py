@@ -441,3 +441,37 @@ class CompactDecisionPublicationTests(unittest.TestCase):
         prior={"priority_decisions":[dict(blocked,ticker=t) for t in "ABC"],
                "priority_rotation_ledger":{"D":blocked}}
         self.assertIn("E",[r["ticker"] for r in focus_order(rows,prior,now)[:3]])
+
+
+class FinancialDispositionRegressionTests(unittest.TestCase):
+    def test_reviewed_financial_limit_does_not_require_execution_to_classify(self):
+        from execution_intelligence_104 import completion
+        now=datetime(2026,12,9,tzinfo=timezone.utc)
+        d={"classification":"CONDITIONAL_ENTRY_REVIEW_BROKER_CHECK_REQUIRED",
+           "conditional_research_limit":5,"financial_entry_limit":5,
+           "financial_validation_status":"REVIEWED_FINANCIAL_SCENARIO_NOT_EXECUTION",
+           "scenarios":{"bear":2,"base":8,"bull":12},"currency":"USD",
+           "max_aud_allocation":100,"exit_plan":"review event","invalidation":"failed event",
+           "blockers":["CONFIRM_EXECUTABLE_BID_ASK_BROKER_MINIMUMS_FEES_FX_TAX_REMAINING_CAPITAL"]}
+        row={"ticker":"TEST","quote":{"price":4,"currency":"USD","as_of_utc":now.isoformat(),
+              "source_url":"https://example.test"},"decision":d,"financials":{"source_document_sha256":"a"*64}}
+        result=completion(row,now)
+        self.assertEqual(result["decision"],"CONDITIONAL_ENTRY_MANUAL_CONFIRMATION")
+        self.assertEqual(result["financial_entry_limit"],5)
+        self.assertIsNone(result["validated_entry_limit"])
+        self.assertFalse(result["execution_verified"])
+        self.assertFalse(result["orders_enabled"])
+        row["quote"]["price"]=6
+        self.assertEqual(completion(row,now)["decision"],"NO_BUY_ABOVE_REVIEWED_LIMIT")
+
+    def test_modeled_commercial_rejection_retains_unresolved_catalyst(self):
+        from execution_intelligence_104 import completion
+        now=datetime(2026,12,9,tzinfo=timezone.utc)
+        row={"ticker":"TEST","quote":{"price":20,"currency":"USD","as_of_utc":now.isoformat(),
+              "source_url":"https://example.test"},"decision":{"blockers":["CURRENT_CATALYST_ECONOMICS"]},
+              "commercial_guidance_sensitivity":{"scenarios":{"bear":2,"base":5,"bull":10},"currency":"USD"}}
+        result=completion(row,now)
+        self.assertEqual(result["decision_plan"]["disposition"],"NO_BUY_ON_EXISTING_COMMERCIAL_SCENARIO")
+        self.assertIn("CURRENT_CATALYST_ECONOMICS",result["decision_plan"]["remaining_catalyst_blockers"])
+        self.assertFalse(result["buy_signal"])
+        self.assertIsNone(result["validated_entry_limit"])

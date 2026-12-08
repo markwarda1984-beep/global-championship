@@ -502,10 +502,11 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
         if not q.get("median_daily_dollar_volume"):blockers.append("MEDIAN_DAILY_DOLLAR_VOLUME")
         event=row.get("catalyst") or {}
         if event.get("validation_status")!="REVIEWED_PRIMARY_EVENT":blockers.append("VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT")
-        if not fin or fin.get("reported_debt_components_sum") is None:blockers.append("DEBT_AND_FUNDING_RECONCILIATION")
+        risk=(fin or {}).get("financial_risk") or {}
+        if not fin or fin.get("reported_debt_components_sum") is None:
+            blockers.append("OTHER_BORROWINGS_AND_FUNDING_COMMITMENTS_REVIEW" if risk.get("filed_lease_obligations") else "DEBT_AND_FUNDING_RECONCILIATION")
         if focused:
-            # A reported long-term debt total alone does not resolve full funding or dilution.
-            blockers.append("FULLY_DILUTED_CAP_TABLE_AND_FINANCING_COMMITMENTS")
+            blockers.append("POST_PERIOD_DILUTION_AND_FUNDING_COMMITMENTS_REVIEW" if risk.get("filed_share_stress") else "FULLY_DILUTED_CAP_TABLE_AND_FINANCING_COMMITMENTS")
             if filing_evidence and filing_evidence.get("status")!="PRIMARY_FILING_RETRIEVED_PASSAGES_NOT_RECONCILED":
                 blockers.extend(filing_evidence.get("missing_inputs") or [])
         decision={"classification":"URGENT_RESEARCH_BLOCKED" if rank(row,now)[0]<=1 else "RESEARCH_REQUIRED",
@@ -535,7 +536,8 @@ def enrich(root,rows,directory,now,offline=False,limit=12,focused=False):
         "with_prices":sum(bool(r["quote"].get("price")) for r in enriched),
         "with_spreads":sum(r["quote"].get("spread_pct") is not None for r in enriched),
         "with_preliminary_sensitivities":sum(r["valuation_preview"]["scenarios"] is not None for r in enriched),
-        "with_validated_buy_limits":0,"reviewed_registry_health":registry_health,
+        "with_validated_buy_limits":sum(r["decision"].get("validated_entry_limit") is not None for r in enriched),
+        "with_reviewed_financial_limits":sum(r["decision"].get("financial_entry_limit") is not None for r in enriched),"reviewed_registry_health":registry_health,
         "with_automatic_reverse_economics":sum(bool(r["automatic_economics"].get("reverse_scenarios")) for r in enriched),
         "with_commercial_guidance_scenarios":sum(bool(r["commercial_guidance_sensitivity"].get("scenarios")) for r in enriched),"with_ttm_observations":sum(bool((r.get("financials") or {}).get("ttm")) for r in enriched),
         "with_ttm_fcf":sum((r.get("financials") or {}).get("financial_risk",{}).get("ttm_free_cash_flow") is not None for r in enriched),
