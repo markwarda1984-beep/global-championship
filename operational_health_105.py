@@ -113,6 +113,20 @@ def supplemental_sources(now,fetch,rss_leads,ticker_pointers,prior_health):
         unique={r["lead_id"]:r for r in found}
         news.extend(unique.values());health["fda_official_html"]={"status":"LEADS_RETRIEVED" if unique else "NO_PARSED_ROWS_COVERAGE_UNVERIFIED","count":len(unique),"source_url":url,"coverage":"Official dated links; verify linked announcement"}
     except Exception as exc:health["fda_official_html"]=outcome(exc,url)
+    # Independent government database: completed regulatory actions, not upcoming PDUFA dates.
+    url="https://api.fda.gov/drug/drugsfda.json"
+    try:
+        start=(now.date()-timedelta(days=30)).strftime("%Y%m%d")
+        end=now.date().strftime("%Y%m%d")
+        data=json.loads(fetch(url,{"search":"submissions.submission_status_date:["+start+" TO "+end+"]","limit":100}))
+        rows=approved_action_leads(data,now,url)
+        news.extend(rows)
+        m=data.get("meta") or {}
+        health["openfda_drugsfda"]={"status":"LEADS_RETRIEVED" if rows else "NO_PARSED_ACTIONS_COVERAGE_UNVERIFIED",
+            "count":len(rows),"source_url":url,"dataset_last_updated":m.get("last_updated"),
+            "matching_applications":(m.get("results") or {}).get("total"),
+            "coverage":"Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"}
+    except Exception as exc:health["openfda_drugsfda"]=outcome(exc,url)
     return news,health,social[:40],social_health
 
 def input_vintage(obj,now,limit_seconds):
@@ -151,3 +165,28 @@ def recovery_accountability(prior,btc,now):
                        "first_detection_latency_seconds":None}
         rows[eid]["last_observed_at_utc"]=now.isoformat()
     return sorted(rows.values(),key=lambda r:r.get("bar_completed_at_utc",""))[-100:]
+
+
+def approved_action_leads(payload,now,url="https://api.fda.gov/drug/drugsfda.json"):
+    """Filter each submission independently; the API matches whole applications."""
+    import re
+    from urllib.parse import urlencode
+    rows={}
+    for app in payload.get("results",[]):
+        ident=str(app.get("application_number") or "")
+        sponsor=str(app.get("sponsor_name") or "")
+        if not re.fullmatch(r"(?:NDA|BLA|ANDA)\d{6}",ident) or not sponsor:continue
+        for sub in app.get("submissions",[]):
+            if sub.get("submission_status")!="AP":continue
+            try:day=datetime.strptime(str(sub.get("submission_status_date")),"%Y%m%d").date()
+            except ValueError:continue
+            if not now.date()-timedelta(days=30)<=day<=now.date():continue
+            key=ident+":"+str(sub.get("submission_type"))+":"+str(sub.get("submission_number"))+":"+day.isoformat()
+            rows[key]={"lead_id":hashlib.sha256(key.encode()).hexdigest()[:20],
+                "title":sponsor+" — FDA recorded approved submission "+ident+" "+str(sub.get("submission_type") or ""),
+                "source_url":url+"?"+urlencode({"search":'application_number:"'+ident+'"',"limit":1}),
+                "action_date":day.isoformat(),"published_at_utc":None,
+                "first_observed_at_utc":now.isoformat(),"region":"BIOTECH_FDA","provider":"openfda_drugsfda",
+                "ticker_pointers":[],"validation_status":"RECORDED_APPROVED_SUBMISSION_NOT_PDUFA_OR_NEW_DRUG_INFERENCE",
+                "valuation_required_for_discovery":False,"orders_enabled":False,"buy_signal":False}
+    return list(rows.values())[:100]

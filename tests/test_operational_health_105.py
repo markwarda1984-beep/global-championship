@@ -33,3 +33,16 @@ class OperationalHealth(unittest.TestCase):
         self.assertTrue(news and social);self.assertEqual(len(social_status),5)
         self.assertTrue(all(x["validation_status"].startswith("PUBLIC_SEARCH_INDEX") for x in social))
         self.assertFalse(any(x.get("validation_status","").startswith("PUBLIC_SEARCH_INDEX") for x in news))
+
+
+    def test_openfda_filters_each_submission_and_never_invents_release_time(self):
+        from operational_health_105 import approved_action_leads
+        data={"results":[{"application_number":"NDA123456","sponsor_name":"Example",
+            "submissions":[{"submission_type":"SUPPL","submission_number":"1","submission_status":"AP","submission_status_date":"20261201"},
+                           {"submission_type":"ORIG","submission_number":"2","submission_status":"AP","submission_status_date":"20250101"},
+                           {"submission_type":"ORIG","submission_number":"3","submission_status":"CR","submission_status_date":"20261201"}]}]}
+        rows=approved_action_leads(data,NOW)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["action_date"],"2026-12-01")
+        self.assertIsNone(rows[0]["published_at_utc"])
+        self.assertFalse(rows[0]["buy_signal"])
