@@ -355,7 +355,7 @@ def run(root=ROOT, now=None, offline=False):
         ledger[d["ticker"]]={k:d.get(k) for k in ("decision","commercial_path_disposition","review_due_utc")}
         ledger[d["ticker"]]["last_attempt_at_utc"]=decision_now.isoformat()
     ledger=dict(sorted(ledger.items(),key=lambda item:item[1].get("last_attempt_at_utc") or "",reverse=True)[:48])
-    old=prior.get("threshold_state",{}); state={}; alerts=[]
+    old=prior.get("threshold_state",{}); state={}; alerts=[]; priority_market_references={}
     if not offline:
         from decision_intelligence_101 import Sources, market_quote
         src=Sources()
@@ -405,6 +405,8 @@ def run(root=ROOT, now=None, offline=False):
         d["strategy"]=pathway(r)
     for ticker,rule in RULES.items():
         q={} if offline else market_quote(src,ticker,now)
+        from operational_health_105 import quote_reference
+        priority_market_references[ticker]=quote_reference(ticker,q,rule,now if offline else datetime.now(timezone.utc))
         # Include newer individually timestamped session samples, never inferred lows.
         samples=[q]+[v for v in (q.get("session_samples") or {}).values() if isinstance(v,dict)]
         samples.sort(key=lambda x:stamp(x.get("as_of_utc")) or datetime.min.replace(tzinfo=timezone.utc))
@@ -525,6 +527,33 @@ def run(root=ROOT, now=None, offline=False):
         "limitations":["Threshold crossings are between observed timestamped samples, not verified executable fills.",
                        "Coverage uses the published dynamic full-universe report, not a fresh retrieval at execution report time.",
                        "Primary financial evidence and broker execution blockers remain explicit; no automatic trade."]}
+    from operational_health_105 import input_vintage,recovery_accountability
+    finished=now if offline else datetime.now(timezone.utc)
+    result["run_started_at_utc"]=now.isoformat()
+    result["published_at_utc"]=finished.isoformat()
+    result["input_vintages"]={
+        "global":input_vintage(coverage,finished,5400),
+        "bridge":input_vintage(read(root/"reports/bridge/manifest.json"),finished,14400),
+        "opportunities":input_vintage(read(research/"manifest.json"),finished,14400)}
+    # Keep compact diagnostics separately indexed with actual bytes and provenance.
+    old_account=read(out/"operational_diagnostics_105.json").get("recovery_accountability",[])
+    recovery=recovery_accountability(old_account,btc,finished)
+    diagnostics={"published_at_utc":finished.isoformat(),"orders_enabled":False,"orders_generated":0,
+        "priority_market_references":priority_market_references,
+        "input_vintages":result["input_vintages"],"recovery_accountability":recovery,
+        "recovery_delivery_status":"UNVERIFIED_NO_NOTIFICATION_RECEIPTS",
+        "btc_book":{"bid_aud":btc.get("bid_aud"),"ask_aud":btc.get("ask_aud"),"spread_pct":btc.get("spread_pct"),
+                    "retrieved_at_utc":btc.get("book_retrieved_at_utc"),"execution_verified":False},
+        "source_health":read(research/"primary_catalyst_screens_103.json").get("source_health",{}),
+        "asx_coverage":read(research/"asx_discovery_101.json").get("coverage",{}),
+        "audit_summary":audit_summary}
+    import hashlib
+    diag=json.dumps(diagnostics,allow_nan=False,separators=(",",":")).encode()
+    if len(diag)>=100000:raise ValueError("Operational diagnostics exceed bounded size")
+    dp=out/"operational_diagnostics_105.json";dt=dp.with_suffix(".tmp");dt.write_bytes(diag);dt.replace(dp)
+    result["operational_diagnostics"]={"path":"reports/execution_104/operational_diagnostics_105.json",
+        "bytes":len(diag),"sha256":hashlib.sha256(diag).hexdigest(),
+        "pending_delivery_verification_count":sum(r["alert_delivery_status"]=="UNVERIFIED" for r in recovery)}
     raw=compact_execution_report(out,result)
     path=out/"execution_intelligence_104.json";tmp=path.with_suffix(".tmp")
     tmp.write_bytes(raw);tmp.replace(path)

@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'execution_intelligence_104.py'
+      - 'operational_health_105.py'
+      - 'tests/test_operational_health_105.py'
       - 'research_intelligence_105.py'
       - 'decision_intelligence_101.py'
       - 'catalyst_quality_102.py'
@@ -36,6 +38,8 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
+      - name: Refresh published inputs after tests
+        run: git fetch origin main && git merge --ff-only FETCH_HEAD
       - run: python execution_intelligence_104.py
       - name: Publish decision report without replacing existing research
         run: |
@@ -56,4 +60,4 @@ jobs:
         if: always()
         with:
           name: execution-intelligence-104
-          path: reports/execution_104/execution_intelligence_104.json
+          path: reports/execution_104/

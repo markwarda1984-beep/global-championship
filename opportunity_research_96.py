@@ -23,9 +23,9 @@ from catalyst_pipeline_100 import load_rows, primary_pointers, enrich_queue, sce
 
 ROOT = Path(__file__).resolve().parent
 REGIONS = {
-    'Americas': 'biotech FDA PDUFA earnings catalyst US Canada TSX',
-    'Europe': 'London Europe biotech semiconductor earnings contract',
-    'Asia_Pacific': 'ASX Japan Hong Kong Singapore India earnings contract biotech',
+    'Americas': '(biotech OR semiconductor OR mining) (contract OR earnings OR FDA) (US OR Canada)',
+    'Europe': '(biotech OR semiconductor OR industrial) (contract OR earnings OR results) (Europe OR London)',
+    'Asia_Pacific': '(ASX OR Japan OR India OR Singapore) (contract OR earnings OR clinical results)',
 }
 FDA = 'https://www.fda.gov/advisory-committees/advisory-committee-calendar'
 TRIALS = 'https://clinicaltrials.gov/api/v2/studies'
@@ -209,14 +209,14 @@ def collect(now, fetch=None):
         try:
             body=fetch(url,{'conditions[agencies][]':'food-and-drug-administration',
                 'conditions[term]':'advisory committee meeting',
-                'conditions[publication_date][gte]':(now.date()-timedelta(days=45)).isoformat(),
+                'conditions[publication_date][gte]':(now.date()-timedelta(days=120)).isoformat(),
                 'per_page':50,'order':'newest'})
             payload=json.loads(body);found=[]
             for doc in payload.get('results',[]):
                 title=doc.get('title') or '';source=doc.get('html_url') or ''
                 try:day=date.fromisoformat(doc['publication_date'])
                 except (ValueError,KeyError,TypeError):continue
-                if not now.date()-timedelta(days=45)<=day<=now.date() or urlparse(source).hostname not in ('www.federalregister.gov','federalregister.gov') or urlparse(source).scheme!='https':continue
+                if not now.date()-timedelta(days=120)<=day<=now.date() or urlparse(source).hostname not in ('www.federalregister.gov','federalregister.gov') or urlparse(source).scheme!='https':continue
                 if not re.search(r'advisory committee|advisory panel',title,re.I):continue
                 found.append({'lead_id':hashlib.sha256(source.encode()).hexdigest()[:20],
                     'title':title,'source_url':source,'publication_date':day.isoformat(),
@@ -230,6 +230,15 @@ def collect(now, fetch=None):
         except Exception as exc:
             health['fda_notice_fallback']={'status':'UNAVAILABLE','source_url':url,'error':type(exc).__name__,
                 'http_status':getattr(getattr(exc,'response',None),'status_code',None)}
+    from operational_health_105 import supplemental_sources
+    extra, extra_health, social, social_health = supplemental_sources(now,fetch,rss_leads,ticker_pointers,health)
+    leads.extend(extra)
+    health["supplemental_sources"] = extra_health
+    health["social_search_index"] = social_health
+    # Keep social results out of the financial candidate pipeline.
+    health["social_lead_count"] = len(social)
+    if social:
+        health["social_lead_sample"] = [{k:r.get(k) for k in ("title","source_url","published_at_utc","provider","validation_status")} for r in social[:6]]
     return events, leads, health
 
 
@@ -393,7 +402,10 @@ def run(root=ROOT, now=None, offline=False):
             current_discovery_registry_member=ticker in registry,
             corrective_action='Independent catalyst/issuer research queue bypasses comprehensive valuation completion; binary event risk and executable quotes still require review')
         audits.append(audit)
-    write(out/'missed_opportunity_audits.json',dict(base,audits=audits))
+    # Persist the verified chronology separately from observed price/decision records.
+    write(out/'missed_opportunity_audits.json',dict(base,audits=audits,
+        alert_delivery_status='NOT_VERIFIED_BY_REPOSITORY',
+        limitation='Recorded repository observation does not establish notification delivery, executable price or missed profit.'))
     # Old chunked files were needed by all prior-state readers; now replace them.
     for obsolete in out.glob('*.part*.json'):
         obsolete.unlink()

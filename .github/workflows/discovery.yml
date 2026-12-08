@@ -8,6 +8,8 @@ on:
       - 'settings/primary_adapters_90.json'
       - 'discovery_engine.py'
       - 'opportunity_research_96.py'
+      - 'operational_health_105.py'
+      - 'tests/test_operational_health_105.py'
       - 'catalyst_pipeline_100.py'
       - 'decision_intelligence_101.py'
       - 'catalyst_quality_102.py'
@@ -53,6 +55,7 @@ jobs:
       - name: Test independent opportunity research
         run: |
           python -m unittest discover -s tests -p test_research_96.py -v
+          python -m unittest discover -s tests -p test_operational_health_105.py -v
           python -m unittest discover -s tests -p test_catalyst_pipeline_100.py -v
           python -m unittest discover -s tests -p test_decision_intelligence_101.py -v
           python -m unittest discover -s tests -p test_catalyst_quality_102.py -v
