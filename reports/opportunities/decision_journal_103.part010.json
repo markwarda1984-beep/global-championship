@@ -1,0 +1,1262 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2026-12-08T20:06:21.861068+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "OK",
+        "count": 9
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "OK",
+        "count": 3
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 14
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 9
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 75,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "9570c3721b2efedba734554406d24fae694dfedd65949d7f342780d9ab982fc2",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 13,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    },
+    "supplemental_sources": {
+      "prn_financial": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-08T20:06:21.861068+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_technology": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-08T20:06:21.861068+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_biotech": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.prnewswire.com/rss/health/biotechnology-news.rss",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_drugs": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/drugs/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_press": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      }
+    },
+    "social_search_index": {
+      "reddit_stocks": {
+        "status": "LEADS_RETRIEVED",
+        "count": 27,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-08T20:06:21.861068+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "reddit_asx": {
+        "status": "LEADS_RETRIEVED",
+        "count": 8,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-08T20:06:21.861068+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "hotcopper": {
+        "status": "LEADS_RETRIEVED",
+        "count": 11,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-08T20:06:21.861068+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "stocktwits": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-08T20:06:21.861068+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "public_x": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-08T20:06:21.861068+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      }
+    },
+    "social_lead_count": 40,
+    "social_lead_sample": [
+      {
+        "title": "Nvidia made a \"secret agreement\" in 2020 with the Chinese government that helped state-controlled companies circumvent U.S. export controls - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZTlYeUE5WWlrSjNsanMwSDJobngzeC1pRWpfTC02MEZfUm9KTC1UdUx2NlBOMnliZTVzUzJIYkpJNzJTZHBnS3ZfWUQyNkV2YVBvUUliRjVGT25uTU9naXR4NElielJ3WC14NTVUaHV3d3RMUXRRSGpsdXBac3pQS3RYTE1NS0VWZTZDdG5rZ3QtdTBmNVU1TzlvX3ZHZw?oc=5",
+        "published_at_utc": "2026-12-07T17:49:39+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Tesla and SpaceX call off merger - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOWVM3eW1jSGVlNG1lZnBxWllRNkQtUm56RXFCTmUzUzQ2V1NBQUdlU1NuV3loX2piR3RfakFkTWZocUNmaXRyWi00UXdwM3VUZ2I4YlZ6ekVId0s3Rk8yR3hsVXFEVnFBVTVsd0JXSXQzckdQMWRKdDdEUmVSLWZFVFBoR0lsSm9Pa0E?oc=5",
+        "published_at_utc": "2026-12-07T12:46:55+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "r/stocks on Reddit: Investing in Reddit is a guaranteed way to lose money. - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOLXMydVRRSXNCcnp1aW1fam1tZjdHdEJhQ2JQVG9vekRzb3BSeUtsS2NqQTNWR1JSTkZ5d3NNRnR6VVpOQlNsT2RuZklXTmtXMzZMdHhISnctVE0teTZpWV9hOHlYS3JQc2ZzckVsU0VuMkhwcTA1eEN6OVVaZVY0RG5taUthWWdYeThiYUxyN3VkS280TV84UURZNk5Vdw?oc=5",
+        "published_at_utc": "2026-12-08T03:10:33+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "New York Times Co. to Buy Letterboxd for $330 Million - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPN3FnSDBlai1LZnRsZnRrNVQ4TjlzcWNjNmpTT25NR1Q3MWU3UHFxa2Q5RVpWaGlPSUc0ZFZaLW1YV29LUkZIdUZPV0hFaXVxRnBRMGxON0dLcTkzUXlqenJvU1l5dldoOTZQS2hoZWZSWmwzU3VfZy1ocHZLTW5Vb0VmU01KejQzMXRiWEI2aklXV0FMdU5mMA?oc=5",
+        "published_at_utc": "2026-12-07T13:09:17+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Anyone else feel like NVDA is gonna be a generational bargain soon? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOS2NmcXU5OG1zZXlGNS1Dc3pSYk43NWZ3RjdvWklLRU13Z3MtT2kwd2wybTZTek9jYVd2Vk5EWmhpZWZDTHB3M2QyVWVZaUdUQTc3M2dMZGI0Vk55T3M3T3BWZXFCV0NSZjJPTDBKWko4TWxuUDBHa1BUNEFudjMtaWR3MlpXMFBEdDlxelBlRzZXU05L?oc=5",
+        "published_at_utc": "2026-12-08T12:38:49+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "What will be long term consequences, of stock running 23/5 permanently after running just 8/5 for decades? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVEJuRE1JTTc4MTRrTXQ5RDhMSzRqekpxbTdWTDFXd25nUlVOcXdBZzloUnlTYllNSzdlVVdhVGhObk9lQmE5X2xBSWxCWWF5RURxa3cxRXRsbkp6M1VfWFVveGI2Mm5Jc2N0aHc2dnVwWlRBblhELXFfekhIWjN5d1R6eC1adm1VUmxpS1lqYldBZFVzTHRRWnB3?oc=5",
+        "published_at_utc": "2026-12-07T19:46:18+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      }
+    ]
+  },
+  "valuation_completion_required": false,
+  "coverage": {
+    "rolling_days": 90,
+    "rows": 696
+  },
+  "candidates": [
+    {
+      "ticker": "PRAX",
+      "observed_at_utc": "2026-12-08T11:34:59.751774+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T09:01:10+00:00",
+      "price": 395.0,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1d&interval=1m&includePrePost=true",
+      "event_id": "PRAX-PDUFA-2026-12-27",
+      "event_date": "2026-12-27",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://investors.praxismedicines.com/news-releases/news-release-details/praxis-precision-medicines-provides-corporate-update-and-21",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "SNOW",
+      "observed_at_utc": "2026-12-08T11:34:59.751774+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T10:47:35+00:00",
+      "price": 285.0,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1d&interval=1m&includePrePost=true",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQmZtMUtYa3VmM1JFaEQ1bDNIUF9XaXloZFVVcE82OGtpWHpqZlM5aXpQQ2pKZ19EeFNMMGxiSGJCX2VBd3Uwd3JKLWtHbkExTWNuNmxXNmU4ejBjUUg1OFozeVJ5a3oyQ01xZ1htU3ROb3BLNmczSXJVUmtlU3VjcnNWa19MUQ?oc=5",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "POSITIVE_EARNINGS_AND_CASH_CONVERSION_OR_SECTOR_SPECIFIC_MODEL",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "TMQ",
+      "observed_at_utc": "2026-12-08T11:34:59.751774+00:00",
+      "first_detected_at_utc": "2026-12-08T11:34:42.038517+00:00",
+      "quote_at_utc": "2026-12-08T09:20:25+00:00",
+      "price": 1.49,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TMQ?range=1d&interval=1m&includePrePost=true",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.prnewswire.com/news-releases/trilogy-metals-welcomes-nana-partnership-with-aidea-on-the-ambler-access-project-in-alaska-302959983.html",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "NET_EARNINGS_EPS_SHARE_COUNTS_CFO_CAPEX_RECONCILIATION",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "VNDA",
+      "observed_at_utc": "2026-12-08T11:34:59.751774+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T10:03:32+00:00",
+      "price": 4.229,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1d&interval=1m&includePrePost=true",
+      "event_id": "VNDA-PDUFA-2026-12-12",
+      "event_date": "2026-12-12",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026053308/vnda8-k852026exhibit991.htm",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "AAPG",
+      "observed_at_utc": "2026-12-08T16:40:40.989546+00:00",
+      "first_detected_at_utc": "2026-12-08T16:40:27.764443+00:00",
+      "quote_at_utc": "2026-12-08T15:08:54+00:00",
+      "price": 16.13,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPG?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2023311/000121390026127456/0001213900-26-127456-index.htm",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "PRIMARY_ANNUAL_FINANCIALS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "AIOK",
+      "observed_at_utc": "2026-12-08T16:40:40.989546+00:00",
+      "first_detected_at_utc": "2026-12-08T16:40:27.764443+00:00",
+      "quote_at_utc": "2026-12-08T16:16:01+00:00",
+      "price": 4.465,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AIOK?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2095591/000114036126047302/0001140361-26-047302-index.htm",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "PRIMARY_ANNUAL_FINANCIALS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "CORT",
+      "observed_at_utc": "2026-12-08T16:40:40.989546+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T16:40:21+00:00",
+      "price": 70.165,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1mo&interval=1d",
+      "event_id": "CORT-PDUFA-2026-12-17",
+      "event_date": "2026-12-17",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://ir.corcept.com/news-releases/news-release-details/corcept-therapeutics-announces-third-quarter-financial-results-5/",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "IMUX",
+      "observed_at_utc": "2026-12-08T16:40:40.989546+00:00",
+      "first_detected_at_utc": "2026-12-08T16:40:27.764443+00:00",
+      "quote_at_utc": "2026-12-08T16:40:35+00:00",
+      "price": 1.235,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/IMUX?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNdU03TTZTRWYyVlZscGc3SV9aeC1BdTNKWGZrbzZtTjU5WnFnN1NtM0E2Z2ZZMTdBRVczZnhtU2JsMFBQSnVDRkhySVZUYUh1cF9wLThLR1JzZlJsTzlGazU2RkU4dzFrbEE3clZiMkE4REdCT0RWNF96QmFFeGtNclhjM0NCNmpEYzAzRXBnb3FzYUNCVHRXQ1F0ZWdHQVM2NXd2QXE0WF9sUDNUZFptNzhqSXc1QWg5QWljQ2RGb2tlV2J5cEctbF9McWI1R2hEak9PdnRfT2FhbUtlMmNaS0lIY0YtVW1MTVhaY1BvYVJjN2pmLTRXTEdLODlobk1INkxOUHljTVdDRmlQYlAxMUx3?oc=5",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "JNJ",
+      "observed_at_utc": "2026-12-08T16:40:40.989546+00:00",
+      "first_detected_at_utc": "2026-12-08T16:40:27.764443+00:00",
+      "quote_at_utc": "2026-12-08T16:40:39+00:00",
+      "price": 268.99,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000207/0000200406-26-000207-index.htm",
+      "decision": "RESEARCH_REQUIRED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "MLYS",
+      "observed_at_utc": "2026-12-08T16:40:40.989546+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T16:40:16+00:00",
+      "price": 13.59,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1mo&interval=1d",
+      "event_id": "MLYS-PDUFA-2026-12-22",
+      "event_date": "2026-12-22",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://ir.mineralystx.com/news-events/press-releases/detail/111/mineralys-therapeutics-reports-second-quarter-2026",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "OSL.AX",
+      "observed_at_utc": "2026-12-08T16:40:40.989546+00:00",
+      "first_detected_at_utc": "2026-12-08T16:40:27.764443+00:00",
+      "quote_at_utc": "2026-12-08T04:25:24+00:00",
+      "price": 0.585,
+      "currency": "AUD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/OSL.AX?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176237",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "PRIMARY_ANNUAL_FINANCIALS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "PRAX",
+      "observed_at_utc": "2026-12-08T16:40:40.989546+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T16:40:36+00:00",
+      "price": 385.34,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
+      "event_id": "PRAX-PDUFA-2026-12-27",
+      "event_date": "2026-12-27",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://investors.praxismedicines.com/news-releases/news-release-details/praxis-precision-medicines-provides-corporate-update-and-21",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "SNOW",
+      "observed_at_utc": "2026-12-08T16:40:40.989546+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T16:40:37+00:00",
+      "price": 297.905,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQmZtMUtYa3VmM1JFaEQ1bDNIUF9XaXloZFVVcE82OGtpWHpqZlM5aXpQQ2pKZ19EeFNMMGxiSGJCX2VBd3Uwd3JKLWtHbkExTWNuNmxXNmU4ejBjUUg1OFozeVJ5a3oyQ01xZ1htU3ROb3BLNmczSXJVUmtlU3VjcnNWa19MUQ?oc=5",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "POSITIVE_EARNINGS_AND_CASH_CONVERSION_OR_SECTOR_SPECIFIC_MODEL",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "TMQ",
+      "observed_at_utc": "2026-12-08T16:40:40.989546+00:00",
+      "first_detected_at_utc": "2026-12-08T11:34:42.038517+00:00",
+      "quote_at_utc": "2026-12-08T16:40:27+00:00",
+      "price": 1.37,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TMQ?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.prnewswire.com/news-releases/trilogy-metals-welcomes-nana-partnership-with-aidea-on-the-ambler-access-project-in-alaska-302959983.html",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "NET_EARNINGS_EPS_SHARE_COUNTS_CFO_CAPEX_RECONCILIATION",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "UEC",
+      "observed_at_utc": "2026-12-08T16:40:40.989546+00:00",
+      "first_detected_at_utc": "2026-12-08T16:40:27.764443+00:00",
+      "quote_at_utc": "2026-12-08T16:40:38+00:00",
+      "price": 5.865,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/UEC?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1334933/000143774926039097/0001437749-26-039097-index.htm",
+      "decision": "RESEARCH_REQUIRED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "POSITIVE_EARNINGS_AND_CASH_CONVERSION_OR_SECTOR_SPECIFIC_MODEL",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "VNDA",
+      "observed_at_utc": "2026-12-08T16:40:40.989546+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T16:39:55+00:00",
+      "price": 4.08,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1mo&interval=1d",
+      "event_id": "VNDA-PDUFA-2026-12-12",
+      "event_date": "2026-12-12",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026053308/vnda8-k852026exhibit991.htm",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "ALLT",
+      "observed_at_utc": "2026-12-08T19:57:19.700005+00:00",
+      "first_detected_at_utc": "2026-12-08T11:31:05.994301+00:00",
+      "quote_at_utc": "2026-12-08T19:56:51+00:00",
+      "price": 9.125,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/ALLT?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1365767/000117891326005576/0001178913-26-005576-index.htm",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "NET_EARNINGS_EPS_SHARE_COUNTS_CFO_CAPEX_RECONCILIATION",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "CORT",
+      "observed_at_utc": "2026-12-08T19:57:19.700005+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T19:57:12+00:00",
+      "price": 70.46,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1mo&interval=1d",
+      "event_id": "CORT-PDUFA-2026-12-17",
+      "event_date": "2026-12-17",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://ir.corcept.com/news-releases/news-release-details/corcept-therapeutics-announces-third-quarter-financial-results-5/",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "EXT.AX",
+      "observed_at_utc": "2026-12-08T19:57:19.700005+00:00",
+      "first_detected_at_utc": "2026-12-08T19:57:05.145445+00:00",
+      "quote_at_utc": "2026-12-06T23:31:44+00:00",
+      "price": 0.004,
+      "currency": "AUD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/EXT.AX?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176131",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "PRIMARY_ANNUAL_FINANCIALS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "HSBC",
+      "observed_at_utc": "2026-12-08T19:57:19.700005+00:00",
+      "first_detected_at_utc": "2026-12-08T19:57:05.145445+00:00",
+      "quote_at_utc": "2026-12-08T19:56:47+00:00",
+      "price": 81.52,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/HSBC?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1089113/000165495426010430/0001654954-26-010430-index.htm",
+      "decision": "RESEARCH_REQUIRED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "NET_EARNINGS_EPS_SHARE_COUNTS_CFO_CAPEX_RECONCILIATION",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "IMUX",
+      "observed_at_utc": "2026-12-08T19:57:19.700005+00:00",
+      "first_detected_at_utc": "2026-12-08T16:40:27.764443+00:00",
+      "quote_at_utc": "2026-12-08T19:57:13+00:00",
+      "price": 1.201,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/IMUX?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNdU03TTZTRWYyVlZscGc3SV9aeC1BdTNKWGZrbzZtTjU5WnFnN1NtM0E2Z2ZZMTdBRVczZnhtU2JsMFBQSnVDRkhySVZUYUh1cF9wLThLR1JzZlJsTzlGazU2RkU4dzFrbEE3clZiMkE4REdCT0RWNF96QmFFeGtNclhjM0NCNmpEYzAzRXBnb3FzYUNCVHRXQ1F0ZWdHQVM2NXd2QXE0WF9sUDNUZFptNzhqSXc1QWg5QWljQ2RGb2tlV2J5cEctbF9McWI1R2hEak9PdnRfT2FhbUtlMmNaS0lIY0YtVW1MTVhaY1BvYVJjN2pmLTRXTEdLODlobk1INkxOUHljTVdDRmlQYlAxMUx3?oc=5",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "JNJ",
+      "observed_at_utc": "2026-12-08T19:57:19.700005+00:00",
+      "first_detected_at_utc": "2026-12-08T16:40:27.764443+00:00",
+      "quote_at_utc": "2026-12-08T19:57:17+00:00",
+      "price": 268.6,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000207/0000200406-26-000207-index.htm",
+      "decision": "RESEARCH_REQUIRED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "MLYS",
+      "observed_at_utc": "2026-12-08T19:57:19.700005+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T19:56:04+00:00",
+      "price": 13.23,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1mo&interval=1d",
+      "event_id": "MLYS-PDUFA-2026-12-22",
+      "event_date": "2026-12-22",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://ir.mineralystx.com/news-events/press-releases/detail/111/mineralys-therapeutics-reports-second-quarter-2026",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "OSL.AX",
+      "observed_at_utc": "2026-12-08T19:57:19.700005+00:00",
+      "first_detected_at_utc": "2026-12-08T19:57:05.145445+00:00",
+      "quote_at_utc": "2026-12-08T04:25:24+00:00",
+      "price": 0.585,
+      "currency": "AUD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/OSL.AX?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176237",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "PRIMARY_ANNUAL_FINANCIALS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "PRAX",
+      "observed_at_utc": "2026-12-08T19:57:19.700005+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T19:57:11+00:00",
+      "price": 366.295,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
+      "event_id": "PRAX-PDUFA-2026-12-27",
+      "event_date": "2026-12-27",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://investors.praxismedicines.com/news-releases/news-release-details/praxis-precision-medicines-provides-corporate-update-and-21",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "SNOW",
+      "observed_at_utc": "2026-12-08T19:57:19.700005+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T19:57:07+00:00",
+      "price": 299.18,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQmZtMUtYa3VmM1JFaEQ1bDNIUF9XaXloZFVVcE82OGtpWHpqZlM5aXpQQ2pKZ19EeFNMMGxiSGJCX2VBd3Uwd3JKLWtHbkExTWNuNmxXNmU4ejBjUUg1OFozeVJ5a3oyQ01xZ1htU3ROb3BLNmczSXJVUmtlU3VjcnNWa19MUQ?oc=5",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "POSITIVE_EARNINGS_AND_CASH_CONVERSION_OR_SECTOR_SPECIFIC_MODEL",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "TMQ",
+      "observed_at_utc": "2026-12-08T19:57:19.700005+00:00",
+      "first_detected_at_utc": "2026-12-08T11:34:42.038517+00:00",
+      "quote_at_utc": "2026-12-08T19:55:14+00:00",
+      "price": 1.44,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TMQ?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.prnewswire.com/news-releases/trilogy-metals-welcomes-nana-partnership-with-aidea-on-the-ambler-access-project-in-alaska-302959983.html",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "NET_EARNINGS_EPS_SHARE_COUNTS_CFO_CAPEX_RECONCILIATION",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "VNDA",
+      "observed_at_utc": "2026-12-08T19:57:19.700005+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T19:57:15+00:00",
+      "price": 3.98,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1mo&interval=1d",
+      "event_id": "VNDA-PDUFA-2026-12-12",
+      "event_date": "2026-12-12",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026053308/vnda8-k852026exhibit991.htm",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "OTHER_BORROWINGS_AND_FUNDING_COMMITMENTS_REVIEW"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "AAPG",
+      "observed_at_utc": "2026-12-08T20:06:36.221223+00:00",
+      "first_detected_at_utc": "2026-12-08T16:40:27.764443+00:00",
+      "quote_at_utc": "2026-12-08T19:37:57+00:00",
+      "price": 16.36,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPG?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2023311/000121390026127456/0001213900-26-127456-index.htm",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "PRIMARY_ANNUAL_FINANCIALS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "AIOK",
+      "observed_at_utc": "2026-12-08T20:06:36.221223+00:00",
+      "first_detected_at_utc": "2026-12-08T16:40:27.764443+00:00",
+      "quote_at_utc": "2026-12-08T19:55:37+00:00",
+      "price": 4.39,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AIOK?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2095591/000114036126047302/0001140361-26-047302-index.htm",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "PRIMARY_ANNUAL_FINANCIALS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "AVGO",
+      "observed_at_utc": "2026-12-08T20:06:36.221223+00:00",
+      "first_detected_at_utc": "2026-12-08T20:06:21.861068+00:00",
+      "quote_at_utc": "2026-12-08T20:06:32+00:00",
+      "price": 309.32,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AVGO?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVkhtbEpOdkJwQlUwdnFSUFNIMVlLd1hWVVdpa1JrQWp6bzQ3b1RNc2RlMFUzejNZZ3FuR1hoRFkzaEZBRURSRE01UjQ4MFluTWxIWVlGX3JRVmpFR1pvUUNBTUNRYXVfLUlNTnNkYnIwYWJIcUVCLXF4NFk0dzlyaDNmZWhVekd5NFgwNXNIekdDUUI0bUxEUVMycElUbU1Wazk4X2dMQUZ2b3JjY3FoSA?oc=5",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "CURRENT_CAP_TABLE_AND_FINANCING_REVIEW",
+        "SECTOR_MULTIPLE_CALIBRATION",
+        "CATALYST_SPECIFIC_FORWARD_ECONOMICS",
+        "BROKER_EXECUTION_AND_AUD_COSTS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "CORT",
+      "observed_at_utc": "2026-12-08T20:06:36.221223+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T20:06:14+00:00",
+      "price": 70.412,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CORT?range=1mo&interval=1d",
+      "event_id": "CORT-PDUFA-2026-12-17",
+      "event_date": "2026-12-17",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://ir.corcept.com/news-releases/news-release-details/corcept-therapeutics-announces-third-quarter-financial-results-5/",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "HSBC",
+      "observed_at_utc": "2026-12-08T20:06:36.221223+00:00",
+      "first_detected_at_utc": "2026-12-08T19:57:05.145445+00:00",
+      "quote_at_utc": "2026-12-08T20:06:19+00:00",
+      "price": 81.57,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/HSBC?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1089113/000165495426010430/0001654954-26-010430-index.htm",
+      "decision": "RESEARCH_REQUIRED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "NET_EARNINGS_EPS_SHARE_COUNTS_CFO_CAPEX_RECONCILIATION",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "IMUX",
+      "observed_at_utc": "2026-12-08T20:06:36.221223+00:00",
+      "first_detected_at_utc": "2026-12-08T16:40:27.764443+00:00",
+      "quote_at_utc": "2026-12-08T20:06:31+00:00",
+      "price": 1.19,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/IMUX?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNdU03TTZTRWYyVlZscGc3SV9aeC1BdTNKWGZrbzZtTjU5WnFnN1NtM0E2Z2ZZMTdBRVczZnhtU2JsMFBQSnVDRkhySVZUYUh1cF9wLThLR1JzZlJsTzlGazU2RkU4dzFrbEE3clZiMkE4REdCT0RWNF96QmFFeGtNclhjM0NCNmpEYzAzRXBnb3FzYUNCVHRXQ1F0ZWdHQVM2NXd2QXE0WF9sUDNUZFptNzhqSXc1QWg5QWljQ2RGb2tlV2J5cEctbF9McWI1R2hEak9PdnRfT2FhbUtlMmNaS0lIY0YtVW1MTVhaY1BvYVJjN2pmLTRXTEdLODlobk1INkxOUHljTVdDRmlQYlAxMUx3?oc=5",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "MLYS",
+      "observed_at_utc": "2026-12-08T20:06:36.221223+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T20:06:26+00:00",
+      "price": 13.38,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MLYS?range=1mo&interval=1d",
+      "event_id": "MLYS-PDUFA-2026-12-22",
+      "event_date": "2026-12-22",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://ir.mineralystx.com/news-events/press-releases/detail/111/mineralys-therapeutics-reports-second-quarter-2026",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "OSL.AX",
+      "observed_at_utc": "2026-12-08T20:06:36.221223+00:00",
+      "first_detected_at_utc": "2026-12-08T20:06:21.861068+00:00",
+      "quote_at_utc": "2026-12-08T04:25:24+00:00",
+      "price": 0.585,
+      "currency": "AUD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/OSL.AX?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176237",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "PRIMARY_ANNUAL_FINANCIALS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "PRAX",
+      "observed_at_utc": "2026-12-08T20:06:36.221223+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T20:06:29+00:00",
+      "price": 367.17,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1mo&interval=1d",
+      "event_id": "PRAX-PDUFA-2026-12-27",
+      "event_date": "2026-12-27",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://investors.praxismedicines.com/news-releases/news-release-details/praxis-precision-medicines-provides-corporate-update-and-21",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "SNOW",
+      "observed_at_utc": "2026-12-08T20:06:36.221223+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T20:06:34+00:00",
+      "price": 298.9,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQmZtMUtYa3VmM1JFaEQ1bDNIUF9XaXloZFVVcE82OGtpWHpqZlM5aXpQQ2pKZ19EeFNMMGxiSGJCX2VBd3Uwd3JKLWtHbkExTWNuNmxXNmU4ejBjUUg1OFozeVJ5a3oyQ01xZ1htU3ROb3BLNmczSXJVUmtlU3VjcnNWa19MUQ?oc=5",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "POSITIVE_EARNINGS_AND_CASH_CONVERSION_OR_SECTOR_SPECIFIC_MODEL",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "TMQ",
+      "observed_at_utc": "2026-12-08T20:06:36.221223+00:00",
+      "first_detected_at_utc": "2026-12-08T11:34:42.038517+00:00",
+      "quote_at_utc": "2026-12-08T20:05:20+00:00",
+      "price": 1.43,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TMQ?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.prnewswire.com/news-releases/trilogy-metals-welcomes-nana-partnership-with-aidea-on-the-ambler-access-project-in-alaska-302959983.html",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "NET_EARNINGS_EPS_SHARE_COUNTS_CFO_CAPEX_RECONCILIATION",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "VNDA",
+      "observed_at_utc": "2026-12-08T20:06:36.221223+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-08T20:05:12+00:00",
+      "price": 3.985,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/VNDA?range=1mo&interval=1d",
+      "event_id": "VNDA-PDUFA-2026-12-12",
+      "event_date": "2026-12-12",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1347178/000162828026053308/vnda8-k852026exhibit991.htm",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "OTHER_BORROWINGS_AND_FUNDING_COMMITMENTS_REVIEW"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    }
+  ]
+}
