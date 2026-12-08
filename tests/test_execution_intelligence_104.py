@@ -407,3 +407,37 @@ class BitcoinRecoveryTests(unittest.TestCase):
         self.assertEqual(a["phase"],"RECOVERY_EXTENDED")
         self.assertGreater(a["usd"]["recovery_rebound_pct"],10)
         self.assertFalse(a["buy_signal"])
+
+
+class CompactDecisionPublicationTests(unittest.TestCase):
+    def test_full_evidence_preserved_in_hashed_sidecar(self):
+        import tempfile,json,hashlib
+        from pathlib import Path
+        from execution_intelligence_104 import compact_execution_report
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            row={"ticker":"TEST","decision_plan":{"disposition":"EVIDENCE_BLOCKED"},
+                 "priority_filing_evidence":{"documents":[{"url":"https://example.test","passages":{"text":"x"*40000}}]},
+                 "automatic_economics":{"reverse_scenarios":[{"value":1}]}}
+            result={"published_at_utc":"2026-12-08T00:00:00+00:00","priority_decisions":[row],
+                    "interval_event_history":[{"event_id":"keep"}]}
+            core=json.loads(compact_execution_report(out,result))
+            ref=core["priority_detail_files"][0]
+            blob=(out/Path(ref["path"]).name).read_bytes()
+            self.assertEqual(hashlib.sha256(blob).hexdigest(),ref["sha256"])
+            self.assertEqual(json.loads(blob)["decision"],row)
+            self.assertEqual(core["interval_event_history"],result["interval_event_history"])
+            self.assertNotIn("passages",core["priority_decisions"][0]["priority_filing_evidence"]["documents"][0])
+            self.assertEqual(core["priority_decisions"][0]["automatic_economics"]["reverse_scenario_count"],1)
+
+    def test_rotation_attempt_ledger_prefers_unreviewed_alternative(self):
+        from execution_intelligence_104 import focus_order
+        now=datetime(2026,12,8,tzinfo=timezone.utc)
+        def row(t):
+            return {"ticker":t,"outside_original_200":True,"quote":{"price":4}}
+        rows=[row(t) for t in "ABCDE"]
+        old=(now-timedelta(hours=2)).isoformat()
+        blocked={"decision":"NO_ENTRY_EVIDENCE_BLOCKED","review_due_utc":old,"last_attempt_at_utc":old}
+        prior={"priority_decisions":[dict(blocked,ticker=t) for t in "ABC"],
+               "priority_rotation_ledger":{"D":blocked}}
+        self.assertIn("E",[r["ticker"] for r in focus_order(rows,prior,now)[:3]])

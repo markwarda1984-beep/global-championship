@@ -360,6 +360,25 @@ def select(rows, original, priority, count):
             if group and len(chosen)<count: chosen.append(group.pop(0))
     return [by[t] for t in chosen[:count]]
 
+def write_manifest(out,base):
+    """Keep every hash-addressed file discoverable even beyond 100 KB."""
+    for p in out.glob("manifest.part*.json"):p.unlink()
+    files=[{"path":"reports/global/"+p.name,"bytes":p.stat().st_size,
+            "sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+           for p in sorted(out.glob("*.json")) if p.name!="manifest.json"]
+    manifest=dict(base,files=files)
+    raw=json.dumps(manifest,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()
+    if len(raw)<95000:
+        dump(out/"manifest.json",manifest)
+        return
+    parts=[]
+    for i in range(0,len(files),400):
+        name=f"manifest.part{i//400:03}.json"
+        blob=dump(out/name,dict(base,files=files[i:i+400]))
+        parts.append({"path":"reports/global/"+name,"bytes":len(blob),
+                      "sha256":hashlib.sha256(blob).hexdigest()})
+    dump(out/"manifest.json",dict(base,files=[],manifest_parts=parts,file_count=len(files)))
+
 def indexed(out,name,rows,base):
     parts=[]; batch=[]
     for row in rows:
@@ -651,9 +670,9 @@ def run(root=ROOT, screen_count=0,budget=900):
         'current_count':session_counts['CURRENT_OPEN_SESSION']+session_counts['LATEST_COMPLETED_SESSION'],
         'denominator':len(screened),'unknown_calendar_total':sum(r.get('exchange') not in windows for r in screened),'missing_price_unknown_calendar_overlap':sum(not r['quote'].get('price') and r.get('exchange') not in windows for r in screened),'note':'Missing prices take precedence; calendar unknown totals and overlap are separate. Separate from literal 24-hour metric; unknown venues not counted as fresh. US regular-session calendar proxy for NASDAQ, NYSE American, NYSE Arca, Cboe and IEX; OTC and unknown venues remain unverified.'}
     dump(out/'coverage.json',metrics)
-    files=[{'path':'reports/global/'+p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.glob('*.json')) if p.name!='manifest.json']
-    dump(out/'manifest.json',dict(base,files=files))
-    assert all(p.stat().st_size<100000 for p in out.glob('*.json'))
+    write_manifest(out,base)
+    oversized=[(p.name,p.stat().st_size) for p in out.glob('*.json') if p.stat().st_size>=100000]
+    if oversized:raise ValueError('Oversized global report files: '+str(oversized))
     return metrics
 
 if __name__=='__main__':

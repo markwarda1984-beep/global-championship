@@ -257,3 +257,28 @@ class IndependentASXRecoveryTests(unittest.TestCase):
         self.assertFalse(row["fresh_24h"])
         self.assertEqual(row["exchange_date_only_observation"]["price"],11)
         self.assertIsNone(row["exchange_date_only_observation"]["as_of_utc"])
+
+
+class ManifestPartitionTests(unittest.TestCase):
+    def test_large_manifest_preserves_every_file_and_hash(self):
+        import tempfile,json,hashlib
+        from pathlib import Path
+        from global_expansion_97 import write_manifest
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            for i in range(800):
+                (out/f"test.{i:03}.json").write_text('{"orders_enabled":false}')
+            base={"orders_enabled":False,"orders_generated":0}
+            write_manifest(out,base)
+            manifest=json.loads((out/"manifest.json").read_text())
+            self.assertEqual(manifest["file_count"],800)
+            entries=[]
+            for p in manifest["manifest_parts"]:
+                raw=(out/Path(p["path"]).name).read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),p["sha256"])
+                entries.extend(json.loads(raw)["files"])
+            self.assertEqual(len(entries),800)
+            self.assertEqual(len({x["path"] for x in entries}),800)
+            self.assertTrue(all(p.stat().st_size<100000 for p in out.glob("*.json")))
+            write_manifest(out,base)
+            self.assertEqual(json.loads((out/"manifest.json").read_text())["file_count"],800)

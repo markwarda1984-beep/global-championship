@@ -2,6 +2,8 @@
 No order generation, simulated fills, invented entry limits or broker connection.
 """
 import argparse
+import hashlib
+import copy
 import json
 import math
 import subprocess
@@ -188,16 +190,21 @@ def focus_order(ranked, prior, now):
             return event.get("validation_status")=="REVIEWED_PRIMARY_EVENT" and 0<=(datetime.fromisoformat(event["event_date"]).date()-now.date()).days<=7
         except (ValueError,TypeError,KeyError):return False
     ordered=[r for r in candidates if reviewed(r)]+[r for r in candidates if not reviewed(r)]
-    previous={r.get("ticker"):r for r in prior.get("priority_decisions",[])}
+    previous=dict(prior.get("priority_rotation_ledger") or {})
+    for r in prior.get("priority_decisions",[]):
+        previous[r.get("ticker")]=dict(previous.get(r.get("ticker"),{}),**r)
     def stalled(r):
         p=previous.get(r["ticker"],{})
         due=stamp(p.get("review_due_utc"))
         return (p.get("decision")=="NO_ENTRY_EVIDENCE_BLOCKED" and due and due<=now) or p.get("commercial_path_disposition")=="NO_BUY_ON_EXISTING_COMMERCIAL_CASHFLOW_SCENARIO"
     replaceable=[i for i,r in enumerate(ordered[:3]) if stalled(r) and not reviewed(r) and not imminent(r)]
     if not replaceable:return ordered
-    alternatives=[r for r in ordered[3:] if not stalled(r) and r.get("outside_original_200") and (r.get("financials") or {}).get("source_document_sha256") and positive((r.get("quote") or {}).get("price"))]
+    # Missing financials prompt enrichment rather than excluding an identified alternative.
+    alternatives=[r for r in ordered[3:] if r.get("outside_original_200") and positive((r.get("quote") or {}).get("price"))]
     if alternatives:
         alternatives.sort(key=lambda r:(not imminent(r),
+            previous.get(r["ticker"],{}).get("last_attempt_at_utc") or "",
+            stalled(r),not bool((r.get("financials") or {}).get("source_document_sha256")),
             not bool((r.get("commercial_guidance_sensitivity") or {}).get("scenarios")),
             not bool((r.get("automatic_economics") or {}).get("reverse_scenarios")),
             r.get("last_researched_at_utc") or "",r.get("research_rank",999),r["ticker"]))
@@ -231,6 +238,55 @@ def refresh_priority_candidates(root, ranked, now, enrich_fn=None):
     except Exception as exc:
         return {},{"status":"FAILED_PRIOR_RESEARCH_RETAINED","attempted":len(selected),"refreshed":0,
                    "error":type(exc).__name__,"missing_tickers":[r["ticker"] for r in selected]}
+
+def compact_execution_report(out, result):
+    """Keep the primary report small without discarding detailed issuer evidence."""
+    core=copy.deepcopy(result)
+    index=[]
+    for i,row in enumerate(core.get("priority_decisions",[])):
+        name=f"priority_detail_{i:03}.json"
+        payload={"published_at_utc":core["published_at_utc"],"orders_enabled":False,
+                 "orders_generated":0,"decision":row}
+        raw=json.dumps(payload,allow_nan=False,separators=(",",":")).encode()
+        if len(raw)>=100000:raise ValueError("priority evidence record exceeds compact chunk limit")
+        tmp=out/(name+".tmp");tmp.write_bytes(raw);tmp.replace(out/name)
+        entry={"path":"reports/execution_104/"+name,"bytes":len(raw),
+               "sha256":hashlib.sha256(raw).hexdigest(),"ticker":row["ticker"]}
+        index.append(entry)
+        filing=row.get("priority_filing_evidence")
+        if isinstance(filing,dict):
+            for doc in filing.get("documents",[]):
+                doc.pop("passages",None)
+        auto=row.get("automatic_economics")
+        if isinstance(auto,dict):
+            reverse=auto.pop("reverse_scenarios",None)
+            if reverse is not None:auto["reverse_scenario_count"]=len(reverse)
+        row["detail_file"]=entry["path"]
+    core["priority_detail_files"]=index
+    for p in out.glob("priority_detail_*.json"):
+        if p.name not in {Path(x["path"]).name for x in index}:p.unlink()
+    def encode():
+        return json.dumps(core,allow_nan=False,separators=(",",":")).encode()
+    raw=encode()
+    diagnostic=[]
+    for field in ("loser_research_queue","observed_replay","catalyst_calendars","audit_summary"):
+        if len(raw)<95000:break
+        value=core.get(field)
+        if not value:continue
+        name=f"diagnostic_{field}.json"
+        blob=json.dumps({"published_at_utc":core["published_at_utc"],"orders_enabled":False,
+                         "orders_generated":0,field:value},allow_nan=False,separators=(",",":")).encode()
+        if len(blob)>=100000:continue
+        tmp=out/(name+".tmp");tmp.write_bytes(blob);tmp.replace(out/name)
+        diagnostic.append({"field":field,"path":"reports/execution_104/"+name,
+                           "bytes":len(blob),"sha256":hashlib.sha256(blob).hexdigest()})
+        core[field]=[] if isinstance(value,list) else {}
+        core["diagnostic_files"]=diagnostic
+        raw=encode()
+    for p in out.glob("diagnostic_*.json"):
+        if p.name not in {Path(x["path"]).name for x in diagnostic}:p.unlink()
+    if len(raw)>=100000:raise ValueError("execution core exceeds compact report size limit")
+    return raw
 
 def run(root=ROOT, now=None, offline=False):
     now=now or datetime.now(timezone.utc)
@@ -283,6 +339,11 @@ def run(root=ROOT, now=None, offline=False):
             decision["overdue"]=bool(stamp(decision["review_due_utc"]) and stamp(decision["review_due_utc"])<now)
             chosen.append(decision);seen.add(r["ticker"])
         if len(chosen)==3:break
+    ledger=dict(prior.get("priority_rotation_ledger") or {})
+    for d in chosen:
+        ledger[d["ticker"]]={k:d.get(k) for k in ("decision","commercial_path_disposition","review_due_utc")}
+        ledger[d["ticker"]]["last_attempt_at_utc"]=decision_now.isoformat()
+    ledger=dict(sorted(ledger.items(),key=lambda item:item[1].get("last_attempt_at_utc") or "",reverse=True)[:48])
     old=prior.get("threshold_state",{}); state={}; alerts=[]
     if not offline:
         from decision_intelligence_101 import Sources, market_quote
@@ -419,7 +480,7 @@ def run(root=ROOT, now=None, offline=False):
     n=coverage.get("screened_count"); retrieved=coverage.get("price_retrieved"); fresh=coverage.get("fresh_24h_count")
     result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
         "valuation_completion_required":False,"priority_evidence_refresh":refresh_health,
-        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"intrinsic_priority_decisions":intrinsic,"forward_priority_decisions":forward_priority,
+        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"priority_rotation_ledger":ledger,"intrinsic_priority_decisions":intrinsic,"forward_priority_decisions":forward_priority,
         "btc_recovery_decision":btc,"btc_recovery_history":btc_history,"btc_recovery_seen_ids":seen_recovery_ids,
         "threshold_state":state,"new_threshold_events":alerts,
         "historical_breaches":historical_breaches,
@@ -451,8 +512,7 @@ def run(root=ROOT, now=None, offline=False):
         "limitations":["Threshold crossings are between observed timestamped samples, not verified executable fills.",
                        "Coverage uses the published dynamic full-universe report, not a fresh retrieval at execution report time.",
                        "Primary financial evidence and broker execution blockers remain explicit; no automatic trade."]}
-    raw=json.dumps(result,allow_nan=False,separators=(",",":")).encode()
-    if len(raw)>=100000:raise ValueError("10.4 compact report size limit")
+    raw=compact_execution_report(out,result)
     path=out/"execution_intelligence_104.json";tmp=path.with_suffix(".tmp")
     tmp.write_bytes(raw);tmp.replace(path)
     return result

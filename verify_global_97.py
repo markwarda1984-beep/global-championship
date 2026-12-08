@@ -17,7 +17,17 @@ def verify(ref=None):
             params={'ref':ref},headers={'Authorization':'Bearer '+os.environ['GH_TOKEN']},timeout=30)
         r.raise_for_status();return base64.b64decode(r.json()['content'])
     manifest=json.loads(fetch('reports/global/manifest.json'))
-    for f in manifest['files']:
+    files=list(manifest['files'])
+    for part in manifest.get('manifest_parts',[]):
+        raw=fetch(part['path'])
+        assert len(raw)==part['bytes']<100000
+        assert hashlib.sha256(raw).hexdigest()==part['sha256']
+        data=json.loads(raw)
+        assert data['orders_enabled'] is False
+        files.extend(data['files'])
+    if 'file_count' in manifest:assert len(files)==manifest['file_count']
+    assert len({f['path'] for f in files})==len(files)
+    for f in files:
         raw=fetch(f['path'])
         assert len(raw)==f['bytes']<100000
         assert hashlib.sha256(raw).hexdigest()==f['sha256']
