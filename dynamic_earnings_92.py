@@ -174,6 +174,108 @@ def provisional_model(record, row, policy, adapters, now):
             'note':'Latest reported annual diluted EPS held constant only for sensitivity. Not management guidance, normalized earnings or an entry recommendation.'},
             'counts_toward_supported_coverage':False}
 
+def analyst_forward_model(record, row, policy, now):
+    """Primary actuals -> explicit next-12-month analyst sensitivities, not guidance.
+    Use reported diluted EPS on a reconciled domestic common-share basis. Never
+    annualize one quarter, mix adjusted and statutory EPS, or substitute missing facts.
+    """
+    rec=row.get('reconciliation') or {}
+    currency=rec.get('financial_currency')
+    if (rec.get('status')!='RECONCILED' or rec.get('share_count_basis')!='ORDINARY_SHARES'
+            or rec.get('ordinary_shares_per_receipt')!=1 or not currency
+            or currency!=row.get('currency') or not rec.get('primary_source_url')
+            or not rec.get('primary_evidence_hash')):
+        return None,'RECONCILED_DOMESTIC_COMMON_SHARE_BASIS_REQUIRED'
+    if record.get('ticker') and record['ticker']!=row['ticker']:
+        return None,'PRIMARY_ISSUER_IDENTITY_MISMATCH'
+    model=policy['sector_policies'].get(row['sector_method'])
+    if not model:return None,'SPECIALIST_FORWARD_MODEL_REQUIRED'
+    def series(kind):
+        items={}
+        for f in observations(record,'eps_diluted',kind,currency,now):
+            if f.get('accounting_basis') not in ('US_GAAP','AASB_IFRS','IFRS') or f.get('unit')!=currency+'/shares':
+                continue
+            if f.get('is_management_forecast') or not f.get('period_start'):continue
+            duration=(date.fromisoformat(f['period_end'])-date.fromisoformat(f['period_start'])).days
+            if (kind=='ANNUAL' and 350<=duration<=380) or (kind=='QUARTER' and 75<=duration<=105):
+                items[f['period_end']]=f
+        return sorted(items.values(),key=lambda f:f['period_end'])
+    annual=series('ANNUAL');quarters=series('QUARTER')
+    if not annual or not recent(annual[-1]['period_end'],now,550):
+        return None,'DATED_ANNUAL_DILUTED_EPS_REQUIRED'
+    a=annual[-1]
+    # A reported annual EPS is preferable to a stale or discontinuous quarterly sum.
+    anchor=a['value'];anchor_end=a['period_end'];sources=[a];method='REPORTED_ANNUAL_DILUTED_EPS'
+    tail=quarters[-4:]
+    change=(row.get('assumptions') or {}).get('historical_filing_share_count_check',{}).get('observed_share_basis_change_pct')
+    comparable_shares=number(change) is not None and abs(change)<=15
+    if (len(tail)==4 and comparable_shares and recent(tail[-1]['period_end'],now,150)
+            and tail[-1]['period_end']>=a['period_end']
+            and len({f['accounting_basis'] for f in tail+[a]})==1
+            and all(1<=(date.fromisoformat(y['period_start'])-date.fromisoformat(x['period_end'])).days<=8
+                    for x,y in zip(tail,tail[1:]))):
+        anchor=sum(f['value'] for f in tail);anchor_end=tail[-1]['period_end'];sources=tail
+        method='APPROXIMATE_TRAILING_FOUR_REPORTED_DILUTED_EPS_SUM'
+    if not positive(anchor):return None,'NONPOSITIVE_EARNINGS_SPECIALIST_MODEL_REQUIRED'
+    rates=[];growth_sources=[]
+    for seq in (annual,quarters):
+        if not seq:continue
+        current=seq[-1];prior=comparable_prior(seq,current)
+        if (prior and positive(prior['value']) and positive(current['value'])
+                and recent(current['period_end'],now,550 if seq is annual else 150)):
+            rates.append(current['value']/prior['value']-1);growth_sources.extend([current,prior])
+    if not rates:return None,'COMPARABLE_EARNINGS_GROWTH_EVIDENCE_REQUIRED'
+    # Deliberately conservative mean reversion; these are stated model assumptions,
+    # not limits on issuer guidance or a claim about future reported EPS.
+    observed=statistics.median(rates);base=max(-.35,min(.50,observed*.5))
+    growth_rates={'bear':max(-.95,min(-.15,base-.25)),
+                  'base':base,'bull':max(base+.20,min(1.0,observed))}
+    eps={k:anchor*(1+growth_rates[k]) for k in SCENARIOS}
+    stress=policy['future_issuance_stress']
+    values={k:round(eps[k]*model['earnings_multiples'][k]/(1+stress[k]),4) for k in SCENARIOS}
+    if not 0<values['bear']<=values['base']<=values['bull']:
+        return None,'INCONSISTENT_SCENARIO_VALUES'
+    return {'status':'PRIMARY_ACTUALS_ANALYST_FORWARD_SCENARIOS_NOT_GUIDANCE',
+            'currency':currency,'scenarios':values,'eps_scenarios':eps,'anchor_eps':anchor,
+            'anchor_period_end':anchor_end,'anchor_method':method,'anchor_sources':sources,
+            'growth_sources':growth_sources,'observed_growth_rates':rates,
+            'growth_assumptions':growth_rates,'multiples':model['earnings_multiples'],
+            'future_issuance_stress':stress,'share_basis_evidence':rec.get('share_basis_source'),
+            'financial_source':rec['primary_source_url'],'financial_hash':rec['primary_evidence_hash'],
+            'counts_toward_supported_coverage':False,'buy_signal':False,'orders_enabled':False,
+            'limitations':'Analyst sensitivity, not issuer guidance or verified fair value; trailing EPS sum is approximate. Review acquisition, cash flow, leverage and dilution before manual entry.'},None
+
+
+def forward_review_rows(rows, now):
+    """Expose both guided and analyst scenarios, including failed risk gates.
+    Research ceiling targets 25% base upside and 2:1 reward/downside; not a buy limit.
+    """
+    result=[]
+    for r in rows:
+        v=r.get('forward') or r.get('analyst_forward')
+        if not v:continue
+        s=v['scenarios'];p=positive(r.get('price'))
+        ceiling=min(s['base']/1.25,(s['base']+2*s['bear'])/3)
+        returns={k:round(100*(s[k]/p-1),2) for k in SCENARIOS} if p else None
+        blockers=list(r.get('forward_validation_blockers') or [])
+        if not r.get('forward'):blockers.append('ANALYST_FORECAST_REQUIRES_INDEPENDENT_REVIEW')
+        if not recent(r.get('quote_date'),now,7):blockers.append('DATED_PRICE_REFRESH_REQUIRED')
+        result.append({'ticker':r['ticker'],'currency':r.get('currency'),'price':p,
+            'quote_date':r.get('quote_date'),'price_source':r.get('price_source'),
+            'status':v['status'],'scenarios':s,'scenario_return_pct':returns,
+            'research_ceiling':round(ceiling,4),'entry_limit':None,
+            'distance_to_research_ceiling_pct':round(100*(ceiling/p-1),2) if p else None,
+            'financial_source':(v.get('guidance_source') or {}).get('source_url') or v.get('financial_source'),
+            'anchor_period_end':v.get('anchor_period_end') or (v.get('guidance_source') or {}).get('facts',{}).get('target_period_end'),
+            'model_assumptions':{k:v.get(k) for k in ('eps_range','eps_scenarios','anchor_eps','anchor_method','growth_assumptions','multiples','future_issuance_stress','assumptions') if v.get(k) is not None},
+            'risk_flags':blockers,'credible_forward_candidate':r.get('credible_forward_candidate',False),
+            'quote_fresh_for_research':bool(p and recent(r.get('quote_date'),now,7)),
+            'counts_toward_guidance_coverage':bool(r.get('forward')),'buy_signal':False,'orders_enabled':False})
+    result.sort(key=lambda r:(not r['quote_fresh_for_research'],r['scenario_return_pct'] is None,
+        -(r['distance_to_research_ceiling_pct'] if r['distance_to_research_ceiling_pct'] is not None else -1e9),r['ticker']))
+    return result
+
+
 def forward(guidance, row, periods, policy, adapters, now):
     if not guidance or not evidence_record(guidance,now,400):return None,['CURRENT_REVIEWED_MANAGEMENT_GUIDANCE_REQUIRED']
     if not re.fullmatch('[0-9a-f]{64}',guidance.get('source_document_sha256','')):return None,['GUIDANCE_DOCUMENT_HASH_REQUIRED']
@@ -294,6 +396,7 @@ def build(root, mode='scan', now=None):
                  ('revenue','net_income','group_net_income','eps_diluted','cash','debt_current','debt_noncurrent','lease_current','lease_noncurrent','issued_shares','diluted_weighted_shares','acquisition_cash_paid','stock_based_compensation','goodwill_impairment','fair_value_gain')}
         vals,missing=forward(guidance.get(ticker),old,record,policy,adapters,now)
         provisional=provisional_model(record,old,policy,adapters,now) if vals is None else None
+        analyst,analyst_blocker=analyst_forward_model(record,old,policy,now) if vals is None else (None,None)
         timing=recovery_context(old,raw_quotes.get(ticker,{}))
         flags=[]
         if vals and (date.fromisoformat(vals['guidance_source']['facts']['target_period_end'])-now.date()).days<=90:
@@ -327,7 +430,7 @@ def build(root, mode='scan', now=None):
             'price_source':old.get('price_source'),
             'historical':{'scenarios':old.get('scenarios'),'assumptions':old.get('assumptions'),'missing_inputs':old.get('missing_inputs'),
                           'status':old['assessment_status'],'report':f'reports/valuation_90_{suffix}.json'},
-            'forward':vals,'guidance_status':guidance_state(guidance.get(ticker),now),'provisional_forward':provisional,'forward_missing_inputs':missing,'forward_base_upside_pct':round(upside,2) if upside is not None else None,
+            'forward':vals,'guidance_status':guidance_state(guidance.get(ticker),now),'provisional_forward':provisional,'analyst_forward':analyst,'analyst_forward_blocker':analyst_blocker,'forward_missing_inputs':missing,'forward_base_upside_pct':round(upside,2) if upside is not None else None,
             'financial_currency':currency,'latest_primary_metrics':metrics,'cash_flow':cash,
             'quarterly_revenue':acceleration(record,'revenue',currency,now),'quarterly_earnings':acceleration(record,'net_income',currency,now),
             'ttm_net_income':ttm(record,'net_income',currency,now),'issued_share_change_pct':share_change,
@@ -365,10 +468,14 @@ def build(root, mode='scan', now=None):
                          'blocking_inputs':r['forward_missing_inputs'],'risk_flags':r['adjustment_and_risk_flags'],
                          'counts_toward_supported_coverage':r['forward'] is not None,'buy_signal':False,'orders_enabled':False})
     research.sort(key=lambda r:(not r['preferred_25_50pct_upside'],r['base_upside_pct'] is None,-(r['base_upside_pct'] or 0),r['ticker']))
+    forward_reviews=forward_review_rows(rows,now)
+    coverage.update(analyst_forward_scenarios_original_200=sum(bool(r.get('analyst_forward')) for r in fixed),
+        forward_research_total_original_200=sum(bool(r.get('forward') or r.get('analyst_forward')) for r in fixed),
+        credible_forward_original_200=sum(bool(r.get('credible_forward_candidate')) for r in fixed))
     out={'schema_version':'9.2-dynamic-earnings-1','published_at_utc':now.isoformat(),'mode':mode,'coverage_comparison':coverage,
          'companies':rows,'ranked_pre_recovery_top10':ranked,'validated_pre_recovery_rankings':ranked,
          'validated_forward_rankings':[r for r in research if next(x for x in rows if x['ticker']==r['ticker'])['credible_forward_candidate']],
-         'provisional_research_rankings':research,
+         'provisional_research_rankings':research,'forward_review_rankings':forward_reviews,
          'validation_cases':{t:next(r for r in rows if r['ticker']==t) for t in ('HPE','SKS.AX','DUG.AX')},
          'broker_preferences':{'stocks':'Webull','crypto':'Kraken','trial_budget':1000,'trial_currency':'AUD','availability':'NOT_VERIFIED_IN_USER_ACCOUNTS','execution_enabled':False},
          'policy':policy,'orders_enabled':False,'orders_generated':0,

@@ -307,6 +307,28 @@ def run(root=ROOT, now=None, offline=False):
         if not r.get("ticker"):continue
         q={} if offline else market_quote(src,r["ticker"],now)
         intrinsic.append(intrinsic_decision(r,q,datetime.now(timezone.utc) if not offline else now))
+    # Separately surface new forward scenarios; no legacy historical-entry veto.
+    forward_priority=[]
+    f_index=read(root/'reports/bridge/forward_review_rankings.json')
+    f_at=stamp(f_index.get('published_at_utc'))
+    if f_at and timedelta(0)<=now-f_at<=timedelta(hours=48):
+        import hashlib
+        f_rows=[]
+        for chunk in f_index.get('chunks',[]):
+            p=root/chunk['path']
+            if p.parent!=bridge_path.parent or not p.exists():continue
+            raw=p.read_bytes()
+            if len(raw)==chunk.get('bytes') and hashlib.sha256(raw).hexdigest()==chunk.get('sha256'):
+                f_rows.extend(json.loads(raw).get('rows',[]))
+        for row in [x for x in f_rows if x.get('quote_fresh_for_research') and (x.get('scenario_return_pct') or {}).get('base',0)>0][:3]:
+            q={} if offline else market_quote(src,row['ticker'],now)
+            px=q.get('price');ts=stamp(q.get('as_of_utc'));s=row['scenarios']
+            fresh=bool(positive(px) and ts and timedelta(0)<= (now if offline else datetime.now(timezone.utc))-ts <=timedelta(hours=24) and q.get('currency')==row['currency'] and q.get('source_url'))
+            forward_priority.append({**row,'quote_at_utc':q.get('as_of_utc'),'quote_source':q.get('source_url'),
+                'latest_price':px if fresh else None,'latest_scenario_return_pct':{k:round(100*(v/px-1),2) for k,v in s.items()} if fresh else None,
+                'disposition':('NO_BUY_ABOVE_RESEARCH_CEILING' if px>row['research_ceiling'] else 'URGENT_INDEPENDENT_FORWARD_REVIEW') if fresh else 'EVIDENCE_BLOCKED_TIMESTAMPED_QUOTE',
+                'manual_entry_requirements':['INDEPENDENT_SCENARIO_AND_FINANCIAL_RISK_REVIEW','BROKER_SPREAD_FEES_FX_AND_REMAINING_CAPITAL'],
+                'entry_limit':None,'buy_signal':False,'orders_enabled':False})
     for d,r in zip(chosen,[next((x for x in ranked if x["ticker"]==p["ticker"]),{}) for p in chosen]):
         d["strategy"]=pathway(r)
     for ticker,rule in RULES.items():
@@ -397,7 +419,7 @@ def run(root=ROOT, now=None, offline=False):
     n=coverage.get("screened_count"); retrieved=coverage.get("price_retrieved"); fresh=coverage.get("fresh_24h_count")
     result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
         "valuation_completion_required":False,"priority_evidence_refresh":refresh_health,
-        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"intrinsic_priority_decisions":intrinsic,
+        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"intrinsic_priority_decisions":intrinsic,"forward_priority_decisions":forward_priority,
         "btc_recovery_decision":btc,"btc_recovery_history":btc_history,"btc_recovery_seen_ids":seen_recovery_ids,
         "threshold_state":state,"new_threshold_events":alerts,
         "historical_breaches":historical_breaches,
@@ -421,6 +443,7 @@ def run(root=ROOT, now=None, offline=False):
             "retrieval_pct":coverage.get("price_retrieval_pct"),"freshness_pct":coverage.get("fresh_24h_pct"),"session_freshness":coverage.get("session_freshness"),
             "historical_supported":bridge.get("historical_supported"),"forward_supported":bridge.get("forward_supported"),
             "valuation_coverage_as_of_utc":bridge.get("published_at_utc"),
+            "analyst_forward_scenarios":bridge.get("analyst_forward_scenarios"),"forward_research_total":bridge.get("forward_research_total"),"credible_forward_count":bridge.get("credible_forward_count"),
             "retrieval_gap_to_target":max(0,math.ceil(n*.99)-retrieved) if n and retrieved is not None else None,
             "freshness_gap_to_target":max(0,math.ceil(n*.99)-fresh) if n and fresh is not None else None},
         "audit_summary":audit_summary,"observed_replay":observed[:10]+[r for r in observed[-10:] if r not in observed[:10]],
