@@ -9,8 +9,9 @@ import xml.etree.ElementTree as ET
 RSS = {
     "prn_financial": ("GLOBAL_ISSUER_DISTRIBUTION", "https://www.prnewswire.com/rss/financial-services-latest-news.rss"),
     "prn_technology": ("GLOBAL_ISSUER_DISTRIBUTION", "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss"),
-    "prn_biotech": ("BIOTECH_READOUTS", "https://www.prnewswire.com/rss/health/biotechnology-news.rss"),
-    "fda_drugs": ("BIOTECH_FDA", "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/drugs/rss.xml"),
+    "prn_biotech": ("BIOTECH_READOUTS", "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss"),
+    "fda_drugs": ("BIOTECH_FDA", "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml"),
+    "prn_all": ("GLOBAL_ISSUER_DISTRIBUTION","https://www.prnewswire.com/rss/news-releases-list.rss"),
     "fda_press": ("BIOTECH_FDA", "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml"),
 }
 REGIONAL = {
@@ -86,6 +87,32 @@ def supplemental_sources(now,fetch,rss_leads,ticker_pointers,prior_health):
         for name,kind,rows,status in pool.map(run,jobs):
             if kind=="social":social.extend(rows);social_health[name]=status
             else:news.extend(rows);health[name]=status
+    # Official dated HTML fallback independent of failed RSS endpoints.
+    url="https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs"
+    try:
+        from bs4 import BeautifulSoup
+        from urllib.parse import urljoin
+        import re
+        soup=BeautifulSoup(fetch(url,None),"html.parser")
+        section=soup.select_one("main") or soup
+        day=None;found=[]
+        for tag in section.find_all(["h2","h3","h4","p","a"]):
+            label=" ".join(tag.stripped_strings)
+            try:
+                d=datetime.strptime(label,"%B %d, %Y").date()
+                day=d if now.date()-timedelta(days=14)<=d<=now.date() else None
+            except ValueError:pass
+            if tag.name!="a" or not day or not re.search(r"\b(approv\w+|safety|clinical|guidance|labeling|withdraw\w+)\b",label,re.I):continue
+            target=urljoin(url,tag.get("href",""))
+            if urlparse(target).scheme!="https" or urlparse(target).hostname not in ("www.fda.gov","fda.gov") or target==url:continue
+            found.append({"lead_id":hashlib.sha256(target.encode()).hexdigest()[:20],"title":label[:500],"source_url":target,
+                "publication_date":day.isoformat(),"published_at_utc":None,"first_observed_at_utc":now.isoformat(),
+                "region":"BIOTECH_FDA","provider":"fda_official_html","ticker_pointers":[],
+                "validation_status":"OFFICIAL_DATED_LISTING_NOT_REVIEWED_PDUFA","buy_signal":False,"orders_enabled":False,
+                "valuation_required_for_discovery":False})
+        unique={r["lead_id"]:r for r in found}
+        news.extend(unique.values());health["fda_official_html"]={"status":"LEADS_RETRIEVED" if unique else "NO_PARSED_ROWS_COVERAGE_UNVERIFIED","count":len(unique),"source_url":url,"coverage":"Official dated links; verify linked announcement"}
+    except Exception as exc:health["fda_official_html"]=outcome(exc,url)
     return news,health,social[:40],social_health
 
 def input_vintage(obj,now,limit_seconds):

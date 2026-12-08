@@ -542,8 +542,13 @@ def run(root=ROOT, now=None, offline=False):
         "priority_market_references":priority_market_references,
         "input_vintages":result["input_vintages"],"recovery_accountability":recovery,
         "recovery_delivery_status":"UNVERIFIED_NO_NOTIFICATION_RECEIPTS",
+        "alert_receipt_protocol":{"status":"TASK_RESULT_RECONCILIATION_REQUIRED","provider_seen_ids_are_not_delivery":True,"result_marker":"ALERT_EVENT_ID:","actual_user_read_receipt_available":False},
         "btc_book":{"bid_aud":btc.get("bid_aud"),"ask_aud":btc.get("ask_aud"),"spread_pct":btc.get("spread_pct"),
                     "retrieved_at_utc":btc.get("book_retrieved_at_utc"),"execution_verified":False},
+        "broker_execution_access":{"webull":"AUTHENTICATED_MARKET_DATA_NOT_CONFIGURED_MANUAL_BROKER_CHECK",
+            "kraken":"PUBLIC_BID_ASK_NOT_ACCOUNT_ORDER_PREVIEW","orders_enabled":False,
+            "webull_documentation":"https://developer.webull.com.au/apis/docs/market-data-api/getting-started/",
+            "manual_confirmation_required":["ACTUAL_BID_ASK_OR_LIMIT_ORDER_PREVIEW","FEES_FX_MINIMUM_AND_CAPITAL","NO_ASSUMED_FILL"]},
         "source_health":read(research/"primary_catalyst_screens_103.json").get("source_health",{}),
         "asx_coverage":read(research/"asx_discovery_101.json").get("coverage",{}),
         "audit_summary":audit_summary}

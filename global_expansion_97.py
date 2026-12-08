@@ -29,18 +29,22 @@ class Client:
     """Bounded requests, persisted TTL cache, host cooldown and explicit telemetry."""
     def __init__(self, root, budget=900):
         self.root=root; self.deadline=time.monotonic()+budget
-        self.health={}; self.cooldowns={}; self.network_failures=Counter(); self.lock=Lock()
+        self.health={}; self.cooldowns={}; self.network_failures=Counter(); self.endpoint_404=Counter(); self.lock=Lock()
     def cache_observed_at(self,url):
         path=self.root/'data/global_cache_97'/hashlib.sha256(url.encode()).hexdigest()
         return datetime.fromtimestamp(path.stat().st_mtime,timezone.utc) if path.exists() else None
     def get(self, url, ttl=3600):
         from urllib.parse import urlparse
         host=urlparse(url).netloc
+        endpoint_family="asx_company" if host=="www.asx.com.au" and urlparse(url).path.startswith("/asx/1/company/") else None
         path=self.root/'data/global_cache_97'/hashlib.sha256(url.encode()).hexdigest()
         with self.lock:
             h=self.health.setdefault(host, Counter())
             if path.exists() and time.time()-path.stat().st_mtime<ttl:
                 h['cache_hits']+=1; return path.read_text()
+            if endpoint_family and self.endpoint_404[endpoint_family]>=8:
+                h["obsolete_endpoint_skips"]+=1
+                raise RuntimeError("REPEATED_ENDPOINT_404")
             if time.monotonic()>self.deadline or self.cooldowns.get(host,0)>time.monotonic():
                 h['budget_or_cooldown_skips']+=1
                 h['budget_skips' if time.monotonic()>self.deadline else 'cooldown_skips']+=1
@@ -71,6 +75,8 @@ class Client:
                         h['network_circuit_breaker_trips']+=1
                 if isinstance(exc,requests.exceptions.HTTPError) and exc.response is not None:
                     h['http_status_'+str(exc.response.status_code)]+=1
+                    if endpoint_family and exc.response.status_code==404:
+                        self.endpoint_404[endpoint_family]+=1
             if ttl>=86400 and path.exists():
                 with self.lock: h['stale_directory_cache_fallbacks']+=1
                 return path.read_text()
@@ -81,10 +87,10 @@ def security_class(title, explicit_etf=False, asx=False):
     title=str(title or '')
     if explicit_etf or re.search(r'\bETF\b|exchange traded fund',title,re.I):return 'ETF'
     if asx:
-        if re.search(r'\bABS TRUST\b|\bASSET BACKED SECURITIES\b|\bDEBENTURES\b|\bCAPITAL NOTES\b',title,re.I):return 'DEBT_SECURITY'
+        if re.search(r'\b(?:ABS|RMBS|CMBS) TRUST\b|\bRESIDENTIAL SECURITIES TRUST\b|\bASSET BACKED SECURITIES\b|\bDEBENTURES\b|\bCAPITAL NOTES\b',title,re.I):return 'DEBT_SECURITY'
         if re.search(r'\b(?:AUSTRALIAN SECURITIES & INVESTMENT COMMISSION|AUSTRALIAN COMPETITION & CONSUMER COMMISSION)\b',title,re.I):return 'NON_OPERATING_AGENCY'
         return 'EQUITY'
-    if re.search(r'\b(?:preferred|preference) (?:stock|share[s]?)\b',title,re.I):return 'PREFERRED'
+    if re.search(r'\b(?:preferred|preference) (?:stock|share[s]?)\b|\bPfd\s+Shs\b',title,re.I):return 'PREFERRED'
     if re.search(r'\b(?:warrants?)(?:,| to purchase| exercisable|$)|\b(?:redeemable|whole) warrants?\b',title,re.I):return 'WARRANT'
     if re.search(r'\b(?:rights|units),? each (?:consisting|entitling|representing)\b',title,re.I):return 'RIGHT_OR_COMPOSITE_UNIT'
     if re.search(r'\b(?:debentures|notes due|bonds due|senior notes|subordinated notes)\b',title,re.I):return 'DEBT_SECURITY'
@@ -104,7 +110,7 @@ def universe(client, original):
             if name=='sec':
                 obj=json.loads(body)
                 records=[dict(zip(obj['fields'],r)) for r in obj['data']]
-                records=[dict(ticker=r['ticker'].replace('.','-'),cik=r.get('cik'),name=r['name'],exchange={'Nasdaq':'NASDAQ','NYSE':'NYSE','NYSE American':'NYSE_AMERICAN'}.get(r.get('exchange'),r.get('exchange') or 'UNKNOWN'),country='UNKNOWN',sector='UNKNOWN',security_type='EQUITY',source=url) for r in records]
+                records=[dict(ticker=r['ticker'].replace('.','-'),cik=r.get('cik'),name=r['name'],exchange={'Nasdaq':'NASDAQ','NYSE':'NYSE','NYSE American':'NYSE_AMERICAN'}.get(r.get('exchange'),r.get('exchange') or 'UNKNOWN'),country='UNKNOWN',sector='UNKNOWN',security_type=security_class(r['name']),source=url) for r in records]
             elif name=='asx':
                 lines=body.splitlines(); start=next(i for i,l in enumerate(lines) if 'ASX code' in l)
                 records=[dict(ticker=r['ASX code']+'.AX',name=r['Company name'],sector=r.get('GICS industry group','UNKNOWN'),country='UNKNOWN',exchange='ASX',security_type=security_class(r['Company name'],asx=True),source=url) for r in csv.DictReader(lines[start:])]
@@ -119,7 +125,9 @@ def universe(client, original):
                 if not t or len(t)>20: continue
                 # Preserve original metadata and thresholds; registry adds identity only.
                 if t in rows:
-                    for k in ('exchange','source','country'): rows[t][k]=row[k]
+                    for k in ('exchange','source','country'):
+                        if row[k] not in (None,'UNKNOWN','None') or not rows[t].get(k):
+                            rows[t][k]=row[k]
                     if rows[t].get('security_type')=='EQUITY': rows[t]['security_type']=row['security_type']
                     if row.get('cik'): rows[t]['cik']=row['cik']
                     if row.get('security_title'): rows[t]['security_title']=row['security_title']
@@ -218,6 +226,21 @@ def asx_public_quote(payload,ticker,now):
         'currency':'AUD','source':'asx_public_company_snapshot','session':'DATED_EXCHANGE_SNAPSHOT_NOT_EXECUTABLE',
         'missing_inputs':['EXACT_MARKET_TRADE_TIMESTAMP','EXECUTABLE_BROKER_QUOTE']}
 
+def preferred_provider_alias(row):
+    # Only explicitly classified preferred exchange series, never common shares.
+    m=re.fullmatch(r"([A-Z]{1,6})-([A-Z])",row.get("ticker",""))
+    if not m or row.get("security_type")!="PREFERRED" or row.get("exchange") not in ("NYSE","NASDAQ","NYSE_AMERICAN"):
+        return None
+    return m.group(1)+"-P"+m.group(2)
+
+def needs_session_recovery(quote,venue,now,windows):
+    state=session_freshness(quote,venue,now,windows)
+    if state in ("CURRENT_OPEN_SESSION","LATEST_COMPLETED_SESSION"):
+        return False
+    if state=="EXCHANGE_CALENDAR_UNVERIFIED":
+        return not quote.get("fresh_24h")
+    return True
+
 def quotes(client, selected, now):
     result={}; attempts=Counter()
     # Spark is batched separately from chart fallback; failures do not mean zero prices.
@@ -228,6 +251,7 @@ def quotes(client, selected, now):
             obj=json.loads(client.get(url,300))
             for item in obj.get('spark',{}).get('result',[]):
                 response=item['response'][0];meta=response['meta']
+                if meta.get('symbol') and meta['symbol'].upper()!=str(item.get('symbol','')).upper():continue
                 q=valid_quote(meta.get('regularMarketPrice'),meta.get('regularMarketTime'),NOW())
                 if q:
                     previous=meta.get('chartPreviousClose')
@@ -245,7 +269,7 @@ def quotes(client, selected, now):
         q=result.get(row['ticker'],{})
         # A verified last completed regular session does not need repeated
         # weekend/holiday requests solely to satisfy a literal 24-hour clock.
-        return not q.get('fresh_24h') and session_freshness(q,row.get('exchange'),NOW(),windows) not in ('LATEST_COMPLETED_SESSION','CURRENT_OPEN_SESSION')
+        return needs_session_recovery(q,row.get('exchange'),NOW(),windows)
     unresolved=[r for r in selected if needs_recovery(r)]
     attempts['closed_session_retries_avoided']=sum(not result.get(r['ticker'],{}).get('fresh_24h') and not needs_recovery(r) for r in selected)
     recovery_batches=[unresolved[i:i+20] for i in range(0,len(unresolved),20)]
@@ -257,6 +281,22 @@ def quotes(client, selected, now):
                 if not old.get('as_of_utc') or q['as_of_utc']>old['as_of_utc']:
                     result[ticker]=q
                     attempts['secondary_spark_improvements']+=1
+    canonical={r["ticker"] for r in selected}
+    aliases={}
+    for row in selected:
+        if result.get(row["ticker"],{}).get("price"):continue
+        alias=preferred_provider_alias(row)
+        if alias and alias not in canonical:
+            aliases[alias]=row["ticker"]
+    alias_rows=[{"ticker":a} for a in sorted(aliases)]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for found,failed in pool.map(batch_job,[alias_rows[i:i+20] for i in range(0,len(alias_rows),20)]):
+            attempts["preferred_alias_batch_failures"]+=failed
+            for alias,q in found.items():
+                if alias in aliases and q.get("currency")=="USD":
+                    result[aliases[alias]]=dict(q,provider_symbol=alias,source="yahoo_preferred_series_alias",
+                       identity_basis="EXPLICIT_PREFERRED_EXCHANGE_SERIES_PROVIDER_SYMBOL",execution_status="NOT_EXECUTABLE")
+                    attempts["preferred_alias_recovered"]+=1
     def fallback(row):
         ticker=row['ticker']
         # Never replace a valid earlier provider quote with an older or undated sample.
@@ -267,13 +307,15 @@ def quotes(client, selected, now):
             old_stamp=best.get('as_of_utc');new_stamp=q.get('as_of_utc')
             if (not best.get('price') or (new_stamp and (not old_stamp or new_stamp>old_stamp))):best=q
         for host in ('query1.finance.yahoo.com','query2.finance.yahoo.com'):
-            url=f'https://{host}/v8/finance/chart/{ticker}?range=5d&interval=1d'
+            intraday=bool(best.get('price') and windows.get(row.get('exchange'),{}).get('open'))
+            query='range=1d&interval=5m&includePrePost=true' if intraday else 'range=5d&interval=1d'
+            url=f'https://{host}/v8/finance/chart/{ticker}?{query}'
             try:
                 meta=json.loads(client.get(url,300))['chart']['result'][0]['meta']
                 q=valid_quote(meta.get('regularMarketPrice'),meta.get('regularMarketTime'),NOW())
                 if q and (not meta.get('symbol') or meta['symbol'].upper()==ticker.upper()):
                     consider(dict(q,source=host,source_url=url,currency=meta.get('currency')))
-                    if best.get('fresh_24h'):return ticker,best
+                    if not needs_session_recovery(best,row.get('exchange'),NOW(),windows):return ticker,best
             except Exception: pass
         nasdaq_snapshot=None
         if row.get('exchange') in ('NASDAQ','NYSE','NYSE_AMERICAN','NYSE_ARCA','CBOE','IEX','OTC') and row.get('security_type')=='EQUITY':
@@ -284,7 +326,7 @@ def quotes(client, selected, now):
                 if q:
                     q['source_url']=url
                     consider(q)
-                    if best.get('fresh_24h'):return ticker,best
+                    if not needs_session_recovery(best,row.get('exchange'),NOW(),windows):return ticker,best
                     nasdaq_snapshot=q
             except Exception:pass
         # Query ASX even when Yahoo has a stale trade. Retain both observations
@@ -327,10 +369,24 @@ def quotes(client, selected, now):
     stale.sort(key=lambda r:(r.get('exchange') not in windows,r['ticker']))
     unknown=[r for r in stale if r.get('exchange') not in windows]
     known=[r for r in stale if r.get('exchange') in windows]
+    known.sort(key=lambda r:(r.get("security_type")!="EQUITY",r["ticker"]))
+    if len(known)>600:
+        eq=[r for r in known if r.get("security_type")=="EQUITY"]
+        other=[r for r in known if r.get("security_type")!="EQUITY"]
+        def rotate(group,n):
+            if not group:return []
+            off=(int(now.timestamp()//3600)*n)%len(group)
+            return (group[off:]+group[:off])[:n]
+        picked=rotate(eq,480)+rotate(other,120)
+        seen={r["ticker"] for r in picked}
+        picked += [r for r in known if r["ticker"] not in seen][:max(0,600-len(picked))]
+        attempts["individual_known_calendar_deferred"]=len(known)-len(picked)
+        known=picked
     if unknown:
         offset=(int(now.timestamp()//3600)*200)%len(unknown)
         unknown=(unknown[offset:]+unknown[:offset])[:200]
     attempts['individual_unknown_calendar_deferred']=len(stale)-len(known)-len(unknown)
+    missing.sort(key=lambda r:(r.get('security_type')!='EQUITY',r.get('exchange') in ('UNKNOWN','OTC'),r['ticker']))
     pending=missing+known+unknown
     attempts['individual_missing_price_candidates']=len(missing)
     attempts['individual_stale_recovery_candidates']=sum(bool(result.get(r['ticker'],{}).get('price')) for r in pending)
@@ -669,6 +725,19 @@ def run(root=ROOT, screen_count=0,budget=900):
     metrics['session_freshness']={'as_of_utc':measured_at.isoformat(),'counts':dict(session_counts),
         'current_count':session_counts['CURRENT_OPEN_SESSION']+session_counts['LATEST_COMPLETED_SESSION'],
         'denominator':len(screened),'unknown_calendar_total':sum(r.get('exchange') not in windows for r in screened),'missing_price_unknown_calendar_overlap':sum(not r['quote'].get('price') and r.get('exchange') not in windows for r in screened),'note':'Missing prices take precedence; calendar unknown totals and overlap are separate. Separate from literal 24-hour metric; unknown venues not counted as fresh. US regular-session calendar proxy for NASDAQ, NYSE American, NYSE Arca, Cboe and IEX; OTC and unknown venues remain unverified.'}
+    by_type={}
+    for row in screened:
+        q=row["quote"];kind=row.get("security_type") or "UNKNOWN"
+        c=by_type.setdefault(kind,Counter())
+        c["screened"]+=1;c["retrieved"]+=bool(q.get("price"))
+        c["fresh_24h"]+=bool(q.get("fresh_24h"))
+        c["session_fresh"]+=q.get("session_freshness_status") in ("CURRENT_OPEN_SESSION","LATEST_COMPLETED_SESSION")
+        c["missing"]+=not bool(q.get("price"))
+    metrics["coverage_by_instrument_type"]={k:dict(v) for k,v in by_type.items()}
+    metrics["missing_price_by_exchange_and_type"]=dict(Counter(
+        str(r.get("exchange") or "UNKNOWN")+":"+str(r.get("security_type") or "UNKNOWN")
+        for r in screened if not r["quote"].get("price")))
+    metrics["freshness_target_note"]="Literal 24h target remains unchanged; closed/illiquid markets cannot produce newer actual trades on demand. Session freshness is separately measured."
     dump(out/'coverage.json',metrics)
     write_manifest(out,base)
     oversized=[(p.name,p.stat().st_size) for p in out.glob('*.json') if p.stat().st_size>=100000]

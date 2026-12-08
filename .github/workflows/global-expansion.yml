@@ -38,7 +38,7 @@ jobs:
           key: global-free-providers-${{ github.run_id }}
           restore-keys: global-free-providers-
       - run: python -m unittest discover -s tests -v
-      - name: Measure free provider coverage and screen 2000 equities
+      - name: Measure free provider coverage and screen full discovered universe
         run: python global_expansion_97.py --budget-seconds 900
       - name: Verify measured outputs and original preservation
         run: python verify_global_97.py
