@@ -144,6 +144,29 @@ class Execution104Tests(unittest.TestCase):
         self.assertFalse(p["remaining_trial_capital_verified"])
         self.assertEqual(decision_plan({"quote":self.quote(4),"decision":d},self.now)["disposition"],"CONDITIONAL_ENTRY")
         self.assertEqual(decision_plan({"quote":self.quote(4,30),"decision":d},self.now)["disposition"],"EVIDENCE_BLOCKED")
+    def test_rotate_one_overdue_without_displacing_imminent(self):
+        from execution_intelligence_104 import focus_order
+        def row(ticker,day):
+            return {"ticker":ticker,"outside_original_200":True,
+                    "catalyst":{"validation_status":"REVIEWED_PRIMARY_EVENT","event_date":day},
+                    "financials":{"source_document_sha256":"a"*64},"quote":{"price":4}}
+        rows=[row("A","2026-12-06"),row("B","2026-12-20"),row("C","2026-12-27"),row("D","2026-12-29")]
+        past=(self.now-timedelta(hours=2)).isoformat()
+        prior={"priority_decisions":[{"ticker":t,"decision":"NO_ENTRY_EVIDENCE_BLOCKED","review_due_utc":past} for t in ("A","B")]}
+        self.assertEqual([r["ticker"] for r in focus_order(rows,prior,self.now)[:3]],["A","D","C"])
+        self.assertEqual(len({r["ticker"] for r in focus_order(rows,prior,self.now)}),4)
+    def test_conditional_manual_limit_with_dated_provider_reference(self):
+        from research_intelligence_105 import decision_plan
+        d={"classification":"CONDITIONAL_ENTRY_REVIEW_BROKER_CHECK_REQUIRED","conditional_research_limit":5,
+           "currency":"USD","scenarios":{"bear":2,"base":8,"bull":12},"exit_plan":"review event",
+           "invalidation":"failed event","max_aud_allocation":100}
+        q=dict(self.quote(4,180),session="REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE")
+        p=decision_plan({"quote":q,"decision":d},self.now)
+        self.assertEqual(p["disposition"],"CONDITIONAL_ENTRY")
+        self.assertEqual(p["quote_basis"],"RECENT_REFERENCE_MANUAL_REFRESH_REQUIRED")
+        self.assertFalse(p["buy_signal"])
+        self.assertFalse(p["orders_enabled"])
+        self.assertEqual(decision_plan({"quote":dict(q,as_of_utc=(self.now-timedelta(hours=25)).isoformat()),"decision":d},self.now)["disposition"],"EVIDENCE_BLOCKED")
     def test_105_cashflow_unknown_debt_not_zero(self):
         from research_intelligence_105 import financial_risk
         def f(v):return {"value":v,"currency":"USD","period_end":"2026-09-30"}

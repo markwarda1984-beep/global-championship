@@ -172,33 +172,39 @@ def priority_history(root):
     return result
 
 def focus_order(ranked, prior, now):
-    """Keep two urgent leads; reserve one slot for an alternative when all
-    three prior decisions are overdue and evidence-blocked. Never bury an
-    immediately reviewed conditional entry or imminent verified event."""
+    """Protect imminent verified catalysts and reviewed limits; rotate one
+    overdue or economically rejected non-imminent lead per review."""
     candidates=[]; seen=set()
     for row in ranked:
         t=row.get("ticker")
         if t and t not in seen:
             candidates.append(row);seen.add(t)
-    reviewed=[r for r in candidates if positive((r.get("decision") or {}).get("conditional_research_limit")) or positive((r.get("decision") or {}).get("validated_entry_limit"))]
-    ordered=reviewed+[r for r in candidates if r not in reviewed]
-    previous=prior.get("priority_decisions",[])
-    blocked={r.get("ticker") for r in previous if r.get("decision")=="NO_ENTRY_EVIDENCE_BLOCKED" and stamp(r.get("review_due_utc")) and stamp(r["review_due_utc"])<now}
-    if len(ordered)<4 or reviewed or len(blocked)<3 or not all(r["ticker"] in blocked for r in ordered[:3]):
-        return ordered
-    third=ordered[2]; event=(third.get("catalyst") or {})
-    try: imminent=event.get("validation_status")=="REVIEWED_PRIMARY_EVENT" and 0<=(datetime.fromisoformat(event["event_date"]).date()-now.date()).days<=7
-    except (ValueError,TypeError,KeyError): imminent=False
-    if imminent:return ordered
-    alternatives=[r for r in ordered[3:] if r["ticker"] not in blocked and r.get("outside_original_200") and (r.get("financials") or {}).get("source_document_sha256") and positive((r.get("quote") or {}).get("price")) ]
+    def reviewed(r):
+        d=r.get("decision") or {}
+        return positive(d.get("conditional_research_limit")) or positive(d.get("validated_entry_limit"))
+    def imminent(r):
+        event=r.get("catalyst") or {}
+        try:
+            return event.get("validation_status")=="REVIEWED_PRIMARY_EVENT" and 0<=(datetime.fromisoformat(event["event_date"]).date()-now.date()).days<=7
+        except (ValueError,TypeError,KeyError):return False
+    ordered=[r for r in candidates if reviewed(r)]+[r for r in candidates if not reviewed(r)]
+    previous={r.get("ticker"):r for r in prior.get("priority_decisions",[])}
+    def stalled(r):
+        p=previous.get(r["ticker"],{})
+        due=stamp(p.get("review_due_utc"))
+        return (p.get("decision")=="NO_ENTRY_EVIDENCE_BLOCKED" and due and due<=now) or p.get("commercial_path_disposition")=="NO_BUY_ON_EXISTING_COMMERCIAL_CASHFLOW_SCENARIO"
+    replaceable=[i for i,r in enumerate(ordered[:3]) if stalled(r) and not reviewed(r) and not imminent(r)]
+    if not replaceable:return ordered
+    alternatives=[r for r in ordered[3:] if not stalled(r) and r.get("outside_original_200") and (r.get("financials") or {}).get("source_document_sha256") and positive((r.get("quote") or {}).get("price"))]
     if alternatives:
-        # Prefer independently priced commercial/operating paths with economic
-        # evidence, but do not discard lesser-ranked funded candidates forever.
-        alternatives.sort(key=lambda r:(not bool((r.get("commercial_guidance_sensitivity") or {}).get("scenarios")),
+        alternatives.sort(key=lambda r:(not imminent(r),
+            not bool((r.get("commercial_guidance_sensitivity") or {}).get("scenarios")),
             not bool((r.get("automatic_economics") or {}).get("reverse_scenarios")),
             r.get("last_researched_at_utc") or "",r.get("research_rank",999),r["ticker"]))
         alternative=alternatives[0]
-        ordered=ordered[:2]+[alternative]+[r for r in ordered[2:] if r["ticker"]!=alternative["ticker"]]
+        i=replaceable[-1]
+        displaced=ordered[i]
+        ordered=ordered[:i]+[alternative]+ordered[i+1:3]+[displaced]+[r for r in ordered[3:] if r["ticker"]!=alternative["ticker"]]
     return ordered
 
 def refresh_priority_candidates(root, ranked, now, enrich_fn=None):

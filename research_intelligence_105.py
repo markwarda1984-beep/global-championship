@@ -338,6 +338,11 @@ def decision_plan(row,now):
     blockers=list(d.get("blockers") or [])
     price=q.get("price");ts=stamp(q.get("as_of_utc"))
     fresh=bool(positive(price) and ts and timedelta(0)<=now-ts<=timedelta(minutes=15) and q.get("source_url"))
+    # A dated provider market observation can inform a conditional manual
+    # limit, never certify live execution. Unidentified stale quotes stay blocked.
+    reference=bool(positive(price) and ts and timedelta(0)<=now-ts<=timedelta(hours=24)
+                   and q.get("source_url") and str(q.get("session","")).endswith("_NOT_EXECUTABLE"))
+    usable=fresh or reference
     validated=d.get("validated_entry_limit");conditional=d.get("conditional_research_limit")
     reviewed=d.get("classification")=="CONDITIONAL_ENTRY_REVIEW_BROKER_CHECK_REQUIRED"
     scenarios=d.get("scenarios") if reviewed else None
@@ -350,12 +355,13 @@ def decision_plan(row,now):
         plan.update(entry_limit=conditional,exit_plan=d["exit_plan"],invalidation=d["invalidation"])
         allocation=d.get("max_aud_allocation")
         if positive(allocation) and allocation<=300:plan["max_aud_allocation"]=allocation
-        if fresh and q.get("currency")==d["currency"]:
+        if usable and q.get("currency")==d["currency"]:
+            plan["quote_basis"]="RECENT_REFERENCE_MANUAL_REFRESH_REQUIRED" if not fresh else "RECENT_REFERENCE_NOT_EXECUTION_VERIFIED"
             plan["upside_downside_pct"]={k:round(100*(scenarios[k]/price-1),2) for k in ("bear","base","bull")}
             plan["break_even_binary_probability_excluding_costs"]=binary_break_even(price,scenarios["bear"],scenarios["bull"])
             plan["disposition"]="NO_BUY_ABOVE_REVIEWED_LIMIT" if price>conditional else "CONDITIONAL_ENTRY"
         else:plan["blockers"]=list(dict.fromkeys(blockers+["REFRESH_SAME_CURRENCY_QUOTE"]))
-    elif positive(validated) and fresh and q.get("currency")==d.get("currency") and not blockers:
+    elif positive(validated) and usable and q.get("currency")==d.get("currency") and not blockers:
         plan.update(disposition="NO_BUY_ABOVE_REVIEWED_LIMIT" if price>validated else "CONDITIONAL_ENTRY",entry_limit=validated)
     if plan["disposition"]=="EVIDENCE_BLOCKED" and not plan["blockers"]:
         plan["blockers"]=["RECONCILED_CURRENT_FINANCIAL_AND_SCENARIO_EVIDENCE"]
