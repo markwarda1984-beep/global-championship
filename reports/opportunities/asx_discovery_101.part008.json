@@ -1,0 +1,1853 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2026-12-08T22:32:23.427573+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "OK",
+        "count": 9
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "OK",
+        "count": 3
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 14
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 10
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 75,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "9570c3721b2efedba734554406d24fae694dfedd65949d7f342780d9ab982fc2",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 13,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    },
+    "supplemental_sources": {
+      "prn_financial": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-08T22:32:23.427573+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_technology": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-08T22:32:23.427573+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_biotech": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-08T22:32:23.427573+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_drugs": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "prn_all": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-08T22:32:23.427573+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_press": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_official_html": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "openfda_drugsfda": {
+        "status": "LEADS_RETRIEVED",
+        "count": 100,
+        "source_url": "https://api.fda.gov/drug/drugsfda.json",
+        "dataset_last_updated": "2026-12-08",
+        "matching_applications": 267,
+        "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
+      }
+    },
+    "social_search_index": {
+      "reddit_stocks": {
+        "status": "LEADS_RETRIEVED",
+        "count": 29,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-08T22:32:23.427573+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "reddit_asx": {
+        "status": "LEADS_RETRIEVED",
+        "count": 8,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-08T22:32:23.427573+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "hotcopper": {
+        "status": "LEADS_RETRIEVED",
+        "count": 12,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-08T22:32:23.427573+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "stocktwits": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-08T22:32:23.427573+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "public_x": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-08T22:32:23.427573+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      }
+    },
+    "social_lead_count": 40,
+    "social_lead_sample": [
+      {
+        "title": "Nvidia made a \"secret agreement\" in 2020 with the Chinese government that helped state-controlled companies circumvent U.S. export controls - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZTlYeUE5WWlrSjNsanMwSDJobngzeC1pRWpfTC02MEZfUm9KTC1UdUx2NlBOMnliZTVzUzJIYkpJNzJTZHBnS3ZfWUQyNkV2YVBvUUliRjVGT25uTU9naXR4NElielJ3WC14NTVUaHV3d3RMUXRRSGpsdXBac3pQS3RYTE1NS0VWZTZDdG5rZ3QtdTBmNVU1TzlvX3ZHZw?oc=5",
+        "published_at_utc": "2026-12-07T17:49:39+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Tesla and SpaceX call off merger - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOWVM3eW1jSGVlNG1lZnBxWllRNkQtUm56RXFCTmUzUzQ2V1NBQUdlU1NuV3loX2piR3RfakFkTWZocUNmaXRyWi00UXdwM3VUZ2I4YlZ6ekVId0s3Rk8yR3hsVXFEVnFBVTVsd0JXSXQzckdQMWRKdDdEUmVSLWZFVFBoR0lsSm9Pa0E?oc=5",
+        "published_at_utc": "2026-12-07T12:46:55+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "r/stocks on Reddit: Investing in Reddit is a guaranteed way to lose money. - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOLXMydVRRSXNCcnp1aW1fam1tZjdHdEJhQ2JQVG9vekRzb3BSeUtsS2NqQTNWR1JSTkZ5d3NNRnR6VVpOQlNsT2RuZklXTmtXMzZMdHhISnctVE0teTZpWV9hOHlYS3JQc2ZzckVsU0VuMkhwcTA1eEN6OVVaZVY0RG5taUthWWdYeThiYUxyN3VkS280TV84UURZNk5Vdw?oc=5",
+        "published_at_utc": "2026-12-08T03:10:33+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Anyone else feel like NVDA is gonna be a generational bargain soon? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOS2NmcXU5OG1zZXlGNS1Dc3pSYk43NWZ3RjdvWklLRU13Z3MtT2kwd2wybTZTek9jYVd2Vk5EWmhpZWZDTHB3M2QyVWVZaUdUQTc3M2dMZGI0Vk55T3M3T3BWZXFCV0NSZjJPTDBKWko4TWxuUDBHa1BUNEFudjMtaWR3MlpXMFBEdDlxelBlRzZXU05L?oc=5",
+        "published_at_utc": "2026-12-08T12:38:49+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "New York Times Co. to Buy Letterboxd for $330 Million - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPN3FnSDBlai1LZnRsZnRrNVQ4TjlzcWNjNmpTT25NR1Q3MWU3UHFxa2Q5RVpWaGlPSUc0ZFZaLW1YV29LUkZIdUZPV0hFaXVxRnBRMGxON0dLcTkzUXlqenJvU1l5dldoOTZQS2hoZWZSWmwzU3VfZy1ocHZLTW5Vb0VmU01KejQzMXRiWEI2aklXV0FMdU5mMA?oc=5",
+        "published_at_utc": "2026-12-07T13:09:17+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "What will be long term consequences, of stock running 23/5 permanently after running just 8/5 for decades? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVEJuRE1JTTc4MTRrTXQ5RDhMSzRqekpxbTdWTDFXd25nUlVOcXdBZzloUnlTYllNSzdlVVdhVGhObk9lQmE5X2xBSWxCWWF5RURxa3cxRXRsbkp6M1VfWFVveGI2Mm5Jc2N0aHc2dnVwWlRBblhELXFfekhIWjN5d1R6eC1adm1VUmxpS1lqYldBZFVzTHRRWnB3?oc=5",
+        "published_at_utc": "2026-12-07T19:46:18+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      }
+    ]
+  },
+  "valuation_completion_required": false,
+  "coverage": {
+    "status": "PARSED_POINTERS",
+    "count": 788,
+    "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do",
+    "source_attempts": [
+      {
+        "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do",
+        "count": 173,
+        "status": "PARSED_POINTERS"
+      },
+      {
+        "source_url": "https://www.asx.com.au/asx/v2/statistics/prevBusDayAnns.do",
+        "count": 615,
+        "status": "PARSED_POINTERS"
+      }
+    ],
+    "latest_release_at_utc": "2026-12-08T22:30:00+00:00",
+    "coverage": "Current and previous trading day pointers; documents and economics still require review."
+  },
+  "candidates": [
+    {
+      "lead_id": "a107f0d08efb513be1d8",
+      "ticker": "DOW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176139",
+      "headline": "Update - Notification of buy-back - DOW 6\n                                                        \n                                                            pages 14.3KB",
+      "published_at_utc": "2026-12-07T21:48:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "03d1d30a18d1035df43b",
+      "ticker": "ALL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176138",
+      "headline": "Update - Notification of buy-back - ALL 6\n                                                        \n                                                            pages 14.4KB",
+      "published_at_utc": "2026-12-07T21:47:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "1c733f651c9c3b996720",
+      "ticker": "ARF.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176137",
+      "headline": "Update - Notification of buy-back - ARF 6\n                                                        \n                                                            pages 14.6KB",
+      "published_at_utc": "2026-12-07T21:46:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "03efd9eeccac88f46069",
+      "ticker": "EXT.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176136",
+      "headline": "Change of Registered Office 2\n                                                        \n                                                            pages 304.4KB",
+      "published_at_utc": "2026-12-07T21:46:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "8d145da504bd55a62ed9",
+      "ticker": "KCC.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176135",
+      "headline": "Multiphase exploration commences at the Cowal East project 8\n                                                        \n                                                            pages 4.3MB",
+      "published_at_utc": "2026-12-07T21:46:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "7ac48bfdada41c54ca83",
+      "ticker": "REE.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176134",
+      "headline": "Mrima Hill Request for Review Lodged 2\n                                                        \n                                                            pages 300.2KB",
+      "published_at_utc": "2026-12-07T21:46:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "80974825cca1a9ade738",
+      "ticker": "CXO.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176133",
+      "headline": "Chief Financial Officer Resignation 2\n                                                        \n                                                            pages 132.5KB",
+      "published_at_utc": "2026-12-07T21:42:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "6a7b7dcae39a8c93ed5d",
+      "ticker": "LIN.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176132",
+      "headline": "First Monazite Concentrate Produced at Kangankunde 12\n                                                        \n                                                            pages 2.6MB",
+      "published_at_utc": "2026-12-07T21:41:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "1c6865c320c1d3901bf3",
+      "ticker": "EXT.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176131",
+      "headline": "Expansion of Law Enforcement Contract - $1.6M win 2\n                                                        \n                                                            pages 257.4KB",
+      "published_at_utc": "2026-12-07T21:41:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "URGENT_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "d123a9a00b0c93ed0411",
+      "ticker": "ARF.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176130",
+      "headline": "Update - Notification of buy-back - ARF 5\n                                                        \n                                                            pages 12.2KB",
+      "published_at_utc": "2026-12-07T21:41:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "07f99e5460d6fc3ecf08",
+      "ticker": "OR3.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176129",
+      "headline": "Aircore Results Confirm New Gold Trends at Avoca 16\n                                                        \n                                                            pages 2.7MB",
+      "published_at_utc": "2026-12-07T21:41:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "e375f8a529f96120a049",
+      "ticker": "EQR.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176128",
+      "headline": "Change of Directors Interest Notice - NB 3\n                                                        \n                                                            pages 373.7KB",
+      "published_at_utc": "2026-12-07T21:39:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "fcc670590648a6ccd06a",
+      "ticker": "ORA.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176127",
+      "headline": "Update - Notification of buy-back - ORA 6\n                                                        \n                                                            pages 14.5KB",
+      "published_at_utc": "2026-12-07T21:37:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "9a82a7cd6b1b46bd3fda",
+      "ticker": "AMS.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176126",
+      "headline": "Change of Director's Interest Notice - Simon Traynor 2\n                                                        \n                                                            pages 254.0KB",
+      "published_at_utc": "2026-12-07T21:35:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "20ba01792d3d5195cc95",
+      "ticker": "AMS.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176125",
+      "headline": "Change of Director's Interest Notice - Peter Barber 2\n                                                        \n                                                            pages 296.2KB",
+      "published_at_utc": "2026-12-07T21:34:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "9c59dcbe290ab391c8c1",
+      "ticker": "CRN.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176124",
+      "headline": "Market Update - Ratings Action 2\n                                                        \n                                                            pages 178.1KB",
+      "published_at_utc": "2026-12-07T21:34:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "0c8f72af59f04ce7800d",
+      "ticker": "VNT.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176123",
+      "headline": "Notification of cessation of securities - VNT 4\n                                                        \n                                                            pages 10.9KB",
+      "published_at_utc": "2026-12-07T21:34:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "bf73f48e1ca5fda3bf86",
+      "ticker": "AMS.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176122",
+      "headline": "Change of Director's Interest Notice - James Joughin 3\n                                                        \n                                                            pages 281.5KB",
+      "published_at_utc": "2026-12-07T21:33:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "ef3c9edeef3d1ff62cc4",
+      "ticker": "LSF.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176121",
+      "headline": "Net Tangible Asset Backing 1\n                                                        \n                                                            \n                                                            \n                                                                page 189.4KB",
+      "published_at_utc": "2026-12-07T21:31:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "679512edfb636f3e8866",
+      "ticker": "AMS.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176120",
+      "headline": "Notification regarding unquoted securities - AMS 7\n                                                        \n                                                            pages 17.6KB",
+      "published_at_utc": "2026-12-07T21:30:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "9afd00bba4a3bca898b7",
+      "ticker": "EQR.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176119",
+      "headline": "Cleansing Notice 1\n                                                        \n                                                            \n                                                            \n                                                                page 347.5KB",
+      "published_at_utc": "2026-12-07T21:29:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "2b9e54fab59b4e392ac9",
+      "ticker": "FME.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176118",
+      "headline": "Scoping Study - Panton PGM Project 90\n                                                        \n                                                            pages 9.1MB",
+      "published_at_utc": "2026-12-07T21:29:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "cbe8b0b07a2f1551d483",
+      "ticker": "MNE.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176117",
+      "headline": "Prospective Resource Update for Condor Lead 9\n                                                        \n                                                            pages 883.9KB",
+      "published_at_utc": "2026-12-07T21:29:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "10a3b462016af0246c31",
+      "ticker": "EDU.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176116",
+      "headline": "Update - Notification of buy-back - EDU 6\n                                                        \n                                                            pages 14.6KB",
+      "published_at_utc": "2026-12-07T21:28:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "e0b69bf04cfa75c50843",
+      "ticker": "EQR.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176115",
+      "headline": "Application for quotation of securities - EQR 7\n                                                        \n                                                            pages 17.2KB",
+      "published_at_utc": "2026-12-07T21:28:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "fd81f5e5b098f6f32c88",
+      "ticker": "MMA.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176114",
+      "headline": "Isa Resources - Change in Substantial Holding 5\n                                                        \n                                                            pages 427.3KB",
+      "published_at_utc": "2026-12-07T21:27:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "b1f9d82b52189759cfe2",
+      "ticker": "STP.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176113",
+      "headline": "1H27 Trading Update 2\n                                                        \n                                                            pages 128.8KB",
+      "published_at_utc": "2026-12-07T21:27:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "c46d79b71f430a90301c",
+      "ticker": "JIN.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176112",
+      "headline": "Update - Notification of buy-back - JIN 6\n                                                        \n                                                            pages 14.4KB",
+      "published_at_utc": "2026-12-07T21:27:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "90d875e1822440f31170",
+      "ticker": "ARG.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176111",
+      "headline": "Monthly NTA & Investment Update - 30 November 2026 2\n                                                        \n                                                            pages 940.9KB",
+      "published_at_utc": "2026-12-07T21:27:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "ed0a28ee6e2e821dc700",
+      "ticker": "AUI.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176110",
+      "headline": "Update - Notification of buy-back - AUI 6\n                                                        \n                                                            pages 14.4KB",
+      "published_at_utc": "2026-12-07T21:27:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "960471b6990f2aab12d5",
+      "ticker": "OCL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176109",
+      "headline": "Update - Notification of buy-back - OCL 6\n                                                        \n                                                            pages 14.3KB",
+      "published_at_utc": "2026-12-07T21:27:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "6730c70c35e95b3393cf",
+      "ticker": "KGN.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176108",
+      "headline": "Update - Notification of buy-back - KGN 6\n                                                        \n                                                            pages 14.7KB",
+      "published_at_utc": "2026-12-07T21:27:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "718dcf2d56114721a836",
+      "ticker": "NXT.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176107",
+      "headline": "Substantial Holding Notice 5\n                                                        \n                                                            pages 352.5KB",
+      "published_at_utc": "2026-12-07T21:27:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "bd81db00add71c0a9408",
+      "ticker": "CMO.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176106",
+      "headline": "Drilling Underway at Mona High Grade Copper-Gold Prospect 8\n                                                        \n                                                            pages 1.6MB",
+      "published_at_utc": "2026-12-07T21:27:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "a608a36e73bd7f24ce3c",
+      "ticker": "SB2.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176105",
+      "headline": "Update - Notification of buy-back - SB2 6\n                                                        \n                                                            pages 14.3KB",
+      "published_at_utc": "2026-12-07T21:27:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "9e8fea61829011b85aa9",
+      "ticker": "RTG.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176104",
+      "headline": "Becoming a substantial holder 8\n                                                        \n                                                            pages 239.0KB",
+      "published_at_utc": "2026-12-07T21:26:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "d9879de01ecde2b16e27",
+      "ticker": "XRO.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176103",
+      "headline": "Update - Notification of buy-back - XRO 6\n                                                        \n                                                            pages 14.4KB",
+      "published_at_utc": "2026-12-07T21:26:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "dbf3affe9e688394c813",
+      "ticker": "XPD.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176102",
+      "headline": "SOIL SAMPLING IDENTIFIES MULTIPLE GOLD TARGETS 33\n                                                        \n                                                            pages 2.9MB",
+      "published_at_utc": "2026-12-07T21:26:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "249be8b47b0dad1fe304",
+      "ticker": "PDI.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176101",
+      "headline": "Change in substantial holding 8\n                                                        \n                                                            pages 547.3KB",
+      "published_at_utc": "2026-12-07T21:26:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "017258eeed3b0327e9e7",
+      "ticker": "SIQ.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176100",
+      "headline": "Update - Notification of buy-back - SIQ 6\n                                                        \n                                                            pages 14.5KB",
+      "published_at_utc": "2026-12-07T21:26:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "b8a4438fe8ee9c87b27c",
+      "ticker": "KOB.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176099",
+      "headline": "Soil Sampling Defines Strong Tungsten Anomalies at Mt Garnet 16\n                                                        \n                                                            pages 10.4MB",
+      "published_at_utc": "2026-12-07T21:26:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "8697e6b7436c45cb1f7f",
+      "ticker": "RRR.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176098",
+      "headline": "Further Dianne Early Works Milestones 5\n                                                        \n                                                            pages 745.5KB",
+      "published_at_utc": "2026-12-07T21:26:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "4e8f87cf55ac5083f513",
+      "ticker": "AIM.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176097",
+      "headline": "Update - Notification of buy-back - AIM 6\n                                                        \n                                                            pages 14.3KB",
+      "published_at_utc": "2026-12-07T21:26:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "fb2ccdf92fd1dca0d1a1",
+      "ticker": "1MC.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176096",
+      "headline": "Dixon Well Titanium-Vanadium Project Exploration Update 9\n                                                        \n                                                            pages 1.5MB",
+      "published_at_utc": "2026-12-07T21:25:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "89712bd9269ccea11cdb",
+      "ticker": "ALX.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176095",
+      "headline": "Executive Committee Change 2\n                                                        \n                                                            pages 120.3KB",
+      "published_at_utc": "2026-12-07T21:25:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "53e5493d0daa14777eb2",
+      "ticker": "SLS.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176094",
+      "headline": "Outstanding New Copper-Gold Drill Results at Nanadie 34\n                                                        \n                                                            pages 5.4MB",
+      "published_at_utc": "2026-12-07T21:25:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "c97367d03bee654a3fc2",
+      "ticker": "NEC.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176093",
+      "headline": "Refinancing of corporate debt facilities 1\n                                                        \n                                                            \n                                                            \n                                                                page 156.8KB",
+      "published_at_utc": "2026-12-07T21:25:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "e3ee45088066ef96b8f5",
+      "ticker": "BTR.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176092",
+      "headline": "Goldfields Development Update and Mining Fleet Mobilised 9\n                                                        \n                                                            pages 1.8MB",
+      "published_at_utc": "2026-12-07T21:25:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "19136dfdc4052c7aa58b",
+      "ticker": "EVG.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176091",
+      "headline": "Carp Rock Chips Confirm High-Grade Fluorspar at Three Pits 15\n                                                        \n                                                            pages 2.0MB",
+      "published_at_utc": "2026-12-07T21:25:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "f50d20839eb54102a1a5",
+      "ticker": "IMB.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176090",
+      "headline": "IMB - Appendix 3Y - MAB 2\n                                                        \n                                                            pages 517.4KB",
+      "published_at_utc": "2026-12-07T21:24:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "36a0608f373930cdbc31",
+      "ticker": "10X.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176089",
+      "headline": "Ground Magnetic Survey to Advance Watsons Cu-Zn Soil Target 6\n                                                        \n                                                            pages 1.3MB",
+      "published_at_utc": "2026-12-07T21:24:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "9a19cf89b81c916279a6",
+      "ticker": "DYM.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176088",
+      "headline": "Dynamic Completes Gold Asset Divestment 3\n                                                        \n                                                            pages 232.6KB",
+      "published_at_utc": "2026-12-07T21:24:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "744171276cb6a2d81d92",
+      "ticker": "CZN.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176088",
+      "headline": "DYM: Dynamic Completes Gold Asset Divestment 3\n                                                        \n                                                            pages 232.6KB",
+      "published_at_utc": "2026-12-07T21:24:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "356d1d559ffaf2a976fc",
+      "ticker": "AQN.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176087",
+      "headline": "BMO Industrial Forum Presentation 8\n                                                        \n                                                            pages 1.1MB",
+      "published_at_utc": "2026-12-07T21:24:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "cab041c0a0848f8a37e3",
+      "ticker": "M24.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176086",
+      "headline": "DRILLING UNDERWAY AT COPPER HILLS 7\n                                                        \n                                                            pages 805.2KB",
+      "published_at_utc": "2026-12-07T21:24:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "24b310f334f8b00fbee8",
+      "ticker": "JAV.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176085",
+      "headline": "Change in substantial holding from FAU 4\n                                                        \n                                                            pages 271.2KB",
+      "published_at_utc": "2026-12-07T21:24:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "2635b151c09e89440080",
+      "ticker": "FAU.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176085",
+      "headline": "Change in substantial holding for JAV 4\n                                                        \n                                                            pages 271.2KB",
+      "published_at_utc": "2026-12-07T21:24:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "9df6cbac2a5f71327e94",
+      "ticker": "OWL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176084",
+      "headline": "Overwatch completes US$1.2 million hardware contract 3\n                                                        \n                                                            pages 90.6KB",
+      "published_at_utc": "2026-12-07T21:23:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "URGENT_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "d7cfa08342c260b8cc24",
+      "ticker": "HVY.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176083",
+      "headline": "Notification of cessation of securities - HVY 5\n                                                        \n                                                            pages 12.4KB",
+      "published_at_utc": "2026-12-07T21:23:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "fce6e8c5a846abf0592c",
+      "ticker": "CLA.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176082",
+      "headline": "Application for quotation of securities - CLA 6\n                                                        \n                                                            pages 14.6KB",
+      "published_at_utc": "2026-12-07T21:22:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "e3db7466fd716835e18f",
+      "ticker": "BOQ.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176081",
+      "headline": "Update - Notification of buy-back - BOQ 6\n                                                        \n                                                            pages 14.5KB",
+      "published_at_utc": "2026-12-07T21:22:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "523d839aa72883247451",
+      "ticker": "CLA.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176080",
+      "headline": "Application for quotation of securities - CLA 6\n                                                        \n                                                            pages 14.3KB",
+      "published_at_utc": "2026-12-07T21:22:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "6a8d6fbe3662117a1b52",
+      "ticker": "AMN.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176079",
+      "headline": "Change of Director's Interest Notice 3\n                                                        \n                                                            pages 295.1KB",
+      "published_at_utc": "2026-12-07T21:22:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "764697793b55d4732c38",
+      "ticker": "TM1.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176078",
+      "headline": "Southwest Northern Extension Confirms PGM-Cu-Ni Continuity 27\n                                                        \n                                                            pages 3.4MB",
+      "published_at_utc": "2026-12-07T21:22:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "cef1423958a1c1ce6bff",
+      "ticker": "HN8.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176077",
+      "headline": "Re-Assays Reinforce Potential for Major Cu-W-Mo System 15\n                                                        \n                                                            pages 3.3MB",
+      "published_at_utc": "2026-12-07T21:22:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "7635ff4599f7e150bcb3",
+      "ticker": "AMN.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176076",
+      "headline": "Notification of cessation of securities - AMN 4\n                                                        \n                                                            pages 11.7KB",
+      "published_at_utc": "2026-12-07T21:22:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "7ce14f12a3f88287ec76",
+      "ticker": "CYV.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176075",
+      "headline": "Investor Presentation 22\n                                                        \n                                                            pages 1.7MB",
+      "published_at_utc": "2026-12-07T21:22:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "a8cddefa918a198d72af",
+      "ticker": "EHL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176074",
+      "headline": "Update - Notification of buy-back - EHL 6\n                                                        \n                                                            pages 14.3KB",
+      "published_at_utc": "2026-12-07T21:22:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "97dba64e718941f2d276",
+      "ticker": "S32.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176073",
+      "headline": "Update - Notification of buy-back - S32 6\n                                                        \n                                                            pages 14.3KB",
+      "published_at_utc": "2026-12-07T21:22:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "e448d9539f320a0a46a3",
+      "ticker": "SKG.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176072",
+      "headline": "Change in substantial holding 3\n                                                        \n                                                            pages 317.9KB",
+      "published_at_utc": "2026-12-07T21:21:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "60899705fb3cf14dde08",
+      "ticker": "EDO.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176071",
+      "headline": "Further Visible Gold at Oko North 14\n                                                        \n                                                            pages 1.1MB",
+      "published_at_utc": "2026-12-07T21:21:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "8e7b7945f0fe3631b01e",
+      "ticker": "SKY.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176070",
+      "headline": "SKY Appoints Financing Team to Advance Tallebung Project 3\n                                                        \n                                                            pages 215.5KB",
+      "published_at_utc": "2026-12-07T21:21:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "URGENT_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "52b2f676fc708fa2bf8a",
+      "ticker": "DRE.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176069",
+      "headline": "High-Grade Extensions to Metzkes Find, Illaara 13\n                                                        \n                                                            pages 1.8MB",
+      "published_at_utc": "2026-12-07T21:21:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "ec090a75556bef1c1412",
+      "ticker": "PM1.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176068",
+      "headline": "Drill Permitting Complete and New Boulder Creek Target 14\n                                                        \n                                                            pages 448.8KB",
+      "published_at_utc": "2026-12-07T21:21:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "4014a6a738a31d7caf72",
+      "ticker": "GLS.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176067",
+      "headline": "Application for quotation of securities - GLS 6\n                                                        \n                                                            pages 13.8KB",
+      "published_at_utc": "2026-12-07T21:21:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "9e4382bb86dad2e8da75",
+      "ticker": "AUI.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176066",
+      "headline": "Weekly NTA - 4 December 2026 1\n                                                        \n                                                            \n                                                            \n                                                                page 45.6KB",
+      "published_at_utc": "2026-12-07T21:21:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "a79f708b0b5c1ffcfc8b",
+      "ticker": "KAR.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176065",
+      "headline": "Update - Notification of buy-back - KAR 6\n                                                        \n                                                            pages 14.3KB",
+      "published_at_utc": "2026-12-07T21:20:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "ad2a04d960ced42a7cf6",
+      "ticker": "CAA.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176064",
+      "headline": "Update - Notification of buy-back - CAA 6\n                                                        \n                                                            pages 14.3KB",
+      "published_at_utc": "2026-12-07T21:20:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "e0678ed3ba8e7a9f08c6",
+      "ticker": "LRK.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176063",
+      "headline": "Notification of cessation of securities - LRK 4\n                                                        \n                                                            pages 10.8KB",
+      "published_at_utc": "2026-12-07T21:20:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "c8fbe39eae4506a877bc",
+      "ticker": "M96.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176062",
+      "headline": "Viper Ground Gravity Survey Completed 11\n                                                        \n                                                            pages 2.9MB",
+      "published_at_utc": "2026-12-07T21:20:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "3797b0128127ceec4a5d",
+      "ticker": "CSL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176061",
+      "headline": "Update - Notification of buy-back - CSL 6\n                                                        \n                                                            pages 14.3KB",
+      "published_at_utc": "2026-12-07T21:20:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "4880ab212c479cac0b08",
+      "ticker": "WAF.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176060",
+      "headline": "Change in substantial holding 9\n                                                        \n                                                            pages 572.2KB",
+      "published_at_utc": "2026-12-07T21:20:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "ea7b299d17eb6245f47d",
+      "ticker": "WJL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03176059",
+      "headline": "Update - Notification of buy-back - WJL 6\n                                                        \n                                                            pages 14.3KB",
+      "published_at_utc": "2026-12-07T21:20:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    }
+  ]
+}
