@@ -1,0 +1,245 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2026-12-08T06:33:29.024103+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "OK",
+        "count": 9
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "OK",
+        "count": 2
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 19
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 13
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "global_newswire_fallback": {
+      "status": "COVERAGE_UNVERIFIED",
+      "count": 0,
+      "source_url": "https://www.globenewswire.com/rssfeed",
+      "attempts": [
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/subjectcode/17-Press%20Releases",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/rssfeed",
+          "http_status": 403
+        }
+      ],
+      "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
+    },
+    "independent_newswire_fallback": {
+      "status": "OK",
+      "count": 20,
+      "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+      "coverage": "Bounded general issuer distribution leads; ticker and materiality unverified"
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 75,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "d7b2069c9c0236c2d9cb30ff55325ed3596677a21fcc1bf500dd883defbbc8dd",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 1,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    }
+  },
+  "valuation_completion_required": false,
+  "companies": [
+    {
+      "method": "BANK_RESIDUAL_INCOME",
+      "scenarios": null,
+      "missing_inputs": [
+        "DATED_RECONCILED_SECTOR_PRIMARY_PACKET"
+      ],
+      "status": "UNSUPPORTED",
+      "orders_enabled": false,
+      "buy_signal": false,
+      "entry_limit": null,
+      "counts_toward_supported_coverage": false,
+      "required_fields": [
+        "tangible_common_equity",
+        "normalized_roe",
+        "shares"
+      ],
+      "ticker": null
+    },
+    {
+      "method": "REIT_AFFO",
+      "scenarios": null,
+      "missing_inputs": [
+        "DATED_RECONCILED_SECTOR_PRIMARY_PACKET"
+      ],
+      "status": "UNSUPPORTED",
+      "orders_enabled": false,
+      "buy_signal": false,
+      "entry_limit": null,
+      "counts_toward_supported_coverage": false,
+      "required_fields": [
+        "affo_common",
+        "shares"
+      ],
+      "ticker": null
+    },
+    {
+      "method": "RESOURCE_PROJECT_NAV",
+      "scenarios": null,
+      "missing_inputs": [
+        "DATED_RECONCILED_SECTOR_PRIMARY_PACKET"
+      ],
+      "status": "UNSUPPORTED",
+      "orders_enabled": false,
+      "buy_signal": false,
+      "entry_limit": null,
+      "counts_toward_supported_coverage": false,
+      "required_fields": [
+        "project_npv",
+        "cash",
+        "debt",
+        "remaining_funding",
+        "shares"
+      ],
+      "ticker": null
+    },
+    {
+      "method": "BIOTECH_RNPV",
+      "scenarios": null,
+      "missing_inputs": [
+        "DATED_RECONCILED_SECTOR_PRIMARY_PACKET"
+      ],
+      "status": "UNSUPPORTED",
+      "orders_enabled": false,
+      "buy_signal": false,
+      "entry_limit": null,
+      "counts_toward_supported_coverage": false,
+      "required_fields": [
+        "unrisked_program_npv",
+        "cash",
+        "debt",
+        "development_cost",
+        "shares"
+      ],
+      "ticker": null
+    },
+    {
+      "method": "CYCLICAL_MID_CYCLE",
+      "scenarios": null,
+      "missing_inputs": [
+        "DATED_RECONCILED_SECTOR_PRIMARY_PACKET"
+      ],
+      "status": "UNSUPPORTED",
+      "orders_enabled": false,
+      "buy_signal": false,
+      "entry_limit": null,
+      "counts_toward_supported_coverage": false,
+      "required_fields": [
+        "midcycle_operating_profit",
+        "cash",
+        "debt",
+        "shares"
+      ],
+      "ticker": null
+    }
+  ]
+}
