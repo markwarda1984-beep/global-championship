@@ -532,7 +532,7 @@ def global_historical_model(row, record, quote, now, cfg):
         limitations='Historical scenario only; forward guidance, current capital structure and execution review remain required.')
 
 def recovery_batch(candidates,prior,limit=40):
-    """Unattempted eligible stocks first, then oldest attempts. Never discard the fixed 500."""
+    """Unattempted equities first, then oldest attempts; the limit is per run only."""
     return sorted(candidates,key=lambda r:((prior.get(r["ticker"]) or {}).get("last_attempt_at_utc") or "",r["ticker"]))[:limit]
 
 def supplemental_historical_recovery(root, screened, excluded, issuer_counts, now, cfg, limit=40):
@@ -544,13 +544,23 @@ def supplemental_historical_recovery(root, screened, excluded, issuer_counts, no
             for item in json.loads((index.parent/part).read_text())['rows']:
                 prior[item['ticker']]=item
     eligible={}
+    historical=[]
+    expanded=[]
     for r in screened:
-        if r['ticker'] in excluded or not r.get('cik'):continue
-        item=dict(r,issuer_listed_tickers=issuer_counts.get(str(r['cik']),0))
+        if r['ticker'] in excluded or r.get('security_type')!='EQUITY':continue
+        item=dict(r,issuer_listed_tickers=issuer_counts.get(str(r['cik']),0) if r.get('cik') else 0)
         q=item.get('quote') or {}
-        if historical_eligibility(item) or not q.get('price') or q.get('currency')!='USD' or not q.get('as_of_utc'):continue
         eligible[r['ticker']]=item
-    batch=recovery_batch(list(eligible.values()),prior,limit)
+        if r.get('cik') and not historical_eligibility(item) and q.get('price') and q.get('currency')=='USD' and q.get('as_of_utc'):
+            historical.append(item)
+        else:
+            expanded.append(item)
+    # Preserve capacity for the proven historical-model route while guaranteeing
+    # research access to other sectors, share classes, venues and missing quotes.
+    # Each pool rotates by oldest attempt; no lifetime research ceiling.
+    batch=recovery_batch(historical,prior,(limit+1)//2)+recovery_batch(expanded,prior,limit//2)
+    selected={r['ticker'] for r in batch}
+    batch+=recovery_batch([r for r in eligible.values() if r['ticker'] not in selected],prior,max(0,limit-len(batch)))
     previous={ticker:item.get('primary_research') or {} for ticker,item in prior.items()}
     evidence,health=detailed_evidence(root,batch,{},now,budget=90,previous=previous)
     updated={r['ticker']:r for r in evidence}
@@ -572,7 +582,13 @@ def supplemental_historical_recovery(root, screened, excluded, issuer_counts, no
         output.append(dict(ticker=ticker,primary_research=retained,historical_model=model,
             last_attempt_at_utc=last_attempt,orders_enabled=False,buy_signal=False,
             prior_supported_model=old.get('historical_model') if (old.get('historical_model') or {}).get('counts_toward_supported_coverage') and not model.get('counts_toward_supported_coverage') else old.get('prior_supported_model')))
+    current_reviewed=set(eligible)&(set(prior)|set(updated))
     summary={'eligible_additional_companies':len(eligible),'attempted_this_run':len(batch),'reviewed_total':len(output),
+        'current_equities_reviewed':len(current_reviewed),'current_equities_not_yet_reviewed':len(eligible)-len(current_reviewed),
+        'historical_model_route_eligible':len(historical),'expanded_research_route_eligible':len(expanded),
+        'new_unique_attempts_this_run':sum(r['ticker'] not in prior for r in batch),
+        'primary_series_current_equities':sum(bool(r['primary_research'].get('series')) for r in output if r['ticker'] in eligible),
+        'scope_note':'All classified equities outside the baseline; attempts and retained evidence are not completed valuations.',
         'current_supported':sum(bool(r['historical_model'].get('counts_toward_supported_coverage')) for r in output),
         'provider_capacity':health,'blockers':dict(Counter(k for r in output for k in r['historical_model'].get('missing_inputs',[])))}
     return output,summary
@@ -678,7 +694,7 @@ def run(root=ROOT, screen_count=0,budget=900):
     supplemental,supplemental_metrics=supplemental_historical_recovery(root,screened,set(models)|{r['ticker'] for r in detailed},issuer_counts,now,cfg)
     out=root/'reports/global';out.mkdir(parents=True,exist_ok=True)
     for name in ('universe','screen','valuation_500','valuation_recovery'):
-        for old in out.glob(name+'.[0-9][0-9][0-9].json'): old.unlink()
+        for old in out.glob(name+'.[0-9]*.json'): old.unlink()
     base=dict(schema_version='9.7',run_started_at_utc=now.isoformat(),published_at_utc=NOW().isoformat(),orders_enabled=False,orders_generated=0)
     for name,data in [('universe',rows),('screen',screened),('valuation_500',detailed),('valuation_recovery',supplemental)]: indexed(out,name,data,base)
     measured_at=NOW(); windows=market_session_windows(measured_at); session_counts=Counter()
@@ -704,12 +720,23 @@ def run(root=ROOT, screen_count=0,budget=900):
     if len(prices)!=len(screened):raise ValueError('DUPLICATE_SCREEN_TICKERS')
     retrieved=sum(bool(q.get('price')) for q in prices.values());fresh=sum(bool(q.get('fresh_24h')) for q in prices.values())
     if session_counts['PRICE_MISSING']!=len(screened)-retrieved:raise ValueError('PRICE_MISSING_COUNT_MISMATCH')
-    metrics=dict(base,targets={'universe':10000,'active_screen':len(rows) if full_universe_mode else screen_count,'detailed_research':500,'price_retrieval_pct':99,'fresh_24h_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),freshness_target_met=fresh/len(selected)>=.99,detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=newly_supported+sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=newly_supported,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is research scope, not 500 supported valuations; new historical scenarios are not forward guidance or buy limits','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
+    metrics=dict(base,targets={'universe':10000,'active_screen':len(rows) if full_universe_mode else screen_count,'detailed_research':sum(r.get('security_type')=='EQUITY' for r in rows),'price_retrieval_pct':99,'fresh_24h_pct':99},universe_count=len(rows),screened_count=len(selected),price_retrieved=retrieved,price_retrieval_pct=round(100*retrieved/len(selected),3),price_target_met=retrieved/len(selected)>=.99,timestamped_price_count=sum(bool(q.get('as_of_utc')) for q in prices.values()),untimestamped_price_count=sum(bool(q.get('price')) and not q.get('as_of_utc') for q in prices.values()),fresh_24h_count=fresh,fresh_24h_pct=round(100*fresh/len(selected),3),freshness_target_met=fresh/len(selected)>=.99,detailed_research_count=len(detailed),existing_research_rows=sum(r['ticker'] in models for r in detailed),supported_historical_valuations=newly_supported+sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in detailed),supported_historical_original_200=sum(bool((models.get(r['ticker'],{}).get('historical') or {}).get('scenarios')) for r in original),new_supported_valuations=newly_supported,screen_categories={field:sum(bool(r.get(field)) for r in selected) for field in ('biotechnology_industry_pointer','microcap_provider_classification','emerging_industry_pointer')},coverage_by=coverage,universe_by={dimension:dict(Counter(r.get(dimension) or 'UNKNOWN' for r in rows)) for dimension in ('country','exchange','sector','source')},universe_sources=health,provider_capacity=client.health,primary_evidence_provider_capacity=evidence_health,additional_primary_series_available=sum('series' in r for r in evidence),new_primary_series_retrieved=sum(r.get('status')=='PRIMARY_SERIES_RETRIEVED_SECTOR_AND_SHARE_REVIEW_REQUIRED' for r in evidence),batch_attempts=attempts,prices_by_source=dict(Counter(q.get('source') or 'MISSING' for q in prices.values())),country_definition='Issuer domicile; UNKNOWN unless verified. Exchange location is not domicile.',limitations=['500 is a retained baseline batch, not the cumulative research target; supplemental attempts are not supported valuations; historical scenarios are not forward guidance or buy limits','24h is literal age, not exchange-calendar adjusted','Microcap status requires verified market capitalisation; names are not classified from price','Free provider availability and sampled retrieval do not establish sustainable capacity'])
     retained=sum('prior_quote_observation' in r for r in screened)
     metrics['prior_quote_observations_separate']={'retained_missing_current_price':retained,'current_or_prior_observation_count':retrieved+retained,'note':'Prior observations are not counted as current retrieval or freshness and cannot establish entry.'}
     metrics['screen_scope']='FULL_DISCOVERY_UNIVERSE' if full_universe_mode else 'BOUNDED_EQUITY_SELECTION'
     metrics['full_universe_screened']=len(selected)==len(rows)
     metrics['supplemental_historical_recovery']=supplemental_metrics
+    equity_tickers={r['ticker'] for r in rows if r.get('security_type')=='EQUITY'}
+    baseline_tickers=equity_tickers&({r['ticker'] for r in detailed}|set(models))
+    rotation_tickers=equity_tickers&{r['ticker'] for r in supplemental}
+    covered=baseline_tickers|rotation_tickers
+    primary_tickers=equity_tickers&({r['ticker'] for r in detailed if (r.get('primary_research') or {}).get('series')}|{r['ticker'] for r in supplemental if (r.get('primary_research') or {}).get('series')})
+    metrics['dynamic_equity_research']={'target':len(equity_tickers),'baseline_rows':len(baseline_tickers),
+        'rotation_rows':len(rotation_tickers),'unique_baseline_or_attempted':len(covered),
+        'not_yet_in_baseline_or_attempted':len(equity_tickers-covered),
+        'explicit_primary_series_records':len(primary_tickers),
+        'new_rotation_attempts':supplemental_metrics['new_unique_attempts_this_run'],
+        'note':'Classified equities are research candidates, not verified trade eligibility. Baseline/attempt counts are not validated research completion. Existing models are counted separately.'}
     metrics['supported_historical_valuations_all_reviewed']=metrics['supported_historical_valuations']+supplemental_metrics['current_supported']
     metrics['historical_valuation_blockers']=dict(model_gaps)
     same=[r for r in screened if r['ticker'] in prior_screen]
