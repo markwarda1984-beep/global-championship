@@ -159,6 +159,16 @@ class Execution104Tests(unittest.TestCase):
         self.assertIn("ASX_INITIAL_PARCEL_EXCEEDS_POSITION_CAP",result["blockers"])
         self.assertEqual(decision_plan({"ticker":"TEST.AX","quote":dict(q,price=6),"decision":d},self.now)["disposition"],"NO_BUY_ABOVE_REVIEWED_LIMIT")
 
+    def test_non_imminent_asx_does_not_displace_feasible_market(self):
+        from execution_intelligence_104 import focus_order
+        rows=[{"ticker":"ASX.AX","outside_original_200":True},
+              {"ticker":"US1"},{"ticker":"US2"},{"ticker":"US3"}]
+        self.assertEqual([r["ticker"] for r in focus_order(rows,{},self.now)[:3]],["US1","US2","US3"])
+        self.assertEqual(len(focus_order(rows,{},self.now)),4)
+        rows[0]["catalyst"]={"validation_status":"REVIEWED_PRIMARY_EVENT",
+            "event_date":self.now.date().isoformat()}
+        self.assertIn("ASX.AX",[r["ticker"] for r in focus_order(rows,{},self.now)[:3]])
+
     def test_rotate_one_overdue_without_displacing_imminent(self):
         from execution_intelligence_104 import focus_order
         def row(ticker,day):
