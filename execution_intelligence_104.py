@@ -616,7 +616,23 @@ def run(root=ROOT, now=None, offline=False):
     coverage=read(root/"reports/global/coverage.json")
     bridge=read(root/"reports/bridge/coverage.json")
     n=coverage.get("screened_count"); retrieved=coverage.get("price_retrieved"); fresh=coverage.get("fresh_24h_count")
+    # Separate current headline decisions from supplemental case reviews.
+    prior_decisions={p.get("ticker"):p for p in prior.get("priority_decisions",[])}
+    changed=[]; repeated=[]
+    for item in chosen:
+        old_item=prior_decisions.get(item["ticker"],{})
+        state_now=(item.get("decision"),sorted(item.get("blockers") or []))
+        state_old=(old_item.get("decision"),sorted(old_item.get("blockers") or []))
+        (repeated if state_now==state_old else changed).append(item["ticker"])
+    decision_health={"headline_attempted":len(chosen),
+        "headline_blocked":sum(x["decision"] in ("NO_ENTRY_EVIDENCE_BLOCKED","BLOCKED_ASX_INITIAL_PARCEL") for x in chosen),
+        "headline_economic_rejections":sum(str(x["decision"]).startswith("NO_BUY") for x in chosen),
+        "headline_conditional_entries":sum(x["decision"]=="CONDITIONAL_ENTRY_MANUAL_CONFIRMATION" for x in chosen),
+        "changed_headline_dispositions_or_blockers":changed,"unchanged_headline_dispositions_or_blockers":repeated,
+        "source_coverage_publication_advanced":coverage.get("published_at_utc")!= (prior.get("coverage") or {}).get("as_of_utc"),
+        "note":"Supplemental case assessments are separate; unchanged blockers are not new failures or new opportunities."}
     result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
+        "decision_health_delta":decision_health,
         "valuation_completion_required":False,"priority_evidence_refresh":refresh_health,"decision_completion_summary":{"primary_case_attempted":len(primary_case_reviews),"global_attempted":len(global_decisions),"scoped_economic_rejections":sum(str(x.get("status","")).startswith("NO_BUY") for x in primary_case_reviews)+sum(str(x.get("disposition","")).startswith("NO_BUY") for x in global_decisions),"conditional_entries":sum(x.get("disposition")=="CONDITIONAL_ENTRY" for x in global_decisions),"blocked":sum(x.get("status")=="EVIDENCE_BLOCKED" for x in primary_case_reviews)+sum(x.get("disposition")=="EVIDENCE_BLOCKED" for x in global_decisions)},
         "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"parcel_incompatible_research":parcel_research,"priority_rotation_ledger":ledger,"intrinsic_priority_decisions":intrinsic,"forward_priority_decisions":forward_priority,"specialist_priority_decisions":specialist,"primary_forward_case_reviews":primary_case_reviews,"global_model_priority_decisions":global_decisions,"global_decision_rotation":rotation,"global_reviewed_case_ledger":reviewed_case_ledger,"global_decision_review_health":global_review_health,
         "btc_recovery_decision":btc,"btc_recovery_history":btc_history,"btc_recovery_seen_ids":seen_recovery_ids,
