@@ -208,4 +208,34 @@ class DynamicFinancialTests(unittest.TestCase):
             self.assertEqual(result['validation_cases']['SKS.AX']['priority_entry']['threshold'],5)
             self.assertEqual(result['validation_cases']['DUG.AX']['priority_entry']['threshold'],1.5)
 
+class IndependentVerifierMissingForwardTests(unittest.TestCase):
+    def test_explicitly_blocked_forward_models_publish_null_not_crash(self):
+        from verify_financial_outputs_92 import check
+        def blocked(reason):
+            return dict(orders_enabled=False,buy_signal=False,forward=None,
+                        forward_missing_inputs=[reason],credible_forward_candidate=False,
+                        forward_base_upside_pct=None)
+        hpe=blocked('CURRENT_REVIEWED_MANAGEMENT_GUIDANCE_REQUIRED')
+        sks=blocked('AFTER_TAX_OWNER_ALLOCATION_AND_SHARE_BASIS_REQUIRED')
+        dug=blocked('GUIDANCE_DOES_NOT_SUPPORT_COMMON_EQUITY_EARNINGS')
+        dug.update(cash_flow=dict(owner_cash_flow=8,simple_fcf=10,
+                   owner_cashflow_components={'lease':{'value':2}}),
+                   latest_primary_metrics={'net_income':{'value':4},'group_net_income':{'value':5}})
+        report=dict(validation_cases={'HPE':hpe,'SKS.AX':sks,'DUG.AX':dug},
+                    validated_pre_recovery_rankings=[],provisional_research_rankings=[],
+                    broker_preferences={'trial_currency':'AUD','trial_budget':1000})
+        with tempfile.TemporaryDirectory() as folder,patch('verify_financial_outputs_92.verify',return_value={}):
+            root=Path(folder);(root/'reports').mkdir()
+            target=root/'reports/dynamic_earnings_92_latest.json'
+            def publish():
+                target.write_text(json.dumps(report))
+            publish();result=check(root)
+            self.assertIsNone(result['SKS_forward_base_AUD'])
+            self.assertEqual(result['SKS_forward_blockers'],sks['forward_missing_inputs'])
+            sks['credible_forward_candidate']=True;publish()
+            with self.assertRaises(AssertionError):check(root)
+            sks['credible_forward_candidate']=False;sks['forward_missing_inputs']=[];publish()
+            with self.assertRaises(AssertionError):check(root)
+
+
 if __name__=='__main__':unittest.main()
