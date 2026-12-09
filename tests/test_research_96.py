@@ -173,3 +173,45 @@ class PrimaryRelease105Tests(unittest.TestCase):
         r=extract_primary_release('CRM',body,now)
         self.assertEqual(r['facts']['low'],10.63);self.assertEqual(r['facts']['high'],10.65)
         self.assertIsNone(extract_primary_release('CRM',body.replace(b'17.33',b'17.99'),now))
+
+
+class SpecialistDecisionTests(unittest.TestCase):
+    def test_reviewed_hotel_reit_packet_is_not_just_a_generic_blocker(self):
+        import json
+        from pathlib import Path
+        from sector_models_96 import assess, specialist_decision
+        root=Path(__file__).resolve().parents[1]
+        packet=json.loads((root/'settings/sector_packets_96.json').read_text())['companies']['CLDT']
+        now=datetime(2026,12,9,6,tzinfo=timezone.utc)
+        model=assess(packet['method'],packet['evidence'],now)
+        self.assertIsNotNone(model['scenarios'])
+        self.assertAlmostEqual(model['scenarios']['bear'],7.1486,places=4)
+        self.assertAlmostEqual(model['scenarios']['bull'],13.2530,places=4)
+        q={'price':16.37,'currency':'USD','as_of_utc':now.isoformat(),'source_url':'https://example.com'}
+        decision=specialist_decision('CLDT',model,q,now)
+        self.assertEqual(decision['disposition'],'NO_BUY_ON_MODELED_SECTOR_ECONOMICS')
+        self.assertIsNone(decision['entry_limit'])
+        self.assertFalse(decision['buy_signal'])
+        q['price']=5
+        decision=specialist_decision('CLDT',model,q,now)
+        self.assertEqual(decision['disposition'],'EVIDENCE_BLOCKED')
+        self.assertIsNone(decision['entry_limit'])
+        q['currency']='AUD'
+        self.assertIn('TIMESTAMPED_SAME_CURRENCY_QUOTE',specialist_decision('CLDT',model,q,now)['blockers'])
+        self.assertIsNone(assess(packet['method'],packet['evidence'],datetime(2027,1,1,tzinfo=timezone.utc))['scenarios'])
+
+    def test_reviewed_specialist_can_reach_manual_conditional_entry(self):
+        from sector_models_96 import specialist_decision
+        from unittest.mock import patch
+        now=datetime(2026,12,9,6,tzinfo=timezone.utc)
+        model={'method':'REIT_AFFO','currency':'USD','scenarios':{'bear':6,'base':10,'bull':14}}
+        q={'price':7,'currency':'USD','as_of_utc':now.isoformat(),'source_url':'https://example.com'}
+        packet={'conditional_research_limit':9,'currency':'USD','scenarios':model['scenarios'],
+                'max_aud_allocation':100,'exit_plan':'Review at base','invalidation':'Cash flow falls',
+                'blockers':['CONFIRM_BROKER_COSTS']}
+        with patch('catalyst_quality_102.reviewed_decision',return_value=packet):
+            d=specialist_decision('TEST',model,q,now,{})
+        self.assertEqual(d['disposition'],'CONDITIONAL_ENTRY')
+        self.assertEqual(d['entry_limit'],8.5)
+        self.assertFalse(d['execution_verified'])
+        self.assertFalse(d['orders_enabled'])
