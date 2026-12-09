@@ -7,6 +7,26 @@ from global_expansion_97 import valid_quote, select, indexed, quotes, nasdaq_inf
 from opportunity_research_96 import calendar, trial_events
 
 class ExpansionTests(unittest.TestCase):
+    def test_symbol_404_backoff_persists_and_never_returns_price(self):
+        import os,time,requests
+        from unittest.mock import patch
+        from global_expansion_97 import Client
+        url='https://query1.finance.yahoo.com/v8/finance/chart/TEST?range=5d'
+        response=requests.Response()
+        response.status_code=404
+        response.url=url
+        with tempfile.TemporaryDirectory() as tmp,patch('global_expansion_97.requests.get',return_value=response) as request:
+            root=Path(tmp)
+            with self.assertRaises(requests.exceptions.HTTPError):Client(root).get(url,300)
+            c=Client(root)
+            with self.assertRaisesRegex(RuntimeError,'SYMBOL_ENDPOINT_404_RETRY_DEFERRED'):c.get(url,300)
+            self.assertEqual(request.call_count,1)
+            self.assertEqual(c.health['query1.finance.yahoo.com']['symbol_404_backoff_skips'],1)
+            marker=next((root/'data/global_cache_97').glob('*.404'))
+            os.utime(marker,(time.time()-21601,time.time()-21601))
+            with self.assertRaises(requests.exceptions.HTTPError):Client(root).get(url,300)
+            self.assertEqual(request.call_count,2)
+
     def test_quote_age_future_and_invalid(self):
         now=datetime(2026,12,1,tzinfo=timezone.utc)
         self.assertIsNone(valid_quote(float('nan'),now.timestamp(),now))
