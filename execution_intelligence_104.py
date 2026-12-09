@@ -290,7 +290,7 @@ def compact_execution_report(out, result):
         return json.dumps(core,allow_nan=False,separators=(",",":")).encode()
     raw=encode()
     diagnostic=[]
-    for field in ("loser_research_queue","observed_replay","catalyst_calendars","audit_summary"):
+    for field in ("loser_research_queue","observed_replay","catalyst_calendars","audit_summary","global_decision_rotation"):
         if len(raw)<95000:break
         value=core.get(field)
         if not value:continue
@@ -487,12 +487,29 @@ def run(root=ROOT, now=None, offline=False):
     previous_global=prior.get("global_decision_rotation") or {}
     excluded={r.get("ticker") for r in chosen+intrinsic+forward_priority+specialist+primary_case_reviews}
     global_leads,global_review_health=global_model_candidates(root,now,excluded,limit=3,previous=previous_global)
+    # Attempt issuer evidence and material filings in this run for each selected
+    # global lead; do not leave all work to a nonexistent manual registry.
+    global_focus=[dict(lead,financials={"cik":lead["source_url"].split("CIK")[-1].split(".")[0]}) for lead in global_leads]
+    global_refresh,global_refresh_health=({},{"status":"OFFLINE","attempted":0,"refreshed":0}) if offline else refresh_priority_candidates(root,global_focus,datetime.now(timezone.utc))
+    global_review_health["same_run_primary_refresh"]=global_refresh_health
     global_decisions=[]
     for lead in global_leads:
-        t=lead["ticker"]
-        q={} if offline else market_quote(src,t,datetime.now(timezone.utc))
+        t=lead["ticker"];review=global_refresh.get(t) or {}
+        q=review.get("quote") or ({} if offline else market_quote(src,t,datetime.now(timezone.utc)))
         at=now if offline else datetime.now(timezone.utc)
-        global_decisions.append(assess_global_candidate(lead,q,at,fast_registry.get(t)))
+        d=assess_global_candidate(lead,q,at,fast_registry.get(t))
+        f=review.get("financials") or {};risk=f.get("financial_risk") or {}
+        filing=review.get("priority_filing_evidence") or {}
+        d["same_run_primary_evidence"]={"source_url":f.get("source_url"),"source_hash":f.get("source_document_sha256"),
+             "observed_at_utc":f.get("observed_at_utc"),"financial_source_attempt":review.get("financial_source_attempt"),
+             "reported_debt":risk.get("reported_debt_total"),"reported_net_debt":risk.get("reported_net_debt"),
+             "ttm_free_cash_flow":risk.get("ttm_free_cash_flow"),"financial_risk_missing":risk.get("missing",[]),
+             "filing_status":filing.get("status"),"filing_missing_inputs":filing.get("missing_inputs",[]),
+             "median_daily_dollar_volume":q.get("median_daily_dollar_volume")}
+        if d["disposition"]=="EVIDENCE_BLOCKED":
+            d["blockers"]=list(dict.fromkeys(d["blockers"]+(review.get("decision") or {}).get("blockers",[])+
+                (["PRIMARY_FINANCIAL_REFRESH_NOT_COMPLETED"] if not f.get("source_document_sha256") else [])))
+        global_decisions.append(d)
     rotation=dict(previous_global)
     for d in global_decisions:rotation[d["ticker"]]=d["checked_at_utc"]
     rotation=dict(sorted(rotation.items(),key=lambda x:x[1],reverse=True)[:250])
