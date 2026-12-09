@@ -232,6 +232,14 @@ class IndependentVerifierMissingForwardTests(unittest.TestCase):
             publish();result=check(root)
             self.assertIsNone(result['SKS_forward_base_AUD'])
             self.assertEqual(result['SKS_forward_blockers'],sks['forward_missing_inputs'])
+            dug['cash_flow']['owner_cash_flow']=None
+            dug['cash_flow']['owner_cashflow_blockers']=['OWNER_CASHFLOW_COMPONENTS_NOT_REVIEWED']
+            publish();result=check(root)
+            self.assertIsNone(result['DUG_owner_cash_flow_USD'])
+            self.assertEqual(result['DUG_owner_cashflow_blockers'],['OWNER_CASHFLOW_COMPONENTS_NOT_REVIEWED'])
+            dug['cash_flow']['owner_cashflow_blockers']=[];publish()
+            with self.assertRaises(AssertionError):check(root)
+            dug['cash_flow']['owner_cashflow_blockers']=['OWNER_CASHFLOW_COMPONENTS_NOT_REVIEWED']
             sks['credible_forward_candidate']=True;publish()
             with self.assertRaises(AssertionError):check(root)
             sks['credible_forward_candidate']=False;sks['forward_missing_inputs']=[];publish()
