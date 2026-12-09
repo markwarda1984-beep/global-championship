@@ -54,6 +54,39 @@ class DecisionCompletionTests(unittest.TestCase):
         self.assertFalse(out["orders_enabled"])
         self.assertFalse(out["execution_verified"])
 
+    def test_new_current_issuer_cases_resolve_without_manual_packet(self):
+        from decision_completion_105 import reviewed_global_case
+        cases=(("CAL",8.74,"NO_BUY_ON_NORMALIZED_CASH_CONVERSION"),
+               ("FLO",4.395,"NO_BUY_ABOVE_CURRENT_EARNINGS_RESEARCH_CEILING"),
+               ("JBI",3.63,"NO_BUY_ABOVE_CURRENT_EARNINGS_RESEARCH_CEILING"))
+        for ticker,price,status in cases:
+            d=reviewed_global_case(ticker,quote(price),NOW)
+            self.assertEqual(d["disposition"],status)
+            self.assertIsNone(d["entry_limit"])
+            self.assertEqual(set(d["scenarios"]),{"bear","base","bull"})
+            self.assertFalse(d["orders_enabled"])
+        cal=reviewed_global_case("CAL",quote(8.74),NOW)
+        self.assertEqual(cal["financial_context"]["ytd_cashflow_excluding_tariff_refunds_and_interest"],-12539000)
+        jbi=reviewed_global_case("JBI",quote(3.63),NOW)
+        self.assertEqual(jbi["financial_context"]["ttm_reported_fcf"],105700000)
+        self.assertIsNone(reviewed_global_case("JBI",quote(3.63),NOW+timedelta(days=30)))
+
+    def test_current_matched_ttm_data_can_reject_but_not_invent_positive_entry(self):
+        from decision_completion_105 import refreshed_cashflow_case
+        def fact(value):return {"value":value,"currency":"USD","period_end":"2026-09-30"}
+        row={"financials":{"source_url":"https://data.sec.gov/api/xbrl/companyfacts/CIK0000000001.json",
+             "source_document_sha256":"a"*64,"observed_at_utc":NOW.isoformat(),
+             "ttm":{"operating_cash_flow":fact(50e6),"capex":fact(15e6),"stock_based_compensation":fact(5e6),"net_income":fact(25e6)},
+             "balance":{"issued_shares":fact(100e6),"cash":fact(10e6)},"financial_risk":{}}}
+        expensive=refreshed_cashflow_case(row,quote(10),NOW)
+        self.assertEqual(expensive["status"],"NO_BUY_ABOVE_ALL_CURRENT_CASHFLOW_SENSITIVITIES")
+        self.assertEqual(expensive["owner_fcf_proxy"],30e6)
+        cheap=refreshed_cashflow_case(row,quote(1),NOW)
+        self.assertIsNone(cheap["entry_limit"])
+        self.assertIn("EXPLICIT_REPORTED_DEBT_NOT_ZERO",cheap["missing_inputs"])
+        row["financials"]["ttm"].pop("stock_based_compensation")
+        self.assertEqual(refreshed_cashflow_case(row,quote(10),NOW)["missing_inputs"],["MATCHED_TTM_CFO_CAPEX_SBC_AND_NET_INCOME"])
+
     def test_first_global_cases_do_not_convert_distress_to_false_buys(self):
         from decision_completion_105 import reviewed_global_case
         expected={"CABO":("NO_BUY_PENDING_DEBT_RESTRUCTURING",1.72),
