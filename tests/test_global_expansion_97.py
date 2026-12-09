@@ -38,12 +38,24 @@ class ExpansionTests(unittest.TestCase):
                 if 'query2' in url and '/GOOD?' in url:
                     return json.dumps({'chart':{'result':[{'meta':{'regularMarketPrice':10,'regularMarketTime':now.timestamp(),'currency':'USD'}}]}})
                 raise RuntimeError('provider unavailable')
-        result,attempts=quotes(FakeClient(),[{'ticker':'GOOD'},{'ticker':'MISSING'}],now)
+        result,attempts=quotes(FakeClient(),[{'ticker':'GOOD','exchange':'NASDAQ'},{'ticker':'MISSING','exchange':'NASDAQ'}],now)
         self.assertEqual(result['GOOD']['price'],10)
         self.assertEqual(result['GOOD']['source'],'query2.finance.yahoo.com')
         self.assertIsNone(result['MISSING']['price'])
         self.assertEqual(attempts['spark_batch_failures'],1)
         self.assertTrue(any('stooq.com' in call for call in calls))
+
+    def test_unknown_exchange_cannot_inherit_us_stooq_quote(self):
+        calls=[]
+        class FakeClient:
+            def get(self,url,ttl):
+                calls.append(url)
+                if 'stooq.com' in url:
+                    return 'Date,Close\n2026-12-08,10\n'
+                raise RuntimeError('provider unavailable')
+        result,_=quotes(FakeClient(),[{'ticker':'UNKNOWN','exchange':'UNKNOWN'}],datetime.now(timezone.utc))
+        self.assertIsNone(result['UNKNOWN']['price'])
+        self.assertFalse(any('stooq.com' in url for url in calls))
 
     def test_secondary_batch_recovery(self):
         now=datetime.now(timezone.utc)
