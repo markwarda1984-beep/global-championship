@@ -350,11 +350,11 @@ def quotes(client, selected, now):
         if best.get('as_of_utc'):return ticker,best
         # Stooq fallback has a day, not an intraday timestamp. Never label it fresh.
         # Do not silently map an unidentified or foreign listing to a US security.
-        if row.get('exchange') not in ('ASX','NASDAQ','NYSE','NYSE_AMERICAN','NYSE_ARCA','CBOE','IEX','OTC'):
-            return ticker,best if best.get('price') else {'price':None,'as_of_utc':None,'fresh_24h':False,'recent_96h':False,'source':None,'missing_reason':'NO_VERIFIED_STOOQ_VENUE_MAPPING'}
+        stooq_venue_verified=row.get('exchange') in ('ASX','NASDAQ','NYSE','NYSE_AMERICAN','NYSE_ARCA','CBOE','IEX','OTC')
         symbol=ticker[:-3]+'.au' if ticker.endswith('.AX') else ticker.lower()+'.us'
         url=f'https://stooq.com/q/l/?s={symbol}&f=sd2t2ohlcv&h&e=csv'
         try:
+            if not stooq_venue_verified:raise ValueError('NO_VERIFIED_STOOQ_VENUE_MAPPING')
             r=next(csv.DictReader(io.StringIO(client.get(url,900))))
             p=float(r['Close']); day=datetime.strptime(r['Date'],'%Y-%m-%d').date()
             if math.isfinite(p) and p>0 and day<=now.date():
