@@ -516,6 +516,33 @@ def automatic_economics(row,now,program=None):
                 milestone=program.get("us_approval_milestone")
                 if finite_number(cash) and finite_number(milestone) and milestone>=0:
                     out["reported_liquid_assets_after_us_milestone_sensitivity"]=cash-milestone
+                # Reverse the actual contractual royalty and approval milestone
+                # into a transparent sales hurdle, not a forecast of adoption.
+                royalty=program.get("royalty_pct_global_net_sales")
+                if (finite_number(royalty) and 0<=royalty<100 and finite_number(baseline)
+                        and finite_number(milestone) and milestone>=0):
+                    requirements=[]
+                    for multiple in (1,2,3,10):
+                        for gross_contribution in (.30,.50,.70):
+                            # Hypothetical contribution BEFORE royalty, AFTER all
+                            # other incremental recurrent costs and cash taxes.
+                            margin=gross_contribution-royalty/100
+                            if margin<=0:continue
+                            for dilution in (0,.25):
+                                goal=px*multiple*share_basis*(1+dilution)*.10
+                                annual_gap=max(0,goal-baseline)
+                                requirements.append({"share_price_multiple":multiple,
+                                    "pre_royalty_after_other_cost_margin":gross_contribution,
+                                    "net_after_royalty_margin":round(margin,6),
+                                    "additional_share_stress":dilution,
+                                    "required_annual_incremental_net_sales":round(annual_gap/margin,2),
+                                    "first_year_sales_if_approval_milestone_paid":round((annual_gap+milestone)/margin,2)})
+                    out["program_sales_hurdles"]={"rows":requirements,"assumed_equity_cashflow_yield":.10,
+                        "royalty_pct":royalty,"approval_milestone":milestone,
+                        "sales_milestone_separate":program.get("sales_milestone"),
+                        "limitations":"Sensitivity only: no observed net price, adoption, launch-cost forecast, event odds or complete financing; sales milestone excluded until timing is known.",
+                        "next_required_evidence":["NET_PRICE_AND_ADDRESSABLE_TREATED_PATIENTS","INCREMENTAL_LAUNCH_AND_MANUFACTURING_COSTS","TIMING_OF_SALES_MILESTONE_AND_FINANCING"]}
+
     out["limitations"]="Reverse cash-flow requirements are explicit hypothetical policy sensitivities, not forecasts, fair values or success probabilities. Share stress is not fully diluted capital. A zero severe downside represents possible total loss. Historical cash flow may not persist."
     return out
 
