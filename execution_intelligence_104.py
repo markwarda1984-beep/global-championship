@@ -203,7 +203,11 @@ def focus_order(ranked, prior, now):
         try:
             return event.get("validation_status")=="REVIEWED_PRIMARY_EVENT" and 0<=(datetime.fromisoformat(event["event_date"]).date()-now.date()).days<=7
         except (ValueError,TypeError,KeyError):return False
-    ordered=[r for r in candidates if reviewed(r)]+[r for r in candidates if not reviewed(r)]
+    # ASX research remains in scope, but an unconfirmed new A$500 parcel cannot
+    # consume a scarce actionable slot ahead of a comparable executable-market lead.
+    # Verified imminent events still bypass this preference.
+    def parcel_blocked(r):return str(r["ticker"]).upper().endswith(".AX")
+    ordered=sorted(candidates,key=lambda r:(not imminent(r) and parcel_blocked(r),not reviewed(r)))
     previous=dict(prior.get("priority_rotation_ledger") or {})
     for r in prior.get("priority_decisions",[]):
         previous[r.get("ticker")]=dict(previous.get(r.get("ticker"),{}),**r)
@@ -216,7 +220,7 @@ def focus_order(ranked, prior, now):
     # Missing financials prompt enrichment rather than excluding an identified alternative.
     alternatives=[r for r in ordered[3:] if r.get("outside_original_200") and positive((r.get("quote") or {}).get("price"))]
     if alternatives:
-        alternatives.sort(key=lambda r:(not imminent(r),
+        alternatives.sort(key=lambda r:(not imminent(r),not imminent(r) and parcel_blocked(r),
             previous.get(r["ticker"],{}).get("last_attempt_at_utc") or "",
             stalled(r),not bool((r.get("financials") or {}).get("source_document_sha256")),
             not bool((r.get("commercial_guidance_sensitivity") or {}).get("scenarios")),
@@ -393,6 +397,12 @@ def run(root=ROOT, now=None, offline=False):
             decision["overdue"]=bool(stamp(decision["review_due_utc"]) and stamp(decision["review_due_utc"])<now)
             chosen.append(decision);seen.add(r["ticker"])
         if len(chosen)==3:break
+    # Separately expose all parcel-incompatible candidates, including those
+    # not selected for limited same-run financial work.
+    parcel_research=[{"ticker":r["ticker"],"execution_status":"CAPITAL_PARCEL_INCOMPATIBLE",
+        "initial_parcel_min_aud":500,"position_cap_aud":300,"orders_enabled":False,
+        "event_date":(r.get("catalyst") or {}).get("event_date")}
+        for r in ranked if str(r["ticker"]).upper().endswith(".AX")]
     ledger=dict(prior.get("priority_rotation_ledger") or {})
     for d in chosen:
         ledger[d["ticker"]]={k:d.get(k) for k in ("decision","commercial_path_disposition","review_due_utc")}
@@ -608,7 +618,7 @@ def run(root=ROOT, now=None, offline=False):
     n=coverage.get("screened_count"); retrieved=coverage.get("price_retrieved"); fresh=coverage.get("fresh_24h_count")
     result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
         "valuation_completion_required":False,"priority_evidence_refresh":refresh_health,"decision_completion_summary":{"primary_case_attempted":len(primary_case_reviews),"global_attempted":len(global_decisions),"scoped_economic_rejections":sum(str(x.get("status","")).startswith("NO_BUY") for x in primary_case_reviews)+sum(str(x.get("disposition","")).startswith("NO_BUY") for x in global_decisions),"conditional_entries":sum(x.get("disposition")=="CONDITIONAL_ENTRY" for x in global_decisions),"blocked":sum(x.get("status")=="EVIDENCE_BLOCKED" for x in primary_case_reviews)+sum(x.get("disposition")=="EVIDENCE_BLOCKED" for x in global_decisions)},
-        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"priority_rotation_ledger":ledger,"intrinsic_priority_decisions":intrinsic,"forward_priority_decisions":forward_priority,"specialist_priority_decisions":specialist,"primary_forward_case_reviews":primary_case_reviews,"global_model_priority_decisions":global_decisions,"global_decision_rotation":rotation,"global_reviewed_case_ledger":reviewed_case_ledger,"global_decision_review_health":global_review_health,
+        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"parcel_incompatible_research":parcel_research,"priority_rotation_ledger":ledger,"intrinsic_priority_decisions":intrinsic,"forward_priority_decisions":forward_priority,"specialist_priority_decisions":specialist,"primary_forward_case_reviews":primary_case_reviews,"global_model_priority_decisions":global_decisions,"global_decision_rotation":rotation,"global_reviewed_case_ledger":reviewed_case_ledger,"global_decision_review_health":global_review_health,
         "btc_recovery_decision":btc,"btc_recovery_history":btc_history,"btc_recovery_seen_ids":seen_recovery_ids,
         "threshold_state":state,"new_threshold_events":alerts,
         "historical_breaches":historical_breaches,
