@@ -38,10 +38,17 @@ class Client:
         host=urlparse(url).netloc
         endpoint_family="asx_company" if host=="www.asx.com.au" and urlparse(url).path.startswith("/asx/1/company/") else None
         path=self.root/'data/global_cache_97'/hashlib.sha256(url.encode()).hexdigest()
+        # Cache explicit symbol-level 404s only; never cache a price from an error.
+        # Full-universe batch retrieval still runs every hour; retry individual endpoints after six hours.
+        negative_eligible=host in ('query1.finance.yahoo.com','query2.finance.yahoo.com') and urlparse(url).path.startswith('/v8/finance/chart/')
+        negative_path=path.with_suffix('.404')
         with self.lock:
             h=self.health.setdefault(host, Counter())
             if path.exists() and time.time()-path.stat().st_mtime<ttl:
                 h['cache_hits']+=1; return path.read_text()
+            if negative_eligible and negative_path.exists() and time.time()-negative_path.stat().st_mtime<21600:
+                h['symbol_404_backoff_skips']+=1
+                raise RuntimeError('SYMBOL_ENDPOINT_404_RETRY_DEFERRED')
             if endpoint_family and self.endpoint_404[endpoint_family]>=8:
                 h["obsolete_endpoint_skips"]+=1
                 raise RuntimeError("REPEATED_ENDPOINT_404")
@@ -61,6 +68,7 @@ class Client:
             path.parent.mkdir(parents=True,exist_ok=True)
             temporary=path.with_name(path.name+f'.{get_ident()}.tmp')
             temporary.write_text(r.text);temporary.replace(path)
+            if negative_eligible:negative_path.unlink(missing_ok=True)
             with self.lock:
                 h['successes']+=1; h['response_bytes']+=len(r.content)
                 self.network_failures[host]=0
@@ -75,6 +83,10 @@ class Client:
                         h['network_circuit_breaker_trips']+=1
                 if isinstance(exc,requests.exceptions.HTTPError) and exc.response is not None:
                     h['http_status_'+str(exc.response.status_code)]+=1
+                    if negative_eligible and exc.response.status_code==404:
+                        path.parent.mkdir(parents=True,exist_ok=True)
+                        negative_path.touch()
+                        h['symbol_404_backoff_recorded']+=1
                     if endpoint_family and exc.response.status_code==404:
                         self.endpoint_404[endpoint_family]+=1
             if ttl>=86400 and path.exists():
