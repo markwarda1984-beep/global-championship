@@ -79,6 +79,9 @@ def completion(row, now):
         disposition="CONDITIONAL_ENTRY_MANUAL_CONFIRMATION"
     elif plan["disposition"]=="NO_BUY_ABOVE_REVIEWED_LIMIT":
         disposition="NO_BUY_ABOVE_REVIEWED_LIMIT"
+    elif plan["disposition"]=="BLOCKED_ASX_INITIAL_PARCEL":
+        disposition="BLOCKED_ASX_INITIAL_PARCEL"
+        blockers=list(dict.fromkeys(blockers+plan["blockers"]))
     commercial=row.get("commercial_guidance_sensitivity") or {}
     values=commercial.get("scenarios") or {}
     # A stale but sourced observed price may reject the modeled economics at
@@ -427,10 +430,10 @@ def run(root=ROOT, now=None, offline=False):
             fresh=bool(positive(px) and ts and timedelta(0)<= (now if offline else datetime.now(timezone.utc))-ts <=timedelta(hours=24) and q.get('currency')==row['currency'] and q.get('source_url'))
             evaluated_at=now if offline else datetime.now(timezone.utc)
             reviewed=reviewed_decision(fast_registry.get(row['ticker']),row['ticker'],q,evaluated_at)
-            plan=decision_plan({'quote':q,'decision':reviewed},evaluated_at)
+            plan=decision_plan({'ticker':row['ticker'],'quote':q,'decision':reviewed},evaluated_at)
             disposition=('NO_BUY_ABOVE_RESEARCH_CEILING' if px>row['research_ceiling'] else 'URGENT_INDEPENDENT_FORWARD_REVIEW') if fresh else 'EVIDENCE_BLOCKED_TIMESTAMPED_QUOTE'
             limit=None
-            if fresh and reviewed.get('currency')==row['currency'] and plan['disposition'] in ('CONDITIONAL_ENTRY','NO_BUY_ABOVE_REVIEWED_LIMIT'):
+            if fresh and reviewed.get('currency')==row['currency'] and plan['disposition'] in ('CONDITIONAL_ENTRY','NO_BUY_ABOVE_REVIEWED_LIMIT','BLOCKED_ASX_INITIAL_PARCEL'):
                 disposition=plan['disposition']
                 limit=plan['entry_limit']
             forward_priority.append({**row,'quote_at_utc':q.get('as_of_utc'),'quote_source':q.get('source_url'),
