@@ -75,6 +75,8 @@ def assess(method, record, now):
     result.update(scenarios=values,status='PRIMARY_INPUT_RESEARCH_SCENARIOS_ASSUMPTIONS_NOT_INTRINSIC_VALIDATION',
         currency=f['currency'],assumptions=POLICY[method],source_url=record['source_url'],
         facts_sha256=record['facts_sha256'])
+    if method=='REIT_FFO_AFTER_CAPEX':
+        result['limitations']='Guided FFO less capex and noncash expense sensitivity; not NAV, actual free cash flow or fully diluted equity valuation. Separate development funding, working capital and debt maturity review still required.'
     return result
 
 
@@ -97,13 +99,14 @@ def specialist_decision(ticker, model, quote, now, reviewed_packet=None):
     from datetime import timedelta
     from catalyst_pipeline_100 import stamp
     from catalyst_quality_102 import reviewed_decision
-    from research_intelligence_105 import binary_break_even, finite_number
+    from research_intelligence_105 import finite_number
     values=model.get('scenarios') or {}
     price=number(quote.get('price')); ts=stamp(quote.get('as_of_utc'))
     out={'ticker':ticker,'method':model.get('method'),'disposition':'EVIDENCE_BLOCKED',
          'scenarios':values or None,'currency':model.get('currency'),'price':price,
          'quote_at_utc':quote.get('as_of_utc'),'source_url':model.get('source_url'),
          'entry_limit':None,'buy_signal':False,'orders_enabled':False,
+         'model_limitations':model.get('limitations'),'model_assumptions':model.get('assumptions'),
          'execution_verified':False,'blockers':list(model.get('missing_inputs') or [])}
     if not all(finite_number(values.get(k)) for k in ('bear','base','bull')) or not 0<=values['bear']<=values['base']<=values['bull']:
         out['blockers']=out['blockers'] or ['RECONCILED_SECTOR_SCENARIOS'];return out
@@ -111,7 +114,8 @@ def specialist_decision(ticker, model, quote, now, reviewed_packet=None):
         out['blockers'].append('TIMESTAMPED_SAME_CURRENCY_QUOTE');return out
     out['scenario_return_pct']={k:round(100*(v/price-1),2) for k,v in values.items()}
     out['scenario_only_research_ceiling']=round(values['base']*.85,4)
-    out['break_even_binary_probability_sensitivity']=binary_break_even(price,values['bear'],values['bull']) if model.get('method')=='BIOTECH_RNPV' else None
+    # Risk-weighted NPV ranges are not binary success/failure payoffs.
+    out['break_even_binary_probability_sensitivity']=None
     if price>values['bull']:
         out.update(disposition='NO_BUY_ON_MODELED_SECTOR_ECONOMICS',
                    blockers=[],remaining_alternative_thesis_requirements=['MATERIAL_NEW_ECONOMICS_OR_ASSET_VALUE'])
