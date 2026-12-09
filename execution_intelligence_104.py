@@ -321,13 +321,46 @@ def run(root=ROOT, now=None, offline=False):
         from decision_intelligence_101 import Sources
         from research_intelligence_105 import btc_recovery_decision
         btc_src=Sources()
-        try:
-            usd=btc_src.get("https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=15").json()
-            aud=btc_src.get("https://api.kraken.com/0/public/OHLC?pair=XBTAUD&interval=15").json()
-            book=btc_src.get("https://api.kraken.com/0/public/Ticker?pair=XBTAUD").json()
-            btc=btc_recovery_decision(usd,aud,book,datetime.now(timezone.utc),btc_prior)
-        except Exception as exc:
-            btc["blockers"]=["KRAKEN_RECOVERY_DATA:"+type(exc).__name__]
+        # A failed ticker request must never discard successfully retrieved candles.
+        # Keep provider-specific evidence distinct; never pass an alternate book off as Kraken.
+        attempts={}
+        def btc_json(label,url):
+            for attempt in range(3):
+                try:
+                    response=btc_src.get(url)
+                    payload=response.json()
+                    if isinstance(payload,dict) and payload.get("error"):
+                        raise ValueError("PROVIDER_RESPONSE_ERROR")
+                    attempts[label]={"url":url,"attempts":attempt+1,"status":"RETRIEVED",
+                        "retrieved_at_utc":datetime.now(timezone.utc).isoformat()}
+                    return payload
+                except Exception as exc:
+                    code=getattr(getattr(exc,"response",None),"status_code",None)
+                    attempts[label]={"url":url,"attempts":attempt+1,"status":"FAILED",
+                        "error":type(exc).__name__,"http_status":code}
+                    if code in (400,401,403,404,429) or isinstance(exc,ValueError):break
+            return {}
+        usd=btc_json("kraken_usd","https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=15")
+        aud=btc_json("kraken_aud","https://api.kraken.com/0/public/OHLC?pair=XBTAUD&interval=15")
+        book=btc_json("kraken_book","https://api.kraken.com/0/public/Ticker?pair=XBTAUD")
+        btc=btc_recovery_decision(usd,aud,book,datetime.now(timezone.utc),btc_prior)
+        alternate={}
+        for currency in ("USD","AUD"):
+            if btc.get(currency.lower()) and (currency!="AUD" or btc.get("ask_aud")):continue
+            url="https://api.exchange.coinbase.com/products/BTC-"+currency+"/ticker"
+            data=btc_json("coinbase_"+currency.lower(),url)
+            if isinstance(data,dict) and positive(data.get("price")) and stamp(data.get("time")):
+                alternate[currency]={"price":float(data["price"]),"quote_at_utc":data["time"],
+                    "source_url":url,"status":"INDEPENDENT_SPOT_REFERENCE_NOT_KRAKEN_EXECUTION"}
+            elif isinstance(data,dict):
+                try:
+                    price=float(data.get("price") or 0)
+                    if positive(price) and stamp(data.get("time")):
+                        alternate[currency]={"price":price,"quote_at_utc":data["time"],"source_url":url,
+                            "status":"INDEPENDENT_SPOT_REFERENCE_NOT_KRAKEN_EXECUTION"}
+                except (TypeError,ValueError):pass
+        btc["source_attempts"]=attempts
+        btc["alternate_spot_references"]=alternate
     # Preserve replay identity across rolling-window expiry and provider outages.
     seen_recovery_ids=list(prior.get("btc_recovery_seen_ids",[]))
     if not seen_recovery_ids:
@@ -547,10 +580,10 @@ def run(root=ROOT, now=None, offline=False):
             "legacy_execution_blocked":sum(x["decision"]=="NO_ENTRY_EVIDENCE_BLOCKED" for x in chosen),
             "overdue":sum(x["overdue"] for x in chosen),
             "manual_validated_review":sum(x["decision"]=="MANUAL_VALIDATED_ENTRY_REVIEW" for x in chosen),
-            "financial_dispositions":{k:sum(x["decision_plan"]["disposition"]==k for x in chosen) for k in ("EVIDENCE_BLOCKED","CONDITIONAL_ENTRY","NO_BUY_ABOVE_REVIEWED_LIMIT","NO_BUY_ON_EXISTING_COMMERCIAL_SCENARIO")},
+            "financial_dispositions":{k:sum(x["decision_plan"]["disposition"]==k for x in chosen) for k in ("EVIDENCE_BLOCKED","CONDITIONAL_ENTRY","NO_BUY_ABOVE_REVIEWED_LIMIT","NO_BUY_ON_EXISTING_COMMERCIAL_SCENARIO","BLOCKED_ASX_INITIAL_PARCEL")},
             "reviewed_financial_limits":sum(positive(x.get("financial_entry_limit")) for x in chosen),
             "conditional_manual_entries":sum(x["decision_plan"]["disposition"]=="CONDITIONAL_ENTRY" for x in chosen),
-            "intrinsic_reviewed":len(intrinsic),"intrinsic_financial_dispositions":{k:sum(x["disposition"]==k for x in intrinsic) for k in ("EVIDENCE_BLOCKED","CONDITIONAL_ENTRY","NO_BUY_ABOVE_REVIEWED_LIMIT")},
+            "intrinsic_reviewed":len(intrinsic),"intrinsic_financial_dispositions":{k:sum(x["disposition"]==k for x in intrinsic) for k in ("EVIDENCE_BLOCKED","CONDITIONAL_ENTRY","NO_BUY_ABOVE_REVIEWED_LIMIT","BLOCKED_ASX_INITIAL_PARCEL")},
             "journal_observations":len(journal),"observed_comparisons":len(observed),
             "negative_comparisons":sum(x["observed_change_pct"]<0 for x in observed),
             "actual_returns":None,"execution_verified_count":0},
