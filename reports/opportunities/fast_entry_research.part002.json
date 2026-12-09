@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-09T17:11:16.592152+00:00",
+  "published_at_utc": "2026-12-09T22:43:32.981872+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -35,7 +35,7 @@
     "BIOTECH_FDA": {
       "google": {
         "status": "OK",
-        "count": 3
+        "count": 1
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -54,8 +54,8 @@
     },
     "EARNINGS_CATALYSTS": {
       "google": {
-        "status": "OK",
-        "count": 1
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -65,7 +65,7 @@
     "SMMT_WATCH": {
       "google": {
         "status": "OK",
-        "count": 10
+        "count": 9
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -75,7 +75,7 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 9
+        "count": 12
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -83,9 +83,11 @@
       }
     },
     "fda_calendar": {
-      "status": "UNAVAILABLE",
+      "status": "NO_PARSED_EVENTS_REVIEW_COVERAGE",
+      "count": 0,
       "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
-      "error": "HTTPError"
+      "response_sha256": "cbf11d4a72829d6311247610244a8be47046ca8632c9bfbd0cc84aedfcb6f174",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
     },
     "clinicaltrials_phase3": {
       "status": "OK",
@@ -106,7 +108,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
         "query": null,
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_technology": {
@@ -114,7 +116,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_biotech": {
@@ -122,37 +124,38 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_drugs": {
-        "status": "UNAVAILABLE",
+        "status": "EMPTY_OR_NO_RECENT_ROWS_COVERAGE_UNVERIFIED",
         "count": 0,
         "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
-        "error": "HTTPError",
-        "http_status": 404
+        "query": null,
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_all": {
         "status": "LEADS_RETRIEVED",
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_press": {
-        "status": "UNAVAILABLE",
+        "status": "EMPTY_OR_NO_RECENT_ROWS_COVERAGE_UNVERIFIED",
         "count": 0,
         "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
-        "error": "HTTPError",
-        "http_status": 404
+        "query": null,
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_official_html": {
-        "status": "UNAVAILABLE",
-        "count": 0,
+        "status": "LEADS_RETRIEVED",
+        "count": 2,
         "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
-        "error": "HTTPError",
-        "http_status": 404
+        "coverage": "Official dated links; verify linked announcement"
       },
       "openfda_drugsfda": {
         "status": "LEADS_RETRIEVED",
@@ -169,23 +172,23 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "reddit_asx": {
         "status": "LEADS_RETRIEVED",
-        "count": 9,
+        "count": 10,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "hotcopper": {
         "status": "LEADS_RETRIEVED",
-        "count": 29,
+        "count": 22,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "stocktwits": {
@@ -193,7 +196,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "public_x": {
@@ -201,7 +204,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       }
     },
@@ -236,16 +239,16 @@
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
       {
-        "title": "Fed tomorrow. Hike is priced in, tone isn't. What's on your watchlist? - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQc05XeFNrLTJWd05hQmlfV0lkMG9fb2tKejExaW5NWDdpV2d2OVYydVduam1WRXFrX29GUXc0UU5GM0k4OXI0ZmtBcXF6NzhwYTRxSWpPLXM1aUdUZG8tQnZidUFMbEdwSS12dFowRzljYjNjWkV0cm5nM05zNS10U01QWHVBSEdUV19kblJpaURsd3NFSHMwNW52dEtNQ2V2?oc=5",
-        "published_at_utc": "2026-12-09T05:55:58+00:00",
+        "title": "Why is congress acting like the recent chips smuggling can be stopped when drugs, human trafficking proved difficult to be stopped? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQV3UwV2FhbGgzWkg3SjdFT0UwMFdBdUhvU1RSVm5BY1NJQUJQZURrRlBTV2dKT2ZmUGh4X2tYSl82ZHBUb0pzN3JKdlY0TVZacnlSdm1tMVY5ZVp0ejZKSHpnVTJoNENGTlpISHpWdTZUOHZ5bmRvZVQ2TTd4VTRGNFRjTVVEbVZZODd3T1hUbC1ZczZiOUJCQi1n?oc=5",
+        "published_at_utc": "2026-12-08T12:02:18+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
       {
-        "title": "Why is congress acting like the recent chips smuggling can be stopped when drugs, human trafficking proved difficult to be stopped? - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQV3UwV2FhbGgzWkg3SjdFT0UwMFdBdUhvU1RSVm5BY1NJQUJQZURrRlBTV2dKT2ZmUGh4X2tYSl82ZHBUb0pzN3JKdlY0TVZacnlSdm1tMVY5ZVp0ejZKSHpnVTJoNENGTlpISHpWdTZUOHZ5bmRvZVQ2TTd4VTRGNFRjTVVEbVZZODd3T1hUbC1ZczZiOUJCQi1n?oc=5",
-        "published_at_utc": "2026-12-08T12:02:18+00:00",
+        "title": "Tesla and SpaceX call off merger - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOWVM3eW1jSGVlNG1lZnBxWllRNkQtUm56RXFCTmUzUzQ2V1NBQUdlU1NuV3loX2piR3RfakFkTWZocUNmaXRyWi00UXdwM3VUZ2I4YlZ6ekVId0s3Rk8yR3hsVXFEVnFBVTVsd0JXSXQzckdQMWRKdDdEUmVSLWZFVFBoR0lsSm9Pa0E?oc=5",
+        "published_at_utc": "2026-12-07T12:46:55+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       }
@@ -253,44 +256,6 @@
   },
   "valuation_completion_required": false,
   "candidates": [
-    {
-      "lead_id": "fe3ecd4931ac860a5b0e",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPYzFtS1lnNl9haUN3U1V6dEtfX0tQTFE4bC14UW5Ob2FMbkZJdXlDR05oRmlCc0NKY2tpeHhVRk5pYUNtc3VZNVRSUzBoZ0wtUFZCMjR4dThSWEdTcXYxeEJWeFNwWTNlcHcyZmRkeE5wUTROS29fTUZjOFJsSWhiWEo2MmhZaklNSUxKYzcwUzZWSVpTMEJHaHBXVERtZjZQVzh6TEJNNElZOFlEZENid3RMaUxqVVJ0QkxmXzdLREIwV1F3dDNFUW5MamNmRDQ?oc=5",
-      "headline": "Veru Reports Fiscal 2026 Results, Advances Phase 2b PLATEAU Enobosarm Study and Sabizabulin Program - Quiver Quantitative",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-08T21:14:00+00:00",
-      "region": "ISSUER_EVENTS",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "1e1db2ac4d5ee4443edd",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQZ1l3R2h1Q25kUko1R2ppbXpmX3FwaTdvRExuSW5DRDZORFRjT3N2dXZfanpLaVRFS05QMFRRckoxNlZlNkhLSGR1N01FYmo4NUoxQW1LRHdjaU5GWTVoTXlSS1U5Vi1aSXNueEVncG1henVhQWxDbm5uT2N1ZHV4d0w1RUdqNjA4ZkVnczRnT3ZiLXdDV2N2bzJLdEZacUx0ZFlwTEtJbFA5dGVsVTkxcE1rSXRLT3ItcFhMdnNCcnh5eTBWMXlr?oc=5",
-      "headline": "Agility to Host Business Update Call on December 16, 2026 - GlobeNewswire",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-07T12:00:00+00:00",
-      "region": "ISSUER_EVENTS",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
     {
       "lead_id": "6d823496088d5217cc53",
       "ticker": null,
@@ -370,13 +335,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "23c9b5dc969ba66e30b2",
+      "lead_id": "64246a76363e4c87b786",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPNDlQbURWVERiVXJKd01DXzVwbjhMaFFYTENHd0tTcldFSmJkMnFFM2JJekd2aHBndEdCbHE2S2dSdlBkcUY0cXhPVEw4cEY5MVJNZ2M1UlBhR1llM2FvRUNndlkwZWFZcDhEUlhfczc0bmkycnFOQmVBcjRfTTNPV9IBlAFBVV95cUxNMTJ3anZlN1luVjRHUk1neURReGt5c0paZkhOc1diNFRrUHdvR1pmeXdTSHlBb3JXSHVUTjd5WFI4Z1BZclhhekdvUjVTeVJyOGtTdml2TkZHYWF6b3NYTTJNV1ZoVHpJdWlNNEtsdnNXbXNpd25adEMtRjc2d3diZ1dCR3YzN3dnYlNhckJ5ZEFuSVda?oc=5",
-      "headline": "Ivonescimab trial success spotlights Korea's next-generation cancer drug - Chosunbiz",
+      "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZm9fMGw4Z2JwQ0w4T2RYY0xiZzJ3bUJIWW1SbzIzYjk4WlVFcjYycHNSSkJQNy1VeWljTlRrU0ZBb1FfS25TQ2Y2NC1iX1AwYjE2RDZiRUpRTGxxeHdvWmJFRzZOOVk3eFUyX085VUM5eHdHMDlpaTRISUw3ekhlN09OMFV3bzhkRFhiS2tBOEdLZ1Q2dElKOTVYd1hWeEZLRjZOZw?oc=5",
+      "headline": "What the FDA\u2019s rejection letters reveal about drug development - The Pharma Letter",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-03T00:59:00+00:00",
+      "published_at_utc": "2026-12-08T10:36:44+00:00",
       "region": "SMMT_WATCH",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -389,15 +354,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "107d37a600bccdabb3fc",
+      "lead_id": "23c9b5dc969ba66e30b2",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNN1AyQ1R4NzNnYk1fY1Ixc0tGbVZuaXhnWlhxRGduVDRoMXdaZjlnbUVUbHdQa1poY1dUakFQVmRwUF9mUWFwX3ROeDdST2tvbUR6c1JJb18wUS1IcTMtWWhXNTc4OW56eVpkZmotakc3b0pWcF83dFdnOEFKMXBTZ25Mc01teHJJODVrMzlsTTRMRVZ4TEdJNUo4TFV2YjNTMEhwdW83aFNvZmhqWUVmanRkVW43bVFP?oc=5",
-      "headline": "AN2 Therapeutics (ANTX) Announces $40 Mln Underwritten Offering To Advance Boron-Based Drug Pipeline - Nasdaq",
-      "ticker_pointers": [
-        "ANTX"
-      ],
-      "published_at_utc": "2026-12-02T19:21:00+00:00",
+      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPNDlQbURWVERiVXJKd01DXzVwbjhMaFFYTENHd0tTcldFSmJkMnFFM2JJekd2aHBndEdCbHE2S2dSdlBkcUY0cXhPVEw4cEY5MVJNZ2M1UlBhR1llM2FvRUNndlkwZWFZcDhEUlhfczc0bmkycnFOQmVBcjRfTTNPV9IBlAFBVV95cUxNMTJ3anZlN1luVjRHUk1neURReGt5c0paZkhOc1diNFRrUHdvR1pmeXdTSHlBb3JXSHVUTjd5WFI4Z1BZclhhekdvUjVTeVJyOGtTdml2TkZHYWF6b3NYTTJNV1ZoVHpJdWlNNEtsdnNXbXNpd25adEMtRjc2d3diZ1dCR3YzN3dnYlNhckJ5ZEFuSVda?oc=5",
+      "headline": "Ivonescimab trial success spotlights Korea's next-generation cancer drug - Chosunbiz",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-03T00:59:00+00:00",
       "region": "SMMT_WATCH",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -448,27 +411,6 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "67993c2f32a15184f64b",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNRThrbjJ5SkF6R3B2S0RhTmxEeWlRUFBzMmxlRjNPNmljSG83dWpIVE1TSHd2QlZ3NEQ0RTFXLTNxaXozeVFKTTlQOUN5UkxHRDlENnU3SHM1QXNVZ0o2ajRxaWZJOXlJam5selV3ME9tZ0RBTW5mYzh5WXpJeDlhWDduNnNVajYxT1VN?oc=5",
-      "headline": "Summit Therapeutics Inc Stock (SMMT) Moved Up by 16.01% on Dec 2: Facts Behind the Movement - TradingKey",
-      "ticker_pointers": [
-        "SMMT"
-      ],
-      "published_at_utc": "2026-12-02T18:15:26+00:00",
-      "region": "SMMT_WATCH",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
       "lead_id": "ac3dbe6521ddd3c091b7",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
@@ -488,13 +430,32 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "8a3ffeb247ef1fdc74a1",
+      "lead_id": "d53c518024b8aca04619",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOeFpGbFhjYkdJdVVPQXFfaHZfdE1CdVA2b3FQaENnMUNxTXNHOS1GbTZQREZWYUdiWkdWamlrYTNOcDFpVEZ1QlUxSDY0cHpEWkFad05sWFEwTlV0ZGNQUGtxWmFFNEQwWXdYc05aaDRBcVlHVndqa2ZYam8zMkptajVqbmdBMTlrVXFKcWxKOGNpLUFRdXc?oc=5",
-      "headline": "Lumentum Earnings Top Estimates Amid Supply Chain Constraints - Investor's Business Daily",
+      "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1OMWtvZU1rUnRGTEZBQjNuOWVwYkpzOU50eFFCeUtDcVBJT0hReV9KZUV3X3F6eTR3X20yQTcwZG5qRmItdms4ejc2cHc2Q0Y3MjhON0NXbm5UcGMxM21wbFZjU3BERHFIa1dLUzVPZFVkYV82LVlZ0gF8QVVfeXFMTlRMSnZia3NoZm5RbHJSMk4xZkVBWXFRLXJ6eU13YW1FRndMYWlqQVdZSXh5RnMtRkFwa292cG0xQXlGQy0xeUN4ZjZUS2lRZ1kwVUxXa05XSGk5OTRSSGFzZXJwa3RfR29BYmVndU9Kdm9Na083RWl3cWk3Mw?oc=5",
+      "headline": "Lululemon says it will exit footwear category, reports declining sales - CNBC",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-08T16:35:00+00:00",
+      "published_at_utc": "2026-12-08T21:36:51+00:00",
+      "region": "NVDA_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "587065c533e3b06923fa",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNcmFsZjNrYlY4bTdLX2ItYW9pcjBRQjVFa0ptQmRRbUZ3UmNEWHJNcHE1azgyU0hzWUZJZHZ2ZjhwNWlsU2xYUHhvMlVYWFhLd3Btc0R3cURvOTFTeENmejk1dEhaRjZTbkRaMm56Tmk0dEZIZUs4MHpYQUg4UG0tSlhQb0pjV2xQM1Q0bU9SZDdGM3JHa0JuVTlyOUdpVkg2Y2pUSElYZl9ZSmNWaUNidFoySFNvamZ5eGxOOWhkN2RYT3QwRUxObWxtRWZpUQ?oc=5",
+      "headline": "The AI Sector Faces an Earnings and Valuation Test - The Globe and Mail",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-08T16:14:52+00:00",
       "region": "NVDA_WATCH",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -526,13 +487,32 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "587065c533e3b06923fa",
+      "lead_id": "73944ac66dca9390c893",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNcmFsZjNrYlY4bTdLX2ItYW9pcjBRQjVFa0ptQmRRbUZ3UmNEWHJNcHE1azgyU0hzWUZJZHZ2ZjhwNWlsU2xYUHhvMlVYWFhLd3Btc0R3cURvOTFTeENmejk1dEhaRjZTbkRaMm56Tmk0dEZIZUs4MHpYQUg4UG0tSlhQb0pjV2xQM1Q0bU9SZDdGM3JHa0JuVTlyOUdpVkg2Y2pUSElYZl9ZSmNWaUNidFoySFNvamZ5eGxOOWhkN2RYT3QwRUxObWxtRWZpUQ?oc=5",
-      "headline": "The AI Sector Faces an Earnings and Valuation Test - The Globe and Mail",
+      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWjVBRUt2S2F1MzRaQXpzTVJmTUF2RmJzMU5YV3JvbFlpLUs1Z3UtLWlpRnB1eEZnZDhXNnhvel9BeXNsT3BlRF9ZUUY5YzZFTE5TV3NFODdyWkpzVHJ6c3hncUdub2hhVWMxYzVfekdieDc5ak5BWms1QWMteXprWkM2QVBmR0ZHTXNqSjhPeDUwc0hCWS1lbmEzZ2hqUVBFdW5MSHM2OA?oc=5",
+      "headline": "Fed Week: 3 Stocks to Watch - Broadcom, Adobe, Nvidia - shattered.io",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-08T16:14:52+00:00",
+      "published_at_utc": "2026-12-06T05:49:35+00:00",
+      "region": "NVDA_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "1741c16cef788b931fee",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQYXY2LURVUkxHY1ladmlEUDVJRzZnb0lBMS1XV3dJbm96OVJ0ZXFGUFhIMGFVSERWcTlxMFhhTDhreWFGMVBsZ1lSbzNSWlBPTjh5WXpIam15ckNtRHFFR3FNM2tQR2dCZy1pUU9NTFlOdkpVVkNRVXN1dzJFTXFxUEJEbi1BX3lNeXZFQkt6VlUxNTc4QXRoS2c0dVlqcmxndHd0U1R6MnB2dW9UdnJJNlpaMFFNc0VicnZhTXlyTHg?oc=5",
+      "headline": "Elastic shares climb as investors revisit recent earnings strength and AI product momentum - Quiver Quantitative",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-08T21:21:00+00:00",
       "region": "NVDA_WATCH",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -566,25 +546,6 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "1741c16cef788b931fee",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQYXY2LURVUkxHY1ladmlEUDVJRzZnb0lBMS1XV3dJbm96OVJ0ZXFGUFhIMGFVSERWcTlxMFhhTDhreWFGMVBsZ1lSbzNSWlBPTjh5WXpIam15ckNtRHFFR3FNM2tQR2dCZy1pUU9NTFlOdkpVVkNRVXN1dzJFTXFxUEJEbi1BX3lNeXZFQkt6VlUxNTc4QXRoS2c0dVlqcmxndHd0U1R6MnB2dW9UdnJJNlpaMFFNc0VicnZhTXlyTHg?oc=5",
-      "headline": "Elastic shares climb as investors revisit recent earnings strength and AI product momentum - Quiver Quantitative",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-08T21:21:00+00:00",
-      "region": "NVDA_WATCH",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
       "lead_id": "2d1b49b647545e41ea27",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
@@ -592,25 +553,6 @@
       "headline": "Ulta and DocuSign Report Tonight After Salesforce's Drop - Gotrade",
       "ticker_pointers": [],
       "published_at_utc": "2026-12-03T06:10:00+00:00",
-      "region": "NVDA_WATCH",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "592318ecb6a9082eaf8b",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNjJXeFZPZFJENTNSc0hTcE4xRUxuUThxLWtkUUJaaGFmekdrS0NwREJaWVRWSE5oNzVpVER0ZTdzZDBrUllHUHU0TmE5TXA5UlNUZHlYRkNjV0tmV0tCcl9iTWxpdkRBNUhSNXd2VExURzk4SElEcS1BS3dSSUFfdDR5TnN2a3JKcFJnOF9ibUJWb2ZVYVVz?oc=5",
-      "headline": "Marvell Drops UALink Switches: 1,024 XPUs, Ethernet Wins - shattered.io",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-07T11:49:27+00:00",
       "region": "NVDA_WATCH",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -649,6 +591,63 @@
       "headline": "2 Healthcare Stocks That Keep Raising Guidance \u2014 and Why Many Investors Keep Ignoring Them - The Globe and Mail",
       "ticker_pointers": [],
       "published_at_utc": "2026-12-06T20:46:23+00:00",
+      "region": "NVDA_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "e419fcb3c5adbd956c97",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB0ZTBOVmE5Y1lneXAxdkJhbXk1Q0FMeEc5WndyMk5YVmhKSjlhUzctUU40dDdVWEE4QmpHSUxmUVZEMFlVaFoxWDFMUlBDWDNiSVhZazRMajVmUklmODdqWlNNcFhuLVZ2dlpJX3dhcVB3LWRmRE1N?oc=5",
+      "headline": "Synopsys (NasdaqGS:SNPS) Stock Forecast & Analyst Predictions - Simply Wall St",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-07T08:00:00+00:00",
+      "region": "NVDA_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "592318ecb6a9082eaf8b",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNjJXeFZPZFJENTNSc0hTcE4xRUxuUThxLWtkUUJaaGFmekdrS0NwREJaWVRWSE5oNzVpVER0ZTdzZDBrUllHUHU0TmE5TXA5UlNUZHlYRkNjV0tmV0tCcl9iTWxpdkRBNUhSNXd2VExURzk4SElEcS1BS3dSSUFfdDR5TnN2a3JKcFJnOF9ibUJWb2ZVYVVz?oc=5",
+      "headline": "Marvell Drops UALink Switches: 1,024 XPUs, Ethernet Wins - shattered.io",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-06T02:23:57+00:00",
+      "region": "NVDA_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "1991495da6f284252924",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxONDhEQU1hS1A1VWZrY2N4NzBtZlFZRE5JNEp4MVlIUHZ4RUFtMlhOcEJucjVGMWN6X1k4SUFQT2YtT2xFVG5WQjVnNWhramZwZ1NhY2N1N0FFTHNQVHFZdEhnci02ZkRKbWk0QldVMTdtQ1Z2UFVrZjBGQnBUVTd5aHJMc0g4Sk9jZHc?oc=5",
+      "headline": "Texas Instruments (NasdaqGS:TXN) Stock Forecast & Analyst Predictions - Simply Wall St",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-07T08:00:00+00:00",
       "region": "NVDA_WATCH",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -889,13 +888,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "232dbc1153ab596775ce",
+      "lead_id": "fff927991bbe7d0cc2d6",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/attio-launches-always-on-agents-to-keep-deals-moving-all-day-302962156.html",
-      "headline": "Attio launches always-on agents to keep deals moving all day",
+      "source_url": "https://www.prnewswire.com/news-releases/uzum-coloca-su-primer-eurobono-por-un-valor-superior-a-los-200-millones-de-dolares-302962563.html",
+      "headline": "Uzum coloca su primer eurobono por un valor superior a los 200 millones de d\u00f3lares",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T17:00:00+00:00",
+      "published_at_utc": "2026-12-09T22:38:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -908,13 +907,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "15b3640ac87324fa55d7",
+      "lead_id": "2e7e27ed8ea0b31075a1",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/hyperhands-debuts-world-first-pin-free-tendon-driven-f1-dexterous-hand-at-gitex-global-2026-bringing-commercial-orders-and-global-ambitions-to-dubai-302962120.html",
-      "headline": "Hyperhands Debuts World-First Pin-Free Tendon-Driven F1 Dexterous Hand at GITEX Global 2026, Bringing Commercial Orders and Global Ambitions to Dubai",
+      "source_url": "https://www.prnewswire.com/news-releases/uzum-platziert-erste-eurobond-emission-im-gegenwert-von-uber-200-millionen-us-dollar--die-erste-internationale-emission-eines-privaten-nicht-bank-unternehmens-aus-usbekistan-302962560.html",
+      "headline": "Uzum platziert erste Eurobond-Emission im Gegenwert von \u00fcber 200 Millionen US-Dollar - die erste internationale Emission eines privaten Nicht-Bank-Unternehmens aus Usbekistan",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T17:00:00+00:00",
+      "published_at_utc": "2026-12-09T22:35:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -927,13 +926,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "ad1a2113c70ac9a5fad6",
+      "lead_id": "44da5383e30de6c59d49",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/petplace-launches-new-pet-insurance-advisor-to-help-consumers-compare-coverage-not-just-cost-302961669.html",
-      "headline": "PetPlace Launches New Pet Insurance Advisor to Help Consumers Compare Coverage, Not Just Cost",
+      "source_url": "https://www.prnewswire.com/news-releases/uzum-place-sa-premiere-emission-deuro-obligations-dun-montant-equivalent-a-plus-de-200-millions-de-dollars-la-premiere-emission-internationale-dune-societe-privee-non-bancaire-douzbekistan-302962558.html",
+      "headline": "Uzum place sa premi\u00e8re \u00e9mission d'euro-obligations d'un montant \u00e9quivalent \u00e0 plus de 200 millions de dollars, la premi\u00e8re \u00e9mission internationale d'une soci\u00e9t\u00e9 priv\u00e9e non bancaire d'Ouzb\u00e9kistan",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T17:00:00+00:00",
+      "published_at_utc": "2026-12-09T22:33:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -946,13 +945,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "ebfd70aa3019a133fb11",
+      "lead_id": "0c3e074d3886c047eebc",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/jfcs-holocaust-center-center-for-jewish-peoplehood-selects-award-winning-design-teams-for-new-state-of-the-art-facility-302961185.html",
-      "headline": "JFCS Holocaust Center-Center for Jewish Peoplehood Selects Award-Winning Design Teams for New State-of-the-Art Facility",
+      "source_url": "https://www.prnewswire.com/news-releases/unleash-the-unseen-das-unsichtbare-entfesseln-comeup-2026-startet-mit-seiner-bislang-groWten-ausgabe-302962555.html",
+      "headline": "Unleash the Unseen: (Das Unsichtbare entfesseln:) COMEUP 2026 startet mit seiner bislang gr\u00f6\u00dften Ausgabe",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T17:00:00+00:00",
+      "published_at_utc": "2026-12-09T22:31:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -965,13 +964,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "fdd70b3ab551e60c297b",
+      "lead_id": "65a3c0125d390eb747a8",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/joy-launches-the-whole-person-parenting-method-to-power-the-joy-ai-knowledge-base-302962259.html",
-      "headline": "Joy Launches the Whole Person Parenting Method to Power the Joy AI Knowledge Base",
+      "source_url": "https://www.prnewswire.com/news-releases/r-david-banyard-jr-joins-seating-supplier-adients-board-of-directors-302961398.html",
+      "headline": "R. David Banyard, Jr. joins seating supplier Adient's Board of Directors",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:48:00+00:00",
+      "published_at_utc": "2026-12-09T22:30:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -984,13 +983,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "dcd4febef101ebdf0538",
+      "lead_id": "17fc2d500c68f38d8cbb",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/xfusion-prasentiert-die-sapient-enterprise-strategie-auf-der-gitex-global-2026-302962258.html",
-      "headline": "xFusion pr\u00e4sentiert die Sapient Enterprise-Strategie auf der GITEX Global 2026",
+      "source_url": "https://www.prnewswire.com/news-releases/pacify-launches-direct-to-consumer-lactation-subscription-expanding-access-to-expert-infant-feeding-support-302962552.html",
+      "headline": "Pacify Launches Direct-to-Consumer Lactation Subscription, Expanding Access to Expert Infant Feeding Support",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:46:00+00:00",
+      "published_at_utc": "2026-12-09T22:27:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1003,13 +1002,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "83058c6cd78bae028d85",
+      "lead_id": "8f97d8eadc2a4461bf6c",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/haushof-launches-24v-cordless-cleaning-series-with-an-interchangeable-battery-platform-302962257.html",
-      "headline": "HAUSHOF Launches 24V Cordless Cleaning Series With an Interchangeable Battery Platform",
+      "source_url": "https://www.prnewswire.com/news-releases/bny-increases-prime-lending-rate-to-7-25-302962548.html",
+      "headline": "BNY Increases Prime Lending Rate to 7.25%",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:43:00+00:00",
+      "published_at_utc": "2026-12-09T22:24:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1022,13 +1021,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "2f8aebd7fdd5d4353f7b",
+      "lead_id": "c07bcbdf7304562329cf",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/kennametal-announces-strategic-tungsten-agreement-in-uganda-to-diversify-its-global-supply-chain-302962256.html",
-      "headline": "Kennametal Announces Strategic Tungsten Agreement in Uganda to Diversify its Global Supply Chain",
+      "source_url": "https://www.prnewswire.com/news-releases/inversores-globales-lideres-se-reunen-en-asset-abu-dhabi-302962545.html",
+      "headline": "Inversores globales l\u00edderes se re\u00fanen en Asset Abu Dhabi",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:42:00+00:00",
+      "published_at_utc": "2026-12-09T22:21:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1041,13 +1040,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "c028783e4d8d6794eaa9",
+      "lead_id": "3f4656f5157291f5fdb5",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/healthwell-foundation-ranks-40-on-forbes-2026-list-of-americas-top-100-charities-302962253.html",
-      "headline": "HealthWell Foundation Ranks #40 on Forbes' 2026 List of America's Top 100 Charities",
+      "source_url": "https://www.prnewswire.com/news-releases/pnc-bank-na-changes-prime-rate-302962547.html",
+      "headline": "PNC Bank, N.A., Changes Prime Rate",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:34:00+00:00",
+      "published_at_utc": "2026-12-09T22:21:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1060,13 +1059,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "49abb10d855377034245",
+      "lead_id": "7e65ea6f16a718560537",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/stardock-releases-start11-v3-302962127.html",
-      "headline": "Stardock Releases Start11 v3",
+      "source_url": "https://www.prnewswire.com/news-releases/united-soybean-board-elects-don-wyss-as-new-chair-for-2027-302962543.html",
+      "headline": "United Soybean Board elects Don Wyss as new chair for 2027",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:30:00+00:00",
+      "published_at_utc": "2026-12-09T22:19:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1079,13 +1078,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "401004f5cf42246e74ad",
+      "lead_id": "4dc46fc038cc4e5b95dd",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/gamechange-energy-secures-411-mwp-of-new-solar-projects-in-latin-america-302962144.html",
-      "headline": "GameChange Energy Secures 411 MWp of New Solar Projects in Latin America",
+      "source_url": "https://www.prnewswire.com/news-releases/kimpton-makes-a-splash-on-the-mexican-caribbean-coast-with-opening-of-kimpton-tres-rios-riviera-maya-resort-302962542.html",
+      "headline": "KIMPTON MAKES A SPLASH ON THE MEXICAN CARIBBEAN COAST WITH OPENING OF KIMPTON TRES R\u00cdOS RIVIERA MAYA RESORT",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:30:00+00:00",
+      "published_at_utc": "2026-12-09T22:18:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1098,13 +1097,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "66d1e546b3e424136ec1",
+      "lead_id": "b59605177c1e6c04184e",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/electra-selects-bold-to-supply-advanced-batteries-for-its-hybrid-electric-el9-ultra-short-aircraft-302962250.html",
-      "headline": "Electra Selects BOLD to Supply Advanced Batteries for its Hybrid-Electric EL9 Ultra Short Aircraft",
+      "source_url": "https://www.prnewswire.com/news-releases/american-printing-house-appoints-joanna-jo-haas-as-president-302962536.html",
+      "headline": "American Printing House Appoints Joanna \"Jo\" Haas as President",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:28:00+00:00",
+      "published_at_utc": "2026-12-09T22:09:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1117,13 +1116,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "1164e71a9c579edd6b65",
+      "lead_id": "36ae9005e160ce435ead",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/final-call-for-thc-beverages-total-wine--more-extends-hours-at-nearly-100-stores-ahead-of-fridays-federal-ban-302962247.html",
-      "headline": "Final Call for THC Beverages: Total Wine & More Extends Hours at Nearly 100 Stores Ahead of Friday's Federal Ban",
+      "source_url": "https://www.prnewswire.com/news-releases/loud-pants-and-a-rude-awakening-john-daly-and-paige-spiranac-star-in-bluechews-new-comedy-spots-302962537.html",
+      "headline": "Loud Pants and a Rude Awakening: John Daly and Paige Spiranac Star in BlueChew's New Comedy Spots",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:27:00+00:00",
+      "published_at_utc": "2026-12-09T22:09:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1136,13 +1135,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "8d009499177e660eff44",
+      "lead_id": "15a1b77b05db619e66f5",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/shaping-ai-for-marketing-optimizely-tunes-microsoft-ai-model-to-deliver-frontier-quality-at-15x-lower-cost-302962245.html",
-      "headline": "Shaping AI for Marketing: Optimizely Tunes Microsoft AI Model to Deliver Frontier Quality at 15x Lower Cost",
+      "source_url": "https://www.prnewswire.com/news-releases/globai-globants-ai-native-services-platform-launches-three-new-application-management-services-for-sap-oracle-jd-edwards-and-salesforce-302962535.html",
+      "headline": "Glob.AI, Globant's AI-Native Services Platform, Launches Three New Application Management Services for SAP, Oracle JD Edwards and Salesforce",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:26:00+00:00",
+      "published_at_utc": "2026-12-09T22:08:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1155,13 +1154,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "d2b75f6acacd29cf63b6",
+      "lead_id": "f8d61d2f8892265e4540",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/fuel-additives-market-usd-15-23-billion-outlook-by-2034-as-renewable-fuels-and-advanced-engine-chemistry-reshape-demand-reports-maximize-market-research-302962212.html",
-      "headline": "Fuel Additives Market: USD 15.23 Billion Outlook by 2034 as Renewable Fuels and Advanced Engine Chemistry Reshape Demand, reports Maximize Market Research",
+      "source_url": "https://www.prnewswire.com/news-releases/les-principaux-investisseurs-du-monde-se-reunissent-a-asset-abu-dhabi-alors-que-lia-et-les-marches-prives-redefinissent-la-repartition-des-actifs-302962532.html",
+      "headline": "Les principaux investisseurs du monde se r\u00e9unissent \u00e0 Asset Abu Dhabi alors que l'IA et les march\u00e9s priv\u00e9s red\u00e9finissent la r\u00e9partition des actifs",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:15:00+00:00",
+      "published_at_utc": "2026-12-09T22:04:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1174,13 +1173,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "f1f511e27bb29cfc6e45",
+      "lead_id": "cd8b0eb20e5374ff8c97",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/nursing-economic-foundation-announces-2026-scholarship-recipient-302962216.html",
-      "headline": "Nursing Economic$ Foundation Announces 2026 Scholarship Recipient",
+      "source_url": "https://www.prnewswire.com/news-releases/west-fraser-announces-2027-guidance-and-declares-dividend-302962487.html",
+      "headline": "WEST FRASER ANNOUNCES 2027 GUIDANCE AND DECLARES DIVIDEND",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:12:00+00:00",
+      "published_at_utc": "2026-12-09T22:01:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1193,13 +1192,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "7b36804245cd4fcf30e3",
+      "lead_id": "6e4f1fd4783b971967c6",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/froyo-at-the-fillmore-east-16-handles-moves-new-yorks-first-self-serve-frozen-yogurt-shop-into-the-east-villages-legendary-rock-palace-302962235.html",
-      "headline": "Froyo at the Fillmore East: 16 Handles Moves New York's First Self-Serve Frozen Yogurt Shop Into the East Village's Legendary Rock Palace",
+      "source_url": "https://www.prnewswire.com/news-releases/abode-parent-llc-announces-successful-consent-solicitations-relating-to-the-adt-security-corporations-4-125-first-priority-senior-secured-notes-due-2029--4-875-first-priority-senior-secured-notes-due-2032-and-5-875-first-prio-302962475.html",
+      "headline": "Abode Parent, LLC Announces Successful Consent Solicitations Relating to The ADT Security Corporation's 4.125% First-Priority Senior Secured Notes due 2029, 4.875% First-Priority Senior Secured Notes due 2032 and 5.875% First-Priority Senior Secured Notes due 2033",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:09:00+00:00",
+      "published_at_utc": "2026-12-09T22:00:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1212,13 +1211,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "dd75541f59a6053e4081",
+      "lead_id": "a0a2f58e6f2ff95e8790",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/3-year-medical-school-graduates-are-as-ready-for-residency-as-4-year-peers-302957485.html",
-      "headline": "3-Year Medical School Graduates Are as Ready for Residency as 4-Year Peers",
+      "source_url": "https://www.prnewswire.com/news-releases/prologis-to-announce-fourth-quarter-2026-results-on-january-21-2027-302962424.html",
+      "headline": "Prologis to Announce Fourth Quarter 2026 Results on January 21, 2027",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:07:00+00:00",
+      "published_at_utc": "2026-12-09T22:00:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1231,13 +1230,15 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "83605056c73e2c4ed665",
+      "lead_id": "fe12c3e0b5dbd00a826f",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/sun-auto-network-donates-50-000-to-susan-g-komen-302961642.html",
-      "headline": "Sun Auto Network Donates $50,000 to Susan G. Komen",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:03:00+00:00",
+      "source_url": "https://www.prnewswire.com/news-releases/inventiva-sa-investigation-notice-levi--korsinsky-notifies-investors-of-pending-investigation-into-inventiva-sa-iva-302962389.html",
+      "headline": "Inventiva S.A. Investigation Notice: Levi & Korsinsky Notifies Investors of Pending Investigation Into Inventiva S.A. (IVA)",
+      "ticker_pointers": [
+        "IVA"
+      ],
+      "published_at_utc": "2026-12-09T21:58:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1250,13 +1251,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "bd09d44c804f3554de71",
+      "lead_id": "dc9f16b871ec85671dd7",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/nescafe-introduces-its-first-ever-beauty-collaboration-with-grace--stella-the-limited-edition-gold-getter-collection-302962221.html",
-      "headline": "NESCAF\u00c9\u00ae Introduces Its First-Ever Beauty Collaboration with grace & stella: The Limited-Edition Gold Getter Collection",
+      "source_url": "https://www.prnewswire.com/news-releases/equitable-bank-increases-prime-rate-302962529.html",
+      "headline": "Equitable Bank increases prime rate",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:01:00+00:00",
+      "published_at_utc": "2026-12-09T21:56:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1269,13 +1270,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "da7693a76bdb7cf4be01",
+      "lead_id": "2e8175cfba6f1605416f",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/aptim-appoints-ken-shreves-as-chief-growth-officer-302962270.html",
-      "headline": "APTIM Appoints Ken Shreves as Chief Growth Officer",
+      "source_url": "https://www.prnewswire.com/news-releases/credit-saint-expands-employee-financial-wellness-initiative-through-lifemart-partnership-302962525.html",
+      "headline": "Credit Saint Expands Employee Financial Wellness Initiative Through LifeMart Partnership",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T17:06:00+00:00",
+      "published_at_utc": "2026-12-09T21:54:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1288,13 +1289,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "92440a7d2a2c550ebcfc",
+      "lead_id": "09649e3c1dadd8978f3c",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/ours-privacy-launches-bring-your-own-cloud-for-its-hipaa-compliant-marketing-and-analytics-platform-302962269.html",
-      "headline": "Ours Privacy Launches Bring Your Own Cloud for Its HIPAA-Compliant Marketing and Analytics Platform",
+      "source_url": "https://www.prnewswire.com/news-releases/---huawei------gitex-global-2026-302962518.html",
+      "headline": "\u041f\u0440\u043e\u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0435 \u043c\u0438\u0440\u0430 \u0430\u0433\u0435\u043d\u0442\u043e\u0432: Huawei \u0434\u0435\u043c\u043e\u043d\u0441\u0442\u0440\u0438\u0440\u0443\u0435\u0442 \u043d\u043e\u0432\u0435\u0439\u0448\u0438\u0435 \u0438\u043d\u043d\u043e\u0432\u0430\u0446\u0438\u0438 \u043d\u0430 \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0435 GITEX GLOBAL 2026",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T17:04:00+00:00",
+      "published_at_utc": "2026-12-09T21:43:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1307,13 +1308,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "4287220dffaf44e6f000",
+      "lead_id": "8c1b06a42ec1df92e74b",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/amca-raises-960m-to-engineer-what-america-needs-302961302.html",
-      "headline": "Amca Raises $960M to Engineer What America Needs",
+      "source_url": "https://www.prnewswire.com/news-releases/caldera-launches-primecenter-5-3-to-help-print-providers-simplify-repeat-production-302962240.html",
+      "headline": "Caldera Launches PrimeCenter 5.3 to Help Print Providers Simplify Repeat Production",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:00:00+00:00",
+      "published_at_utc": "2026-12-09T21:15:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1326,13 +1327,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "4a0ea15defb825a27e38",
+      "lead_id": "ecf3e0e01653eb5fe629",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/gigabyte-annonce-la-mise-sur-le-marche-des-systemes-de-refroidissement-liquide-tout-en-un-de-la-gamme-aorus-elite-302952264.html",
-      "headline": "GIGABYTE annonce la mise sur le march\u00e9 des syst\u00e8mes de refroidissement liquide tout-en-un de la gamme AORUS ELITE",
+      "source_url": "https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html",
+      "headline": "Broadcom Inc. Announces Fourth Quarter and Fiscal Year 2026 Financial Results and Quarterly Dividend",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:00:00+00:00",
+      "published_at_utc": "2026-12-09T21:15:00+00:00",
       "region": "GLOBAL_ISSUER_DISTRIBUTION",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1345,184 +1346,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "9cd8cdbc6815a019ec6f",
+      "lead_id": "939714308725cff24b7d",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/gigabyte-anuncia-que-estan-disponibles-las-refrigeraciones-liquidos-aio-de-la-serie-aorus-elite-302952261.html",
-      "headline": "GIGABYTE anuncia que est\u00e1n disponibles las refrigeraciones l\u00edquidos AIO de la serie AORUS ELITE",
+      "source_url": "https://www.prnewswire.com/news-releases/labcorp-integrates-with-chatgpt-to-help-consumers-access-lab-results-and-laboratory-testing-services-302962292.html",
+      "headline": "Labcorp Integrates with ChatGPT to Help Consumers Access Lab Results and Laboratory Testing Services",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:00:00+00:00",
-      "region": "GLOBAL_ISSUER_DISTRIBUTION",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "76558c871043ff2085e1",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/gigabyte-kundigt-die-all-in-one-wasserkuhlungen-der-aorus-elite-serie-an-302952267.html",
-      "headline": "GIGABYTE k\u00fcndigt die All-in-One-Wasserk\u00fchlungen der AORUS-ELITE-Serie an",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:00:00+00:00",
-      "region": "GLOBAL_ISSUER_DISTRIBUTION",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "dc609c31091169ebde2a",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/ballistic-ventures-names-marcus-bragg-operating-partner-302961634.html",
-      "headline": "Ballistic Ventures Names Marcus Bragg Operating Partner",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:00:00+00:00",
-      "region": "GLOBAL_ISSUER_DISTRIBUTION",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "ddedc725c71263165847",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/straddle-now-processes-4-billion-a-year-in-bank-payments-with-0-lost-to-fraud-302961198.html",
-      "headline": "Straddle now processes $4 billion a year in bank payments with $0 lost to fraud",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:00:00+00:00",
-      "region": "GLOBAL_ISSUER_DISTRIBUTION",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "5f258ef640c3b59ca951",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/electronic-chemicals-market-to-hit-usd-62-4-billion-by-2034-as-photoresist-supply-tightens-maximize-market-research-302962128.html",
-      "headline": "Electronic Chemicals Market to Hit USD 62.4 Billion by 2034 as Photoresist Supply Tightens: Maximize Market Research",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:00:00+00:00",
-      "region": "GLOBAL_ISSUER_DISTRIBUTION",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "473138f10db6523a11d3",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/business-architecture-guild-releases-updated-financial-services-reference-model-and-new-companion-guide-302962231.html",
-      "headline": "Business Architecture Guild\u00ae Releases Updated Financial Services Reference Model and New Companion Guide",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T16:00:00+00:00",
-      "region": "GLOBAL_ISSUER_DISTRIBUTION",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "109254532533868ac683",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/pitcrew-brings-governed-ai-agents-to-claude-and-chatgpt-302961623.html",
-      "headline": "PitCrew Brings Governed AI Agents to Claude and ChatGPT",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T15:43:00+00:00",
-      "region": "GLOBAL_ISSUER_DISTRIBUTION",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "0a3ba64b060730a46a0f",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/c1ai-achieves-fedramp-class-c-certification-through-partnership-with-knox-systems-302962211.html",
-      "headline": "C1.ai Achieves FedRAMP Class C Certification Through Partnership with Knox Systems",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T15:39:00+00:00",
-      "region": "GLOBAL_ISSUER_DISTRIBUTION",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "f88c7199a1b33a71a5ef",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/google-cloud-and-salesforce-launch-geminiforce-so-sellers-can-prep-pitch-and-follow-up-without-switching-apps-302962210.html",
-      "headline": "Google Cloud and Salesforce Launch Geminiforce so Sellers Can Prep, Pitch, and Follow Up Without Switching Apps",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T15:37:00+00:00",
-      "region": "GLOBAL_ISSUER_DISTRIBUTION",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "e5453809a4ef73cd7743",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/kt-tape-named-to-fast-companys-2026-brands-that-matter-and-incs-2026-best-in-business-lists-302962205.html",
-      "headline": "KT TAPE NAMED TO FAST COMPANY'S 2026 BRANDS THAT MATTER AND INC.'S 2026 BEST IN BUSINESS LISTS",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T15:31:00+00:00",
+      "published_at_utc": "2026-12-09T21:15:00+00:00",
       "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1535,13 +1365,148 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "f4d433399a4f643fda87",
+      "lead_id": "d86f45f2b24d14745b02",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/the-cdc-says-not-to-wash-baby-bottles-in-the-sink-heres-the-routine-it-asks-for-instead-302962228.html",
-      "headline": "The CDC Says Not to Wash Baby Bottles in the Sink. Here's the Routine It Asks for Instead",
+      "source_url": "https://www.prnewswire.com/news-releases/johnson-controls-announces-9-billion-share-repurchase-program-302962391.html",
+      "headline": "Johnson Controls Announces $9 Billion Share Repurchase Program",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T15:59:00+00:00",
+      "published_at_utc": "2026-12-09T21:15:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "96e5c69af039dc6c7780",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/zafin-nomme-dave-mccann-ancien-dirigeant-dibm-global-consulting-au-poste-de-chief-revenue-officer-302962493.html",
+      "headline": "Zafin nomme Dave McCann, ancien dirigeant d'IBM Global Consulting, au poste de Chief Revenue Officer",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-09T21:07:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "3cc9e7ee765ca2dc528b",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/dealercopilot-closes-oversubscribed-5-million-seed-round-led-by-autotech-ventures-to-bring-ai-to-the-dealership-service-lane-302962495.html",
+      "headline": "DealerCopilot Closes Oversubscribed $5 Million Seed Round Led by Autotech Ventures to Bring AI to the Dealership Service Lane",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-09T21:07:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "e409fe75d2ce8bca67ea",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/yyforce-nasdaq-yfor-wins-s2-64-million-in-two-year-singapore-hotel-facility-contracts-302961313.html",
+      "headline": "YYForce (NASDAQ: YFOR) Wins S$2.64 Million in Two-Year Singapore Hotel Facility Contracts",
+      "ticker_pointers": [
+        "YFOR"
+      ],
+      "published_at_utc": "2026-12-09T21:05:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "69431b900d61d8117289",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/3iq-opens-first-middle-east-office-in-abu-dhabi-appoints-rachel-pether-as-senior-executive-officer-302962489.html",
+      "headline": "3iQ Opens First Middle East Office in Abu Dhabi, Appoints Rachel Pether as Senior Executive Officer",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-09T21:03:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "e1fde0cc0078a37e6aaf",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/ethereum-institutional-establishes-key-presence-in-abu-dhabi-with-its-first-global-office-incorporating-in-adgm-302962479.html",
+      "headline": "Ethereum Institutional establishes key presence in Abu Dhabi with its first global office, incorporating in ADGM",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-09T20:53:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "04ec1e6059b894384f22",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/could-a-government-shutdown-disrupt-december-travel-insuremytrip-explains-what-travelers-need-to-know-302962408.html",
+      "headline": "Could a Government Shutdown Disrupt December Travel? InsureMyTrip Explains What Travelers Need to Know",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-09T20:41:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "227999fd53b4baa66b85",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/citius-oncology-announces-closing-of-7-0-million-in-concurrent-registered-direct-offering-priced-at-the-market-under-nasdaq-rules-and-amended-credit-facility-302962407.html",
+      "headline": "Citius Oncology Announces Closing of $7.0 Million in Concurrent Registered Direct Offering Priced At-The-Market Under Nasdaq Rules and Amended Credit Facility",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-09T21:30:00+00:00",
       "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1554,13 +1519,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "4ab9132b6ea11d982c13",
+      "lead_id": "4c7b7a9549008c606911",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/nfl-players-and-staff-recognize-breakthrough-t1d-through-the-2026-my-cause-my-cleats-campaign-302961613.html",
-      "headline": "NFL Players and Staff Recognize Breakthrough T1D Through The 2026 \"My Cause My Cleats\" Campaign",
+      "source_url": "https://www.prnewswire.com/news-releases/zocdoc-now-powers-real-time-appointment-booking-for-patients-in-chatgpt-302962405.html",
+      "headline": "Zocdoc Now Powers Real-Time Appointment Booking for Patients in ChatGPT",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T15:45:00+00:00",
+      "published_at_utc": "2026-12-09T21:17:00+00:00",
       "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1573,13 +1538,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "6925a6064c3a1244c5d5",
+      "lead_id": "891fde1e99ea1add1f4e",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/nk-t-cell-lymphoma-market-set-for-growth-through-2036-driven-by-emerging-therapies-and-advances-in-immunotherapy--delveinsight-302961487.html",
-      "headline": "NK T-cell Lymphoma Market Set for Growth Through 2036, Driven by Emerging Therapies and Advances in Immunotherapy | DelveInsight",
+      "source_url": "https://www.prnewswire.com/news-releases/universal-health-realty-income-trust-announces-dividend-increase-302962263.html",
+      "headline": "UNIVERSAL HEALTH REALTY INCOME TRUST ANNOUNCES DIVIDEND INCREASE",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T15:31:00+00:00",
+      "published_at_utc": "2026-12-09T21:15:00+00:00",
       "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1592,13 +1557,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "e8bac0e67a266994bea2",
+      "lead_id": "bf895c60766e809bf718",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/jontay-porter-joins-birches-health-as-advisor-and-strategic-partner-302962176.html",
-      "headline": "Jontay Porter Joins Birches Health as Advisor and Strategic Partner",
+      "source_url": "https://www.prnewswire.com/news-releases/kewaunee-scientific-reports-results-for-second-quarter-of-fiscal-year-2027-302962500.html",
+      "headline": "Kewaunee Scientific Reports Results for Second Quarter of Fiscal Year 2027",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T15:30:00+00:00",
+      "published_at_utc": "2026-12-09T21:15:00+00:00",
       "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1611,13 +1576,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "fa8782d9a42b1ec7447c",
+      "lead_id": "5a4b2df52731bbc6c33b",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/clinical-microbiology-market-worth-7-86-billion-by-2031---exclusive-report-by-marketsandmarkets-302961765.html",
-      "headline": "Clinical Microbiology Market worth $7.86 billion by 2031 - Exclusive Report by MarketsandMarkets\u2122",
+      "source_url": "https://www.prnewswire.com/news-releases/rigel-announces-conference-call-and-webcast-to-review-r289-data-presented-at-ash-2026-and-provide-lower-risk-mds-development-program-updates-302962346.html",
+      "headline": "Rigel Announces Conference Call and Webcast to Review R289 Data Presented at ASH 2026 and Provide Lower-Risk MDS Development Program Updates",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T15:30:00+00:00",
+      "published_at_utc": "2026-12-09T21:01:00+00:00",
       "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1630,13 +1595,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "b4995f7cb09fce36aa7a",
+      "lead_id": "3129ad932fbd0cc1b442",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/new-survey-reveals-that-1-in-3-people-with-chronic-cough-report-poor-quality-of-life-302962188.html",
-      "headline": "New Survey Reveals that 1 in 3 People with Chronic Cough Report Poor Quality of Life",
+      "source_url": "https://www.prnewswire.com/news-releases/ziegler-facilitates-strategic-introduction-to-discovery-senior-living-leading-to-the-acquisition-of-senior-solutions-management-groups-management-agreements-302961649.html",
+      "headline": "Ziegler Facilitates Strategic Introduction to Discovery Senior Living Leading to the Acquisition of Senior Solutions Management Group's Management Agreements",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T15:17:00+00:00",
+      "published_at_utc": "2026-12-09T21:00:00+00:00",
       "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1649,13 +1614,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "d83c2c6e3870b75e033d",
+      "lead_id": "e8fa68c7bd3a27ead3b7",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/twenty-six-years-strong-foresters-financial-earns-its-a-excellent-am-best-rating-once-again-as-morningstar-dbrs-reaffirms-its-a-rating-302961229.html",
-      "headline": "Twenty-six years strong: Foresters Financial earns its \"A\" (Excellent) A.M. Best rating once again, as Morningstar DBRS reaffirms its \"A\" rating",
+      "source_url": "https://www.prnewswire.com/news-releases/hma-and-wakely-analyze-cms-proposal-for-first-mandatory-medicare-advantage-model-302962485.html",
+      "headline": "HMA and Wakely Analyze CMS Proposal for First Mandatory Medicare Advantage Model",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T15:05:00+00:00",
+      "published_at_utc": "2026-12-09T20:58:00+00:00",
       "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1668,13 +1633,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "d311eae00a91109389fb",
+      "lead_id": "b3e3e9539115a9a06feb",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/childrens-hospital-colorado-and-illumina-launch-strategic-collaboration-to-advance-pediatric-genomic-research-302961014.html",
-      "headline": "Children's Hospital Colorado and Illumina Launch Strategic Collaboration to Advance Pediatric Genomic Research",
+      "source_url": "https://www.prnewswire.com/news-releases/sobi-enters-strategic-partnership-with-ribo-with-usd-100-million-upfront-to-advance-six-sirna-programmes-in-haematology-nephrology-and-cardiometabolic-diseases-302962469.html",
+      "headline": "Sobi enters strategic partnership with Ribo with USD 100 million upfront to advance six siRNA programmes in haematology, nephrology and cardiometabolic diseases",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T15:00:00+00:00",
+      "published_at_utc": "2026-12-09T20:47:00+00:00",
       "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1687,13 +1652,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "d3c995772cc49e1ecf17",
+      "lead_id": "11296f44ba45d736d942",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/implanted-electrodes-are-set-to-open-new-avenues-in-prosthetic-control-302961607.html",
-      "headline": "Implanted electrodes are set to open new avenues in prosthetic control",
+      "source_url": "https://www.prnewswire.com/news-releases/sobi-enters-strategic-partnership-with-ribo-with-usd-100-million-upfront-to-advance-six-sirna-programmes-in-haematology-nephrology-and-cardiometabolic-diseases-302962466.html",
+      "headline": "Sobi enters strategic partnership with Ribo with USD 100 million upfront to advance six siRNA programmes in haematology, nephrology and cardiometabolic diseases",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T15:00:00+00:00",
+      "published_at_utc": "2026-12-09T20:44:00+00:00",
       "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1706,13 +1671,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "c83406d17ad445e8ebd0",
+      "lead_id": "c097556aadb0a0a5b80c",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/c1-appoints-vikesh-gumpalli-as-chief-executive-officer-302961588.html",
-      "headline": "C1 Appoints Vikesh Gumpalli as Chief Executive Officer",
+      "source_url": "https://www.prnewswire.com/news-releases/petlabco-celebrates-a-year-of-product-innovation-with-six-new-launches-in-the-us-302962315.html",
+      "headline": "PetLabCo.\u00ae Celebrates a Year of Product Innovation With Six New Launches in the U.S.",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T15:00:00+00:00",
+      "published_at_utc": "2026-12-09T20:31:00+00:00",
       "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1725,13 +1690,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "fce7a15ec03630db7dfb",
+      "lead_id": "bf1ac6043c7c5816350a",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/twins-christina-and-cynthia-flores-receive-stevie-wonder-star-student-awards-302962168.html",
-      "headline": "Twins Christina and Cynthia Flores Receive Stevie Wonder Star Student Awards",
+      "source_url": "https://www.prnewswire.com/news-releases/2026-caresource-invitationals-support-youth-mental-health-with-260-000-donated-302962403.html",
+      "headline": "2026 CareSource Invitationals Support Youth Mental Health with $260,000 Donated",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T14:57:00+00:00",
+      "published_at_utc": "2026-12-09T19:37:00+00:00",
       "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1744,13 +1709,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "20320ae368c01ea8ec91",
+      "lead_id": "fb41366048072a66b246",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/bob-landon-mr-wine-of-texas-details-alcohol-metabolism-and-its-effects-on-the-liver-in-hellonation-302961578.html",
-      "headline": "Bob Landon, Mr. Wine of Texas, Details Alcohol Metabolism and Its Effects on the Liver in HelloNation",
+      "source_url": "https://www.prnewswire.com/news-releases/shepherd-lens-brings-ai-mobility-screening-into-the-veterinary-patient-record-302962397.html",
+      "headline": "Shepherd Lens Brings AI Mobility Screening Into the Veterinary Patient Record",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T14:55:00+00:00",
+      "published_at_utc": "2026-12-09T19:30:00+00:00",
       "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1763,13 +1728,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "f4e2b28f0e7306c5791a",
+      "lead_id": "84d4fe415558af0da2d9",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/ai-and-medical-identity-theft-the-medicare-fraud-of-the-month-for-december-302961004.html",
-      "headline": "AI and Medical Identity Theft: \"The Medicare Fraud of the Month for December\"",
+      "source_url": "https://www.prnewswire.com/news-releases/mna-historic-legislation-to-address-an-epidemic-of-healthcare-violence-nears-full-passage-as-it-clears-conference-committee-heads-to-house-and-senate-votes-302962396.html",
+      "headline": "MNA: Historic Legislation to Address an Epidemic of Healthcare Violence Nears Full Passage as it Clears Conference Committee, Heads to House and Senate Votes",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-09T14:30:00+00:00",
+      "published_at_utc": "2026-12-09T19:29:00+00:00",
       "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1782,14 +1747,14 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "6a09a571e8a81b32e3c9",
+      "lead_id": "76c7a7526befc225da0d",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22ANDA216086%22&limit=1",
-      "headline": "MSN \u2014 FDA recorded approved submission ANDA216086 ORIG",
+      "source_url": "https://www.prnewswire.com/news-releases/urgent-call-to-action-sunmed--your-cbd-store-issues-final-plea-to-save-hemp-ahead-of-december-11-federal-ban-302962385.html",
+      "headline": "URGENT CALL TO ACTION: SUNMED\u2122 | YOUR CBD STORE\u00ae ISSUES FINAL PLEA TO SAVE HEMP AHEAD OF DECEMBER 11 FEDERAL BAN",
       "ticker_pointers": [],
-      "published_at_utc": null,
-      "region": "BIOTECH_FDA",
+      "published_at_utc": "2026-12-09T19:20:00+00:00",
+      "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
       ],
@@ -1801,14 +1766,14 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "f984bda7fbbebb830ec4",
+      "lead_id": "28f0b2ea07adaa6fa2ff",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA021630%22&limit=1",
-      "headline": "PF PRISM CV \u2014 FDA recorded approved submission NDA021630 SUPPL",
+      "source_url": "https://www.prnewswire.com/news-releases/global-asset-management-group-highlights-historic-memorial-hospital-of-rhode-island-site-of-first-miracle-recognized-by-pope-leo-xiv-302962384.html",
+      "headline": "Global Asset Management Group Highlights Historic Memorial Hospital of Rhode Island, Site of First Miracle Recognized by Pope Leo XIV",
       "ticker_pointers": [],
-      "published_at_utc": null,
-      "region": "BIOTECH_FDA",
+      "published_at_utc": "2026-12-09T19:14:00+00:00",
+      "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
       ],
@@ -1820,14 +1785,14 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "fe72104fa7522e5f629e",
+      "lead_id": "b8b819e88a84b7456e10",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22ANDA217678%22&limit=1",
-      "headline": "ALEMBIC \u2014 FDA recorded approved submission ANDA217678 ORIG",
+      "source_url": "https://www.prnewswire.com/news-releases/por-sexto-ano-consecutivo-lucile-packard-children-s-hospital-stanford-recibe-un-reconocimiento-nacional-por-la-calidad-de-su-atencion-obstetrica-860710590.html",
+      "headline": "Por sexto a\u00f1o consecutivo, Lucile Packard Children's Hospital Stanford recibe un reconocimiento nacional por la calidad de su atenci\u00f3n obst\u00e9trica",
       "ticker_pointers": [],
-      "published_at_utc": null,
-      "region": "BIOTECH_FDA",
+      "published_at_utc": "2026-12-09T19:09:00+00:00",
+      "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
       ],

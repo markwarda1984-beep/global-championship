@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-09T17:11:16.592152+00:00",
+  "published_at_utc": "2026-12-09T22:43:32.981872+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -35,7 +35,7 @@
     "BIOTECH_FDA": {
       "google": {
         "status": "OK",
-        "count": 3
+        "count": 1
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -54,8 +54,8 @@
     },
     "EARNINGS_CATALYSTS": {
       "google": {
-        "status": "OK",
-        "count": 1
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -65,7 +65,7 @@
     "SMMT_WATCH": {
       "google": {
         "status": "OK",
-        "count": 10
+        "count": 9
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -75,7 +75,7 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 9
+        "count": 12
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -83,9 +83,11 @@
       }
     },
     "fda_calendar": {
-      "status": "UNAVAILABLE",
+      "status": "NO_PARSED_EVENTS_REVIEW_COVERAGE",
+      "count": 0,
       "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
-      "error": "HTTPError"
+      "response_sha256": "cbf11d4a72829d6311247610244a8be47046ca8632c9bfbd0cc84aedfcb6f174",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
     },
     "clinicaltrials_phase3": {
       "status": "OK",
@@ -106,7 +108,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
         "query": null,
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_technology": {
@@ -114,7 +116,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_biotech": {
@@ -122,37 +124,38 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_drugs": {
-        "status": "UNAVAILABLE",
+        "status": "EMPTY_OR_NO_RECENT_ROWS_COVERAGE_UNVERIFIED",
         "count": 0,
         "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
-        "error": "HTTPError",
-        "http_status": 404
+        "query": null,
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_all": {
         "status": "LEADS_RETRIEVED",
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_press": {
-        "status": "UNAVAILABLE",
+        "status": "EMPTY_OR_NO_RECENT_ROWS_COVERAGE_UNVERIFIED",
         "count": 0,
         "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
-        "error": "HTTPError",
-        "http_status": 404
+        "query": null,
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_official_html": {
-        "status": "UNAVAILABLE",
-        "count": 0,
+        "status": "LEADS_RETRIEVED",
+        "count": 2,
         "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
-        "error": "HTTPError",
-        "http_status": 404
+        "coverage": "Official dated links; verify linked announcement"
       },
       "openfda_drugsfda": {
         "status": "LEADS_RETRIEVED",
@@ -169,23 +172,23 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "reddit_asx": {
         "status": "LEADS_RETRIEVED",
-        "count": 9,
+        "count": 10,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "hotcopper": {
         "status": "LEADS_RETRIEVED",
-        "count": 29,
+        "count": 22,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "stocktwits": {
@@ -193,7 +196,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "public_x": {
@@ -201,7 +204,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+        "observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       }
     },
@@ -236,16 +239,16 @@
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
       {
-        "title": "Fed tomorrow. Hike is priced in, tone isn't. What's on your watchlist? - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQc05XeFNrLTJWd05hQmlfV0lkMG9fb2tKejExaW5NWDdpV2d2OVYydVduam1WRXFrX29GUXc0UU5GM0k4OXI0ZmtBcXF6NzhwYTRxSWpPLXM1aUdUZG8tQnZidUFMbEdwSS12dFowRzljYjNjWkV0cm5nM05zNS10U01QWHVBSEdUV19kblJpaURsd3NFSHMwNW52dEtNQ2V2?oc=5",
-        "published_at_utc": "2026-12-09T05:55:58+00:00",
+        "title": "Why is congress acting like the recent chips smuggling can be stopped when drugs, human trafficking proved difficult to be stopped? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQV3UwV2FhbGgzWkg3SjdFT0UwMFdBdUhvU1RSVm5BY1NJQUJQZURrRlBTV2dKT2ZmUGh4X2tYSl82ZHBUb0pzN3JKdlY0TVZacnlSdm1tMVY5ZVp0ejZKSHpnVTJoNENGTlpISHpWdTZUOHZ5bmRvZVQ2TTd4VTRGNFRjTVVEbVZZODd3T1hUbC1ZczZiOUJCQi1n?oc=5",
+        "published_at_utc": "2026-12-08T12:02:18+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
       {
-        "title": "Why is congress acting like the recent chips smuggling can be stopped when drugs, human trafficking proved difficult to be stopped? - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQV3UwV2FhbGgzWkg3SjdFT0UwMFdBdUhvU1RSVm5BY1NJQUJQZURrRlBTV2dKT2ZmUGh4X2tYSl82ZHBUb0pzN3JKdlY0TVZacnlSdm1tMVY5ZVp0ejZKSHpnVTJoNENGTlpISHpWdTZUOHZ5bmRvZVQ2TTd4VTRGNFRjTVVEbVZZODd3T1hUbC1ZczZiOUJCQi1n?oc=5",
-        "published_at_utc": "2026-12-08T12:02:18+00:00",
+        "title": "Tesla and SpaceX call off merger - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOWVM3eW1jSGVlNG1lZnBxWllRNkQtUm56RXFCTmUzUzQ2V1NBQUdlU1NuV3loX2piR3RfakFkTWZocUNmaXRyWi00UXdwM3VUZ2I4YlZ6ekVId0s3Rk8yR3hsVXFEVnFBVTVsd0JXSXQzckdQMWRKdDdEUmVSLWZFVFBoR0lsSm9Pa0E?oc=5",
+        "published_at_utc": "2026-12-07T12:46:55+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       }
@@ -785,6 +788,27 @@
       "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
     },
     {
+      "lead_id": "678fab357a4f39bc71d0",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPc3F4d21DQThVNXpnRG1IbVlCZ0hVR25JYWhsSDVROGd2MGhTSzZOMC1XSDg2UW5zLTlyTDJya0djMmhoTm1VV2JlRF9JZWxNZldzRkE3aGJWeFFhQnhKcFFGMnQ5MFRTWm02M0gwQ2JlVzd2M3d3THU2V2hoS09DalRYMHlJSkNVZTNSeWMwOUppN1R1NkxwY2drWUw?oc=5",
+      "headline": "ALS (ASX:ALQ) Edges Up With Commodities Earnings in Focus - Kalkine",
+      "ticker_pointers": [
+        "ALQ"
+      ],
+      "published_at_utc": "2026-12-08T09:02:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "URGENT_RESEARCH",
+      "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
+    },
+    {
       "lead_id": "fe86f5c014e6cfce90e1",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
@@ -794,6 +818,27 @@
         "HLS"
       ],
       "published_at_utc": "2026-12-09T09:28:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "URGENT_RESEARCH",
+      "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
+    },
+    {
+      "lead_id": "dc1390912c9e45fc63fc",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc2pNVENJQWdEcllOOHo2eHAtU2ZLdDNobUlYUVEwdTZiNDRrQXFhUEw1d2Z5TGdKWlRqNWl3ejB3UHRqbXJCOGxSTXVkdGJodTZ6aXI4QkJ1ZXNBdE14Q0J2WkFqc2ZMR21TUHM4OFNPeXVHc3VnTzRBNXh5TnhsX3NuX2FYckZ2RjJVTmRPZDVlUWVZb0E0T3lDLVIxcU80TjVIWjh6U2I2Y2JEaXVSTQ?oc=5",
+      "headline": "nib Holdings (ASX:NHF): Travel Insurance Exit Reshapes the FY27 Earnings Mix - Kalkine",
+      "ticker_pointers": [
+        "NHF"
+      ],
+      "published_at_utc": "2026-12-08T11:26:00+00:00",
       "region": "Asia_Pacific",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -869,16 +914,16 @@
       "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
     },
     {
-      "lead_id": "04466660e9ef4df7c9af",
+      "lead_id": "825a7d75eb998e13f913",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNczFPQy1PWmNYSnpjc3BuRjg4Y1B4b2pKUzB0MGxWSmltRF94MnB2TFo5ZndHc2M1MzIzaDBRc25CX3l2RUdWYVV2U2VkeHJvTFk0WlQxcjhhQzc3U0JuTTFyVUp3ZVM4dzNSOEpWMTVoMmFjZUs5NWVtVGx4Y1ExbTJOa0lHTGJDb1VKeWpodFJsYUhzZXc1bHhqOUl2ckswb2MxU1k3dXFMcnpyWGRvSjhYbTlJbmpjSk5HaE5pS3VJekxE?oc=5",
-      "headline": "Perma-Pipe International Holdings (NASDAQ:PPIH) Jumps After Big Earnings Beat - ChartMill",
+      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUmx6dUI3UGJJckgtVEp4YjV1azBEZDhuUHFxRC1VRF9TNk5YR2FVLWpCQ3c3NlhoV1VfV29BaV9KMmd2LUQxUW16Y05PNTZnc0diZ3V6UEw2bEgyVFN2MGRBR2VVMXEwYmdUM0dYSEduSFZ3dldmamlidE41YmR1UWRVMVktbmZ4S1BSVGxBTk0zMkNWZmJYMUhqM2h6MFZOcmJtTENsM1VQWEFMNHZiRGRxa2dxaFg3aEtpa19B?oc=5",
+      "headline": "Veru (VERU) Q4 2026 Earnings Call Transcript - The Globe and Mail",
       "ticker_pointers": [
-        "PPIH"
+        "VERU"
       ],
-      "published_at_utc": "2026-12-09T14:20:44+00:00",
-      "region": "EARNINGS_CATALYSTS",
+      "published_at_utc": "2026-12-09T15:53:17+00:00",
+      "region": "ISSUER_EVENTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
       ],
@@ -1368,13 +1413,15 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "e3f2fbd68a749852643b",
+      "lead_id": "045f54f090d1e8cae76e",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9XeWRpczBSNGs5Rno2YmZSalREMm83bjVYNmZjRXlWMEVVaE8xaE5tM0FPaFhuZVhPSW1keHY5LW16S0xQNmlIRWVLSDhDV0kzczgtQjVR?oc=5",
-      "headline": "SSR Mining Inc. (SSRM.TO) stock price, news, quote and history - Yahoo Finance Australia",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-04T19:20:44+00:00",
+      "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1sUUdrNlRyVnR5OEFDTy1uYkU4b3R1Yk9Jd2VGXzJ5S1FsX1BLOVZ4bFlVYjFSSGExMFluaHNzdjVOWG92eDJWTDdOaTJKVTg?oc=5",
+      "headline": "Hecla Mining Company (HL) stock price, news, quote and history - Yahoo Finance Australia",
+      "ticker_pointers": [
+        "HL"
+      ],
+      "published_at_utc": "2026-12-08T15:14:01+00:00",
       "region": "Americas",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1429,7 +1476,7 @@
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
       "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNcURCOG0xYlhVSGdWQUlNNzVOeUs2MFNvV2dFMDJValdUam0ta3lvZE8zRDNLYkdueEpxQ0hta1JDX3pPS242clVJZ3ZrbmZuN3RONXMxai1ZUzIxengwTW9NaWQtS2taaG5WcVNwZmJmRWJySXBzWmszNmpNUE01cg?oc=5",
-      "headline": "Vilnius biotech site to supply FDA-approved Lucamzi in the U.S. - The Baltic Review",
+      "headline": "Vilnius biotech site to supply U.S. market with newly approved eye-treatment biosimilar - The Baltic Review",
       "ticker_pointers": [],
       "published_at_utc": "2026-12-09T11:15:13+00:00",
       "region": "Americas",
@@ -1501,13 +1548,32 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "41fd0210a472836fb317",
+      "lead_id": "e3f2fbd68a749852643b",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPRmJfRk5mNmQyd2Q5a1VscUxJSU9FWURzUGhhcUE3UXY1X1l3SVVsSXpCNVlNY1FpRzl0amJkd21OT2t3Q01UcTJqTXJ3ZlZJVmJmaUFtZE03STZGSnBRazVPX0ZUYmNPNXhweTQ0RkRRSVNPZUVUbUk0dXR5Tlg2QlV3VjNDc3JPWm1nSDhDNGMwQTBIM0tMdXExUFBnb0RrMGhMRFdXQW1TOXZDamN4cDZ2SmViRjNHR1Ixc0p0SVpBc25VcGVoRmNWZ0Z6amNXenh4cUlQRjl1blByTExCUHlJUnBPTUdmODRFLTFNd3AwT3RRczVpZlhraw?oc=5",
-      "headline": "Ed Yardeni Says S&P 500, Nasdaq Correction Bottomed On November 20, Sees Earnings Growing As Economy Expands - TradingView",
+      "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9XeWRpczBSNGs5Rno2YmZSalREMm83bjVYNmZjRXlWMEVVaE8xaE5tM0FPaFhuZVhPSW1keHY5LW16S0xQNmlIRWVLSDhDV0kzczgtQjVR?oc=5",
+      "headline": "SSR Mining Inc. (SSRM.TO) stock price, news, quote and history - Yahoo Finance Australia",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-04T11:03:34+00:00",
+      "published_at_utc": "2026-12-08T14:46:54+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "2386c199fa773b8a3a40",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNTFlMdHJhTHZqN01Ca0d2MHpoWGZhSlg1dHVkNWIwZHdfNzJ5M1RyNU93eDdRaXRvM3k3SHppVVE3cVEtbkZHbmJteExYeUNmWmhUbWNLaVJzRThRRlF4aDBOUGxmZXJxTmVMd0lBTXk2SlVrZzVqLVVjdG9TeWxhSkxESUllWFR1alVkX2wwNnlrVzJkeVd3eEpVZWVra2FuWjZNQ3htXzhZLWJSYThZ?oc=5",
+      "headline": "Fortescue\u2019s Super Special Fines iron ore stocks at China ports near eight-year high - Mining.com",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-03T15:38:35+00:00",
       "region": "Americas",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1558,16 +1624,33 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "6926818850f8222b1c13",
+      "lead_id": "963ca45da5bb6574790a",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1ESjBlRGpDQXhyQTFJSTNwY08zMnRrcVpJNTJlUkJpU0twRFF0M0FDT2sxempYcW96azJ0VUEtNkxXUjVOX2pGZ0ZHcnkwak13?oc=5",
-      "headline": "Taiwan Semiconductor Manufacturing Company Limited (TSM) Stock Price, News, Quote & History - Yahoo! Finance Canada",
-      "ticker_pointers": [
-        "TSM"
+      "source_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE05V1RmR2JtbjVQMU41V1FFTXhndmlBUy1QN0FvdHo2bFVRbkRXLWRXVVVaNmVTcXVMd3ljbTRHc21FYkxqWDFYUGVPU0taUUFwc0FhM3lLWQ?oc=5",
+      "headline": "Earnings Calendar for: - Yahoo Finance",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-06T08:00:00+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
       ],
-      "published_at_utc": "2026-12-08T13:00:39+00:00",
-      "region": "Europe",
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "41fd0210a472836fb317",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPRmJfRk5mNmQyd2Q5a1VscUxJSU9FWURzUGhhcUE3UXY1X1l3SVVsSXpCNVlNY1FpRzl0amJkd21OT2t3Q01UcTJqTXJ3ZlZJVmJmaUFtZE03STZGSnBRazVPX0ZUYmNPNXhweTQ0RkRRSVNPZUVUbUk0dXR5Tlg2QlV3VjNDc3JPWm1nSDhDNGMwQTBIM0tMdXExUFBnb0RrMGhMRFdXQW1TOXZDamN4cDZ2SmViRjNHR1Ixc0p0SVpBc25VcGVoRmNWZ0Z6amNXenh4cUlQRjl1blByTExCUHlJUnBPTUdmODRFLTFNd3AwT3RRczVpZlhraw?oc=5",
+      "headline": "Ed Yardeni Says S&P 500, Nasdaq Correction Bottomed On November 20, Sees Earnings Growing As Economy Expands - TradingView",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-04T11:03:34+00:00",
+      "region": "Americas",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
       ],
@@ -1638,25 +1721,6 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "54aa1c68ce3ebcdc862d",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPd3hUbm9EaFI3blZnb3B1R0dWRnhmMS1hSWU4dklwbGJfYnBDNy1TSmptNTV5TkNDcF9xalR4ekE3Nm9vdTUxVUZhM2V5a3hmTFIxMVhzVmlXS0ctSi1LN3dCR2lLeVFLMWl5U1JydVJRRDFDaFZHZ0xqeDQxM0E5WkI1VllBMkxLZFNsbzdxNUNoaUhvdTZuQWNGNW4waHdRUVVLbnR1NzltQlE3RHdVX3VoUzB2ZkdaS0ZTMVlDWjhnekNRYl9FaW15RENMR2N5YTdvM2FZMVAzR2M?oc=5",
-      "headline": "GEO ENERGY: Beyond Coal Mining, A New Deal That Changes Its Earnings Profile - NextInsight",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-02T22:01:16+00:00",
-      "region": "Americas",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
       "lead_id": "403bb2777f3388e869ac",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
@@ -1684,7 +1748,7 @@
       "ticker_pointers": [
         "DSV.TO"
       ],
-      "published_at_utc": "2026-12-09T04:28:36+00:00",
+      "published_at_utc": "2026-12-09T17:27:41+00:00",
       "region": "Americas",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1697,13 +1761,53 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "ea2a1b755428fbf2924c",
+      "lead_id": "d3bc52a6c41536c9b78c",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5IUnN5clJxVHNORERCM3h2UkhGc3h2cnRYTWJnZ2dDMjJlNW9od1BJUTJ3VFVId2Rzb0N3bF9jQ18xTXRvcF9iaC1HMzBPY3FISFZKdTFiTXNPMy1nZjNKLWdHNkNnUFZ0RmZJYW1ub2RlRmFBZWd0Uw?oc=5",
-      "headline": "Hecla Mining (BUL:HCL) - Stock Analysis - Simply Wall St",
+      "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQekp4bFJkb1V0Q241S1lkaHpjY3M4eG1ZNGtGMnNOWUQ0Y29mT2doYjhZR3FRck0xenRYMFB1WmJkQ0JXR3dNcW9IVGcycmxUWDMtbWpFOFp6UUxrT1RRdUV3WTZGbHNIMzh1YW16MUlneko2TjhOdkp4cVN5VU40Z0lGcDNQNVQ3dHRvYUF2RlZKQWx6RmVHVm84U1BmdHZxNW43SUZ3?oc=5",
+      "headline": "Broadcom Earnings: Can AI Revenue Restore Confidence in Semiconductor Stocks? - Coinpaper",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-03T08:00:00+00:00",
+      "published_at_utc": "2026-12-09T20:13:41+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "bd0e8f5374b1fa86f735",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5zb25nMU9sWHJ6d2djVXQzUEdpd3BCNm1OWktaVURUMnprYmgtcnVNXzBTcHdkZld1Q2hzazNOX2tObUxfTG9vV09iSEx2eHFLeGc?oc=5",
+      "headline": "SSR Mining Inc. (SSRM) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+      "ticker_pointers": [
+        "SSRM"
+      ],
+      "published_at_utc": "2026-12-09T10:37:25+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "c652520a8e0a83f5675a",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOVzA0aGg5c1lVQWJ3ZEhrRDRWcXBTei1Lc0JQUlJNb1ZMaXJGR1BVakdic05hLUpKZGZ1RVdqaDBJN3VwSjBlNDZjZVdoRS1BYnR6dGptTG0xRGdpSXg5YzhldS14T3EtQXVxakJrM3c1TWhOVU9VYk1oNDFYMlczZ1czXy1FbG1BSGtmVGNR?oc=5",
+      "headline": "Broadcom Posts Record Q4 Results as AI Chip Revenue Surges 245% - \uc870\uc120\uc77c\ubcf4",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-09T21:45:31+00:00",
       "region": "Americas",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1725,69 +1829,6 @@
         "AG"
       ],
       "published_at_utc": "2026-12-07T14:54:36+00:00",
-      "region": "Americas",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "bfe3094afeec24e67432",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOSUZNUTlBNnBkemtiVHVYSFotOVpydUtLRGxIWnpzbG90RTJodGNIY1hNSWRkVTh2cXl6Sk14OXR5RXVQMXJscldoMTZtVHI5cnBLTzlBUnlxdkxRMnZHYWVlcHc2TmVxN2oyWk1yYkk4aWRrRk1URU95LV80Ylo0QkZUU0E?oc=5",
-      "headline": "Perseus Mining (ASX:PRU) Stock Forecast & Analyst Predictions - Simply Wall St",
-      "ticker_pointers": [
-        "PRU"
-      ],
-      "published_at_utc": "2026-12-03T08:00:00+00:00",
-      "region": "Americas",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "b7501740e8fad70be00b",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5mbThBd3ppSkRGOE5JNXduc2JUUFFiZVpLeFpPR1JLS05uaXF2bTN6TnBsMDVtd3pPMk44Y1FIUXlOXzFnODVvSHBJT2t5bF81?oc=5",
-      "headline": "Newmont Corporation (NEM) Stock Price, News, Quote & History - Yahoo! Finance Canada",
-      "ticker_pointers": [
-        "NEM"
-      ],
-      "published_at_utc": "2026-12-09T11:00:42+00:00",
-      "region": "Americas",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "bd0e8f5374b1fa86f735",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5zb25nMU9sWHJ6d2djVXQzUEdpd3BCNm1OWktaVURUMnprYmgtcnVNXzBTcHdkZld1Q2hzazNOX2tObUxfTG9vV09iSEx2eHFLeGc?oc=5",
-      "headline": "SSR Mining Inc. (SSRM) Stock Price, News, Quote & History - Yahoo! Finance Canada",
-      "ticker_pointers": [
-        "SSRM"
-      ],
-      "published_at_utc": "2026-12-08T21:38:38+00:00",
       "region": "Americas",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1857,51 +1898,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "eb0e79a1d2a5edd42ecc",
+      "lead_id": "62ea8c4aabdfa393fa49",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPVEdJcEJlS3Y1Um9nb3p6WjdBM2U2NkJrb0VtQ1ByTmphYmVRWWFlWmxOcW01NDdDY0NXZ3BlTEVmb2N6eUp5VWRFZGxXWEpoaVc5OUlremJBV1M4NEUwX2VScUVfQ0ljQnFEUWttX2FIMGFITk9SVktDejNYWlZUc0hzM2otOWVjU3RjMERPWkFWTk9LWDFQWGQ3NHlVNUZpbjI2YXNrbUMtUG1WcG9BMkFscm1INGZRNlkxNHFIcnNhbmFQZXhfLVcyZlp2eDJGS3JuWldMcUVDRE93V3QwTUdB?oc=5",
-      "headline": "K-Defense in Europe: rearming the continent, redefining industrial dynamics - Fondation pour la Recherche Strat\u00e9gique",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAzb1VDWlpPUTF5UXp6RVl3aWNxNUU2YURIdHhOWW1EV2pCMWdNV1k0MzJTVmxRWjAzS1YyRmF4MlZkbEpwM0xoYXJxMDZEZEYyTGZZaEo5Nm5tZllkYlEwWk1nNmRiNEpVekxoMjhQZDFxRWM3VUE?oc=5",
+      "headline": "E-mini Dow Jones Industrial Average Index Futures Overview - CME Group",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-08T11:31:26+00:00",
-      "region": "Europe",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "8130a031717ca3999d27",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNaXpSaWF3a1YtNTRLYUFVbkZxTzFhUFFwcWE1azNnQ2p4YjhjSWNfVVdualM4VXNjMlplZm1WLUJMY3RaSTREeGhIaWJfSE9XdHJGUk0tLW85M2k0bjBnSko1MllmRzF2TFRMZDhhak0zVzh6ZXhxX2VqaU9lMi00YUdTb1l1eGdYWFc1MHl5bTZmZzFzSEtTb3p3VQ?oc=5",
-      "headline": "Europe cannot build its industrial future by excluding T\u00fcrkiye - European Interest",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-05T19:35:03+00:00",
-      "region": "Europe",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "a9139ee9eec741c5f5e1",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxNNW9qaGVheFlmTFFnbGI1RHplRktYODFnMGJmWGN0UE90UkVxRHBtcjQ2OFZQZXc3Nk5rU2V5Tl8tSi1EQTVBcE5tNHBRazZyT0pNR2hQQjl2MGhleGJSU2stV2EwZDFNZlJON3ZwT2NpZWNDbkdvRVFsWjZCMlo4TFk1VkdkSUxnTWNGMVhqOGRxcWN2SnJudkE5REdqT0JRYzJWSEdBV2k5ank2ZjRTT0NwMWY0VnlHX0lYOUNfbmFlMzROYnRHZnI2OHpVc2J6REFzTHI2NFprY2FHd0hvU0ZPdmRXcDRPMVNYeWdOYmY5UF9MWXI5dlZhT2lDcElISFdpbzBUdjA0Zkcycy0tTlBJMUZrWVR6Vmc?oc=5",
-      "headline": "Alliance Material: 9M115 results reflect a sharp shift toward semiconductor materials and advanced packaging - TradingView",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-08T06:07:00+00:00",
+      "published_at_utc": "2026-12-04T08:00:00+00:00",
       "region": "Europe",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
