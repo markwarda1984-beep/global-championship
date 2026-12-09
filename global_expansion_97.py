@@ -283,11 +283,16 @@ def quotes(client, selected, now):
                     attempts['secondary_spark_improvements']+=1
     canonical={r["ticker"] for r in selected}
     aliases={}
+    alias_collisions=set()
     for row in selected:
         if result.get(row["ticker"],{}).get("price"):continue
         alias=preferred_provider_alias(row)
         if alias and alias not in canonical:
-            aliases[alias]=row["ticker"]
+            if alias in aliases and aliases[alias]!=row["ticker"]:
+                alias_collisions.add(alias)
+            else: aliases[alias]=row["ticker"]
+    for alias in alias_collisions: aliases.pop(alias,None)
+    attempts['ambiguous_preferred_aliases_excluded']=len(alias_collisions)
     alias_rows=[{"ticker":a} for a in sorted(aliases)]
     with ThreadPoolExecutor(max_workers=4) as pool:
         for found,failed in pool.map(batch_job,[alias_rows[i:i+20] for i in range(0,len(alias_rows),20)]):
@@ -344,6 +349,9 @@ def quotes(client, selected, now):
         # Preserve timestamped observation even if the exchange snapshot is newer.
         if best.get('as_of_utc'):return ticker,best
         # Stooq fallback has a day, not an intraday timestamp. Never label it fresh.
+        # Do not silently map an unidentified or foreign listing to a US security.
+        if row.get('exchange') not in ('ASX','NASDAQ','NYSE','NYSE_AMERICAN','NYSE_ARCA','CBOE','IEX','OTC'):
+            return ticker,best if best.get('price') else {'price':None,'as_of_utc':None,'fresh_24h':False,'recent_96h':False,'source':None,'missing_reason':'NO_VERIFIED_STOOQ_VENUE_MAPPING'}
         symbol=ticker[:-3]+'.au' if ticker.endswith('.AX') else ticker.lower()+'.us'
         url=f'https://stooq.com/q/l/?s={symbol}&f=sd2t2ohlcv&h&e=csv'
         try:
@@ -386,7 +394,16 @@ def quotes(client, selected, now):
         offset=(int(now.timestamp()//3600)*200)%len(unknown)
         unknown=(unknown[offset:]+unknown[:offset])[:200]
     attempts['individual_unknown_calendar_deferred']=len(stale)-len(known)-len(unknown)
-    missing.sort(key=lambda r:(r.get('security_type')!='EQUITY',r.get('exchange') in ('UNKNOWN','OTC'),r['ticker']))
+    # Rotate within priority groups so a deadline/cooldown cannot repeatedly starve the same symbols.
+    missing.sort(key=lambda r:r['ticker'])
+    missing_groups={}
+    for row in missing:
+        key=(row.get('security_type')!='EQUITY',row.get('exchange') in ('UNKNOWN','OTC'))
+        missing_groups.setdefault(key,[]).append(row)
+    missing=[]
+    for key,group in sorted(missing_groups.items()):
+        offset=(int(now.timestamp()//3600)*137)%len(group)
+        missing.extend(group[offset:]+group[:offset])
     pending=missing+known+unknown
     attempts['individual_missing_price_candidates']=len(missing)
     attempts['individual_stale_recovery_candidates']=sum(bool(result.get(r['ticker'],{}).get('price')) for r in pending)
@@ -535,7 +552,7 @@ def recovery_batch(candidates,prior,limit=40):
     """Unattempted equities first, then oldest attempts; the limit is per run only."""
     return sorted(candidates,key=lambda r:((prior.get(r["ticker"]) or {}).get("last_attempt_at_utc") or "",r["ticker"]))[:limit]
 
-def supplemental_historical_recovery(root, screened, excluded, issuer_counts, now, cfg, limit=40):
+def supplemental_historical_recovery(root, screened, excluded, issuer_counts, now, cfg, limit=80):
     """Persist independent supplemental research, revalidate retained evidence with current prices."""
     prior={}
     index=root/'reports/global/valuation_recovery.json'
@@ -558,11 +575,14 @@ def supplemental_historical_recovery(root, screened, excluded, issuer_counts, no
     # Preserve capacity for the proven historical-model route while guaranteeing
     # research access to other sectors, share classes, venues and missing quotes.
     # Each pool rotates by oldest attempt; no lifetime research ceiling.
-    batch=recovery_batch(historical,prior,(limit+1)//2)+recovery_batch(expanded,prior,limit//2)
+    # Reserve capacity for both routes, then spend the remaining budget on never-reviewed / oldest candidates globally.
+    # Small batches preserve the original round-robin contract.
+    reserve=max(1,limit//4) if limit>=2 else 0
+    batch=recovery_batch(historical,prior,reserve)+recovery_batch(expanded,prior,reserve)
     selected={r['ticker'] for r in batch}
     batch+=recovery_batch([r for r in eligible.values() if r['ticker'] not in selected],prior,max(0,limit-len(batch)))
     previous={ticker:item.get('primary_research') or {} for ticker,item in prior.items()}
-    evidence,health=detailed_evidence(root,batch,{},now,budget=90,previous=previous)
+    evidence,health=detailed_evidence(root,batch,{},now,budget=120,previous=previous)
     updated={r['ticker']:r for r in evidence}
     output=[]
     for ticker in sorted(set(prior)|set(updated)):
@@ -736,6 +756,11 @@ def run(root=ROOT, screen_count=0,budget=900):
         'not_yet_in_baseline_or_attempted':len(equity_tickers-covered),
         'explicit_primary_series_records':len(primary_tickers),
         'new_rotation_attempts':supplemental_metrics['new_unique_attempts_this_run'],
+        'primary_series_gap':len(equity_tickers-primary_tickers),
+        'existing_model_equity_records':len(equity_tickers&set(models)),
+        'rotation_attempts_this_run':supplemental_metrics['attempted_this_run'],
+        'rotation_supported_historical':supplemental_metrics['current_supported'],
+        'rotation_missing_primary_adapter':sum(r['ticker'] in equity_tickers and (r.get('primary_research') or {}).get('status')=='ISSUER_PRIMARY_ADAPTER_REQUIRED' for r in supplemental),
         'note':'Classified equities are research candidates, not verified trade eligibility. Baseline/attempt counts are not validated research completion. Existing models are counted separately.'}
     metrics['supported_historical_valuations_all_reviewed']=metrics['supported_historical_valuations']+supplemental_metrics['current_supported']
     metrics['historical_valuation_blockers']=dict(model_gaps)
