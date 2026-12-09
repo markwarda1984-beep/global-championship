@@ -474,6 +474,28 @@ def run(root=ROOT, now=None, offline=False):
                 'disposition':disposition,'reviewed_decision_plan':plan,
                 'manual_entry_requirements':plan['blockers'] if limit else list(dict.fromkeys((reviewed.get('blockers') or [])+['INDEPENDENT_SCENARIO_AND_FINANCIAL_RISK_REVIEW','BROKER_SPREAD_FEES_FX_AND_REMAINING_CAPITAL'])),
                 'entry_limit':limit,'buy_signal':False,'orders_enabled':False})
+    # Review the leading forward cases against the actual issuer disclosures,
+    # not merely the legacy analyst scenario. Keep the old model as context.
+    from decision_completion_105 import reviewed_forward_case, global_model_candidates, assess_global_candidate
+    primary_case_reviews=[]
+    for ticker in ("SMCI","MU"):
+        q={} if offline else market_quote(src,ticker,datetime.now(timezone.utc))
+        case=reviewed_forward_case(ticker,q,now if offline else datetime.now(timezone.utc))
+        if case:primary_case_reviews.append(case)
+    # Independent route from expanded global models: use bounded fresh quotes
+    # and preserve rotation so the same legacy names cannot occupy every slot.
+    previous_global=prior.get("global_decision_rotation") or {}
+    excluded={r.get("ticker") for r in chosen+intrinsic+forward_priority+specialist+primary_case_reviews}
+    global_leads,global_review_health=global_model_candidates(root,now,excluded,limit=3,previous=previous_global)
+    global_decisions=[]
+    for lead in global_leads:
+        t=lead["ticker"]
+        q={} if offline else market_quote(src,t,datetime.now(timezone.utc))
+        at=now if offline else datetime.now(timezone.utc)
+        global_decisions.append(assess_global_candidate(lead,q,at,fast_registry.get(t)))
+    rotation=dict(previous_global)
+    for d in global_decisions:rotation[d["ticker"]]=d["checked_at_utc"]
+    rotation=dict(sorted(rotation.items(),key=lambda x:x[1],reverse=True)[:250])
     for d,r in zip(chosen,[next((x for x in ranked if x["ticker"]==p["ticker"]),{}) for p in chosen]):
         d["strategy"]=pathway(r)
     for ticker,rule in RULES.items():
@@ -565,8 +587,8 @@ def run(root=ROOT, now=None, offline=False):
     bridge=read(root/"reports/bridge/coverage.json")
     n=coverage.get("screened_count"); retrieved=coverage.get("price_retrieved"); fresh=coverage.get("fresh_24h_count")
     result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
-        "valuation_completion_required":False,"priority_evidence_refresh":refresh_health,
-        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"priority_rotation_ledger":ledger,"intrinsic_priority_decisions":intrinsic,"forward_priority_decisions":forward_priority,"specialist_priority_decisions":specialist,
+        "valuation_completion_required":False,"priority_evidence_refresh":refresh_health,"decision_completion_summary":{"primary_case_attempted":len(primary_case_reviews),"global_attempted":len(global_decisions),"scoped_economic_rejections":sum(str(x.get("status","")).startswith("NO_BUY") for x in primary_case_reviews)+sum(str(x.get("disposition","")).startswith("NO_BUY") for x in global_decisions),"conditional_entries":sum(x.get("disposition")=="CONDITIONAL_ENTRY" for x in global_decisions),"blocked":sum(x.get("status")=="EVIDENCE_BLOCKED" for x in primary_case_reviews)+sum(x.get("disposition")=="EVIDENCE_BLOCKED" for x in global_decisions)},
+        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"priority_rotation_ledger":ledger,"intrinsic_priority_decisions":intrinsic,"forward_priority_decisions":forward_priority,"specialist_priority_decisions":specialist,"primary_forward_case_reviews":primary_case_reviews,"global_model_priority_decisions":global_decisions,"global_decision_rotation":rotation,"global_decision_review_health":global_review_health,
         "btc_recovery_decision":btc,"btc_recovery_history":btc_history,"btc_recovery_seen_ids":seen_recovery_ids,
         "threshold_state":state,"new_threshold_events":alerts,
         "historical_breaches":historical_breaches,
