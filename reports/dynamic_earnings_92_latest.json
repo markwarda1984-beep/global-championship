@@ -1,6 +1,6 @@
 {
   "schema_version": "9.2-dynamic-earnings-1",
-  "published_at_utc": "2026-12-09T07:03:16.837780+00:00",
+  "published_at_utc": "2026-12-09T07:25:53.587718+00:00",
   "mode": "scan",
   "coverage_comparison": {
     "baseline_supported": 89,
@@ -4552,7 +4552,7 @@
       "price": 36.45,
       "currency": "USD",
       "quote_date": "2026-12-08T00:00:00",
-      "price_source": "DATED_DAILY_BARS_NOT_LIVE",
+      "price_source": "LAST_SUCCESSFUL_DATED_SNAPSHOT_FALLBACK_NOT_LIVE",
       "historical": {
         "scenarios": null,
         "assumptions": {
@@ -4935,10 +4935,12 @@
         "non_gaap_eps_not_substituted_for_gaap": true
       },
       "adjustment_and_risk_flags": [
+        "LATEST_QUOTE_REFRESH_FAILED_USING_ORIGINAL_DATED_SNAPSHOT",
         "OWNER_CASHFLOW_COMPONENTS_NOT_FULLY_RECONCILED"
       ],
       "credible_forward_candidate": false,
       "forward_validation_blockers": [
+        "LATEST_QUOTE_REFRESH_FAILED_USING_ORIGINAL_DATED_SNAPSHOT",
         "OWNER_CASHFLOW_COMPONENTS_NOT_FULLY_RECONCILED"
       ],
       "preferred_25_50pct_upside": false,
@@ -4946,9 +4948,9 @@
       "recovery_context": {
         "status": "AT_OR_BELOW_PREVIOUS_FIVE_DAY_LOW",
         "pre_recovery": true,
-        "distance_from_5d_low_in_daily_sigma": 0.5874520167564241,
-        "observed_daily_log_return_stddev": 0.0411228901508116,
-        "sessions_observed": 30,
+        "distance_from_5d_low_in_daily_sigma": null,
+        "observed_daily_log_return_stddev": null,
+        "sessions_observed": 0,
         "basis": "Volatility-aware research timing; recovering companies remain visible in provisional and validated forward rankings."
       },
       "recovery_from_5d_low_pct": 2.445188657033648,
@@ -5237,12 +5239,12 @@
             "ordinary_shares_outstanding": 1640087251.0
           },
           "facts_sha256": "2482e8adcad85b0e6e7ad191cdb919f6893b4b09c2b53725e9e62787fcdccc48",
-          "source_document_sha256": "8f14fb352e877d44631e18e7efc84d7853470748e8d430f6358bf48ef1e4f196",
+          "source_document_sha256": "f8dab3ec33c7ac1d33ecb9ae44e21b4e4ba82b3bd397b3e2efbfb9428f5ffff7",
           "extraction_method": "REVIEWED_EXISTING_COVER_PARSER",
           "source_excerpt": "Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, $0.01 par value per share AMD The Nasdaq Global Select Market Indicate by check mark w"
         },
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
-        "financial_hash": "e6d691c84864db363791d98173366bc4c4724b1cc349ae04f4e47747b80c874b",
+        "financial_hash": "66b55b4c24ee351f14b28236871bc76247a4fb3cf7dd8abdde13c4480c2af654",
         "counts_toward_supported_coverage": false,
         "buy_signal": false,
         "orders_enabled": false,
@@ -9909,7 +9911,7 @@
             "ticker": "FMG.AX",
             "source_url": "https://content.fortescue.com/fortescue17114-fortescueeb60-productionbbdb-8be5/media/project/fortescueportal/shared/documents/regulatory/asx-announcements/fy26-annual-report_-app4e_updated.pdf?download=true",
             "source_document_sha256": "1031b37d6133efc82d2b9b75fbfcd26c0423f5b5dadf012c346be2b5cb12dd3a",
-            "observed_utc": "2026-12-06T14:31:12.293268+00:00",
+            "observed_utc": "2026-12-09T07:23:27.826412+00:00",
             "source_registration": {
               "url": "https://content.fortescue.com/fortescue17114-fortescueeb60-productionbbdb-8be5/media/project/fortescueportal/shared/documents/regulatory/asx-announcements/fy26-annual-report_-app4e_updated.pdf?download=true",
               "kind": "ISSUER_ANNUAL_CANDIDATE_UNREVIEWED",
@@ -11073,7 +11075,7 @@
             "ticker": "WTC.AX",
             "source_url": "https://www.wisetechglobal.com/media/4o1lj2yf/wisetech-global-2026-annual-report.pdf",
             "source_document_sha256": "d5bcc58ceb499876c19af9b7d1f44003f49f46fb7ad7dcdbeca78a8b314a2ae4",
-            "observed_utc": "2026-12-06T14:31:15.158623+00:00",
+            "observed_utc": "2026-12-09T07:23:38.910679+00:00",
             "source_registration": {
               "url": "https://www.wisetechglobal.com/media/4o1lj2yf/wisetech-global-2026-annual-report.pdf",
               "period": "2026-06-30",
@@ -14807,12 +14809,12 @@
             "ordinary_shares_outstanding": 3952757946.0
           },
           "facts_sha256": "85bb7158942504ca8e49c181aa6a300788c0b958b18056ddeb3c11397072ab30",
-          "source_document_sha256": "dae476e3e7fdaecc06f18724188291ea433f3d94abe0db4427a790f090aea9e8",
+          "source_document_sha256": "10ae21d3d78c233ceb75c44daab4637011baadf004e880d6f79a4eda72f90b1d",
           "extraction_method": "REVIEWED_EXISTING_COVER_PARSER",
           "source_excerpt": "Title of each class Trading Symbol(s) Name of each exchange on which registered Common stock TSLA The Nasdaq Global Select Market Indicate by check mark whether the registrant (1) "
         },
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001318605.json",
-        "financial_hash": "b74b6b947d0f8e87c8eb15010b330c87090d112d922cbfbc6b453f75ad8a37b6",
+        "financial_hash": "239f911095befd0c0156747fb7da6f010a2948a2100c95e977a5650d7470a377",
         "counts_toward_supported_coverage": false,
         "buy_signal": false,
         "orders_enabled": false,
@@ -16778,7 +16780,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-01-31",
-        "evaluated_at_utc": "2026-12-09T07:03:16.837780+00:00",
+        "evaluated_at_utc": "2026-12-09T07:25:53.587718+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -17299,7 +17301,7 @@
       "guidance_status": {
         "status": "EXPIRED",
         "target_period_end": "2026-11-27",
-        "evaluated_at_utc": "2026-12-09T07:03:16.837780+00:00",
+        "evaluated_at_utc": "2026-12-09T07:25:53.587718+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000147/adbeex991q326.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -17477,7 +17479,7 @@
         },
         "share_basis_evidence": null,
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
-        "financial_hash": "c8df86d5a9048dda7a04f4b56219ab78f1f1e6db382de9f3d0c89eaf5a3654ca",
+        "financial_hash": "8796c41b374f0a0bad4377f3ad3b769d456f9c9c22926db44e19013bce95f876",
         "counts_toward_supported_coverage": false,
         "buy_signal": false,
         "orders_enabled": false,
@@ -23600,7 +23602,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-07-31",
-        "evaluated_at_utc": "2026-12-09T07:03:16.837780+00:00",
+        "evaluated_at_utc": "2026-12-09T07:25:53.587718+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000043/fy27q1earningspressrelease.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -24982,12 +24984,12 @@
             "ordinary_shares_outstanding": 2041898070.0
           },
           "facts_sha256": "695113cda225d6c72d0ab455d13b0876e9b21ec3ff7f97af26ad19cfaa6b24b3",
-          "source_document_sha256": "669990635a50d9d400e2f3551ddc28472d8098bf32502283859bdc15a77bf656",
+          "source_document_sha256": "cbebc1cb669a3d6c35ed034dc71d570c280cfa8d7a70fa101352592cfd540730",
           "extraction_method": "REVIEWED_EXISTING_COVER_PARSER",
           "source_excerpt": "Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, par value $0.00001 per share UBER New York Stock Exchange Indicate by check mark wheth"
         },
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001543151.json",
-        "financial_hash": "f4533a76dfbbc4cb6925b52b17770c34d20718cabbaf559fbd8cbc988d9a715a",
+        "financial_hash": "9c9870b9a198e9c8b55b7c9fcfb73fa1b474adecc2c9820b7177b52b84475f65",
         "counts_toward_supported_coverage": false,
         "buy_signal": false,
         "orders_enabled": false,
@@ -31685,7 +31687,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-01-29",
-        "evaluated_at_utc": "2026-12-09T07:03:16.837780+00:00",
+        "evaluated_at_utc": "2026-12-09T07:25:53.587718+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -32285,7 +32287,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-10-31",
-        "evaluated_at_utc": "2026-12-09T07:03:16.837780+00:00",
+        "evaluated_at_utc": "2026-12-09T07:25:53.587718+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -46717,7 +46719,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2026-12-31",
-        "evaluated_at_utc": "2026-12-09T07:03:16.837780+00:00",
+        "evaluated_at_utc": "2026-12-09T07:25:53.587718+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000255/earningsrelease3q26unh.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -53597,12 +53599,12 @@
             "ordinary_shares_outstanding": 370515868.0
           },
           "facts_sha256": "3e2544a72fb5697e01bfeb4e8414491a17f16dc93ebab7b09d84a21e4755f4d5",
-          "source_document_sha256": "b99747cf486b17007efe2cec25df6ebf6c9b05a0fce7490870c2198bb6ed3d83",
+          "source_document_sha256": "71182d5ac55641fd1a4a20aab40213836ddd7a0b5b9197a700095d2c57bf3be6",
           "extraction_method": "REVIEWED_EXISTING_COVER_PARSER",
           "source_excerpt": "Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, $1.00 par value TMO New York Stock Exchange 1.450% Notes due 2027 TMO 27 New York Stoc"
         },
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097745.json",
-        "financial_hash": "9c8a654dc59c76c223c35f43897c97da684c9a18132f359b73bd746c45364d4f",
+        "financial_hash": "f47f909dcf8bfe3e0c1a803ce43e2787eab5ee6c1a0a48f6454e5f0e75395917",
         "counts_toward_supported_coverage": false,
         "buy_signal": false,
         "orders_enabled": false,
@@ -77369,14 +77371,14 @@
       "recovery_context": {
         "status": "WITHIN_ONE_OBSERVED_DAILY_VOLATILITY_OF_LOW",
         "pre_recovery": true,
-        "distance_from_5d_low_in_daily_sigma": 0.5813034422680468,
+        "distance_from_5d_low_in_daily_sigma": 0.5763555885354994,
         "observed_daily_log_return_stddev": 0.011791752510206296,
         "sessions_observed": 30,
         "basis": "Volatility-aware research timing; recovering companies remain visible in provisional and validated forward rankings."
       },
-      "recovery_from_5d_low_pct": 0.6878132771033885,
+      "recovery_from_5d_low_pct": 0.6819389321178315,
       "trading_lows": {
-        "low_5d": 171.55999755859375,
+        "low_5d": 171.57000732421875,
         "low_30d": 163.52000427246094,
         "trading_low_52w": 146.97999572753906,
         "previous_5d_low": 168.57000732421875,
@@ -92853,7 +92855,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-06-30",
-        "evaluated_at_utc": "2026-12-09T07:03:16.837780+00:00",
+        "evaluated_at_utc": "2026-12-09T07:25:53.587718+00:00",
         "source_url": "https://dug.com/wp-content/uploads/2026/11/261119_DUG_AGM_2026_Presentation_ASX.pdf",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -93849,7 +93851,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-06-30",
-        "evaluated_at_utc": "2026-12-09T07:03:16.837780+00:00",
+        "evaluated_at_utc": "2026-12-09T07:25:53.587718+00:00",
         "source_url": "https://bulletin.webull.com/qbd/announcement/20261023/499500766/991a8976dcfb948255a0c990b03a6398.pdf",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -100104,7 +100106,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-10-31",
-        "evaluated_at_utc": "2026-12-09T07:03:16.837780+00:00",
+        "evaluated_at_utc": "2026-12-09T07:25:53.587718+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -100626,7 +100628,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-06-30",
-        "evaluated_at_utc": "2026-12-09T07:03:16.837780+00:00",
+        "evaluated_at_utc": "2026-12-09T07:25:53.587718+00:00",
         "source_url": "https://bulletin.webull.com/qbd/announcement/20261023/499500766/991a8976dcfb948255a0c990b03a6398.pdf",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -100976,7 +100978,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-06-30",
-        "evaluated_at_utc": "2026-12-09T07:03:16.837780+00:00",
+        "evaluated_at_utc": "2026-12-09T07:25:53.587718+00:00",
         "source_url": "https://dug.com/wp-content/uploads/2026/11/261119_DUG_AGM_2026_Presentation_ASX.pdf",
         "expired_guidance_is_not_forward_coverage": true
       },
