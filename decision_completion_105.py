@@ -243,7 +243,7 @@ def reviewed_forward_case(ticker,quote,now):
                limitation="Policy sensitivities, not a forecast or validated buy limit; no extrapolation of one quarter to a full year, no implied success odds. No buy applies only to this strategy.")
     return out
 
-def global_model_candidates(root,now,excluded=(),limit=3,previous=None,reviewed_cases=None):
+def global_model_candidates(root,now,excluded=(),limit=3,previous=None,reviewed_cases=None,reviewed_entry_tickers=()):
     """Read published indexed models locally; rank all supported supplemental
     observations, not just the legacy 200. Bounded live work is separate."""
     folder=Path(root)/"reports/global"; candidates={}; health=Counter()
@@ -293,12 +293,68 @@ def global_model_candidates(root,now,excluded=(),limit=3,previous=None,reviewed_
         case=GLOBAL_CASES.get(t)
         return bool(case and case["reviewed_at"]<=now.date().isoformat()<=case["expires"]
                     and reviewed_cases.get(t,{}).get("reviewed_at")!=case["reviewed_at"])
-    ordered=sorted(candidates.values(),key=lambda r:(not unreported_review(r["ticker"]),previous.get(r["ticker"],""),
+    entry_tickers=set(reviewed_entry_tickers or ())
+    ordered=sorted(candidates.values(),key=lambda r:(r["ticker"] not in entry_tickers,not unreported_review(r["ticker"]),previous.get(r["ticker"],""),
                       -r["distance_to_ceiling_pct"],r["ticker"]))
     health["selected_for_live_review"]=min(limit,len(ordered))
     return ordered[:limit],dict(health)
 
-def assess_global_candidate(lead,quote,now,packet=None):
+def refreshed_cashflow_case(review,quote,now):
+    """Use matched primary TTM observations for a current, scoped economic test.
+    Do not require a binary catalyst for an ordinary cash-flow thesis. Positive
+    sensitivities still need explicit current financing/share reconciliation."""
+    from research_intelligence_105 import finite_number
+    f=review.get("financials") or {};t=f.get("ttm") or {};b=f.get("balance") or {}
+    risk=f.get("financial_risk") or {}
+    out={"status":"EVIDENCE_BLOCKED","scenarios":None,"entry_limit":None,"missing_inputs":[]}
+    if not f.get("source_document_sha256") or not str(f.get("source_url","")).startswith("https://data.sec.gov/"):
+        out["missing_inputs"]=["DATED_PRIMARY_XBRL_SOURCE"];return out
+    observed=stamp(f.get("observed_at_utc"))
+    if not observed or not timedelta(0)<=now-observed<=timedelta(days=7):
+        out["missing_inputs"]=["REFRESH_PRIMARY_FINANCIAL_OBSERVATIONS"];return out
+    # Exclude sector-specific cases rather than applying ordinary FCF indiscriminately.
+    preview=review.get("valuation_preview") or {}
+    if "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS" in (preview.get("missing") or []):
+        out["missing_inputs"]=["SECTOR_SPECIFIC_FORWARD_ECONOMICS"];return out
+    facts={k:(t.get(k) or {}) for k in ("operating_cash_flow","capex","stock_based_compensation","net_income")}
+    cash=b.get("cash") or {};issued=b.get("issued_shares") or {}
+    period=facts["operating_cash_flow"].get("period_end")
+    if not period or any(not finite_number(v.get("value")) or v.get("period_end")!=period or v.get("currency")!="USD" for v in facts.values()):
+        out["missing_inputs"]=["MATCHED_TTM_CFO_CAPEX_SBC_AND_NET_INCOME"];return out
+    try:
+        if not 0<=(now.date()-datetime.fromisoformat(period).date()).days<=180:raise ValueError()
+    except (ValueError,TypeError):
+        out["missing_inputs"]=["CURRENT_TTM_PERIOD"];return out
+    if (facts["capex"]["value"]<0 or facts["stock_based_compensation"]["value"]<0 or
+            not finite_number(issued.get("value")) or issued["value"]<=0 or issued.get("period_end")!=period):
+        out["missing_inputs"]=["SAME_PERIOD_ISSUED_COMMON_SHARES_AND_COSTS"];return out
+    owner=facts["operating_cash_flow"]["value"]-facts["capex"]["value"]-facts["stock_based_compensation"]["value"]
+    net=facts["net_income"]["value"]
+    shares=max(issued["value"],(risk.get("filed_share_stress") or {}).get("gross_share_count_if_all_outstanding_awards_convert") or 0)
+    out.update(financial_source=f["source_url"],financial_hash=f["source_document_sha256"],period_end=period,
+        owner_fcf_proxy=owner,reported_net_income=net,share_stress_basis=shares,reported_debt=risk.get("reported_debt_total"),
+        reported_cash=cash.get("value"),basis="TTM_CFO_LESS_CAPEX_AND_SBC_PROXY_NOT_FORECAST",
+        limitations="Owner cash-flow proxy excludes unknown future commitments, acquisitions and working-capital normalization. No positive entry from historical data alone.")
+    # The most optimistic sensitivity allows the higher positive trailing earnings
+    # or owner cash flow, not a fabricated forecast. Loss makers need a new thesis.
+    if min(owner,net)<=0:
+        out["missing_inputs"]=["NORMALIZED_POSITIVE_OWNER_CASHFLOW_AND_EARNINGS_OR_TURNAROUND_THESIS"];return out
+    anchor=min(owner,net);upper=max(owner,net)
+    values={"bear":anchor*.6/(.18*shares*1.20),"base":anchor/(.12*shares*1.10),
+            "bull":upper*1.25/(.08*shares*1.05)}
+    out.update(scenarios={k:round(v,4) for k,v in values.items()},
+        scenario_only_research_ceiling=round(values["base"]*.85,4),
+        assumptions={"cashflow_factors":[.6,1,1.25],"equity_yields":[.18,.12,.08],"extra_share_stress":[.20,.10,.05]},
+        status="CURRENT_CASHFLOW_SENSITIVITY_NOT_VALIDATED_ENTRY")
+    if usable_quote(quote,"USD",now) and quote["price"]>values["bull"]:
+        out["status"]="NO_BUY_ABOVE_ALL_CURRENT_CASHFLOW_SENSITIVITIES"
+        return out
+    out["missing_inputs"]=["NORMALIZE_FORWARD_OWNER_CASHFLOW_AND_WORKING_CAPITAL",
+        "RECONCILE_CURRENT_DEBT_MATURITIES_FINANCING_COMMITMENTS_AND_SHARE_AWARDS"]
+    if risk.get("reported_debt_total") is None:out["missing_inputs"].append("EXPLICIT_REPORTED_DEBT_NOT_ZERO")
+    return out
+
+def assess_global_candidate(lead,quote,now,packet=None,refreshed=None):
     """Allow actual reviewed economics to produce a conditional entry, not a
     historical model alone. Current quote above research ceiling is scoped rejection."""
     from catalyst_quality_102 import reviewed_decision
@@ -314,12 +370,23 @@ def assess_global_candidate(lead,quote,now,packet=None):
         return out
     if primary:out["reviewed_primary_case"]=primary
     d=reviewed_decision(packet,lead["ticker"],quote,now)
-    p=decision_plan({"quote":quote,"decision":d},now)
+    refreshed=refreshed or {}
+    live_decision=refreshed.get("decision") or {}
+    if (refreshed.get("ticker")==lead["ticker"] and live_decision.get("financial_validation_status")=="REVIEWED_FINANCIAL_SCENARIO_NOT_EXECUTION"
+            and (refreshed.get("financials") or {}).get("source_document_sha256") and not d.get("conditional_research_limit")):
+        d=live_decision
+    p=decision_plan({"ticker":lead["ticker"],"quote":quote,"decision":d},now)
     if p["disposition"] in ("CONDITIONAL_ENTRY","NO_BUY_ABOVE_REVIEWED_LIMIT"):
         out.update(disposition=p["disposition"],entry_limit=p["entry_limit"],decision_plan=p,blockers=p["blockers"])
     elif px>lead["scenario_only_research_ceiling"]:
         out.update(disposition="NO_BUY_ABOVE_HISTORICAL_RESEARCH_CEILING",blockers=[])
     else:
-        out["blockers"]=list(dict.fromkeys((d.get("blockers") or [])+
-          ["CURRENT_CAPITAL_STRUCTURE_AND_FORWARD_THESIS_REVIEW"]))
+        current=refreshed_cashflow_case(refreshed,quote,now) if refreshed else None
+        if current:
+            out["current_cashflow_review"]=current
+            if str(current.get("status","")).startswith("NO_BUY"):
+                out.update(disposition=current["status"],blockers=[],next_action="Reassess on material new earnings or forward cash-flow evidence.")
+                return out
+        out["blockers"]=list(dict.fromkeys((current or {}).get("missing_inputs",[]) or (d.get("blockers") or [])+["CURRENT_CAPITAL_STRUCTURE_AND_FORWARD_THESIS_REVIEW"]))
+        out["next_action"]=out["blockers"][0] if out["blockers"] else "COMPLETE_PRIMARY_RISK_REVIEW"
     return out
