@@ -336,7 +336,10 @@ def refreshed_cashflow_case(review,quote,now):
             filed=datetime.fromisoformat(issued["filed"]).date()
             if (0<=delta<=75 and datetime.fromisoformat(share_date).date()<=filed<=now.date()
                     and issued.get("concept") in ("EntityCommonStockSharesOutstanding","CommonStockSharesOutstanding")
-                    and issued.get("accession") and issued["accession"] in {v.get("accession") for v in facts.values()}):
+                    and issued.get("accession") and issued["accession"] in {
+                    x.get("accession") for v in facts.values() for x in (v.get("inputs") or [v])
+                    if x.get("period_end")==period and x.get("accession")
+                }):
                 share_basis="MATCHED_FILING_COVER_PAGE_SHARES"
             else:raise ValueError()
         except (ValueError,TypeError,KeyError):
