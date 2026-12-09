@@ -144,6 +144,21 @@ class Execution104Tests(unittest.TestCase):
         self.assertFalse(p["remaining_trial_capital_verified"])
         self.assertEqual(decision_plan({"quote":self.quote(4),"decision":d},self.now)["disposition"],"CONDITIONAL_ENTRY")
         self.assertEqual(decision_plan({"quote":self.quote(4,30),"decision":d},self.now)["disposition"],"EVIDENCE_BLOCKED")
+    def test_asx_parcel_blocks_execution_without_discarding_economics(self):
+        from research_intelligence_105 import decision_plan
+        d={"classification":"CONDITIONAL_ENTRY_REVIEW_BROKER_CHECK_REQUIRED","conditional_research_limit":5,
+           "currency":"AUD","scenarios":{"bear":2,"base":8,"bull":12},"exit_plan":"review event",
+           "invalidation":"failed event","max_aud_allocation":300}
+        q=dict(self.quote(4),currency="AUD")
+        result=decision_plan({"ticker":"TEST.AX","quote":q,"decision":d},self.now)
+        self.assertEqual(result["disposition"],"BLOCKED_ASX_INITIAL_PARCEL")
+        self.assertEqual(result["economic_disposition"],"CONDITIONAL_ENTRY")
+        self.assertEqual(result["entry_limit"],5)
+        self.assertFalse(result["orders_enabled"])
+        self.assertFalse(result["buy_signal"])
+        self.assertIn("ASX_INITIAL_PARCEL_EXCEEDS_POSITION_CAP",result["blockers"])
+        self.assertEqual(decision_plan({"ticker":"TEST.AX","quote":dict(q,price=6),"decision":d},self.now)["disposition"],"NO_BUY_ABOVE_REVIEWED_LIMIT")
+
     def test_rotate_one_overdue_without_displacing_imminent(self):
         from execution_intelligence_104 import focus_order
         def row(ticker,day):
