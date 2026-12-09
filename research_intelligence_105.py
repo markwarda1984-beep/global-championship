@@ -606,7 +606,9 @@ def btc_recovery_decision(usd,aud,ticker,now,prior=None):
     if not bull or bull<=bear:
         out["blockers"].append("AUD_RECOVERY_REFERENCE_REQUIRED");return out
     # Illustrative fee and tax assumptions, not the account's confirmed tier or liability.
-    fee=.004;tax=.39;offset=.0601*30/365
+    # Public Kraken Pro Tier 1 spot schedule checked 2026-12-09: 0.40% maker, 0.80% taker.
+    # Assume taker on both legs conservatively; actual tier and pair must be checked manually.
+    fee=.008;tax=.39;offset=.0601*30/365
     cost=2*fee+spread+offset
     reward=(bull/ask-1)*(1-tax)-cost
     loss=max(0,1-bear/ask)+cost
@@ -615,6 +617,8 @@ def btc_recovery_decision(usd,aud,ticker,now,prior=None):
                      "net_upside_fraction":reward,"stress_loss_fraction":loss,
                      "break_even_probability":loss/(loss+reward) if reward>0 else None,
                      "research_limit_aud":limit,"assumed_fee_each_side":fee,"assumed_tax_rate":tax,
+                     "fee_assumption_basis":"KRAKEN_PRO_PUBLIC_TIER1_TAKER_NOT_ACCOUNT_QUOTE",
+                     "fee_schedule_source":"https://www.kraken.com/au/pro/fees","fee_schedule_review_date":"2026-12-09",
                      "offset_30d_fraction":offset,"basis":"PRIOR_HIGH_AND_5PCT_BELOW_LOW_STRESS_NOT_FORECAST",
                      "severe_loss_possible":True}
     # A research heuristic, not a veto on independent alternative theses.
