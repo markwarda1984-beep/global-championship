@@ -560,32 +560,46 @@ def run(root=ROOT, now=None, offline=False):
     previous_global=prior.get("global_decision_rotation") or {}
     excluded={r.get("ticker") for r in chosen+intrinsic+forward_priority+specialist+primary_case_reviews}
     reviewed_case_ledger=dict(prior.get("global_reviewed_case_ledger") or {})
-    global_leads,global_review_health=global_model_candidates(root,now,excluded,limit=3,previous=previous_global,reviewed_cases=reviewed_case_ledger)
-    # Attempt issuer evidence and material filings in this run for each selected
-    # global lead; do not leave all work to a nonexistent manual registry.
-    global_focus=[dict(lead,financials={"cik":lead["source_url"].split("CIK")[-1].split(".")[0]}) for lead in global_leads]
-    global_refresh,global_refresh_health=({},{"status":"OFFLINE","attempted":0,"refreshed":0}) if offline else refresh_priority_candidates(root,global_focus,datetime.now(timezone.utc))
-    global_review_health["same_run_primary_refresh"]=global_refresh_health
-    global_decisions=[]
-    for lead in global_leads:
-        t=lead["ticker"];review=global_refresh.get(t) or {}
-        q=review.get("quote") or ({} if offline else market_quote(src,t,datetime.now(timezone.utc)))
-        at=now if offline else datetime.now(timezone.utc)
-        d=assess_global_candidate(lead,q,at,fast_registry.get(t))
-        f=review.get("financials") or {};risk=f.get("financial_risk") or {}
-        filing=review.get("priority_filing_evidence") or {}
-        d["same_run_primary_evidence"]={"source_url":f.get("source_url"),"source_hash":f.get("source_document_sha256"),
-             "observed_at_utc":f.get("observed_at_utc"),"financial_source_attempt":review.get("financial_source_attempt"),
-             "reported_debt":risk.get("reported_debt_total"),"reported_net_debt":risk.get("reported_net_debt"),
-             "ttm_free_cash_flow":risk.get("ttm_free_cash_flow"),"financial_risk_missing":risk.get("missing",[]),
-             "filing_status":filing.get("status"),"filing_missing_inputs":filing.get("missing_inputs",[]),
-             "median_daily_dollar_volume":q.get("median_daily_dollar_volume")}
-        if d["disposition"]=="EVIDENCE_BLOCKED":
-            d["blockers"]=list(dict.fromkeys(d["blockers"]+(review.get("decision") or {}).get("blockers",[])+
-                (["PRIMARY_FINANCIAL_REFRESH_NOT_COMPLETED"] if not f.get("source_document_sha256") else [])))
-        global_decisions.append(d)
-        if d.get("reviewed_primary_case"):
-            reviewed_case_ledger[t]=d["reviewed_primary_case"]
+    global_leads,global_review_health=global_model_candidates(root,now,excluded,limit=6,previous=previous_global,reviewed_cases=reviewed_case_ledger,reviewed_entry_tickers=fast_registry)
+    # Up to two bounded batches: don't let the first three rejected or blocked
+    # cases consume all current research capacity. Stop after a supported
+    # conditional entry, not after merely locating a large historical upside.
+    global_decisions=[];refresh_batches=[]
+    for i in range(0,len(global_leads),3):
+        if any(d.get("disposition")=="CONDITIONAL_ENTRY" for d in global_decisions):break
+        batch=global_leads[i:i+3]
+        if i and (datetime.now(timezone.utc)-decision_now).total_seconds()>180 and not offline:break
+        global_focus=[dict(lead,financials={"cik":lead["source_url"].split("CIK")[-1].split(".")[0]}) for lead in batch]
+        global_refresh,global_refresh_health=({},{"status":"OFFLINE","attempted":0,"refreshed":0}) if offline else refresh_priority_candidates(root,global_focus,datetime.now(timezone.utc))
+        refresh_batches.append(global_refresh_health)
+        for lead in batch:
+            t=lead["ticker"];review=global_refresh.get(t) or {}
+            q=review.get("quote") or ({} if offline else market_quote(src,t,datetime.now(timezone.utc)))
+            at=now if offline else datetime.now(timezone.utc)
+            d=assess_global_candidate(lead,q,at,fast_registry.get(t),refreshed=review)
+            f=review.get("financials") or {};risk=f.get("financial_risk") or {}
+            filing=review.get("priority_filing_evidence") or {}
+            d["same_run_primary_evidence"]={"source_url":f.get("source_url"),"source_hash":f.get("source_document_sha256"),
+                 "observed_at_utc":f.get("observed_at_utc"),"financial_source_attempt":review.get("financial_source_attempt"),
+                 "reported_debt":risk.get("reported_debt_total"),"reported_net_debt":risk.get("reported_net_debt"),
+                 "ttm_free_cash_flow":risk.get("ttm_free_cash_flow"),"financial_risk_missing":risk.get("missing",[]),
+                 "filing_status":filing.get("status"),"filing_missing_inputs":filing.get("missing_inputs",[]),
+                 "median_daily_dollar_volume":q.get("median_daily_dollar_volume")}
+            if d["disposition"]=="EVIDENCE_BLOCKED":
+                d["blockers"]=list(dict.fromkeys(d["blockers"]+
+                    (["PRIMARY_FINANCIAL_REFRESH_NOT_COMPLETED"] if not f.get("source_document_sha256") else [])))
+                d["next_action"]=d.get("next_action") or (d["blockers"][0] if d["blockers"] else "COMPLETE_PRIMARY_RISK_REVIEW")
+            global_decisions.append(d)
+            if d.get("reviewed_primary_case"):
+                reviewed_case_ledger[t]=d["reviewed_primary_case"]
+    global_review_health["same_run_primary_refresh"]={"status":"COMPLETED" if refresh_batches and all(b.get("status")=="COMPLETED" for b in refresh_batches) else "PARTIAL_OR_OFFLINE",
+         "attempted":sum(b.get("attempted",0) for b in refresh_batches),"refreshed":sum(b.get("refreshed",0) for b in refresh_batches),
+         "batches":refresh_batches}
+    global_review_health.update(selected_for_live_review=len(global_decisions),candidate_pool=len(global_leads),
+        batch_count=len(refresh_batches),same_run_alternatives_attempted=max(0,len(global_decisions)-3),
+        actionable=sum(d.get("disposition")=="CONDITIONAL_ENTRY" for d in global_decisions),
+        economically_resolved=sum(str(d.get("disposition","")).startswith("NO_BUY") for d in global_decisions),
+        blocked=sum(d.get("disposition")=="EVIDENCE_BLOCKED" for d in global_decisions))
     rotation=dict(previous_global)
     for d in global_decisions:rotation[d["ticker"]]=d["checked_at_utc"]
     rotation=dict(sorted(rotation.items(),key=lambda x:x[1],reverse=True)[:250])
