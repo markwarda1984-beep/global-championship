@@ -486,7 +486,8 @@ def run(root=ROOT, now=None, offline=False):
     # and preserve rotation so the same legacy names cannot occupy every slot.
     previous_global=prior.get("global_decision_rotation") or {}
     excluded={r.get("ticker") for r in chosen+intrinsic+forward_priority+specialist+primary_case_reviews}
-    global_leads,global_review_health=global_model_candidates(root,now,excluded,limit=3,previous=previous_global)
+    reviewed_case_ledger=dict(prior.get("global_reviewed_case_ledger") or {})
+    global_leads,global_review_health=global_model_candidates(root,now,excluded,limit=3,previous=previous_global,reviewed_cases=reviewed_case_ledger)
     # Attempt issuer evidence and material filings in this run for each selected
     # global lead; do not leave all work to a nonexistent manual registry.
     global_focus=[dict(lead,financials={"cik":lead["source_url"].split("CIK")[-1].split(".")[0]}) for lead in global_leads]
@@ -510,6 +511,8 @@ def run(root=ROOT, now=None, offline=False):
             d["blockers"]=list(dict.fromkeys(d["blockers"]+(review.get("decision") or {}).get("blockers",[])+
                 (["PRIMARY_FINANCIAL_REFRESH_NOT_COMPLETED"] if not f.get("source_document_sha256") else [])))
         global_decisions.append(d)
+        if d.get("reviewed_primary_case"):
+            reviewed_case_ledger[t]=d["reviewed_primary_case"]
     rotation=dict(previous_global)
     for d in global_decisions:rotation[d["ticker"]]=d["checked_at_utc"]
     rotation=dict(sorted(rotation.items(),key=lambda x:x[1],reverse=True)[:250])
@@ -605,7 +608,7 @@ def run(root=ROOT, now=None, offline=False):
     n=coverage.get("screened_count"); retrieved=coverage.get("price_retrieved"); fresh=coverage.get("fresh_24h_count")
     result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
         "valuation_completion_required":False,"priority_evidence_refresh":refresh_health,"decision_completion_summary":{"primary_case_attempted":len(primary_case_reviews),"global_attempted":len(global_decisions),"scoped_economic_rejections":sum(str(x.get("status","")).startswith("NO_BUY") for x in primary_case_reviews)+sum(str(x.get("disposition","")).startswith("NO_BUY") for x in global_decisions),"conditional_entries":sum(x.get("disposition")=="CONDITIONAL_ENTRY" for x in global_decisions),"blocked":sum(x.get("status")=="EVIDENCE_BLOCKED" for x in primary_case_reviews)+sum(x.get("disposition")=="EVIDENCE_BLOCKED" for x in global_decisions)},
-        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"priority_rotation_ledger":ledger,"intrinsic_priority_decisions":intrinsic,"forward_priority_decisions":forward_priority,"specialist_priority_decisions":specialist,"primary_forward_case_reviews":primary_case_reviews,"global_model_priority_decisions":global_decisions,"global_decision_rotation":rotation,"global_decision_review_health":global_review_health,
+        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"priority_rotation_ledger":ledger,"intrinsic_priority_decisions":intrinsic,"forward_priority_decisions":forward_priority,"specialist_priority_decisions":specialist,"primary_forward_case_reviews":primary_case_reviews,"global_model_priority_decisions":global_decisions,"global_decision_rotation":rotation,"global_reviewed_case_ledger":reviewed_case_ledger,"global_decision_review_health":global_review_health,
         "btc_recovery_decision":btc,"btc_recovery_history":btc_history,"btc_recovery_seen_ids":seen_recovery_ids,
         "threshold_state":state,"new_threshold_events":alerts,
         "historical_breaches":historical_breaches,
