@@ -617,7 +617,8 @@ def btc_recovery_decision(usd,aud,ticker,now,prior=None):
         try:
             out[currency.lower()]=metrics(payload,currency)
         except (ValueError,TypeError,KeyError,IndexError) as e:
-            out["blockers"].append(currency+":"+str(e))
+            out["blockers"].append(str(e))
+            out.setdefault("pair_errors",{})[currency]=str(e)
     if "usd" not in out or "aud" not in out:return out
     u,a=out["usd"],out["aud"]
     if abs((datetime.fromisoformat(u["bar_start_utc"])-datetime.fromisoformat(a["bar_start_utc"])).total_seconds())>900:
