@@ -379,6 +379,23 @@ def run(root=ROOT, now=None, offline=False):
         if not r.get("ticker"):continue
         q={} if offline else market_quote(src,r["ticker"],now)
         intrinsic.append(intrinsic_decision(r,q,datetime.now(timezone.utc) if not offline else now))
+    # Specialist source packets are independently assessed even when not in
+    # the headline queue. Bound work and rotate oldest checked issuers.
+    from sector_models_96 import assess as assess_sector, specialist_decision
+    sector_registry=read(root/'settings/sector_packets_96.json').get('companies',{})
+    fast_registry=read(root/'settings/fast_entry_packets_96.json').get('companies',{})
+    prior_specialists={r['ticker']:r for r in prior.get('specialist_priority_decisions',[]) if r.get('ticker')}
+    specialist=[]
+    for ticker,packet in sorted(sector_registry.items(),key=lambda kv:(prior_specialists.get(kv[0],{}).get('checked_at_utc') or '',kv[0]))[:2]:
+        evaluated_at=now if offline else datetime.now(timezone.utc)
+        model=assess_sector(packet.get('method'),packet.get('evidence'),evaluated_at)
+        # Registry identity is explicit, not inferred from a ticker mention.
+        if (packet.get('evidence') or {}).get('facts',{}).get('ticker')!=ticker:
+            model=dict(model,scenarios=None,missing_inputs=['SPECIALIST_PACKET_TICKER_MISMATCH'])
+        q={} if offline else market_quote(src,ticker,evaluated_at)
+        result=specialist_decision(ticker,model,q,now if offline else datetime.now(timezone.utc),fast_registry.get(ticker))
+        result['checked_at_utc']=evaluated_at.isoformat()
+        specialist.append(result)
     # Separately surface new forward scenarios; no legacy historical-entry veto.
     forward_priority=[]
     f_index=read(root/'reports/bridge/forward_review_rankings.json')
@@ -493,7 +510,7 @@ def run(root=ROOT, now=None, offline=False):
     n=coverage.get("screened_count"); retrieved=coverage.get("price_retrieved"); fresh=coverage.get("fresh_24h_count")
     result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
         "valuation_completion_required":False,"priority_evidence_refresh":refresh_health,
-        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"priority_rotation_ledger":ledger,"intrinsic_priority_decisions":intrinsic,"forward_priority_decisions":forward_priority,
+        "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"priority_rotation_ledger":ledger,"intrinsic_priority_decisions":intrinsic,"forward_priority_decisions":forward_priority,"specialist_priority_decisions":specialist,
         "btc_recovery_decision":btc,"btc_recovery_history":btc_history,"btc_recovery_seen_ids":seen_recovery_ids,
         "threshold_state":state,"new_threshold_events":alerts,
         "historical_breaches":historical_breaches,
