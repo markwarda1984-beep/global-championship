@@ -22,9 +22,20 @@ def check(root,mode='scan'):
                 if facts.get('non_gaap_eps_aftertax_exclusions') is not None:
                     close(facts['non_gaap_eps_low']-facts['non_gaap_eps_aftertax_exclusions'],facts['low'])
                     close(facts['non_gaap_eps_high']-facts['non_gaap_eps_aftertax_exclusions'],facts['high'])
-    assert hpe['historical']['scenarios']!=hpe['forward']['scenarios']
-    assert sks['forward']['eps_basis']=='MODEL_AFTER_TAX_EPS_FROM_MANAGEMENT_PBT_NOT_GUIDED_EPS'
-    assert len(sks['forward']['assumptions']['adjustments'])==3
+    # A missing forward model is legitimate only with explicit evidence blockers.
+    # Do not crash, count it as supported, or weaken checks on a present model.
+    for ticker,row in (('HPE',hpe),('SKS.AX',sks)):
+        if row['forward'] is None:
+            assert row['forward_missing_inputs'], (ticker,'missing forward evidence must be explained')
+            assert not row.get('credible_forward_candidate'), (ticker,'blocked model cannot rank as credible')
+            assert row.get('forward_base_upside_pct') is None, (ticker,'blocked model cannot publish upside')
+        else:
+            assert not row['forward_missing_inputs'], (ticker,'present model has unresolved blockers')
+    if hpe['forward'] is not None:
+        assert hpe['historical']['scenarios']!=hpe['forward']['scenarios']
+    if sks['forward'] is not None:
+        assert sks['forward']['eps_basis']=='MODEL_AFTER_TAX_EPS_FROM_MANAGEMENT_PBT_NOT_GUIDED_EPS'
+        assert len(sks['forward']['assumptions']['adjustments'])==3
     cash=dug['cash_flow'];assert cash['owner_cash_flow']<cash['simple_fcf']
     components=cash['owner_cashflow_components']
     close(cash['owner_cash_flow'],cash['simple_fcf']-sum(r['value'] for r in components.values() if r))
@@ -38,8 +49,10 @@ def check(root,mode='scan'):
         if row['valuation_status'].startswith('PROVISIONAL'):assert row['counts_toward_supported_coverage'] is False
     assert report['broker_preferences']['trial_currency']=='AUD' and report['broker_preferences']['trial_budget']==1000
     summary={'verified_report':str(path),'coverage':coverage,
-             'HPE_forward_base_USD':hpe['forward']['scenarios']['base'],
-             'SKS_forward_base_AUD':sks['forward']['scenarios']['base'],
+             'HPE_forward_base_USD':(hpe['forward'] or {}).get('scenarios',{}).get('base'),
+             'HPE_forward_blockers':hpe['forward_missing_inputs'],
+             'SKS_forward_base_AUD':(sks['forward'] or {}).get('scenarios',{}).get('base'),
+             'SKS_forward_blockers':sks['forward_missing_inputs'],
              'DUG_forward_valuation':dug['forward'],'DUG_owner_cash_flow_USD':cash['owner_cash_flow'],
              'provisional_research_rows':len(report['provisional_research_rankings']),
              'validated_pre_recovery_rows':len(report['validated_pre_recovery_rankings']),
