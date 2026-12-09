@@ -350,6 +350,19 @@ def commercial_guidance_sensitivity(fin,quote,now):
         result["scenario_return_pct"]={k:round(100*(v/q["price"]-1),2) for k,v in values.items()}
     return result
 
+def apply_trial_parcel_policy(plan,ticker):
+    """Economic research remains visible; a new ASX parcel is not feasible under the trial cap."""
+    if str(ticker or "").upper().endswith(".AX"):
+        plan["broker_parcel_policy"]={"broker":"Webull Australia","initial_parcel_min_aud":500,
+            "position_cap_aud":300,"existing_holding_verified":False,
+            "source_url":"https://www.webull.com.au/help/faq/1421"}
+        if plan.get("disposition")=="CONDITIONAL_ENTRY":
+            plan["economic_disposition"]="CONDITIONAL_ENTRY"
+            plan["disposition"]="BLOCKED_ASX_INITIAL_PARCEL"
+            plan["execution_status"]="CAPITAL_PARCEL_INCOMPATIBLE"
+            plan["blockers"]=list(dict.fromkeys((plan.get("blockers") or [])+["ASX_INITIAL_PARCEL_EXCEEDS_POSITION_CAP"]))
+    return plan
+
 def decision_plan(row,now):
     """Separate financial disposition from manual execution; never generate orders."""
     d=row.get("decision") or {};q=row.get("quote") or {};f=row.get("financials") or {}
@@ -383,7 +396,7 @@ def decision_plan(row,now):
         plan.update(disposition="NO_BUY_ABOVE_REVIEWED_LIMIT" if price>validated else "CONDITIONAL_ENTRY",entry_limit=validated)
     if plan["disposition"]=="EVIDENCE_BLOCKED" and not plan["blockers"]:
         plan["blockers"]=["RECONCILED_CURRENT_FINANCIAL_AND_SCENARIO_EVIDENCE"]
-    return plan
+    return apply_trial_parcel_policy(plan,row.get("ticker") or d.get("ticker"))
 
 def kraken_chart(payload):
     """Normalize public XBT/USD committed bars for the existing threshold engine."""
@@ -434,7 +447,7 @@ def intrinsic_decision(row,quote,now):
     else:
         out["disposition"]="CONDITIONAL_ENTRY"
         out["blockers"]=["CURRENT_FORWARD_THESIS_AND_RISK_REVIEW","MANUAL_BROKER_SPREAD_FEES_FX_AND_REMAINING_CAPITAL"]
-    return out
+    return apply_trial_parcel_policy(out,row.get("ticker"))
 
 def pathway(row):
     """Route discovery evidence, without inventing a catalyst or treating a loser as value."""
