@@ -272,6 +272,13 @@ def compact_execution_report(out, result):
         if isinstance(auto,dict):
             reverse=auto.pop("reverse_scenarios",None)
             if reverse is not None:auto["reverse_scenario_count"]=len(reverse)
+            program=auto.get("program_sales_hurdles")
+            if isinstance(program,dict):
+                sales=program.pop("rows",None)
+                if sales is not None:
+                    program["row_count"]=len(sales)
+                    program["illustrative_3x_cases"]=[v for v in sales if v.get("share_price_multiple")==3 and v.get("pre_royalty_after_other_cost_margin")==.30]
+
         row["detail_file"]=entry["path"]
     core["priority_detail_files"]=index
     for p in out.glob("priority_detail_*.json"):
@@ -409,15 +416,28 @@ def run(root=ROOT, now=None, offline=False):
             raw=p.read_bytes()
             if len(raw)==chunk.get('bytes') and hashlib.sha256(raw).hexdigest()==chunk.get('sha256'):
                 f_rows.extend(json.loads(raw).get('rows',[]))
-        for row in [x for x in f_rows if x.get('quote_fresh_for_research') and (x.get('scenario_return_pct') or {}).get('base',0)>0][:3]:
+        from catalyst_quality_102 import reviewed_decision
+        from research_intelligence_105 import decision_plan
+        forward_candidates=[x for x in f_rows if x.get('ticker') and x.get('quote_fresh_for_research') and (x.get('scenario_return_pct') or {}).get('base',0)>0]
+        # A reviewed decision packet is not trapped behind an arbitrary legacy ranking.
+        forward_candidates.sort(key=lambda x: x['ticker'] not in fast_registry)
+        for row in forward_candidates[:3]:
             q={} if offline else market_quote(src,row['ticker'],now)
             px=q.get('price');ts=stamp(q.get('as_of_utc'));s=row['scenarios']
             fresh=bool(positive(px) and ts and timedelta(0)<= (now if offline else datetime.now(timezone.utc))-ts <=timedelta(hours=24) and q.get('currency')==row['currency'] and q.get('source_url'))
+            evaluated_at=now if offline else datetime.now(timezone.utc)
+            reviewed=reviewed_decision(fast_registry.get(row['ticker']),row['ticker'],q,evaluated_at)
+            plan=decision_plan({'quote':q,'decision':reviewed},evaluated_at)
+            disposition=('NO_BUY_ABOVE_RESEARCH_CEILING' if px>row['research_ceiling'] else 'URGENT_INDEPENDENT_FORWARD_REVIEW') if fresh else 'EVIDENCE_BLOCKED_TIMESTAMPED_QUOTE'
+            limit=None
+            if fresh and reviewed.get('currency')==row['currency'] and plan['disposition'] in ('CONDITIONAL_ENTRY','NO_BUY_ABOVE_REVIEWED_LIMIT'):
+                disposition=plan['disposition']
+                limit=plan['entry_limit']
             forward_priority.append({**row,'quote_at_utc':q.get('as_of_utc'),'quote_source':q.get('source_url'),
                 'latest_price':px if fresh else None,'latest_scenario_return_pct':{k:round(100*(v/px-1),2) for k,v in s.items()} if fresh else None,
-                'disposition':('NO_BUY_ABOVE_RESEARCH_CEILING' if px>row['research_ceiling'] else 'URGENT_INDEPENDENT_FORWARD_REVIEW') if fresh else 'EVIDENCE_BLOCKED_TIMESTAMPED_QUOTE',
-                'manual_entry_requirements':['INDEPENDENT_SCENARIO_AND_FINANCIAL_RISK_REVIEW','BROKER_SPREAD_FEES_FX_AND_REMAINING_CAPITAL'],
-                'entry_limit':None,'buy_signal':False,'orders_enabled':False})
+                'disposition':disposition,'reviewed_decision_plan':plan,
+                'manual_entry_requirements':plan['blockers'] if limit else list(dict.fromkeys((reviewed.get('blockers') or [])+['INDEPENDENT_SCENARIO_AND_FINANCIAL_RISK_REVIEW','BROKER_SPREAD_FEES_FX_AND_REMAINING_CAPITAL'])),
+                'entry_limit':limit,'buy_signal':False,'orders_enabled':False})
     for d,r in zip(chosen,[next((x for x in ranked if x["ticker"]==p["ticker"]),{}) for p in chosen]):
         d["strategy"]=pathway(r)
     for ticker,rule in RULES.items():
