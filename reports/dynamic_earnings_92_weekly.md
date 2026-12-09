@@ -7,7 +7,7 @@ Still unsupported historically: 97. Source recovery is reported separately.
 | Case | Historical base | Forward base | Currency | Entry review threshold | Forward status |
 |---|---:|---:|---|---|---|
 | HPE | 8.3857 | 53.62 | USD | < 40.0 | DIRECT_ISSUER_GAAP_DILUTED_EPS |
-| SKS.AX | 1.309 | 4.7386 | AUD | <= 5.0 | MODEL_AFTER_TAX_EPS_FROM_MANAGEMENT_PBT_NOT_GUIDED_EPS |
+| SKS.AX | 1.309 | — | AUD | <= 5.0 | AFTER_TAX_OWNER_ALLOCATION_AND_SHARE_BASIS_REQUIRED |
 | DUG.AX | — | — | AUD | <= 1.5 | GUIDANCE_DOES_NOT_SUPPORT_COMMON_EQUITY_EARNINGS |
 
 Webull / Kraken. Research only; no orders or buy signals.
