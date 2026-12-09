@@ -325,14 +325,32 @@ def refreshed_cashflow_case(review,quote,now):
         if not 0<=(now.date()-datetime.fromisoformat(period).date()).days<=180:raise ValueError()
     except (ValueError,TypeError):
         out["missing_inputs"]=["CURRENT_TTM_PERIOD"];return out
+    # SEC cover-page outstanding shares can be dated after fiscal period end.
+    # Accept only a close, filed and identity-matched cover-page observation;
+    # do not relabel its date or mistake a newer issuance count for period-end shares.
+    share_date=issued.get("period_end")
+    share_basis="PERIOD_END_REPORTED_SHARES"
+    if share_date!=period:
+        try:
+            delta=(datetime.fromisoformat(share_date).date()-datetime.fromisoformat(period).date()).days
+            filed=datetime.fromisoformat(issued["filed"]).date()
+            if (0<=delta<=75 and datetime.fromisoformat(share_date).date()<=filed<=now.date()
+                    and issued.get("concept") in ("EntityCommonStockSharesOutstanding","CommonStockSharesOutstanding")
+                    and issued.get("accession") and issued["accession"] in {v.get("accession") for v in facts.values()}):
+                share_basis="MATCHED_FILING_COVER_PAGE_SHARES"
+            else:raise ValueError()
+        except (ValueError,TypeError,KeyError):
+            out["missing_inputs"]=["RECONCILE_FILED_SHARE_COUNT_DATE_AND_ACCESSION"]
+            out["share_date"]=share_date;out["financial_period_end"]=period;out["share_concept"]=issued.get("concept")
+            return out
     if (facts["capex"]["value"]<0 or facts["stock_based_compensation"]["value"]<0 or
-            not finite_number(issued.get("value")) or issued["value"]<=0 or issued.get("period_end")!=period):
-        out["missing_inputs"]=["SAME_PERIOD_ISSUED_COMMON_SHARES_AND_COSTS"];return out
+            not finite_number(issued.get("value")) or issued["value"]<=0):
+        out["missing_inputs"]=["POSITIVE_REPORTED_COMMON_SHARES_AND_NONNEGATIVE_COSTS"];return out
     owner=facts["operating_cash_flow"]["value"]-facts["capex"]["value"]-facts["stock_based_compensation"]["value"]
     net=facts["net_income"]["value"]
     shares=max(issued["value"],(risk.get("filed_share_stress") or {}).get("gross_share_count_if_all_outstanding_awards_convert") or 0)
     out.update(financial_source=f["source_url"],financial_hash=f["source_document_sha256"],period_end=period,
-        owner_fcf_proxy=owner,reported_net_income=net,share_stress_basis=shares,reported_debt=risk.get("reported_debt_total"),
+        owner_fcf_proxy=owner,reported_net_income=net,share_stress_basis=shares,share_observation_date=share_date,share_observation_basis=share_basis,reported_debt=risk.get("reported_debt_total"),
         reported_cash=cash.get("value"),basis="TTM_CFO_LESS_CAPEX_AND_SBC_PROXY_NOT_FORECAST",
         limitations="Owner cash-flow proxy excludes unknown future commitments, acquisitions and working-capital normalization. No positive entry from historical data alone.")
     # The most optimistic sensitivity allows the higher positive trailing earnings
