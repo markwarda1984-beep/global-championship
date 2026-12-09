@@ -455,6 +455,32 @@ class CompactDecisionPublicationTests(unittest.TestCase):
             self.assertNotIn("passages",core["priority_decisions"][0]["priority_filing_evidence"]["documents"][0])
             self.assertEqual(core["priority_decisions"][0]["automatic_economics"]["reverse_scenario_count"],1)
 
+    def test_large_execution_report_preserves_history_and_case_ledger(self):
+        import tempfile,json
+        from pathlib import Path
+        from execution_intelligence_104 import compact_execution_report,restore_execution_state
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            history=[{"event_id":str(i),"context":"x"*2000} for i in range(100)]
+            ledger={str(i):{"case":"y"*2000} for i in range(100)}
+            result={"published_at_utc":"2026-12-09T00:00:00+00:00","orders_enabled":False,
+                    "global_reviewed_case_ledger":ledger,"interval_event_history":history,
+                    "new_interval_events":[{"event_id":"new"}],"priority_decisions":[]}
+            raw=compact_execution_report(out,result)
+            self.assertLess(len(raw),100000)
+            core=json.loads(raw)
+            self.assertEqual(core["new_interval_events"],result["new_interval_events"])
+            self.assertTrue(all(p.stat().st_size<100000 for p in out.glob("*.json")))
+            restored=restore_execution_state(out,core)
+            self.assertEqual(restored["global_reviewed_case_ledger"],ledger)
+            self.assertEqual(restored["interval_event_history"],history)
+            self.assertFalse(restored.get("prior_state_recovery_errors"))
+            # Corruption must be visible; it must not appear as successfully restored state.
+            part=next(out.glob("diagnostic_global_reviewed_case_ledger_*.json"))
+            part.write_text("{}")
+            bad=restore_execution_state(out,json.loads(raw))
+            self.assertTrue(bad["prior_state_recovery_errors"])
+
     def test_rotation_attempt_ledger_prefers_unreviewed_alternative(self):
         from execution_intelligence_104 import focus_order
         now=datetime(2026,12,8,tzinfo=timezone.utc)
