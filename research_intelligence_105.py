@@ -612,13 +612,16 @@ def btc_recovery_decision(usd,aud,ticker,now,prior=None):
                 "bar_start_utc":t.isoformat(),"close":c,"low_24h":low[2],"low_at_utc":low[0].isoformat(),
                 "pre_low_high_24h":high,"drawdown_pct":100*(low[2]/high-1) if high else None,
                 "rebound_pct":100*(c/low[2]-1),"change_pct":changes,"volume_ratio":v/vol if vol>0 else None}
-    try:
-        u=metrics(usd,"USD");a=metrics(aud,"AUD")
-        out.update(usd=u,aud=a)
-        if abs((datetime.fromisoformat(u["bar_start_utc"])-datetime.fromisoformat(a["bar_start_utc"])).total_seconds())>900:
-            raise ValueError("PAIR_TIMESTAMPS_MISMATCH")
-    except (ValueError,TypeError,KeyError) as e:
-        out["blockers"].append(str(e));return out
+    # Preserve each independently valid pair even if the other source fails.
+    for payload,currency in ((usd,"USD"),(aud,"AUD")):
+        try:
+            out[currency.lower()]=metrics(payload,currency)
+        except (ValueError,TypeError,KeyError,IndexError) as e:
+            out["blockers"].append(currency+":"+str(e))
+    if "usd" not in out or "aud" not in out:return out
+    u,a=out["usd"],out["aud"]
+    if abs((datetime.fromisoformat(u["bar_start_utc"])-datetime.fromisoformat(a["bar_start_utc"])).total_seconds())>900:
+        out["blockers"].append("PAIR_TIMESTAMPS_MISMATCH");return out
     d=u["recovery_drawdown_pct"];r=u["recovery_rebound_pct"]
     active=d is not None and d<=-8
     phase=("CAPITULATION" if r<2 else "EARLY_RECOVERY" if r<8 else "RECOVERY_EXTENDED") if active else "NO_RECENT_CAPITULATION"
@@ -711,7 +714,7 @@ def btc_recovery_replay(usd,aud,now):
         aud_high=max(a[p][0] for p in before)
         price=a[t][2]
         # Explicit sensitivity only: unknown historic spread and actual fees.
-        fee=.004; tax=.39; offset=.0601*30/365
+        fee=.008; tax=.39; offset=.0601*30/365
         cost=2*fee+offset
         bear=aud_low*.95
         reward=(aud_high/price-1)*(1-tax)-cost
