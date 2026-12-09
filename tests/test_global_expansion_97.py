@@ -226,6 +226,32 @@ class SupplementalRecoveryTests(unittest.TestCase):
             self.assertEqual(result[0]["ticker"],"NEW")
             self.assertIsNone(result[0]["historical_model"]["scenarios"])
 
+    def test_dynamic_recovery_includes_non_us_specialists_and_excludes_funds(self):
+        from unittest.mock import patch
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from global_expansion_97 import supplemental_historical_recovery
+        now=datetime.now(timezone.utc)
+        data=[
+            dict(ticker="US",cik=1,country="United States",exchange="NASDAQ",security_type="EQUITY",
+                 security_title="Example Common Stock",industry="Software",sector="Technology",
+                 quote=dict(price=10,currency="USD",as_of_utc=now.isoformat())),
+            dict(ticker="AUS.AX",country="Australia",exchange="ASX",security_type="EQUITY",quote={}),
+            dict(ticker="BIO",cik=2,country="United States",exchange="NASDAQ",security_type="EQUITY",
+                 security_title="Example Common Stock",industry="Biotech",sector="Health Care",quote={}),
+            dict(ticker="FUND",security_type="ETF",quote={}),
+        ]
+        def collect(root, rows, existing, now, **kwargs):
+            return ([dict(ticker=r["ticker"],status="SOURCE_UNAVAILABLE") for r in rows],{})
+        with TemporaryDirectory() as tmp,patch("global_expansion_97.detailed_evidence",side_effect=collect):
+            result,stats=supplemental_historical_recovery(Path(tmp),data,set(),{"1":1,"2":1},now,{},limit=2)
+            self.assertEqual({r["ticker"] for r in result},{"US","AUS.AX"})
+            self.assertEqual(stats["eligible_additional_companies"],3)
+            self.assertEqual(stats["current_equities_not_yet_reviewed"],1)
+            self.assertEqual(stats["new_unique_attempts_this_run"],2)
+            self.assertEqual(stats["current_supported"],0)
+            self.assertTrue(all(r["historical_model"]["entry_limit"] is None for r in result))
+
 
 class CoverageReconciliationTests(unittest.TestCase):
     def test_missing_price_precedes_unknown_calendar(self):
