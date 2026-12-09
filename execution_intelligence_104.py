@@ -257,6 +257,31 @@ def refresh_priority_candidates(root, ranked, now, enrich_fn=None):
         return {},{"status":"FAILED_PRIOR_RESEARCH_RETAINED","attempted":len(selected),"refreshed":0,
                    "error":type(exc).__name__,"missing_tickers":[r["ticker"] for r in selected]}
 
+def restore_execution_state(out, core):
+    """Rehydrate spilled prior state; never silently reset rotation or event history."""
+    for ref in core.get("diagnostic_files",[]):
+        field=ref.get("field")
+        if not field:continue
+        try:
+            refs=ref.get("parts") or [ref]
+            pieces=[]
+            for part in refs:
+                name=Path(part["path"]).name
+                if not name.startswith("diagnostic_"):raise ValueError("INVALID_DIAGNOSTIC_PATH")
+                raw=(out/name).read_bytes()
+                if len(raw)!=part["bytes"] or hashlib.sha256(raw).hexdigest()!=part["sha256"]:
+                    raise ValueError("DIAGNOSTIC_INTEGRITY_FAILURE")
+                obj=json.loads(raw)
+                if obj.get("published_at_utc")!=core.get("published_at_utc"):
+                    raise ValueError("DIAGNOSTIC_VINTAGE_MISMATCH")
+                pieces.append(obj)
+            if ref.get("encoding")=="json_fragments":
+                core[field]=json.loads("".join(p["fragment"] for p in pieces))
+            else:core[field]=pieces[0][field]
+        except (OSError,ValueError,KeyError,TypeError,IndexError) as exc:
+            core.setdefault("prior_state_recovery_errors",[]).append({"field":field,"error":type(exc).__name__})
+    return core
+
 def compact_execution_report(out, result):
     """Keep the primary report small without discarding detailed issuer evidence."""
     core=copy.deepcopy(result)
@@ -294,30 +319,68 @@ def compact_execution_report(out, result):
         return json.dumps(core,allow_nan=False,separators=(",",":")).encode()
     raw=encode()
     diagnostic=[]
-    for field in ("loser_research_queue","observed_replay","catalyst_calendars","audit_summary","global_decision_rotation"):
-        if len(raw)<95000:break
+    # Keep current price decisions and new events in the core. Historical and
+    # supplemental detail is recoverable, not discarded to fit a fixed size.
+    def spill(field, summary=None):
         value=core.get(field)
-        if not value:continue
-        name=f"diagnostic_{field}.json"
-        blob=json.dumps({"published_at_utc":core["published_at_utc"],"orders_enabled":False,
-                         "orders_generated":0,field:value},allow_nan=False,separators=(",",":")).encode()
-        if len(blob)>=100000:continue
-        tmp=out/(name+".tmp");tmp.write_bytes(blob);tmp.replace(out/name)
-        diagnostic.append({"field":field,"path":"reports/execution_104/"+name,
-                           "bytes":len(blob),"sha256":hashlib.sha256(blob).hexdigest()})
-        core[field]=[] if isinstance(value,list) else {}
+        if not value:return
+        payload={"published_at_utc":core["published_at_utc"],"orders_enabled":False,
+                 "orders_generated":0,field:value}
+        blob=json.dumps(payload,allow_nan=False,separators=(",",":")).encode()
+        def write(name,data):
+            tmp=out/(name+".tmp");tmp.write_bytes(data);tmp.replace(out/name)
+            return {"path":"reports/execution_104/"+name,"bytes":len(data),
+                    "sha256":hashlib.sha256(data).hexdigest()}
+        if len(blob)<90000:
+            ref=write(f"diagnostic_{field}.json",blob)
+            ref["field"]=field
+        else:
+            serialized=json.dumps(value,allow_nan=False,separators=(",",":"),ensure_ascii=True)
+            parts=[]
+            # Escaping can double size; a 20k character fragment stays bounded.
+            for i in range(0,len(serialized),20000):
+                data=json.dumps({"published_at_utc":core["published_at_utc"],"orders_enabled":False,
+                      "orders_generated":0,"fragment":serialized[i:i+20000]},separators=(",",":")).encode()
+                parts.append(write(f"diagnostic_{field}_{i//20000:03}.json",data))
+            ref={"field":field,"encoding":"json_fragments","parts":parts}
+        diagnostic.append(ref)
+        core[field]=summary if summary is not None else ([] if isinstance(value,list) else {})
         core["diagnostic_files"]=diagnostic
-        raw=encode()
+    for field in ("loser_research_queue","observed_replay","catalyst_calendars","audit_summary",
+                  "global_decision_rotation","global_reviewed_case_ledger","priority_rotation_ledger",
+                  "parcel_incompatible_research","interval_event_history","threshold_event_history",
+                  "historical_breaches","btc_recovery_history","btc_recovery_seen_ids"):
+        if len(raw)<90000:break
+        spill(field);raw=encode()
+    # Keep essential dispositions, prices and blockers inline; large supplemental
+    # case evidence remains available at the same pinned commit.
+    keys=("ticker","price","latest_price","currency","quote_at_utc","quote_source","status",
+          "disposition","decision","entry_limit","blockers","next_action","scenario_only_research_ceiling",
+          "scenario_return_pct","scenarios","checked_at_utc","orders_enabled","buy_signal")
+    for field in ("global_model_priority_decisions","primary_forward_case_reviews","forward_priority_decisions",
+                  "specialist_priority_decisions","intrinsic_priority_decisions"):
+        if len(raw)<90000:break
+        value=core.get(field) or []
+        if value:
+            summary=[{k:row[k] for k in keys if k in row} for row in value]
+            spill(field,summary);raw=encode()
+    for field in ("global_decision_review_health","priority_evidence_refresh","interval_sources","interval_errors"):
+        if len(raw)<90000:break
+        value=core.get(field) or {}
+        if value:
+            summary={k:v for k,v in value.items() if not isinstance(v,(dict,list))}
+            spill(field,summary);raw=encode()
+    names={Path(p["path"]).name for ref in diagnostic for p in (ref.get("parts") or [ref])}
     for p in out.glob("diagnostic_*.json"):
-        if p.name not in {Path(x["path"]).name for x in diagnostic}:p.unlink()
-    if len(raw)>=100000:raise ValueError("execution core exceeds compact report size limit")
+        if p.name not in names:p.unlink()
+    if len(raw)>=100000:raise ValueError("essential execution core exceeds compact report size limit")
     return raw
 
 def run(root=ROOT, now=None, offline=False):
     now=now or datetime.now(timezone.utc)
     out=root/"reports/execution_104"; out.mkdir(parents=True,exist_ok=True)
     research=root/"reports/opportunities"
-    prior=read(out/"execution_intelligence_104.json") or read(research/"execution_intelligence_104.json")
+    prior=restore_execution_state(out,read(out/"execution_intelligence_104.json") or read(research/"execution_intelligence_104.json"))
     # BTC is assessed independently, before equity research.
     btc_prior=prior.get("btc_recovery_decision",{})
     btc={"ticker":"BTC-AUD","disposition":"EVIDENCE_BLOCKED","blockers":["OFFLINE"],"orders_enabled":False,"buy_signal":False}
@@ -632,7 +695,7 @@ def run(root=ROOT, now=None, offline=False):
         "source_coverage_publication_advanced":coverage.get("published_at_utc")!= (prior.get("coverage") or {}).get("as_of_utc"),
         "note":"Supplemental case assessments are separate; unchanged blockers are not new failures or new opportunities."}
     result={"schema_version":"10.4.1","published_at_utc":now.isoformat(),"orders_enabled":False,"orders_generated":0,
-        "decision_health_delta":decision_health,
+        "decision_health_delta":decision_health,"prior_state_recovery_errors":prior.get("prior_state_recovery_errors",[]),
         "valuation_completion_required":False,"priority_evidence_refresh":refresh_health,"decision_completion_summary":{"primary_case_attempted":len(primary_case_reviews),"global_attempted":len(global_decisions),"scoped_economic_rejections":sum(str(x.get("status","")).startswith("NO_BUY") for x in primary_case_reviews)+sum(str(x.get("disposition","")).startswith("NO_BUY") for x in global_decisions),"conditional_entries":sum(x.get("disposition")=="CONDITIONAL_ENTRY" for x in global_decisions),"blocked":sum(x.get("status")=="EVIDENCE_BLOCKED" for x in primary_case_reviews)+sum(x.get("disposition")=="EVIDENCE_BLOCKED" for x in global_decisions)},
         "budget_aud":1000,"brokers":["Webull","Kraken"],"priority_decisions":chosen,"parcel_incompatible_research":parcel_research,"priority_rotation_ledger":ledger,"intrinsic_priority_decisions":intrinsic,"forward_priority_decisions":forward_priority,"specialist_priority_decisions":specialist,"primary_forward_case_reviews":primary_case_reviews,"global_model_priority_decisions":global_decisions,"global_decision_rotation":rotation,"global_reviewed_case_ledger":reviewed_case_ledger,"global_decision_review_health":global_review_health,
         "btc_recovery_decision":btc,"btc_recovery_history":btc_history,"btc_recovery_seen_ids":seen_recovery_ids,
