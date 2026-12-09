@@ -44,6 +44,84 @@ CASES = {
         "risk_note":"FY26 EPS and margins reflect a sharp cyclical change. Five-year mean includes the downturn, not a forecast of future HBM demand; a structural re-rating remains possible."
     },
 }
+# Independently reviewed candidates actually returned by the expanded pipeline.
+# These are dated scope-limited assessments, not a permanent ticker blacklist.
+GLOBAL_CASES = {
+    "CABO": {"reviewed_at":"2026-12-09","expires":"2026-12-15",
+        "sources":["https://www.sec.gov/Archives/edgar/data/1632127/000095015726001261/form8-k.htm",
+                   "https://www.sec.gov/Archives/edgar/data/1632127/000095015726001319/form8-k.htm"],
+        "missed_interest":10000000,"notes_principal_approx":503000000,
+        "scheduled_special_payment":"2026-12-15","listing_warning_date":"2026-11-13"},
+    "MED": {"reviewed_at":"2026-12-09","expires":"2026-12-31",
+        "sources":["https://www.sec.gov/Archives/edgar/data/910329/000162828026067165/med-20260930.htm",
+                   "https://www.sec.gov/Archives/edgar/data/910329/000162828026067151/medq32026earningsrelease.htm"],
+        "cash":58372000,"investments":114162000,"total_liabilities":59486000,
+        "issued_shares":11182597,"restricted_awards":778000,
+        "ytd_cfo":5252000,"ytd_capex":2492000,"ytd_sbc":5564000,
+        "fy_guided_gaap_loss_per_share":[1.80,2.05],"q4_guided_eps":[0,.25]},
+    "WU": {"reviewed_at":"2026-12-09","expires":"2026-12-31",
+        "sources":["https://www.sec.gov/Archives/edgar/data/1365135/000119312526061340/wu-20251231.htm",
+                   "https://www.sec.gov/Archives/edgar/data/1365135/000119312526447662/wu-20260930.htm",
+                   "https://www.sec.gov/Archives/edgar/data/1365135/000119312526447234/wu-ex99_1.htm",
+                   "https://ir.westernunion.com/news/archived-press-releases/press-release-details/2026/Western-Union-Announces-Termination-of-Agreement-to-Acquire-Intermex/default.aspx"],
+        "cfo_fy25":543700000,"cfo_ytd26":321200000,"cfo_ytd25":408300000,
+        "capex_fy25":150800000,"capex_ytd26":130300000,"capex_ytd25":100700000,
+        "debt_at_par":2900200000,"cash_reported":1098000000,"weighted_basic_shares":312600000,
+        "options":13900000,"restricted_and_performance_units_at_target":10900000,
+        "dividends_paid_ytd":226500000,"adjusted_eps_guidance":[1.28,1.38],
+        "intermex_termination":"2026-11-10"},
+}
+
+def reviewed_global_case(ticker,quote,now):
+    f=GLOBAL_CASES.get(ticker)
+    if not f or not datetime.fromisoformat(f["reviewed_at"]).date()<=now.date()<=datetime.fromisoformat(f["expires"]).date():
+        return None
+    if not usable_quote(quote,"USD",now):return None
+    p=quote["price"]
+    out={"ticker":ticker,"price":p,"currency":"USD","sources":f["sources"],
+         "reviewed_at":f["reviewed_at"],"expires":f["expires"],"scenarios":None,
+         "entry_limit":None,"orders_enabled":False,"buy_signal":False,"execution_verified":False,
+         "blockers":[],"severe_loss_possible":True,
+         "financial_context":{k:v for k,v in f.items() if k not in ("sources","reviewed_at","expires")}}
+    if ticker=="CABO":
+        out.update(disposition="NO_BUY_PENDING_DEBT_RESTRUCTURING",
+                   next_action="Verify actual December 15 payment, debt refinancing, listing compliance and equity recovery waterfall; scheduled payment is not confirmed cure.",
+                   limitation="Historical equity DCF cannot establish equity recovery when creditor claims are at risk. No invented recovery values.")
+        return out
+    if ticker=="MED":
+        residual=f["cash"]+f["investments"]-f["total_liabilities"]
+        shares=(f["issued_shares"]+f["restricted_awards"])*1.05
+        values={"bear":max(0,residual-40000000)/(shares*1.05),
+                "base":residual/shares,"bull":(residual+100000000)/shares}
+        ceiling=values["base"]*.85
+        out.update(financial_context=dict(out["financial_context"],liquid_assets_less_all_reported_liabilities=residual,
+                   nine_month_fcf_less_sbc_proxy=f["ytd_cfo"]-f["ytd_capex"]-f["ytd_sbc"]),
+                   assumptions={"bear_additional_cash_consumption":40000000,"share_stress":shares,
+                      "bull_incremental_operating_equity_value":100000000,"bull_basis":"Hypothetical $10m sustainable incremental after-tax operating cash flow at 10x, excluding investment income."},
+                   disposition="NO_BUY_ABOVE_ASSET_BACKED_RESEARCH_CEILING" if p>ceiling else "EVIDENCE_BLOCKED",
+                   next_action="Verify actual restructuring cash outlays, performance-award dilution and operating turnaround in next report.",
+                   limitation="Liquid assets less all liabilities is a sensitivity, not a liquidation floor. Remaining operating obligations, asset recoverability and future losses can materially reduce value.")
+    else:
+        # Equity cash-flow yield; cash interest is already reflected in CFO.
+        # Do not subtract debt a second time from the equity cash-flow valuation.
+        fcf=f["cfo_fy25"]+f["cfo_ytd26"]-f["cfo_ytd25"]-(f["capex_fy25"]+f["capex_ytd26"]-f["capex_ytd25"])
+        shares=f["weighted_basic_shares"]+f["options"]+f["restricted_and_performance_units_at_target"]
+        owner=fcf-45000000
+        values={k:owner*factor/yield_/shares for k,factor,yield_ in
+                (("bear",.65,.18),("base",1,.12),("bull",1.20,.09))}
+        ceiling=values["base"]*.85
+        out.update(financial_context=dict(out["financial_context"],ttm_simple_fcf=fcf,stress_shares=shares,
+                   assumed_sbc_cash_equivalent=45000000,owner_fcf_proxy=owner),
+                   assumptions={"cashflow_factors":[.65,1,1.20],"equity_yields":[.18,.12,.09],
+                                "margin_of_safety":.15,"sbc_stress_not_reported_ttm":45000000},
+                   disposition="NO_BUY_ABOVE_CASHFLOW_RESEARCH_CEILING" if p>ceiling else "EVIDENCE_BLOCKED",
+                   next_action="Reconcile post-termination funding, debt maturities, declining retail volumes and actual owner cash conversion; dividend not guaranteed.",
+                   limitation="Historical cash-flow yield with hypothetical stress, not a fully reconciled fair value. Cash includes corporate operating liquidity; no settlement assets counted as excess cash.")
+    out.update(scenarios={k:round(v,4) for k,v in values.items()},scenario_only_research_ceiling=round(ceiling,4),
+               scenario_return_pct={k:round(100*(v/p-1),2) for k,v in values.items()})
+    if out["disposition"]=="EVIDENCE_BLOCKED":out["blockers"]=["COMPLETE_CURRENT_FINANCING_AND_THESIS_REVIEW"]
+    return out
+
 def usable_quote(q,currency,now):
     px=number(q.get("price")); ts=stamp(q.get("as_of_utc"))
     return bool(px and px>0 and q.get("currency")==currency and q.get("source_url")
@@ -153,6 +231,11 @@ def assess_global_candidate(lead,quote,now,packet=None):
     if not usable_quote(quote,lead["currency"],now):
         out["blockers"]=["TIMESTAMPED_SAME_CURRENCY_QUOTE"];return out
     px=quote["price"];out.update(price=px,quote_at_utc=quote["as_of_utc"],quote_source=quote["source_url"])
+    primary=reviewed_global_case(lead["ticker"],quote,now)
+    if primary and primary["disposition"].startswith("NO_BUY"):
+        out.update(disposition=primary["disposition"],blockers=[],reviewed_primary_case=primary)
+        return out
+    if primary:out["reviewed_primary_case"]=primary
     d=reviewed_decision(packet,lead["ticker"],quote,now)
     p=decision_plan({"quote":quote,"decision":d},now)
     if p["disposition"] in ("CONDITIONAL_ENTRY","NO_BUY_ABOVE_REVIEWED_LIMIT"):
