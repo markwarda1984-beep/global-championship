@@ -53,3 +53,18 @@ class DecisionCompletionTests(unittest.TestCase):
         self.assertEqual(out["entry_limit"],7)
         self.assertFalse(out["orders_enabled"])
         self.assertFalse(out["execution_verified"])
+
+    def test_first_global_cases_do_not_convert_distress_to_false_buys(self):
+        from decision_completion_105 import reviewed_global_case
+        expected={"CABO":("NO_BUY_PENDING_DEBT_RESTRUCTURING",1.72),
+                  "MED":("NO_BUY_ABOVE_ASSET_BACKED_RESEARCH_CEILING",10.56),
+                  "WU":("NO_BUY_ABOVE_CASHFLOW_RESEARCH_CEILING",6.18)}
+        for t,(status,p) in expected.items():
+            case=reviewed_global_case(t,quote(p),NOW)
+            self.assertEqual(case["disposition"],status)
+            self.assertIsNone(case["entry_limit"])
+            self.assertFalse(case["buy_signal"])
+            self.assertFalse(case["orders_enabled"])
+        self.assertIsNone(reviewed_global_case("CABO",quote(1.72),NOW+timedelta(days=7)))
+        self.assertAlmostEqual(reviewed_global_case("WU",quote(6.18),NOW)["financial_context"]["ttm_simple_fcf"],276200000)
+        self.assertEqual(reviewed_global_case("MED",quote(10.56),NOW)["financial_context"]["liquid_assets_less_all_reported_liabilities"],113048000)
