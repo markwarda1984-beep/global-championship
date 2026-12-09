@@ -117,6 +117,7 @@ def matched_cash(record, currency, now):
     return {'status':'MATCHED_PERIOD_CASH_FLOW' if simple is not None else 'CAPEX_INTERVAL_OR_ACCESSION_NOT_RECONCILED',
             'period_type':ocf['period_type'],'operating_cash_flow':ocf,'capex':capex,'simple_fcf':simple,
             'owner_cash_flow':owner,'owner_cashflow_components':adjustments,
+            'owner_cashflow_blockers':([] if owner is not None else ['MATCHED_CAPEX_REQUIRED'] if simple is None else ['OWNER_CASHFLOW_COMPONENTS_NOT_REVIEWED']),
             'definition':'Owner cash flow also deducts capitalized development, lease principal and interest classified in financing. Missing components are not assumed zero.'}
 
 def ttm(record, metric, currency, now):
