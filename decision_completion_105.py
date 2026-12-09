@@ -171,7 +171,7 @@ def reviewed_forward_case(ticker,quote,now):
                limitation="Policy sensitivities, not a forecast or validated buy limit; no extrapolation of one quarter to a full year, no implied success odds. No buy applies only to this strategy.")
     return out
 
-def global_model_candidates(root,now,excluded=(),limit=3,previous=None):
+def global_model_candidates(root,now,excluded=(),limit=3,previous=None,reviewed_cases=None):
     """Read published indexed models locally; rank all supported supplemental
     observations, not just the legacy 200. Bounded live work is separate."""
     folder=Path(root)/"reports/global"; candidates={}; health=Counter()
@@ -216,7 +216,12 @@ def global_model_candidates(root,now,excluded=(),limit=3,previous=None):
                       "model_publish_utc":index["published_at_utc"],"distance_to_ceiling_pct":round(100*(ceiling/px-1),2)}
                 if t not in candidates or lead["model_publish_utc"]>candidates[t]["model_publish_utc"]:candidates[t]=lead
     health["unique_candidates_within_research_ceiling"]=len(candidates)
-    ordered=sorted(candidates.values(),key=lambda r:(previous.get(r["ticker"],""),
+    reviewed_cases=reviewed_cases or {}
+    def unreported_review(t):
+        case=GLOBAL_CASES.get(t)
+        return bool(case and case["reviewed_at"]<=now.date().isoformat()<=case["expires"]
+                    and reviewed_cases.get(t,{}).get("reviewed_at")!=case["reviewed_at"])
+    ordered=sorted(candidates.values(),key=lambda r:(not unreported_review(r["ticker"]),previous.get(r["ticker"],""),
                       -r["distance_to_ceiling_pct"],r["ticker"]))
     health["selected_for_live_review"]=min(limit,len(ordered))
     return ordered[:limit],dict(health)
