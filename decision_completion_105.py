@@ -72,6 +72,77 @@ GLOBAL_CASES = {
         "intermex_termination":"2026-11-10"},
 }
 
+# Fresh issuer earnings/guidance cases, reviewed 9 December. Use adjusted
+# earnings as a sensitivity and distinguish cash conversion from accounting gains.
+GLOBAL_CASES.update({
+    "CAL":{"reviewed_at":"2026-12-09","expires":"2026-12-31",
+        "sources":["https://www.sec.gov/Archives/edgar/data/14707/000001470726000172/cal-ex99d1.htm",
+                   "https://investor.caleres.com/news/news-details/2026/Caleres-Reports-Third-Quarter-2026-Results/default.aspx",
+                   "https://www.stocktitan.net/sec-filings/CAL/10-q-caleres-inc-quarterly-earnings-report-316819d06af9.html"],
+        "adjusted_eps_guidance":[1.40,1.50],"gaap_eps_guidance":[2.47,2.57],
+        "q4_adjusted_eps_guidance":[-.05,.06],"ytd_cfo":75435000,"ytd_ppe_capex":28411000,
+        "ytd_software_capex":2163000,"ytd_tariff_refunds_and_interest":57400000,
+        "cash":36714000,"revolver_debt":266400000,"revolver_availability":329000000,
+        "full_year_capex_guidance":[52000000,55000000]},
+    "FLO":{"reviewed_at":"2026-12-09","expires":"2026-12-31",
+        "sources":["https://www.sec.gov/Archives/edgar/data/1128928/000119312526458381/flo-20261010.htm",
+                   "https://investors.flowersfoods.com/news/news-releases/2026/11-12-2026-210642221",
+                   "https://www.sec.gov/Archives/edgar/data/1128928/000119312526469399/d168459dex991.htm"],
+        "adjusted_eps_guidance":[.63,.68],"prior_adjusted_eps_guidance":[.75,.85],
+        "adjusted_ebitda_guidance":[415000000,430000000],"reported_debt":1675228000,
+        "cash":72200000,"ytd_cfo":319900000,"ytd_capex":64500000,"guided_diluted_shares":213500000,
+        "quarterly_dividend":.03,"covenant_holiday_end":"2027-10-09"},
+    "JBI":{"reviewed_at":"2026-12-09","expires":"2026-12-31",
+        "sources":["https://www.sec.gov/Archives/edgar/data/1839839/000183983926000025/jbi-20261003.htm",
+                   "https://www.sec.gov/Archives/edgar/data/1839839/000183983926000023/janusearningsrelease2026q3.htm"],
+        "ttm_cfo":119400000,"ttm_capex":13700000,"ttm_adjusted_net_income":52000000,
+        "ttm_gaap_net_income":4700000,"prior_ttm_fcf":140100000,
+        "reported_net_debt":418300000,"cash":99900000,"first_lien_principal":518200000,
+        "issued_shares_less_treasury_as_of_nov6":131517297,"net_leverage":2.9,
+        "quarter_gaap_loss":13300000}
+})
+
+def current_guidance_case(ticker,quote,f,out):
+    """Source-anchored bounded economics, not a validated positive entry.
+    A scoped rejection can be decided even when a separate thesis is unresolved."""
+    p=quote["price"]
+    if ticker=="CAL":
+        normalized=f["ytd_cfo"]-f["ytd_ppe_capex"]-f["ytd_software_capex"]-f["ytd_tariff_refunds_and_interest"]
+        eps=[f["adjusted_eps_guidance"][0]*.5,sum(f["adjusted_eps_guidance"])/2,f["adjusted_eps_guidance"][1]*1.2]
+        mult=[5,8,12];stress=[.20,.10,.05]
+        out["financial_context"]["ytd_cashflow_excluding_tariff_refunds_and_interest"]=normalized
+        reason="Year-to-date CFO less reported capex, software investment and disclosed tariff refunds/interest is negative; Q4 outlook near break-even."
+        next_action="Reconcile sustainable cash conversion excluding tariff refunds, retail inventory and lease commitments; refresh next guidance."
+        rejected="NO_BUY_ON_NORMALIZED_CASH_CONVERSION" if normalized<0 else None
+    elif ticker=="FLO":
+        eps=[f["adjusted_eps_guidance"][0]*.65,sum(f["adjusted_eps_guidance"])/2,f["adjusted_eps_guidance"][1]*1.2]
+        mult=[4,8,12];stress=[.20,.10,.05]
+        out["financial_context"]["reported_net_debt_proxy"]=f["reported_debt"]-f["cash"]
+        reason="Lowered guidance, falling volumes, dividend reset and leverage; covenant holiday is not proof of durable debt capacity."
+        next_action="Check normalized working-capital cash generation, covenant headroom at holiday expiry, debt maturities and current dilution."
+        rejected=None
+    else:
+        # Cap on earnings basis is explicit; high reported cash conversion is
+        # separately displayed and must be reconciled before a positive entry.
+        stressed=f["issued_shares_less_treasury_as_of_nov6"]
+        eps=[f["ttm_adjusted_net_income"]*.5/stressed,f["ttm_adjusted_net_income"]/stressed,
+             f["ttm_adjusted_net_income"]*1.25/stressed]
+        mult=[4,8,12];stress=[.20,.10,.05]
+        out["financial_context"]["ttm_reported_fcf"]=f["ttm_cfo"]-f["ttm_capex"]
+        reason="GAAP earnings and adjusted earnings diverge materially; leverage rose while TTM FCF declined. Normalization of working capital and SBC is unresolved."
+        next_action="Reconcile adjusted earnings to sustainable owner FCF, refinancing/covenants and post-period award dilution; reassess at new evidence."
+        rejected=None
+    values={k:round(e*m/(1+d),4) for k,e,m,d in zip(("bear","base","bull"),eps,mult,stress)}
+    ceiling=round(values["base"]*.85,4)
+    out.update(scenarios=values,scenario_only_research_ceiling=ceiling,
+        scenario_return_pct={k:round(100*(v/p-1),2) for k,v in values.items()},
+        assumptions={"normalized_eps_sensitivities":eps,"multiples":mult,"extra_share_stress":stress,"margin_of_safety":.15},
+        financial_reason=reason,next_action=next_action,
+        disposition=rejected or ("NO_BUY_ABOVE_CURRENT_EARNINGS_RESEARCH_CEILING" if p>ceiling else "EVIDENCE_BLOCKED"),
+        limitation="Scoped earnings/cash-conversion sensitivity, not an approved entry or permanent ticker exclusion; severe loss possible.")
+    if out["disposition"]=="EVIDENCE_BLOCKED":out["blockers"]=["CURRENT_OWNER_CASHFLOW_AND_CAPITAL_RECONCILIATION"]
+    return out
+
 def reviewed_global_case(ticker,quote,now):
     f=GLOBAL_CASES.get(ticker)
     if not f or not datetime.fromisoformat(f["reviewed_at"]).date()<=now.date()<=datetime.fromisoformat(f["expires"]).date():
@@ -83,6 +154,7 @@ def reviewed_global_case(ticker,quote,now):
          "entry_limit":None,"orders_enabled":False,"buy_signal":False,"execution_verified":False,
          "blockers":[],"severe_loss_possible":True,
          "financial_context":{k:v for k,v in f.items() if k not in ("sources","reviewed_at","expires")}}
+    if ticker in ("CAL","FLO","JBI"):return current_guidance_case(ticker,quote,f,out)
     if ticker=="CABO":
         out.update(disposition="NO_BUY_PENDING_DEBT_RESTRUCTURING",
                    next_action="Verify actual December 15 payment, debt refinancing, listing compliance and equity recovery waterfall; scheduled payment is not confirmed cure.",
