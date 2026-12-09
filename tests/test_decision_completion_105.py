@@ -84,6 +84,15 @@ class DecisionCompletionTests(unittest.TestCase):
         cheap=refreshed_cashflow_case(row,quote(1),NOW)
         self.assertIsNone(cheap["entry_limit"])
         self.assertIn("EXPLICIT_REPORTED_DEBT_NOT_ZERO",cheap["missing_inputs"])
+        for v in row["financials"]["ttm"].values():
+            v["inputs"]=[{"period_end":"2026-09-30","accession":"filing-A"}]
+        issued=row["financials"]["balance"]["issued_shares"]
+        issued.update(period_end="2026-11-05",filed="2026-11-06",concept="EntityCommonStockSharesOutstanding",accession="filing-A")
+        covered=refreshed_cashflow_case(row,quote(10),NOW)
+        self.assertEqual(covered["status"],"NO_BUY_ABOVE_ALL_CURRENT_CASHFLOW_SENSITIVITIES")
+        issued["accession"]="unmatched-filing"
+        self.assertNotEqual(refreshed_cashflow_case(row,quote(10),NOW)["status"],"NO_BUY_ABOVE_ALL_CURRENT_CASHFLOW_SENSITIVITIES")
+        issued["period_end"]="2026-09-30"
         row["financials"]["ttm"].pop("stock_based_compensation")
         self.assertEqual(refreshed_cashflow_case(row,quote(10),NOW)["missing_inputs"],["MATCHED_TTM_CFO_CAPEX_SBC_AND_NET_INCOME"])
 
