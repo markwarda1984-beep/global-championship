@@ -1,0 +1,55 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from datetime import datetime, timezone, timedelta
+from decision_completion_105 import reviewed_forward_case, global_model_candidates, assess_global_candidate
+
+NOW=datetime(2026,12,9,6,tzinfo=timezone.utc)
+def quote(price,currency="USD"):
+    return {"price":price,"currency":currency,"source_url":"https://example.com/quote","as_of_utc":NOW.isoformat()}
+
+class DecisionCompletionTests(unittest.TestCase):
+    def test_reviewed_cases_have_explicit_economics_no_invented_entry(self):
+        mu=reviewed_forward_case("MU",quote(665.15),NOW)
+        self.assertEqual(mu["status"],"NO_BUY_ON_NORMALIZED_CYCLE_MODEL")
+        self.assertAlmostEqual(mu["assumptions"]["base_eps"],17.006)
+        self.assertAlmostEqual(mu["scenarios"]["base"],204.072)
+        smci=reviewed_forward_case("SMCI",quote(22.34),NOW)
+        self.assertEqual(smci["status"],"NO_BUY_ON_CASH_CONVERSION_THESIS")
+        self.assertEqual(smci["financial_context"]["quarter_simple_fcf"],-475600000)
+        self.assertEqual(smci["financial_context"]["preferred_conversion_share_range"],[130686000,156819750])
+        for r in (mu,smci):
+            self.assertIsNone(r["entry_limit"])
+            self.assertFalse(r["buy_signal"])
+            self.assertFalse(r["orders_enabled"])
+    def test_expired_or_wrong_currency_cannot_reject_current_quote(self):
+        self.assertEqual(reviewed_forward_case("MU",quote(665,"AUD"),NOW)["status"],"EVIDENCE_BLOCKED")
+        self.assertEqual(reviewed_forward_case("MU",quote(665),NOW+timedelta(days=30))["blockers"],["REFRESH_PRIMARY_FORWARD_CASE"])
+    def test_global_models_rank_beyond_legacy_and_preserve_rotation(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); folder=root/"reports/global";folder.mkdir(parents=True)
+            def model(t,px):
+                return {"ticker":t,"historical_model":{"counts_toward_supported_coverage":True,"scenarios":{"bear":6,"base":10,"bull":15},
+                        "price":px,"currency":"USD","financial_observed_utc":NOW.isoformat(),"source_url":"https://data.sec.gov/a",
+                        "evidence_hash_sha256":"a"*64}}
+            (folder/"valuation_recovery.json").write_text(json.dumps({"published_at_utc":NOW.isoformat(),"parts":["valuation_recovery.000.json","../bad.json"]}))
+            (folder/"valuation_recovery.000.json").write_text(json.dumps({"rows":[model("NEW",4),model("OTHER",5),model("OLD",3),model("EXPENSIVE",20)]}))
+            leads,health=global_model_candidates(root,NOW,excluded={"OLD"},limit=1,previous={"NEW":"2026-12-09"})
+            self.assertEqual(leads[0]["ticker"],"OTHER")
+            self.assertEqual(health["unique_candidates_within_research_ceiling"],2)
+            self.assertEqual(health["parts_failed"],1)
+            self.assertIsNone(assess_global_candidate(leads[0],quote(5),NOW)["entry_limit"])
+            self.assertEqual(assess_global_candidate(leads[0],quote(9),NOW)["disposition"],"NO_BUY_ABOVE_HISTORICAL_RESEARCH_CEILING")
+    def test_manual_packet_can_convert_without_automatic_orders(self):
+        from unittest.mock import patch
+        lead={"ticker":"NEW","currency":"USD","scenario_only_research_ceiling":8}
+        d={"classification":"CONDITIONAL_ENTRY_REVIEW_BROKER_CHECK_REQUIRED","conditional_research_limit":7,
+           "currency":"USD","scenarios":{"bear":4,"base":10,"bull":15},"max_aud_allocation":100,
+           "exit_plan":"Reassess at fair value","invalidation":"Cash conversion falls","blockers":["CONFIRM_BROKER_COSTS"]}
+        with patch("catalyst_quality_102.reviewed_decision",return_value=d):
+            out=assess_global_candidate(lead,quote(6),NOW,{})
+        self.assertEqual(out["disposition"],"CONDITIONAL_ENTRY")
+        self.assertEqual(out["entry_limit"],7)
+        self.assertFalse(out["orders_enabled"])
+        self.assertFalse(out["execution_verified"])
