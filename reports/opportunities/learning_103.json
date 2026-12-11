@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-10T22:52:00.067912+00:00",
+  "published_at_utc": "2026-12-11T00:43:08.315560+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -12,8 +12,12 @@
     },
     "Europe": {
       "google": {
-        "status": "OK",
-        "count": 30
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       }
     },
     "Asia_Pacific": {
@@ -65,7 +69,7 @@
     "SMMT_WATCH": {
       "google": {
         "status": "OK",
-        "count": 9
+        "count": 10
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -75,12 +79,44 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 13
+        "count": 11
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
         "count": 0
       }
+    },
+    "global_newswire_fallback": {
+      "status": "COVERAGE_UNVERIFIED",
+      "count": 0,
+      "source_url": "https://www.globenewswire.com/rssfeed",
+      "attempts": [
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/subjectcode/17-Press%20Releases",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/rssfeed",
+          "http_status": 403
+        }
+      ],
+      "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
+    },
+    "independent_newswire_fallback": {
+      "status": "OK",
+      "count": 20,
+      "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+      "coverage": "Bounded general issuer distribution leads; ticker and materiality unverified"
     },
     "fda_calendar": {
       "status": "UNAVAILABLE",
@@ -106,7 +142,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
         "query": null,
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_technology": {
@@ -114,7 +150,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_biotech": {
@@ -122,7 +158,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_drugs": {
@@ -137,7 +173,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_press": {
@@ -146,6 +182,21 @@
         "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
         "error": "HTTPError",
         "http_status": 404
+      },
+      "regional_Europe": {
+        "status": "LEADS_RETRIEVED",
+        "count": 14,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "(\"contract award\" OR \"clinical results\" OR \"raises guidance\") (Europe OR UK OR Germany OR France) when:3d",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "gdelt_Europe": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://api.gdeltproject.org/api/v2/doc/doc",
+        "error": "HTTPError",
+        "http_status": 429
       },
       "fda_official_html": {
         "status": "UNAVAILABLE",
@@ -159,7 +210,7 @@
         "count": 100,
         "source_url": "https://api.fda.gov/drug/drugsfda.json",
         "dataset_last_updated": "2026-12-08",
-        "matching_applications": 246,
+        "matching_applications": 236,
         "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
       }
     },
@@ -169,23 +220,23 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "reddit_asx": {
         "status": "LEADS_RETRIEVED",
-        "count": 8,
+        "count": 7,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "hotcopper": {
         "status": "LEADS_RETRIEVED",
-        "count": 21,
+        "count": 20,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "stocktwits": {
@@ -193,7 +244,7 @@
         "count": 29,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "public_x": {
@@ -201,7 +252,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       }
     },
@@ -268,10 +319,10 @@
       "ticker": "JNJ",
       "first_post_detection_price": 267.03,
       "first_quote_at_utc": "2026-12-03T09:47:22+00:00",
-      "later_price": 257.43,
-      "later_quote_at_utc": "2026-12-10T22:32:50+00:00",
+      "later_price": 258.25,
+      "later_quote_at_utc": "2026-12-11T00:38:57+00:00",
       "currency": "USD",
-      "price_change_pct": -3.595,
+      "price_change_pct": -3.288,
       "split_dividend_adjustment": "NOT_VERIFIED",
       "not_a_trade_return": true
     },
@@ -279,10 +330,10 @@
       "ticker": "MLYS",
       "first_post_detection_price": 15.56,
       "first_quote_at_utc": "2026-12-03T09:12:19+00:00",
-      "later_price": 13.4,
-      "later_quote_at_utc": "2026-12-10T21:00:14+00:00",
+      "later_price": 13.8,
+      "later_quote_at_utc": "2026-12-11T00:15:19+00:00",
       "currency": "USD",
-      "price_change_pct": -13.882,
+      "price_change_pct": -11.311,
       "split_dividend_adjustment": "NOT_VERIFIED",
       "not_a_trade_return": true
     },
@@ -323,10 +374,10 @@
       "ticker": "VNDA",
       "first_post_detection_price": 4.4595,
       "first_quote_at_utc": "2026-12-03T09:09:15+00:00",
-      "later_price": 5.6352,
-      "later_quote_at_utc": "2026-12-10T22:51:41+00:00",
+      "later_price": 5.73,
+      "later_quote_at_utc": "2026-12-11T00:43:10+00:00",
       "currency": "USD",
-      "price_change_pct": 26.364,
+      "price_change_pct": 28.49,
       "split_dividend_adjustment": "NOT_VERIFIED",
       "not_a_trade_return": true
     },
@@ -433,10 +484,10 @@
       "ticker": "GL1.AX",
       "first_post_detection_price": 0.98,
       "first_quote_at_utc": "2026-12-07T05:21:14+00:00",
-      "later_price": 0.975,
-      "later_quote_at_utc": "2026-12-10T05:10:17+00:00",
+      "later_price": 1.095,
+      "later_quote_at_utc": "2026-12-11T00:22:52+00:00",
       "currency": "AUD",
-      "price_change_pct": -0.51,
+      "price_change_pct": 11.735,
       "split_dividend_adjustment": "NOT_VERIFIED",
       "not_a_trade_return": true
     },
@@ -543,10 +594,10 @@
       "ticker": "AVGO",
       "first_post_detection_price": 309.32,
       "first_quote_at_utc": "2026-12-08T20:06:32+00:00",
-      "later_price": 320.6,
-      "later_quote_at_utc": "2026-12-10T22:52:06+00:00",
+      "later_price": 319.2051,
+      "later_quote_at_utc": "2026-12-11T00:43:30+00:00",
       "currency": "USD",
-      "price_change_pct": 3.647,
+      "price_change_pct": 3.196,
       "split_dividend_adjustment": "NOT_VERIFIED",
       "not_a_trade_return": true
     },
@@ -651,10 +702,10 @@
     }
   ],
   "coverage": {
-    "journal_rows": 936,
-    "unique_tickers": 113,
+    "journal_rows": 948,
+    "unique_tickers": 117,
     "decision_counts": {
-      "URGENT_RESEARCH_BLOCKED": 855,
+      "URGENT_RESEARCH_BLOCKED": 867,
       "RESEARCH_REQUIRED": 81
     },
     "recorded_reviewed_dated_events": 4,
@@ -664,8 +715,8 @@
     "conditional_record_count": 0,
     "eligible_executable_backtest_records": 0,
     "post_detection_price_comparison_count": 36,
-    "positive_price_changes": 15,
-    "negative_price_changes": 20,
+    "positive_price_changes": 16,
+    "negative_price_changes": 19,
     "actual_investment_returns": null,
     "backtest_status": "INSUFFICIENT_EXECUTABLE_POINT_IN_TIME_RECORDS",
     "limitations": [

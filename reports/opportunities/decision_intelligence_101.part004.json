@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-10T22:52:00.067912+00:00",
+  "published_at_utc": "2026-12-11T00:43:08.315560+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -12,8 +12,12 @@
     },
     "Europe": {
       "google": {
-        "status": "OK",
-        "count": 30
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       }
     },
     "Asia_Pacific": {
@@ -65,7 +69,7 @@
     "SMMT_WATCH": {
       "google": {
         "status": "OK",
-        "count": 9
+        "count": 10
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -75,12 +79,44 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 13
+        "count": 11
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
         "count": 0
       }
+    },
+    "global_newswire_fallback": {
+      "status": "COVERAGE_UNVERIFIED",
+      "count": 0,
+      "source_url": "https://www.globenewswire.com/rssfeed",
+      "attempts": [
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/subjectcode/17-Press%20Releases",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/rssfeed",
+          "http_status": 403
+        }
+      ],
+      "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
+    },
+    "independent_newswire_fallback": {
+      "status": "OK",
+      "count": 20,
+      "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+      "coverage": "Bounded general issuer distribution leads; ticker and materiality unverified"
     },
     "fda_calendar": {
       "status": "UNAVAILABLE",
@@ -106,7 +142,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
         "query": null,
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_technology": {
@@ -114,7 +150,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_biotech": {
@@ -122,7 +158,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_drugs": {
@@ -137,7 +173,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_press": {
@@ -146,6 +182,21 @@
         "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
         "error": "HTTPError",
         "http_status": 404
+      },
+      "regional_Europe": {
+        "status": "LEADS_RETRIEVED",
+        "count": 14,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "(\"contract award\" OR \"clinical results\" OR \"raises guidance\") (Europe OR UK OR Germany OR France) when:3d",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "gdelt_Europe": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://api.gdeltproject.org/api/v2/doc/doc",
+        "error": "HTTPError",
+        "http_status": 429
       },
       "fda_official_html": {
         "status": "UNAVAILABLE",
@@ -159,7 +210,7 @@
         "count": 100,
         "source_url": "https://api.fda.gov/drug/drugsfda.json",
         "dataset_last_updated": "2026-12-08",
-        "matching_applications": 246,
+        "matching_applications": 236,
         "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
       }
     },
@@ -169,23 +220,23 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "reddit_asx": {
         "status": "LEADS_RETRIEVED",
-        "count": 8,
+        "count": 7,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "hotcopper": {
         "status": "LEADS_RETRIEVED",
-        "count": 21,
+        "count": 20,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "stocktwits": {
@@ -193,7 +244,7 @@
         "count": 29,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "public_x": {
@@ -201,7 +252,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-10T22:52:00.067912+00:00",
+        "observed_at_utc": "2026-12-11T00:43:08.315560+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       }
     },
@@ -256,21 +307,21 @@
     "provider_attempts": {
       "www.asx.com.au:requests": 2,
       "www.asx.com.au:success": 2,
-      "www.sec.gov:requests": 11,
-      "www.sec.gov:success": 11,
+      "www.sec.gov:requests": 12,
+      "www.sec.gov:success": 12,
       "query1.finance.yahoo.com:requests": 24,
       "query1.finance.yahoo.com:success": 24,
-      "data.sec.gov:requests": 4,
-      "data.sec.gov:success": 4
+      "data.sec.gov:requests": 1,
+      "data.sec.gov:success": 1
     },
     "asx": {
       "status": "PARSED_POINTERS",
-      "count": 661,
+      "count": 744,
       "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do",
       "source_attempts": [
         {
           "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do",
-          "count": 168,
+          "count": 251,
           "status": "PARSED_POINTERS"
         },
         {
@@ -279,7 +330,7 @@
           "status": "PARSED_POINTERS"
         }
       ],
-      "latest_release_at_utc": "2026-12-10T22:49:00+00:00",
+      "latest_release_at_utc": "2026-12-11T00:40:00+00:00",
       "coverage": "Current and previous trading day pointers; documents and economics still require review."
     },
     "excluded_security_records": 202,
@@ -287,10 +338,10 @@
     "conditional_review_limits": 0,
     "selected": 12,
     "outside_original_200": 9,
-    "with_primary_financials": 9,
+    "with_primary_financials": 7,
     "with_prices": 12,
     "with_spreads": 0,
-    "with_preliminary_sensitivities": 3,
+    "with_preliminary_sensitivities": 2,
     "with_validated_buy_limits": 0,
     "with_reviewed_financial_limits": 0,
     "reviewed_registry_health": {
@@ -303,10 +354,10 @@
         "company_count": 1
       }
     },
-    "with_automatic_reverse_economics": 8,
+    "with_automatic_reverse_economics": 7,
     "with_commercial_guidance_scenarios": 1,
-    "with_ttm_observations": 9,
-    "with_ttm_fcf": 7,
+    "with_ttm_observations": 7,
+    "with_ttm_fcf": 6,
     "decision_plan_counts": {
       "EVIDENCE_BLOCKED": 12
     },
@@ -315,138 +366,6 @@
   "limitations": "Primary financial observations and historical sensitivities only; no automatic buy signal or verified spread.",
   "candidates": [
     {
-      "ticker": "GL1.AX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03177670",
-      "headline": "FIRB Approval Received for Titan Scheme 2\n\t\t\t\t\t\t\n                            pages 341.9KB",
-      "catalyst": null,
-      "primary_content_screen": null,
-      "first_detected_at_utc": "2026-12-10T22:52:00.067912+00:00",
-      "research_rank": 1,
-      "last_researched_at_utc": "2026-12-10T22:52:00.067912+00:00",
-      "outside_original_200": true,
-      "financials": null,
-      "financial_source_attempt": {
-        "status": "NO_SEC_IDENTITY_OR_OFFLINE",
-        "next_action": "Retrieve issuer annual and interim report"
-      },
-      "quote": {
-        "price": 0.975,
-        "as_of_utc": "2026-12-10T05:10:17+00:00",
-        "currency": "AUD",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/GL1.AX?range=1mo&interval=1d",
-        "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 63714,
-        "spread_pct": null,
-        "market_cap": null,
-        "bid": null,
-        "ask": null,
-        "prior_5_session_low": 0.9649999737739563,
-        "prior_5_session_high": 1.0,
-        "prior_5_session_close_low": 0.9700000286102295,
-        "median_daily_dollar_volume": 925304.0839164257,
-        "daily_bar_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/GL1.AX?range=1mo&interval=1d",
-        "daily_sample_count": 23,
-        "daily_policy": "Last returned bar excluded; date-only history, not an executable quote.",
-        "session_samples": {
-          "pre_market": null,
-          "regular": null,
-          "after_hours": null
-        },
-        "attempts": [],
-        "execution_status": "BROKER_BID_ASK_NOT_VERIFIED"
-      },
-      "valuation_preview": {
-        "status": "BLOCKED",
-        "scenarios": null,
-        "provisional_research_limit": null,
-        "missing": [
-          "PRIMARY_ANNUAL_FINANCIALS"
-        ]
-      },
-      "sector_research_scenarios": null,
-      "decision": {
-        "classification": "URGENT_RESEARCH_BLOCKED",
-        "blockers": [
-          "PRIMARY_ANNUAL_FINANCIALS",
-          "BROKER_BID_ASK_AND_EXECUTION",
-          "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
-          "DEBT_AND_FUNDING_RECONCILIATION"
-        ],
-        "max_aud_allocation": null,
-        "validated_entry_limit": null,
-        "next_action": "Review specific missing evidence before conditional or immediate recommendation.",
-        "orders_enabled": false
-      },
-      "decision_plan": {
-        "disposition": "EVIDENCE_BLOCKED",
-        "execution_status": "MANUAL_BROKER_CONFIRMATION_REQUIRED",
-        "entry_limit": null,
-        "max_aud_allocation": null,
-        "remaining_trial_capital_verified": false,
-        "upside_downside_pct": null,
-        "break_even_binary_probability_excluding_costs": null,
-        "exit_plan": null,
-        "invalidation": null,
-        "orders_enabled": false,
-        "buy_signal": false,
-        "blockers": [
-          "PRIMARY_ANNUAL_FINANCIALS",
-          "BROKER_BID_ASK_AND_EXECUTION",
-          "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
-          "DEBT_AND_FUNDING_RECONCILIATION"
-        ]
-      },
-      "catalyst_economics_hurdle": {
-        "status": "EVIDENCE_BLOCKED",
-        "market_cap": null,
-        "assumption_sensitivities": null,
-        "missing_inputs": [
-          "PROGRAM_CASHFLOW_AND_LAUNCH_COSTS",
-          "CLINICAL_AND_REGULATORY_PROBABILITY_EVIDENCE",
-          "FULLY_DILUTED_SHARES_AND_FUNDING",
-          "DATED_MATCHED_USD_PRICE_AND_ISSUED_SHARES"
-        ],
-        "entry_limit": null,
-        "buy_signal": false,
-        "orders_enabled": false
-      },
-      "commercial_guidance_sensitivity": {
-        "status": "EVIDENCE_BLOCKED",
-        "scenarios": null,
-        "entry_limit": null,
-        "buy_signal": false,
-        "orders_enabled": false,
-        "counts_toward_supported_forward_coverage": false,
-        "missing_inputs": [
-          "TWO_SIDED_CURRENT_ISSUER_REVENUE_GUIDANCE",
-          "ACTIVE_GUIDANCE_PERIOD",
-          "POSITIVE_MATCHED_TTM_REVENUE_FCF_AND_STOCK_COMPENSATION",
-          "ISSUED_AND_DILUTED_SHARE_FLOOR"
-        ]
-      },
-      "automatic_economics": {
-        "status": "EVIDENCE_BLOCKED",
-        "orders_enabled": false,
-        "buy_signal": false,
-        "entry_limit": null,
-        "scenarios": null,
-        "missing_inputs": [
-          "DATED_SAME_CURRENCY_PRIMARY_FINANCIALS_AND_PRICE"
-        ],
-        "financial_source": null,
-        "financial_hash": null,
-        "quote_at_utc": "2026-12-10T05:10:17+00:00",
-        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/GL1.AX?range=1mo&interval=1d",
-        "ticker": "GL1.AX",
-        "currency": "AUD"
-      },
-      "priority_filing_evidence": null,
-      "issuer_metadata_source": null,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
       "ticker": "JNJ",
       "source_url": "https://www.prnewswire.com/news-releases/johnson--johnson-receives-fda-approval-for-talvey-talquetamab-tgvs-plus-darzalex-faspro-daratumumab-and-hyaluronidase-fihj-the-first-and-only-gprc5d-targeted-regimen-as-early-as-second-line-relapsed-or-refractory-multiple-m-302963949.html",
       "headline": "Johnson & Johnson receives FDA approval for TALVEY (talquetamab-tgvs) plus DARZALEX FASPRO (daratumumab and hyaluronidase-fihj), the first and only GPRC5D-targeted regimen, as early as second-line relapsed or refractory multiple myeloma",
@@ -454,7 +373,7 @@
       "primary_content_screen": null,
       "first_detected_at_utc": "2026-12-10T22:52:00.067912+00:00",
       "research_rank": 1,
-      "last_researched_at_utc": "2026-12-10T22:52:00.067912+00:00",
+      "last_researched_at_utc": "2026-12-11T00:43:08.315560+00:00",
       "outside_original_200": false,
       "financials": {
         "ticker": "JNJ",
@@ -1113,16 +1032,15 @@
         ]
       },
       "financial_source_attempt": {
-        "status": "EXTRACTED",
-        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+        "status": "REUSED_DATED_PRIMARY_OBSERVATIONS"
       },
       "quote": {
-        "price": 257.43,
-        "as_of_utc": "2026-12-10T22:32:50+00:00",
+        "price": 258.25,
+        "as_of_utc": "2026-12-11T00:38:57+00:00",
         "currency": "USD",
         "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1d&interval=1m&includePrePost=true",
         "session": "AFTER_HOURS_CHART_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 1161,
+        "age_seconds": 275,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
@@ -1150,34 +1068,34 @@
             "session": "PRE_MARKET",
             "session_start_utc": "2026-12-10T09:00:00+00:00",
             "session_end_utc": "2026-12-10T14:30:00+00:00",
-            "sample_age_seconds": 32051.1,
+            "sample_age_seconds": 38732.0,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1d&interval=1m&includePrePost=true"
           },
           "regular": {
-            "price": 257.1099853515625,
+            "price": 257.1199951171875,
             "currency": "USD",
             "as_of_utc": "2026-12-10T20:59:00+00:00",
             "provider_epoch": 1796936340,
             "session": "REGULAR",
             "session_start_utc": "2026-12-10T14:30:00+00:00",
             "session_end_utc": "2026-12-10T21:00:00+00:00",
-            "sample_age_seconds": 6791.1,
+            "sample_age_seconds": 13472.0,
             "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1d&interval=1m&includePrePost=true"
           },
           "after_hours": {
-            "price": 257.43,
+            "price": 258.25,
             "currency": "USD",
-            "as_of_utc": "2026-12-10T22:32:50+00:00",
-            "provider_epoch": 1796941970,
+            "as_of_utc": "2026-12-11T00:38:57+00:00",
+            "provider_epoch": 1796949537,
             "session": "AFTER_HOURS",
             "session_start_utc": "2026-12-10T21:00:00+00:00",
             "session_end_utc": "2026-12-11T01:00:00+00:00",
-            "sample_age_seconds": 1161.1,
-            "freshness": "DATED_SESSION_SAMPLE_NOT_LIVE",
+            "sample_age_seconds": 275.0,
+            "freshness": "RECENT_AT_RETRIEVAL_NOT_LIVE",
             "timestamp_basis": "PROVIDER_ONE_MINUTE_CHART_SAMPLE_NOT_EXECUTABLE_TICK",
             "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1d&interval=1m&includePrePost=true"
           }
@@ -1228,22 +1146,22 @@
       },
       "catalyst_economics_hurdle": {
         "status": "PRICE_IMPLIED_EQUITY_CASHFLOW_HURDLE_NOT_FAIR_VALUE",
-        "market_cap": 619713881776.38,
+        "market_cap": 621687876194.5,
         "assumption_sensitivities": {
           "6": {
             "assumed_equity_cashflow_yield_pct": 6,
-            "required_annual_equity_cashflow": 37182832906.58,
-            "gap_vs_observed_ttm_fcf": 16592832906.58
+            "required_annual_equity_cashflow": 37301272571.67,
+            "gap_vs_observed_ttm_fcf": 16711272571.67
           },
           "10": {
             "assumed_equity_cashflow_yield_pct": 10,
-            "required_annual_equity_cashflow": 61971388177.64,
-            "gap_vs_observed_ttm_fcf": 41381388177.64
+            "required_annual_equity_cashflow": 62168787619.45,
+            "gap_vs_observed_ttm_fcf": 41578787619.45
           },
           "15": {
             "assumed_equity_cashflow_yield_pct": 15,
-            "required_annual_equity_cashflow": 92957082266.46,
-            "gap_vs_observed_ttm_fcf": 72367082266.46
+            "required_annual_equity_cashflow": 93253181429.18,
+            "gap_vs_observed_ttm_fcf": 72663181429.18
           }
         },
         "missing_inputs": [
@@ -1259,7 +1177,7 @@
         "share_as_of": "2026-10-15",
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
         "financial_hash": "16219d877e6b446b89690c3ab39600a219424b32377abb6dd165e17cc91d3a22",
-        "price_at_utc": "2026-12-10T22:32:50+00:00",
+        "price_at_utc": "2026-12-11T00:38:57+00:00",
         "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1d&interval=1m&includePrePost=true",
         "historical_ttm_fcf": 20590000000.0,
         "limitation": "Issued-share market cap, not fully diluted; yield assumptions are illustrative. Cash flow gap is not program NPV or forecast."
@@ -1290,13 +1208,13 @@
         ],
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
         "financial_hash": "16219d877e6b446b89690c3ab39600a219424b32377abb6dd165e17cc91d3a22",
-        "quote_at_utc": "2026-12-10T22:32:50+00:00",
+        "quote_at_utc": "2026-12-11T00:38:57+00:00",
         "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ?range=1d&interval=1m&includePrePost=true",
         "ticker": "JNJ",
         "currency": "USD",
         "issued_shares": 2407310266.0,
         "stress_share_basis": 2407310266.0,
-        "observed_market_cap": 619713881776.38,
+        "observed_market_cap": 621687876194.5,
         "historical_fcf": 20590000000.0,
         "owner_fcf_proxy": 19166000000.0,
         "assumptions": {
@@ -1321,100 +1239,100 @@
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 37182832906.58,
-            "incremental_annual_cashflow_vs_historical_proxy": 18016832906.58,
+            "required_total_annual_equity_cashflow": 37301272571.67,
+            "incremental_annual_cashflow_vs_historical_proxy": 18135272571.67,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 180168329065.83,
-              "0.2": 90084164532.91,
-              "0.3": 60056109688.61
+              "0.1": 181352725716.7,
+              "0.2": 90676362858.35,
+              "0.3": 60450908572.23
             }
           },
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 40901116197.24,
-            "incremental_annual_cashflow_vs_historical_proxy": 21735116197.24,
+            "required_total_annual_equity_cashflow": 41031399828.84,
+            "incremental_annual_cashflow_vs_historical_proxy": 21865399828.84,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 217351161972.41,
-              "0.2": 108675580986.21,
-              "0.3": 72450387324.14
+              "0.1": 218653998288.37,
+              "0.2": 109326999144.19,
+              "0.3": 72884666096.12
             }
           },
           {
             "assumed_yield": 0.06,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 46478541133.23,
-            "incremental_annual_cashflow_vs_historical_proxy": 27312541133.23,
+            "required_total_annual_equity_cashflow": 46626590714.59,
+            "incremental_annual_cashflow_vs_historical_proxy": 27460590714.59,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 273125411332.29,
-              "0.2": 136562705666.14,
-              "0.3": 91041803777.43
+              "0.1": 274605907145.88,
+              "0.2": 137302953572.94,
+              "0.3": 91535302381.96
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 61971388177.64,
-            "incremental_annual_cashflow_vs_historical_proxy": 42805388177.64,
+            "required_total_annual_equity_cashflow": 62168787619.45,
+            "incremental_annual_cashflow_vs_historical_proxy": 43002787619.45,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 428053881776.38,
-              "0.2": 214026940888.19,
-              "0.3": 142684627258.79
+              "0.1": 430027876194.5,
+              "0.2": 215013938097.25,
+              "0.3": 143342625398.17
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 68168526995.4,
-            "incremental_annual_cashflow_vs_historical_proxy": 49002526995.4,
+            "required_total_annual_equity_cashflow": 68385666381.4,
+            "incremental_annual_cashflow_vs_historical_proxy": 49219666381.4,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 490025269954.02,
-              "0.2": 245012634977.01,
-              "0.3": 163341756651.34
+              "0.1": 492196663813.95,
+              "0.2": 246098331906.98,
+              "0.3": 164065554604.65
             }
           },
           {
             "assumed_yield": 0.1,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 77464235222.05,
-            "incremental_annual_cashflow_vs_historical_proxy": 58298235222.05,
+            "required_total_annual_equity_cashflow": 77710984524.31,
+            "incremental_annual_cashflow_vs_historical_proxy": 58544984524.31,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 582982352220.47,
-              "0.2": 291491176110.24,
-              "0.3": 194327450740.16
+              "0.1": 585449845243.12,
+              "0.2": 292724922621.56,
+              "0.3": 195149948414.38
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0,
-            "required_total_annual_equity_cashflow": 92957082266.46,
-            "incremental_annual_cashflow_vs_historical_proxy": 73791082266.46,
+            "required_total_annual_equity_cashflow": 93253181429.18,
+            "incremental_annual_cashflow_vs_historical_proxy": 74087181429.18,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 737910822664.57,
-              "0.2": 368955411332.28,
-              "0.3": 245970274221.52
+              "0.1": 740871814291.75,
+              "0.2": 370435907145.88,
+              "0.3": 246957271430.58
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0.1,
-            "required_total_annual_equity_cashflow": 102252790493.1,
-            "incremental_annual_cashflow_vs_historical_proxy": 83086790493.1,
+            "required_total_annual_equity_cashflow": 102578499572.09,
+            "incremental_annual_cashflow_vs_historical_proxy": 83412499572.09,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 830867904931.03,
-              "0.2": 415433952465.51,
-              "0.3": 276955968310.34
+              "0.1": 834124995720.93,
+              "0.2": 417062497860.46,
+              "0.3": 278041665240.31
             }
           },
           {
             "assumed_yield": 0.15,
             "additional_dilution_stress": 0.25,
-            "required_total_annual_equity_cashflow": 116196352833.07,
-            "incremental_annual_cashflow_vs_historical_proxy": 97030352833.07,
+            "required_total_annual_equity_cashflow": 116566476786.47,
+            "incremental_annual_cashflow_vs_historical_proxy": 97400476786.47,
             "incremental_sales_if_after_all_cost_margin": {
-              "0.1": 970303528330.71,
-              "0.2": 485151764165.36,
-              "0.3": 323434509443.57
+              "0.1": 974004767864.69,
+              "0.2": 487002383932.34,
+              "0.3": 324668255954.9
             }
           }
         ],
@@ -1427,14 +1345,14 @@
       "orders_enabled": false
     },
     {
-      "ticker": "LTP.AX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03177676",
-      "headline": "Year-End Commercial and Clinical Development Update 6\n\t\t\t\t\t\t\n                            pages 170.6KB",
+      "ticker": "MML.AX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03177625",
+      "headline": "Barossa Zircon Project Acquisition Update 12\n\t\t\t\t\t\t\n                            pages 928.8KB",
       "catalyst": null,
       "primary_content_screen": null,
-      "first_detected_at_utc": "2026-12-10T22:52:00.067912+00:00",
+      "first_detected_at_utc": "2026-12-11T00:43:08.315560+00:00",
       "research_rank": 1,
-      "last_researched_at_utc": "2026-12-10T22:52:00.067912+00:00",
+      "last_researched_at_utc": "2026-12-11T00:43:08.315560+00:00",
       "outside_original_200": true,
       "financials": null,
       "financial_source_attempt": {
@@ -1442,22 +1360,22 @@
         "next_action": "Retrieve issuer annual and interim report"
       },
       "quote": {
-        "price": 0.35,
-        "as_of_utc": "2026-12-10T05:10:18+00:00",
+        "price": 0.004,
+        "as_of_utc": "2026-12-09T01:36:46+00:00",
         "currency": "AUD",
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/LTP.AX?range=1mo&interval=1d",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MML.AX?range=1mo&interval=1d",
         "session": "REGULAR_MARKET_PROVIDER_SAMPLE_NOT_EXECUTABLE",
-        "age_seconds": 63714,
+        "age_seconds": 169606,
         "spread_pct": null,
         "market_cap": null,
         "bid": null,
         "ask": null,
-        "prior_5_session_low": 0.33000001311302185,
-        "prior_5_session_high": 0.36500000953674316,
-        "prior_5_session_close_low": 0.3449999988079071,
-        "median_daily_dollar_volume": 35395.69519649446,
-        "daily_bar_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/LTP.AX?range=1mo&interval=1d",
-        "daily_sample_count": 23,
+        "prior_5_session_low": 0.004000000189989805,
+        "prior_5_session_high": 0.005499999970197678,
+        "prior_5_session_close_low": 0.004000000189989805,
+        "median_daily_dollar_volume": 406.9124875520356,
+        "daily_bar_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MML.AX?range=1mo&interval=1d",
+        "daily_sample_count": 22,
         "daily_policy": "Last returned bar excluded; date-only history, not an executable quote.",
         "session_samples": {
           "pre_market": null,
@@ -1547,9 +1465,9 @@
         ],
         "financial_source": null,
         "financial_hash": null,
-        "quote_at_utc": "2026-12-10T05:10:18+00:00",
-        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/LTP.AX?range=1mo&interval=1d",
-        "ticker": "LTP.AX",
+        "quote_at_utc": "2026-12-09T01:36:46+00:00",
+        "quote_source": "https://query1.finance.yahoo.com/v8/finance/chart/MML.AX?range=1mo&interval=1d",
+        "ticker": "MML.AX",
         "currency": "AUD"
       },
       "priority_filing_evidence": null,
