@@ -375,6 +375,51 @@ def refreshed_cashflow_case(review,quote,now):
     if risk.get("reported_debt_total") is None:out["missing_inputs"].append("EXPLICIT_REPORTED_DEBT_NOT_ZERO")
     return out
 
+def bounded_value_starter(review,current,quote,now):
+    """Small, manual-only entry from current primary cash-flow evidence.
+    Valuation assumptions remain sensitivities, not forecasts. This is a
+    separate value pathway, not a substitute for binary/catalyst economics.
+    """
+    from research_intelligence_105 import finite_number
+    if current.get("status")!="CURRENT_CASHFLOW_SENSITIVITY_NOT_VALIDATED_ENTRY":return None
+    if not usable_quote(quote,"USD",now):return None
+    f=review.get("financials") or {};risk=f.get("financial_risk") or {}
+    cash_record=(f.get("balance") or {}).get("cash") or {}
+    owner=current.get("owner_fcf_proxy");debt=current.get("reported_debt");cash=current.get("reported_cash")
+    volume=quote.get("median_daily_dollar_volume")
+    if not all(finite_number(x) for x in (owner,debt,cash,volume)):return None
+    # Proposed conservative policy for A$100 starters: no missing debt,
+    # moderate gross leverage, meaningful cash buffer and liquid trading.
+    if (owner<=0 or debt<0 or cash<0 or debt>1.5*owner or cash<.5*debt
+        or volume<1000000 or cash_record.get("period_end")!=current.get("period_end")
+        or cash_record.get("currency")!="USD" or not risk.get("reported_debt_basis")):return None
+    share_change=risk.get("issued_vs_annual_weighted_share_change_pct")
+    if not finite_number(share_change) or share_change>10:return None
+    stress=risk.get("filed_share_stress") or {}
+    dilution=stress.get("potential_share_increase_pct")
+    if not finite_number(dilution) or dilution<0 or dilution>20:return None
+    s=current["scenarios"];bear,base,bull=(s[k] for k in ("bear","base","bull"))
+    if not 0<bear<base<=bull:return None
+    # 25% base margin of safety, >=2:1 base reward to modeled downside,
+    # and no more than 35% loss in the modeled bear case. Total loss is possible.
+    ceiling=math.floor(100*min(.75*base,(base+2*bear)/3,bear/.65))/100
+    px=quote["price"]
+    if ceiling<=0 or px>ceiling:return None
+    return {"disposition":"CONDITIONAL_ENTRY","entry_limit":ceiling,
+            "max_aud_allocation":100,"scenarios":s,
+            "strategy":"BOUNDED_PRIMARY_CASHFLOW_VALUE_STARTER",
+            "execution_status":"MANUAL_BROKER_AND_MATERIAL_NEWS_CONFIRMATION_REQUIRED",
+            "remaining_trial_capital_verified":False,"orders_enabled":False,
+            "buy_signal":False,"execution_verified":False,"severe_loss_possible":True,
+            "upside_downside_pct":{k:round(100*(v/px-1),2) for k,v in s.items()},
+            "exit_plan":"Review at base scenario value or the next quarterly filing, whichever comes first.",
+            "invalidation":"Cancel if cash conversion, debt, dilution or material issuer news undermines the modeled thesis.",
+            "blockers":["MANUAL_CURRENT_PRICE_SPREAD_FEES_FX_AND_REMAINING_CAPITAL",
+                        "CHECK_POST_FILING_FINANCING_DISTRESS_AND_MATERIAL_NEWS"],
+            "limitations":"Conditional A$100 value starter only. TTM anchor and stressed scenarios are not a forecast; financing commitments and post-filing changes require manual confirmation. No automatic orders or assumed fills.",
+            "next_action":"Confirm current quote and no thesis-invalidating news; enter only at or below the limit if all manual checks pass."}
+
+
 def assess_global_candidate(lead,quote,now,packet=None,refreshed=None):
     """Allow actual reviewed economics to produce a conditional entry, not a
     historical model alone. Current quote above research ceiling is scoped rejection."""
@@ -399,15 +444,20 @@ def assess_global_candidate(lead,quote,now,packet=None,refreshed=None):
     p=decision_plan({"ticker":lead["ticker"],"quote":quote,"decision":d},now)
     if p["disposition"] in ("CONDITIONAL_ENTRY","NO_BUY_ABOVE_REVIEWED_LIMIT"):
         out.update(disposition=p["disposition"],entry_limit=p["entry_limit"],decision_plan=p,blockers=p["blockers"])
-    elif px>lead["scenario_only_research_ceiling"]:
-        out.update(disposition="NO_BUY_ABOVE_HISTORICAL_RESEARCH_CEILING",blockers=[])
     else:
-        current=refreshed_cashflow_case(refreshed,quote,now) if refreshed else None
+        current=refreshed_cashflow_case(refreshed,quote,now) if refreshed.get("ticker")==lead["ticker"] else None
         if current:
             out["current_cashflow_review"]=current
             if str(current.get("status","")).startswith("NO_BUY"):
                 out.update(disposition=current["status"],blockers=[],next_action="Reassess on material new earnings or forward cash-flow evidence.")
                 return out
-        out["blockers"]=list(dict.fromkeys((current or {}).get("missing_inputs",[]) or (d.get("blockers") or [])+["CURRENT_CAPITAL_STRUCTURE_AND_FORWARD_THESIS_REVIEW"]))
-        out["next_action"]=out["blockers"][0] if out["blockers"] else "COMPLETE_PRIMARY_RISK_REVIEW"
+            starter=bounded_value_starter(refreshed,current,quote,now)
+            if starter:
+                out.update(starter,decision_plan=starter.copy())
+                return out
+        if px>lead["scenario_only_research_ceiling"]:
+            out.update(disposition="NO_BUY_ABOVE_HISTORICAL_RESEARCH_CEILING",blockers=[])
+        else:
+            out["blockers"]=list(dict.fromkeys((current or {}).get("missing_inputs",[]) or (d.get("blockers") or [])+["CURRENT_CAPITAL_STRUCTURE_AND_FORWARD_THESIS_REVIEW"]))
+            out["next_action"]=out["blockers"][0] if out["blockers"] else "COMPLETE_PRIMARY_RISK_REVIEW"
     return out

@@ -1,6 +1,13 @@
 name: Championship 10.4 execution intelligence
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.py'
+      - 'settings/**'
+      - 'requirements.txt'
+      - '.github/workflows/execution-intelligence-104.yml'
   push:
     branches: [main]
     paths:
@@ -25,7 +32,21 @@ concurrency:
   group: championship-execution-104
   cancel-in-progress: false
 jobs:
+  premerge-tests:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
   decisions:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

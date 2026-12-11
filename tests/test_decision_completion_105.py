@@ -110,3 +110,40 @@ class DecisionCompletionTests(unittest.TestCase):
         self.assertIsNone(reviewed_global_case("CABO",quote(1.72),NOW+timedelta(days=7)))
         self.assertAlmostEqual(reviewed_global_case("WU",quote(6.18),NOW)["financial_context"]["ttm_simple_fcf"],276200000)
         self.assertEqual(reviewed_global_case("MED",quote(10.56),NOW)["financial_context"]["liquid_assets_less_all_reported_liabilities"],113048000)
+
+    def test_bounded_primary_starter_converts_without_manual_packet(self):
+        from unittest.mock import patch
+        def fact(value):return {"value":value,"currency":"USD","period_end":"2026-09-30"}
+        review={"ticker":"NEW","financials":{
+            "source_url":"https://data.sec.gov/api/xbrl/companyfacts/CIK0000000001.json",
+            "source_document_sha256":"a"*64,"observed_at_utc":NOW.isoformat(),
+            "ttm":{"operating_cash_flow":fact(50e6),"capex":fact(15e6),
+                   "stock_based_compensation":fact(5e6),"net_income":fact(25e6)},
+            "balance":{"issued_shares":fact(100e6),"cash":fact(15e6)},
+            "financial_risk":{"reported_debt_total":10e6,"reported_debt_basis":"MATCHED_CURRENT_AND_NONCURRENT_DEBT_COMPONENTS",
+                              "issued_vs_annual_weighted_share_change_pct":2,
+                              "filed_share_stress":{"gross_share_count_if_all_outstanding_awards_convert":110e6,
+                                                    "potential_share_increase_pct":10}}}}
+        lead={"ticker":"NEW","currency":"USD","scenario_only_research_ceiling":.60}
+        q=dict(quote(.70),median_daily_dollar_volume=2e6)
+        with patch("catalyst_quality_102.reviewed_decision",return_value={}):
+            out=assess_global_candidate(lead,q,NOW,refreshed=review)
+            self.assertEqual(out["disposition"],"CONDITIONAL_ENTRY")
+            self.assertEqual(out["strategy"],"BOUNDED_PRIMARY_CASHFLOW_VALUE_STARTER")
+            self.assertEqual(out["max_aud_allocation"],100)
+            self.assertGreaterEqual(out["entry_limit"],q["price"])
+            self.assertFalse(out["buy_signal"])
+            self.assertFalse(out["orders_enabled"])
+            self.assertFalse(out["execution_verified"])
+            self.assertFalse(out["remaining_trial_capital_verified"])
+            for bad in (dict(q,median_daily_dollar_volume=1000),dict(q,price=3),
+                        dict(q,as_of_utc=(NOW-timedelta(days=2)).isoformat())):
+                self.assertNotEqual(assess_global_candidate(lead,bad,NOW,refreshed=review)["disposition"],"CONDITIONAL_ENTRY")
+            risk=review["financials"]["financial_risk"]
+            for debt in (None,100e6):
+                risk["reported_debt_total"]=debt
+                self.assertNotEqual(assess_global_candidate(lead,q,NOW,refreshed=review)["disposition"],"CONDITIONAL_ENTRY")
+            risk["reported_debt_total"]=10e6
+            risk["filed_share_stress"]["potential_share_increase_pct"]=30
+            self.assertNotEqual(assess_global_candidate(lead,q,NOW,refreshed=review)["disposition"],"CONDITIONAL_ENTRY")
+
