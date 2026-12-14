@@ -141,7 +141,7 @@ class DecisionCompletionTests(unittest.TestCase):
                 self.assertNotEqual(assess_global_candidate(lead,bad,NOW,refreshed=review)["disposition"],"CONDITIONAL_ENTRY")
             # A price that fails the strict A$100 route but passes the
             # smaller A$50 modeled risk tier is not silently blocked.
-            small=assess_global_candidate(lead,dict(q,price=.85),NOW,refreshed=review)
+            small=assess_global_candidate(lead,dict(q,price=1.05),NOW,refreshed=review)
             self.assertEqual(small["disposition"],"CONDITIONAL_ENTRY")
             self.assertEqual(small["max_aud_allocation"],50)
             self.assertEqual(small["risk_tier"],"SPECULATIVE_VALUE")
