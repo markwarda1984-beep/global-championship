@@ -560,15 +560,15 @@ def run(root=ROOT, now=None, offline=False):
     previous_global=prior.get("global_decision_rotation") or {}
     excluded={r.get("ticker") for r in chosen+intrinsic+forward_priority+specialist+primary_case_reviews}
     reviewed_case_ledger=dict(prior.get("global_reviewed_case_ledger") or {})
-    global_leads,global_review_health=global_model_candidates(root,now,excluded,limit=6,previous=previous_global,reviewed_cases=reviewed_case_ledger,reviewed_entry_tickers=fast_registry)
-    # Up to two bounded batches: don't let the first three rejected or blocked
-    # cases consume all current research capacity. Stop after a supported
-    # conditional entry, not after merely locating a large historical upside.
+    global_leads,global_review_health=global_model_candidates(root,now,excluded,limit=12,previous=previous_global,reviewed_cases=reviewed_case_ledger,reviewed_entry_tickers=fast_registry)
+    # Up to four bounded batches, within the existing time budget.
+    # Compare up to three actionable entries; a first candidate is not a quota.
     global_decisions=[];refresh_batches=[]
+    global_batch_started=datetime.now(timezone.utc)
     for i in range(0,len(global_leads),3):
-        if any(d.get("disposition")=="CONDITIONAL_ENTRY" for d in global_decisions):break
+        if sum(d.get("disposition")=="CONDITIONAL_ENTRY" for d in global_decisions)>=3:break
         batch=global_leads[i:i+3]
-        if i and (datetime.now(timezone.utc)-decision_now).total_seconds()>180 and not offline:break
+        if i and (datetime.now(timezone.utc)-global_batch_started).total_seconds()>180 and not offline:break
         global_focus=[dict(lead,financials={"cik":lead["source_url"].split("CIK")[-1].split(".")[0]}) for lead in batch]
         global_refresh,global_refresh_health=({},{"status":"OFFLINE","attempted":0,"refreshed":0}) if offline else refresh_priority_candidates(root,global_focus,datetime.now(timezone.utc))
         refresh_batches.append(global_refresh_health)

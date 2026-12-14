@@ -400,13 +400,35 @@ def bounded_value_starter(review,current,quote,now):
     if not finite_number(dilution) or dilution<0 or dilution>20:return None
     s=current["scenarios"];bear,base,bull=(s[k] for k in ("bear","base","bull"))
     if not 0<bear<base<=bull:return None
-    # 25% base margin of safety, >=2:1 base reward to modeled downside,
-    # and no more than 35% loss in the modeled bear case. Total loss is possible.
-    ceiling=math.floor(100*min(.75*base,(base+2*bear)/3,bear/.65))/100
+    # Two position-sized risk tiers; preserve the original A$100 route.
+    # A smaller A$50 starter can accept greater modeled downside, but
+    # must still have positive base economics after estimated round-trip costs.
+    # Costs are assumptions, not broker quotes. Actual execution remains manual.
     px=quote["price"]
-    if ceiling<=0 or px>ceiling:return None
+    ceiling=math.floor(100*min(.75*base,(base+2*bear)/3,bear/.65))/100
+    allocation=100
+    tier="STANDARD_VALUE"
+    if ceiling<=0 or px>ceiling:
+        cost_factor=.98
+        # >=1.25:1 modeled net base reward to bear loss, >=15% base
+        # margin of safety, <=55% modeled bear loss. Total loss is possible.
+        ceiling=math.floor(100*min(.85*base,
+            cost_factor*(base+1.25*bear)/2.25,
+            cost_factor*bear/.45))/100
+        allocation=50
+        tier="SPECULATIVE_VALUE"
+        if ceiling<=0 or px>ceiling:
+            return {"disposition":"NO_BUY_ON_CURRENT_VALUE_STARTER_ECONOMICS",
+                    "entry_limit":None,"max_aud_allocation":0,
+                    "scenario_only_research_ceiling":ceiling,
+                    "scenarios":s,"orders_enabled":False,"buy_signal":False,
+                    "execution_verified":False,"blockers":[],
+                    "next_action":"Reassess at a lower price or material new financial evidence.",
+                    "limitations":"Scoped value-strategy rejection; alternative growth or catalyst theses may differ."}
     return {"disposition":"CONDITIONAL_ENTRY","entry_limit":ceiling,
-            "max_aud_allocation":100,"scenarios":s,
+            "max_aud_allocation":allocation,"scenarios":s,
+            "risk_tier":tier,"assumed_round_trip_cost_fraction":.02,
+            "net_aud_scenario_pnl_before_tax":{k:round(allocation*(.98*v/px-1),2) for k,v in s.items()},
             "strategy":"BOUNDED_PRIMARY_CASHFLOW_VALUE_STARTER",
             "execution_status":"MANUAL_BROKER_AND_MATERIAL_NEWS_CONFIRMATION_REQUIRED",
             "remaining_trial_capital_verified":False,"orders_enabled":False,
@@ -416,7 +438,7 @@ def bounded_value_starter(review,current,quote,now):
             "invalidation":"Cancel if cash conversion, debt, dilution or material issuer news undermines the modeled thesis.",
             "blockers":["MANUAL_CURRENT_PRICE_SPREAD_FEES_FX_AND_REMAINING_CAPITAL",
                         "CHECK_POST_FILING_FINANCING_DISTRESS_AND_MATERIAL_NEWS"],
-            "limitations":"Conditional A$100 value starter only. TTM anchor and stressed scenarios are not a forecast; financing commitments and post-filing changes require manual confirmation. No automatic orders or assumed fills.",
+            "limitations":"Conditional small value starter only. TTM anchor and stressed scenarios are not a forecast; financing commitments and post-filing changes require manual confirmation. No automatic orders or assumed fills.",
             "next_action":"Confirm current quote and no thesis-invalidating news; enter only at or below the limit if all manual checks pass."}
 
 

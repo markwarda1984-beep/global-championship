@@ -139,6 +139,17 @@ class DecisionCompletionTests(unittest.TestCase):
             for bad in (dict(q,median_daily_dollar_volume=1000),dict(q,price=3),
                         dict(q,as_of_utc=(NOW-timedelta(days=2)).isoformat())):
                 self.assertNotEqual(assess_global_candidate(lead,bad,NOW,refreshed=review)["disposition"],"CONDITIONAL_ENTRY")
+            # A price that fails the strict A$100 route but passes the
+            # smaller A$50 modeled risk tier is not silently blocked.
+            small=assess_global_candidate(lead,dict(q,price=1.05),NOW,refreshed=review)
+            self.assertEqual(small["disposition"],"CONDITIONAL_ENTRY")
+            self.assertEqual(small["max_aud_allocation"],50)
+            self.assertEqual(small["risk_tier"],"SPECULATIVE_VALUE")
+            self.assertGreater(small["net_aud_scenario_pnl_before_tax"]["base"],0)
+            self.assertFalse(small["orders_enabled"])
+            above=assess_global_candidate(lead,dict(q,price=1.5),NOW,refreshed=review)
+            self.assertEqual(above["disposition"],"NO_BUY_ON_CURRENT_VALUE_STARTER_ECONOMICS")
+            self.assertIsNone(above["entry_limit"])
             risk=review["financials"]["financial_risk"]
             for debt in (None,100e6):
                 risk["reported_debt_total"]=debt
