@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent
 RULES = {"HPE": (40, "<", "USD"), "SKS.AX": (5, "<=", "AUD"),
          "DUG.AX": (1.5, "<=", "AUD")}
 TARGET = 99
+INTERVAL_MONITORS = {**{t: r[2] for t, r in RULES.items()}, "NVDA": "USD", "SMMT": "USD", "BTC-USD": "USD"}
 
 def stamp(value):
     try:
@@ -153,6 +154,9 @@ def interval_source_health(ticker,state,sources,errors,now,offline=False):
     else:status="SOURCE_RETRIEVED_BAR_TIMESTAMP_RECORDED"
     return {"status":status,"last_completed_bar_utc":current.get("cursor"),
             "bar_age_seconds":round(age) if age is not None else None,
+            "last_close":current.get("last_close") if positive(current.get("last_close")) else None,
+            "currency":INTERVAL_MONITORS.get(ticker),
+            "source_url":sources.get(ticker),
             "configured_threshold":ticker in RULES or ticker=="BTC-USD"}
 
 def priority_key(row, now):
@@ -643,7 +647,7 @@ def run(root=ROOT, now=None, offline=False):
     interval_state=dict(prior.get("interval_state",{}))
     interval_alerts=[]; interval_errors={}; interval_sources={}
     if not offline:
-        for ticker,currency in [(t,r[2]) for t,r in RULES.items()]+[("NVDA","USD"),("BTC-USD","USD")]:
+        for ticker,currency in INTERVAL_MONITORS.items():
             urls=[f"https://{host}/v8/finance/chart/{ticker}?range=5d&interval=5m&includePrePost=true" for host in ("query1.finance.yahoo.com","query2.finance.yahoo.com")]
             if ticker=="BTC-USD":urls.insert(0,"https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=5")
             for url in urls:
@@ -718,7 +722,7 @@ def run(root=ROOT, now=None, offline=False):
         "interval_state":interval_state,"new_interval_events":interval_alerts[-100:],
         "interval_errors":interval_errors,"interval_sources":interval_sources,"catalyst_calendars":catalyst_calendars,
         "interval_event_history":interval_history,
-        "interval_health":{t:interval_source_health(t,interval_state,interval_sources,interval_errors,decision_now if offline else datetime.now(timezone.utc),offline) for t in (*RULES,"NVDA","BTC-USD")},
+        "interval_health":{t:interval_source_health(t,interval_state,interval_sources,interval_errors,decision_now if offline else datetime.now(timezone.utc),offline) for t in INTERVAL_MONITORS},
         "threshold_event_history":(prior.get("threshold_event_history",[])+alerts)[-200:],
         "accountability":{"candidates_reviewed":len(candidates),"priority_decisions":len(chosen),
             "blocked":sum(x["decision_plan"]["disposition"]=="EVIDENCE_BLOCKED" for x in chosen),

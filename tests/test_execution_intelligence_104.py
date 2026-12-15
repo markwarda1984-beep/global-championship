@@ -317,6 +317,17 @@ class Execution104Tests(unittest.TestCase):
 
 
 class IntervalHealthRegressionTests(unittest.TestCase):
+    def test_summit_is_monitored_and_close_has_currency_and_source(self):
+        from execution_intelligence_104 import INTERVAL_MONITORS, interval_source_health
+        self.assertEqual(INTERVAL_MONITORS['SMMT'], 'USD')
+        now=datetime(2026,12,16,12,tzinfo=timezone.utc)
+        state={'SMMT':{'cursor':(now-timedelta(minutes=5)).isoformat(),'last_close':17.25}}
+        health=interval_source_health('SMMT',state,{'SMMT':'https://source.example'}, {},now)
+        self.assertEqual(health['last_close'],17.25)
+        self.assertEqual(health['currency'],'USD')
+        self.assertEqual(health['source_url'],'https://source.example')
+        self.assertFalse(health['configured_threshold'])
+
     def test_event_id_persists_across_provider_retry(self):
         from execution_intelligence_104 import merge_interval_history
         event={"ticker":"HPE","status":"INTERVAL_REVIEW_BREACH","limit":40,"bar_start_utc":"2026-12-03T04:00:00+00:00","source_url":"https://first.test"}

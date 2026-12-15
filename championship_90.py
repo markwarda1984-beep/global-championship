@@ -182,6 +182,19 @@ def verified_pdf_record(record, now):
     observations = [r for rows in facts.values() for r in rows]
     return bool(observations and all(number(r.get('value')) is not None and recent(r.get('end'), now, 4200) and str(r.get('source_url','')).startswith('https://') and re.fullmatch('[0-9a-f]{64}',str(r.get('source_document_sha256',''))) and positive(r.get('pdf_page')) for r in observations))
 
+def primary_source_eligible(record, now, sec_refresh_days):
+    """Reviewed annual filings are durable evidence, unlike a live SEC fetch.
+
+    Retain the original observation date; scenario_values still checks the
+    underlying fiscal periods and share-count age, and build checks quote age.
+    A stale live-vendor/SEC record receives no extension.
+    """
+    if verified_pdf_record(record, now):
+        return recent(record.get('observed_utc'), now, 550)
+    return (record.get('status') == 'OFFICIAL_SEC_COMPANYFACTS_RETRIEVED'
+            and recent(record.get('observed_utc'), now, sec_refresh_days + 4))
+
+
 def build(root, mode='scan', now=None):
     from championship_60 import universe, latest_quote, method, scenario_values, combine_periods, ADR_OR_OVERSEAS_SHARE_BASIS, validate_cfg, DEFAULT_ASSUMPTIONS, evaluate_all
     now = now or datetime.now(timezone.utc)
@@ -251,10 +264,12 @@ def build(root, mode='scan', now=None):
         sector = method(t, name['category']); price = positive(q.get('price'))
         vals = None; assumptions = None; flags = []; audit = {'status': 'NO_PRIMARY_SERIES'}
         adapter = directional_adapter(adapters.get(t, {}),src,q.get('currency'),fx_pairs)
-        if (src.get('status') == 'OFFICIAL_SEC_COMPANYFACTS_RETRIEVED' or verified_pdf_record(src,now)) and recent(src.get('observed_utc'), now, cfg['sec_refresh_days']+4):
+        if primary_source_eligible(src, now, cfg['sec_refresh_days']):
             normalized, audit = reconcile(src, q.get('currency'), adapter.get('share_basis'), adapter.get('fx'), now,
                                           t in ADR_OR_OVERSEAS_SHARE_BASIS or name['category'] == 'International' or t == 'RIO.AX')
             if normalized:
+                audit['primary_observed_utc'] = src.get('observed_utc')
+                audit['primary_observation_policy'] = ('REVIEWED_ANNUAL_FILING_FISCAL_AGE_CHECKED' if verified_pdf_record(src, now) else 'RECENT_SEC_RETRIEVAL_REQUIRED')
                 vals, assumptions, flags = scenario_values(sector, combine_periods(normalized), normalized, cfg, now)
             else: flags += audit['flags']
         else: flags.append('CURRENT_PRIMARY_STATEMENT_SERIES_REQUIRED')
