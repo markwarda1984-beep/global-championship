@@ -1,0 +1,1199 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2026-12-15T20:08:28.315831+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "OK",
+        "count": 15
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "OK",
+        "count": 1
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "OK",
+        "count": 3
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 6
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 8
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 75,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "5e7d9dfbfdecfd5990784d1dc634c83d66a1dd2f006f9b159976cec85c59570d",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 13,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    },
+    "supplemental_sources": {
+      "prn_financial": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_technology": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_biotech": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_drugs": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "prn_all": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_press": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_official_html": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "openfda_drugsfda": {
+        "status": "LEADS_RETRIEVED",
+        "count": 100,
+        "source_url": "https://api.fda.gov/drug/drugsfda.json",
+        "dataset_last_updated": "2026-12-15",
+        "matching_applications": 257,
+        "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
+      }
+    },
+    "social_search_index": {
+      "reddit_stocks": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "reddit_asx": {
+        "status": "LEADS_RETRIEVED",
+        "count": 8,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "hotcopper": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "stocktwits": {
+        "status": "LEADS_RETRIEVED",
+        "count": 29,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "public_x": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      }
+    },
+    "social_lead_count": 40,
+    "social_lead_sample": [
+      {
+        "title": "The Anthropic Paradox - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9CdzhLUTRCb0Nuc2xMbXZKZTZQTkVDbUdhYVZfWUZHZGpHbzZZSjZwUzRCTVh4WnFXNnNqWE9WWmJ0akZhZzZBWlZtSTUtYUpKNjBzT0tucmk2YlB5M3FBSTRBX0hkZF9vQ2lxZWZrY01MMDJra21SS3ZiZw?oc=5",
+        "published_at_utc": "2026-12-14T18:54:09+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Anthropic Is Now Valued at $2.31 Trillion while NVIDIA\u2019s Valuation is down to $3.07 Trillion. - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRWZmcWJGd183Z1UxV0ptYUZ5UFpFZHltcDlQcS1wbVFuWldrU3pBb1V1YzVqT2dQMkd4c2JkN0hIanc0eklvODVTVzZncVNpaUg0LUtOTUxpNEhxcFhuR0l4X0tWdi12NGZfZnZPa256TjNSUDBqaElVSUNJcDg2anZPZy1JSV9rQlhhMUZkV1ItbndPZV9SbWpWNA?oc=5",
+        "published_at_utc": "2026-12-14T16:39:33+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Google overhauls its Gemini AI agent to better compete with Muse and Dots - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNeWxZZ2ZtcUdjdjdVXzVhbjdoOG9ZRmJ0c3RnOThvczBmbXZ0bXNsODIycUduTjdtaGdfU3ZybjZUbEVmSUh6cXc2UGVCRnlHTS1sRVl3WGN2SUpTak9tNUtlOThsRDdGUlQzN2wzU1lBekhYTmtWdEtWbjB6Q2UyRFRJN0JFdkVjOGd1U0xNUURiTDRXVlR2T2J6UEc?oc=5",
+        "published_at_utc": "2026-12-14T18:37:35+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "NVDA or Google - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1LNDlqdGZkZ21JalA4cHBmMnNSemVieEZsOWlPbGt6Qzh6N1ZFSVZTTG9pcnBPV0JfMUN3VFBrQmFGZkdBb1VwWUU2YXNWSkdUbFdvOXllVmNtRVNLUWFaQ0RITmdkNWF2d0NJbllXWmtJZw?oc=5",
+        "published_at_utc": "2026-12-13T22:15:51+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Goldman Sachs just gave ANT a price target of $164. How is this rational considering their IPO price target of $83? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNDdyZkRkM2gyRk9fS1dHVE9icHdpX1ZDN001MUhSemJqVkRzSTdGem8xTG5FZVZqYVpGMUpoREdHNEdqZTBMZ2s0Z1E2Z2VZLWYtX1Jya1dwQzNpOVJUT2pwY1kyU2ViUzJFUW1aYUZ2Tm1VYmtDMFBMam82Zkh1UWxRbkE0V0pBb2tkRUxITUJWbkRkazdOWHJhOUpkUXFf?oc=5",
+        "published_at_utc": "2026-12-15T17:25:18+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "OpenAI reportedly sees major revenue slowdown - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQ0J2ZXROeHUwZERNRm5ncUZPeXNNby1MaDFFUkNWbjFGNDRQaF9zb0U1Y2FmYlpzQUhPb1NfSzNTQUJ2Zmxva3Z5LTBHN1Z2ekdENVdvZVpWU19DTG95Y09LdllRYkozRDM4UjRWbHJoOGdOSEdZeVowOVQ3eTZkR1A4TmJNZ3cwaVFlaUt5eHlzd0s1YjZtM1ZsQQ?oc=5",
+        "published_at_utc": "2026-12-13T03:14:38+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      }
+    ]
+  },
+  "valuation_completion_required": false,
+  "primary_source_health": {
+    "directory": {
+      "status": "OK",
+      "count": 5999
+    },
+    "8-K": {
+      "status": "OK",
+      "count": 69,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    },
+    "6-K": {
+      "status": "OK",
+      "count": 80,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    }
+  },
+  "coverage": {
+    "tracked": 4975,
+    "identified": 2863,
+    "provisional_limits": 0,
+    "carried_forward": 4503
+  },
+  "limitations": "Primary filing references require content review; scenarios require reviewed packets; no automatic orders.",
+  "candidates": [
+    {
+      "lead_id": "9bc27a3ed53d076a269c",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/on-the-20th-anniversary-of-the-arrival-of-the-apple-smart-phone-spinal-surgeon-expert-seeks-to-have-the-day-declared-national-tech-neck-avoidance-day-302968284.html",
+      "headline": "On the 20th anniversary of the arrival of the Apple Smart Phone, spinal surgeon expert seeks to have the day declared \"National Tech Neck Avoidance Day\"",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T19:25:00+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "9d3dbec6d3ff1eff3984",
+      "ticker": "BTQ",
+      "issuer": "BTQ Technologies Corp.",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1821866/000127956926001159/0001279569-26-001159-index.htm",
+      "published_at_utc": "2026-12-15T13:20:47-05:00",
+      "headline": "6-K - BTQ Technologies Corp. (0001821866) (Filer)",
+      "form": "6-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "a1c6ccf8a4be0017abe1",
+      "ticker": "ALLR",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZUU3NkNoT0VDczNNZ2xUek5QQzAyQml2SGczbmVKelZ5WG83NHY4UWVpU01OWTYwN3dwUVhFWE43SzdpWF9WUWliRWhDWXZjOThIVllFQjhTRTN0b0oxT0Fkc2dqQ29TRjQtNDJ2X3otekRvaHpRblZoYW5lOTFoZjkxbnFTR21SOEZrWTE1QlowR3R5MEllNXNRdFU0ZGxqTUFvZ3ZtaUYydy1vczRNdktyQXpQWnRoLTlYdkwtanJVTGZkV3c?oc=5",
+      "headline": "Allarity Therapeutics Consolidates Clinical Leadership to Advance Phase 2 Stenoparib Trial Execution - Investing News Network",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T17:17:33+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Allarity Therapeutics, Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "acb5a66384a00969ed94",
+      "ticker": "CGEM",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMnQwRTlXTkc3bExLRmdpWG5XR19IN1pCbDBRUl9abmZIUFVfYWR3NWRjYmtuTGRTc01Lbl95enRUb0REWEFpN1c4RnAtd0JSZGYycGp0V1FVOWNxVExsUkw1b09yTGthQzQ3UEozWEo0ZG1ldWlYWnhPdHZIX2t4N2tFX0Q0RWJiblhqT0Foa19CYVdlQ2ZSb3M5VWVPM3kxLTZVMlIwVmxBTW8zTlR4eW04VDlfZzZTQUJsZw?oc=5",
+      "headline": "Cullinan Therapeutics, Inc. Announces Updated Phase 1 Data for CLN-049 at 68th ASH Annual Meeting - Nasdaq",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-14T15:19:00+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Cullinan Therapeutics, Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ad4781f55ed5383c2bd6",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/vital-medtech-da-la-bienvenida-a-cj-medical-al-grupo-tras-su-adquisicion-por-parte-de-fannin-uk-302968281.html",
+      "headline": "Vital Medtech da la bienvenida a CJ Medical al grupo tras su adquisici\u00f3n por parte de Fannin UK",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T19:20:00+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "afb951a5d43d932a5ba4",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPYWNvdVk1NzlrdFc2aVhFeVVrdTFQOVF3Z0djU2dtQzRNemlJdGN6cWVobmhLQnhiWl92RjVwa0V0RG1FZVFWdkZiQm1ZU0c2Z0FqMFZ1RTlJTFUzT3JwbTNDTXJsSXktYURqR1dOVlhDUnFWZUZYc0pVNXdHZDhJT2wzdGwzcGk4d2hkZUNpcGVmOEJEaThZODJoZzltTS1wSHcxYjdob3ZqT2FZ?oc=5",
+      "headline": "Amgen hits primary endpoint in Sj\u00f6gren's Phase 3 trial - scanx.trade",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T02:19:29+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b186ebcf881a8de75b9d",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/la-technologie-de-processeur-de-frontgrade-au-service-de-la-science-sur-mercure-302968321.html",
+      "headline": "La technologie de processeur de Frontgrade au service de la science sur Mercure",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T20:02:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b3e35f1c9eefafab79f4",
+      "ticker": "ORKA",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQeXRTZWk0d2FGb096RnZHLTEybDZvUFZNUWFOTTc4VloyYXVRQWJVVEJiOUxwRWV5akpxNkR5aGR2TVNSX3FkSFBFekQ0eVZRQV9Nd0J0dXRmdm4tTzhHRHVxWVFVbE5yZVdNZnZwbmo5Wjk1bU5sZHNOZWs4THRwcTloUUU2dEx6UDY0QjZZQV83UGlDZkVaa1I5dDl3dw?oc=5",
+      "headline": "Why Is Oruka Therapeutics Stock Surging Today? - Yahoo Finance",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-14T14:44:51+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Oruka Therapeutics, Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b3f90882f481ec12983a",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA019658%22&limit=1",
+      "headline": "BAYER HEALTHCARE LLC \u2014 FDA recorded approved submission NDA019658 SUPPL",
+      "ticker_pointers": [],
+      "published_at_utc": null,
+      "region": "BIOTECH_FDA",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b43a81568fdfc01d4bb7",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/greenoak-survey-insurers-turn-to-private-markets-in-search-of-income-302968304.html",
+      "headline": "GreenOak survey: Insurers turn to private markets in search of income",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T19:44:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b89515cf9eb94769cfe9",
+      "ticker": "BLSH",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/energy-substantiations-wtic-lists-on-bullish-opening-global-institutional-access-to-physically-backed-crude-oil-302968273.html",
+      "headline": "Energy Substantiation's WTIC Lists on Bullish, Opening Global Institutional Access to Physically Backed Crude Oil",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T19:12:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Bullish",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ba423b11ec276c7cb485",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/v-technologies-introduces-its-vision-for-functional-media-bringing-visual-intelligence-into-the-physical-world-302968295.html",
+      "headline": "V\u016b Technologies Introduces Its Vision for Functional Media, Bringing Visual Intelligence Into the Physical World",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T19:37:00+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ba6cbc8ac9e8325585f7",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761530%22&limit=1",
+      "headline": "VIRIDIAN THERAPEUTICS INC \u2014 FDA recorded approved submission BLA761530 SUPPL",
+      "ticker_pointers": [],
+      "published_at_utc": null,
+      "region": "BIOTECH_FDA",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "bb42bcaa97440738c8b1",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/capstone-erweitert-eu-gesundheitsberatung-deutlich-angesichts-zunehmender-politischer-auswirkungen-302968292.html",
+      "headline": "Capstone erweitert EU-Gesundheitsberatung deutlich angesichts zunehmender politischer Auswirkungen",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T19:31:00+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "bbe9a6f78c928fef95d8",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/sierra7-and-vanguard-360-launch-mission-360-under-sba-mentor-protege-program-302968317.html",
+      "headline": "Sierra7 and Vanguard 360 Launch Mission 360 Under SBA Mentor-Prot\u00e9g\u00e9 Program",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T20:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "bd118b39d4daf17c96c3",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQREx6OTBMcF9xaWhPOEtaTTZqd2steE5lbXZlY3lpM29hTnF6TGh6R0JQWGlUQWptalAxTjNlV1ljcDM4bEU1aklIVGJvRjBWWWJ1Vmd4WVZSS0N4OWxXQ1NUV1RHMnRTTnRXUy0yLVNTMGlselBoT1BvRl84cEJISDZCRC1lNWtkakdsMHlQUHJwb2RzWk94VHRBSjN2UW1SSjE3V1FOSU5HSXlXWGRyZUFNWnRiaUg4Y2hfYk5DdDZ6Zm5jLUo5ODJlbGwtb3RHWllTUFRwY0w1aGJLQkR0TnkyM3YzWDF2a2FLNnJuNzdpWXFPTUlkcHp3?oc=5",
+      "headline": "Pfizer Just Warned of a $5 Billion Patent Hit in 2027. Is Its 6%+ Dividend Still Safe? - The Globe and Mail",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T16:58:48+00:00",
+      "region": "NVDA_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "bd83ceb670e940cb90a5",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/mission-bank-adds-former-bakersfield-condors-president-matt-riley-to-team-as-marketing-and-business-development-officer-302967506.html",
+      "headline": "Mission Bank Adds Former Bakersfield Condors President Matt Riley to Team as Marketing and Business Development Officer",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T20:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "c307afaa61e2eb86712c",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/holiday-wellness-made-simple-totaria-shares-practical-tips-for-christmas-302966360.html",
+      "headline": "Holiday Wellness, Made Simple: Totaria Shares Practical Tips for Christmas",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T17:15:00+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "c3b0bdf82026edbe8e1b",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/bloomic-launches-bloomic-financing-for-fertility-clinics-powered-by-lettuce-302968176.html",
+      "headline": "Bloomic launches Bloomic Financing for fertility clinics, powered by Lettuce",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T17:41:00+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "c645d14b657a4b0fc800",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQa2pkSnBNY2x0M09xSEZieDRMdjFrcXBOME0zNjBWelhtWm9pZG5Iclk3VlIwTFdnbF9YWUNYODNMRUx2b210VHNzNnhzNFhCWGRTcmNaUEdqTGhlSzdoN0tHY2t3MUExSUY3dnJQTkgtNThKODF4RVE3Nmg1MjBTVWI2R3ZkeFJxVXlFOVJLYmlLM1NPTUs4b21weFZFYlFTVlRhNkQ5cnRjdw?oc=5",
+      "headline": "Nvidia should do the chip sector a favor and cut its guidance, analyst says as peers slash earnings estimates - CNBC",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-14T05:46:19+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ccb60fd901dcf72ff904",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA219155%22&limit=1",
+      "headline": "LEO PHARMA AS \u2014 FDA recorded approved submission NDA219155 SUPPL",
+      "ticker_pointers": [],
+      "published_at_utc": null,
+      "region": "BIOTECH_FDA",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "d1e71ac4c1868da336be",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNRnpVWGw2dHBUZi16S3V0Y0xSc2RuZlJIVExtbUNzbGRrRXotT1IxdEpubHRhdUJnYWVaNkRibW5NT2Fxb2xGd2NRSFBNQlpIWTBCUml6aXVmejFnUXVUZFQxdVNXbDhYZXNWaUVIS1VOajlsQ3pqR2N6UEdpQU0zQVNtR3U0dmZ3Qmp5SUNNT2l2WXg3QmEzZEJRRlRQckJZZnNhaWZpOW5xVG1BaHNVdg?oc=5",
+      "headline": "Salaera Appoints Adam Drapczuk as Chief Financial Officer and Member of the Board of Directors - Quantisnow",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T14:02:23+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "d4d4db087a6711ef8104",
+      "ticker": "OPXS",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPLV9PVG1wRTFBSDFTd2lnUGJTeEtHUFBkYWVmdzg5RWVBT2VsSkJiM25JZC0yZk52QnFGVUVOa3VaQ1A1ZnlZYm1Tb25LbGU0Q0k2WGlxT3BCWjM0UXhjZUVOalNWNjBiRUJ2dzBKWENEWmd0Ymd1NHA4bTFZSHh1eXVkTmJlVGdfWElPUW5XbUF6WHZ1ZmhLZDZ4dHdYVXhLS0tvdENvQlFZb3pHTW8zcEUtZFhoYjRraGI2RA?oc=5",
+      "headline": "Optex Systems Holdings Announces Fourth Quarter 2026 Earnings Call - The Oklahoman",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T00:14:29+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Optex Systems Holdings Inc",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "dbd9fd940f081ec6ac76",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/hitpaw-vikpea-v6-1-0-introduces-four-advanced-ai-enhancement-models-and-an-upgraded-ai-enhancement-agent-302968233.html",
+      "headline": "HitPaw VikPea V6.1.0 Introduces Four Advanced AI Enhancement Models and an Upgraded AI Enhancement Agent",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T19:59:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "dc29cdc752e651ffaada",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/hitpaw-christmas--new-year-sale-2026-announced-save-up-to-53-on-ai-creative-tools-302968215.html",
+      "headline": "HitPaw Christmas & New Year Sale 2026 Announced: Save Up to 53% on AI Creative Tools",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T19:57:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "df4da27dc92ada48840b",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/rabobank-et-cognizant-concluent-un-partenariat-strategique-pour-simplifier-et-accelerer-les-demandes-et-la-gestion-des-prets-hypothecaires-302968319.html",
+      "headline": "Rabobank et Cognizant concluent un partenariat strat\u00e9gique pour simplifier et acc\u00e9l\u00e9rer les demandes et la gestion des pr\u00eats hypoth\u00e9caires",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T20:02:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "eb28cd4d9c1c9d7af2e5",
+      "ticker": "IRMD",
+      "issuer": "IRADIMED CORP",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1325618/000162828026079151/0001628280-26-079151-index.htm",
+      "published_at_utc": "2026-12-15T12:47:03-05:00",
+      "headline": "8-K - IRADIMED CORP (0001325618) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "eeea849056db0a829bdf",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/primer-caso-de-uso-integral-basado-en-power-harmonyos--splc-302968268.html",
+      "headline": "Primer caso de uso integral basado en \"Power HarmonyOS + SPLC\"",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T19:07:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "f3ca23289143bd648faf",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/au-dela-des-allegations--la-cybersecurite-des-entreprises-testee-toute-lannee-302968310.html",
+      "headline": "Au-del\u00e0 des all\u00e9gations : la cybers\u00e9curit\u00e9 des entreprises test\u00e9e toute l'ann\u00e9e",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T19:51:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "f40b01c480961614f35b",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/aaacn-expands-membership-to-include-lpnslvns-as-active-members-302968254.html",
+      "headline": "AAACN Expands Membership to Include LPNs/LVNs as Active Members",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T18:53:00+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "f651e503420f0e41bcdf",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/cristiano-amon-de-qualcomm-encabezara-la-primera-conferencia-principal-de-ces-foundry-302968275.html",
+      "headline": "Cristiano Amon, de Qualcomm, encabezar\u00e1 la primera conferencia principal de CES Foundry",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T19:14:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "fec7134321b9f03d241e",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/northeast-scientific-receives-fda-510k-clearance-for-reprocessed-auryon-atherectomy-catheter-302968175.html",
+      "headline": "Northeast Scientific Receives FDA 510(k) Clearance for Reprocessed Auryon\u2122 Atherectomy Catheter",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T17:40:00+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "last_observed_at_utc": "2026-12-15T20:08:28.315831+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    }
+  ]
+}
