@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
-from championship_90 import trading_lows, reconcile, specialist, priority, build
+from championship_90 import trading_lows, reconcile, specialist, priority, build, primary_source_eligible
 NOW=datetime(2026,11,24,tzinfo=timezone.utc)
 def document(facts):
     return {'issuer':'Example issuer','source_url':'https://issuer.example/filing', 'accession_or_document_id':'annual-2026',
@@ -67,6 +67,23 @@ class Models(unittest.TestCase):
         self.assertTrue(priority('DUG.AX',{**q,'price':1.5,'currency':'AUD'},NOW)['threshold_met'])
         self.assertIsNone(priority('DUG.AX',{**q,'price':1.5},NOW)['threshold_met'])
         self.assertIsNone(priority('HPE',{**q,'quote_date':'2025-01-01'},NOW)['threshold_met'])
+    def test_annual_document_survives_sec_cache_aging_without_rewriting_dates(self):
+        facts={'net_income':[{'value':1000,'end':'2026-09-30','unit':'AUD',
+            'source_url':'https://issuer.example/annual.pdf','source_document_sha256':'a'*64,'pdf_page':23}]}
+        pdf={'status':'ISSUER_ANNUAL_REPORT_FIELDS_RECONCILED',
+             'review_status':'PRIMARY_DOCUMENT_FIELDS_RECONCILED',
+             'annual_facts':facts,'observed_utc':'2026-11-24T05:38:00+00:00',
+             'evidence_hash_sha256':hashlib.sha256(json.dumps(facts,sort_keys=True).encode()).hexdigest()}
+        when=datetime(2026,12,16,tzinfo=timezone.utc)
+        original=copy.deepcopy(pdf)
+        self.assertTrue(primary_source_eligible(pdf,when,14))
+        self.assertEqual(pdf,original)
+        self.assertFalse(primary_source_eligible({**pdf,'evidence_hash_sha256':'bad'},when,14))
+        self.assertFalse(primary_source_eligible({**pdf,'observed_utc':'2025-01-01'},when,14))
+        sec={'status':'OFFICIAL_SEC_COMPANYFACTS_RETRIEVED','observed_utc':pdf['observed_utc']}
+        self.assertFalse(primary_source_eligible(sec,when,14))
+        self.assertTrue(primary_source_eligible({**sec,'observed_utc':'2026-12-15'},when,14))
+
     def test_all_200_assessed_without_financial_inputs(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); (root/'watchlist.csv').write_text('ticker,name,sector\n'+''.join(f'T{i},Company,Technology\n' for i in range(200)))
