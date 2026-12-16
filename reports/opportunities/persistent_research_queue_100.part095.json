@@ -1,0 +1,482 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2026-12-16T03:19:10.657547+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "OK",
+        "count": 16
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "OK",
+        "count": 1
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "OK",
+        "count": 3
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 6
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 7
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 75,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "b8f8c298e63ffb28af361cab54bf6b10cda1317887f6416bf881eb95970d7add",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 13,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    },
+    "supplemental_sources": {
+      "prn_financial": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_technology": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_biotech": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_drugs": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "prn_all": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_press": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_official_html": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "openfda_drugsfda": {
+        "status": "LEADS_RETRIEVED",
+        "count": 100,
+        "source_url": "https://api.fda.gov/drug/drugsfda.json",
+        "dataset_last_updated": "2026-12-15",
+        "matching_applications": 257,
+        "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
+      }
+    },
+    "social_search_index": {
+      "reddit_stocks": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "reddit_asx": {
+        "status": "LEADS_RETRIEVED",
+        "count": 8,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "hotcopper": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "stocktwits": {
+        "status": "LEADS_RETRIEVED",
+        "count": 29,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "public_x": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      }
+    },
+    "social_lead_count": 40,
+    "social_lead_sample": [
+      {
+        "title": "The Anthropic Paradox - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9CdzhLUTRCb0Nuc2xMbXZKZTZQTkVDbUdhYVZfWUZHZGpHbzZZSjZwUzRCTVh4WnFXNnNqWE9WWmJ0akZhZzZBWlZtSTUtYUpKNjBzT0tucmk2YlB5M3FBSTRBX0hkZF9vQ2lxZWZrY01MMDJra21SS3ZiZw?oc=5",
+        "published_at_utc": "2026-12-14T18:54:09+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Anthropic Is Now Valued at $2.31 Trillion while NVIDIA\u2019s Valuation is down to $3.07 Trillion. - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRWZmcWJGd183Z1UxV0ptYUZ5UFpFZHltcDlQcS1wbVFuWldrU3pBb1V1YzVqT2dQMkd4c2JkN0hIanc0eklvODVTVzZncVNpaUg0LUtOTUxpNEhxcFhuR0l4X0tWdi12NGZfZnZPa256TjNSUDBqaElVSUNJcDg2anZPZy1JSV9rQlhhMUZkV1ItbndPZV9SbWpWNA?oc=5",
+        "published_at_utc": "2026-12-14T16:39:33+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Oracle stock pops on earnings beat and 80% jump in cloud revenue - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZlBvUHJVbGVkcmtzRVVXNXhMQnU4eGFRYWpCYU5xejNtSk9WQm51cGVaME96U040WjFoUnV3VHFyOF9hOElUZEx5Wms5YkxuRF82bk5zUVl4ZVBPNGhNcTdndksyY2J5Vmd3Y3lSUURydE1oMU5kMDA2TXUtdDh5LTNNVjdkUkFZX3EwVWpOeFRvY2kwc1JfdUJKRFkwdnJt?oc=5",
+        "published_at_utc": "2026-12-14T21:19:59+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Google overhauls its Gemini AI agent to better compete with Muse and Dots - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNeWxZZ2ZtcUdjdjdVXzVhbjdoOG9ZRmJ0c3RnOThvczBmbXZ0bXNsODIycUduTjdtaGdfU3ZybjZUbEVmSUh6cXc2UGVCRnlHTS1sRVl3WGN2SUpTak9tNUtlOThsRDdGUlQzN2wzU1lBekhYTmtWdEtWbjB6Q2UyRFRJN0JFdkVjOGd1U0xNUURiTDRXVlR2T2J6UEc?oc=5",
+        "published_at_utc": "2026-12-14T18:37:35+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Goldman Sachs just gave ANT a price target of $164. How is this rational considering their IPO price target of $83? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNDdyZkRkM2gyRk9fS1dHVE9icHdpX1ZDN001MUhSemJqVkRzSTdGem8xTG5FZVZqYVpGMUpoREdHNEdqZTBMZ2s0Z1E2Z2VZLWYtX1Jya1dwQzNpOVJUT2pwY1kyU2ViUzJFUW1aYUZ2Tm1VYmtDMFBMam82Zkh1UWxRbkE0V0pBb2tkRUxITUJWbkRkazdOWHJhOUpkUXFf?oc=5",
+        "published_at_utc": "2026-12-15T17:25:18+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Dow tumbles nearly 800 points and wipes out 2026 gains as Nvidia shares drop - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdURWVUpwV2RuR2UydFZnQXl5RjhzYXNCLUl6Z0YzbUtDWGQ1ZHhNR1kybXpVQVNfRFZxUXhYaUxGYnVlbVJYaDlXUkl5aDFWZUFUMkxKVFpGd2FVb25XT05vUUZkVEt2N0xUZ0JtdkJ5eVotdkc0emFvTzVvNmN6U3N0WFlrY2x0NFdUc1I4Nlc3RXNmZFRZd3N4UjltaTg?oc=5",
+        "published_at_utc": "2026-12-15T21:06:58+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      }
+    ]
+  },
+  "valuation_completion_required": false,
+  "primary_source_health": {
+    "directory": {
+      "status": "OK",
+      "count": 5999
+    },
+    "8-K": {
+      "status": "OK",
+      "count": 80,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    },
+    "6-K": {
+      "status": "OK",
+      "count": 85,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    }
+  },
+  "coverage": {
+    "tracked": 5209,
+    "identified": 3006,
+    "provisional_limits": 0,
+    "carried_forward": 4723
+  },
+  "limitations": "Primary filing references require content review; scenarios require reviewed packets; no automatic orders.",
+  "candidates": [
+    {
+      "lead_id": "c3fb6064629fa111f7b2",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQREdLNHRjZVloWHViRFVuclhwYWJIU1M2eEp1TkFHMUxCMG1BLXFhODkxbUhYbGF4UGlFcEI5dG9UYXBfalc3aTFydllObzFYVkh0V1BKZnplSUJjVFUtNExfVkMwUTZfc3lGQWRyeXh2Ymo0Q3R6UmFuQ1BrR2Ywc3hsOA?oc=5",
+      "headline": "CBIO Stock Soars 52.2% in a Month: What's Next for the Biotech? - Nasdaq",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-10T13:52:00+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "last_observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "c5572b655f617f0e2eec",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/lg-electronics-unveils-quad-color-micro-rgb-ai-tv-featuring-worlds-first-ultra-density-rgb-color-tech-with-quad-color-enhancer-302967387.html",
+      "headline": "LG ELECTRONICS UNVEILS QUAD COLOR MICRO RGB AI TV FEATURING WORLD'S FIRST ULTRA DENSITY RGB COLOR TECH WITH QUAD COLOR ENHANCER",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-16T01:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "last_observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "daff9f08fda0a0a18b70",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/designrush-features-coingeek-on-the-risks-of-third-party-stock-tokenization-302967456.html",
+      "headline": "DesignRush Features CoinGeek on the Risks of Third-Party Stock Tokenization",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-16T01:15:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "last_observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e02b1fa43365fab4ab6f",
+      "ticker": "CNH",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9vSlhfeVBRYVdsd3pqVG5sNVdYY2czOGtPSVdIT3RtanVsa1cyMG5YWVEteWIwNXFxbE5GeHc1Sy1uekRKcHRHZ1VqR1hpUnk3?oc=5",
+      "headline": "CNH Industrial N.V. (CNH) stock price, news, quote and history - Yahoo Finance UK",
+      "ticker_pointers": [
+        "CNH"
+      ],
+      "published_at_utc": "2026-12-14T16:36:28+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "CNH Industrial N.V.",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "last_observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e0d7172034a53f43ac97",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/amys-kitchen-llc-recalls-gluten-free-breakfast-tofu-scramble-wrap-due-to-undeclared-milk-302968631.html",
+      "headline": "AMY'S KITCHEN, LLC RECALLS GLUTEN FREE BREAKFAST TOFU SCRAMBLE WRAP DUE TO UNDECLARED MILK",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-16T03:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "last_observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "fb02aa0fa3394e426081",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/por-que-una-infraestructura-energetica-fiable-es-fundamental-para-escalar-la-robotica-302968611.html",
+      "headline": "Por qu\u00e9 una infraestructura energ\u00e9tica fiable es fundamental para escalar la rob\u00f3tica",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-16T02:26:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "last_observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "fce8e376640533f9fb9d",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/kent-displays-receives-funding-to-bring-solvent-free-conductive-ink-manufacturing-to-ohio-302968555.html",
+      "headline": "Kent Displays Receives Funding to Bring Solvent-Free Conductive Ink Manufacturing to Ohio",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-16T01:03:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "last_observed_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    }
+  ]
+}
