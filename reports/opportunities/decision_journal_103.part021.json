@@ -1,0 +1,470 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2026-12-17T00:06:48.745181+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "OK",
+        "count": 15
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "OK",
+        "count": 1
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "OK",
+        "count": 1
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 7
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 4
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 74,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "3181c33308aa82968eab9178993df8efc21ff21b3e424e310665eee9bc9ae524",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 13,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    },
+    "supplemental_sources": {
+      "prn_financial": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-17T00:06:48.745181+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_technology": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-17T00:06:48.745181+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_biotech": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-17T00:06:48.745181+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_drugs": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "prn_all": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-17T00:06:48.745181+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_press": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_official_html": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "openfda_drugsfda": {
+        "status": "LEADS_RETRIEVED",
+        "count": 100,
+        "source_url": "https://api.fda.gov/drug/drugsfda.json",
+        "dataset_last_updated": "2026-12-16",
+        "matching_applications": 236,
+        "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
+      }
+    },
+    "social_search_index": {
+      "reddit_stocks": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-17T00:06:48.745181+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "reddit_asx": {
+        "status": "LEADS_RETRIEVED",
+        "count": 10,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-17T00:06:48.745181+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "hotcopper": {
+        "status": "LEADS_RETRIEVED",
+        "count": 29,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-17T00:06:48.745181+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "stocktwits": {
+        "status": "LEADS_RETRIEVED",
+        "count": 27,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-17T00:06:48.745181+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "public_x": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-17T00:06:48.745181+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      }
+    },
+    "social_lead_count": 40,
+    "social_lead_sample": [
+      {
+        "title": "Anthropic Is Now Valued at $2.31 Trillion while NVIDIA\u2019s Valuation is down to $3.07 Trillion. - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRWZmcWJGd183Z1UxV0ptYUZ5UFpFZHltcDlQcS1wbVFuWldrU3pBb1V1YzVqT2dQMkd4c2JkN0hIanc0eklvODVTVzZncVNpaUg0LUtOTUxpNEhxcFhuR0l4X0tWdi12NGZfZnZPa256TjNSUDBqaElVSUNJcDg2anZPZy1JSV9rQlhhMUZkV1ItbndPZV9SbWpWNA?oc=5",
+        "published_at_utc": "2026-12-14T16:39:33+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "The Anthropic Paradox - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9CdzhLUTRCb0Nuc2xMbXZKZTZQTkVDbUdhYVZfWUZHZGpHbzZZSjZwUzRCTVh4WnFXNnNqWE9WWmJ0akZhZzZBWlZtSTUtYUpKNjBzT0tucmk2YlB5M3FBSTRBX0hkZF9vQ2lxZWZrY01MMDJra21SS3ZiZw?oc=5",
+        "published_at_utc": "2026-12-14T18:54:09+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Oracle stock pops on earnings beat and 80% jump in cloud revenue - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZlBvUHJVbGVkcmtzRVVXNXhMQnU4eGFRYWpCYU5xejNtSk9WQm51cGVaME96U040WjFoUnV3VHFyOF9hOElUZEx5Wms5YkxuRF82bk5zUVl4ZVBPNGhNcTdndksyY2J5Vmd3Y3lSUURydE1oMU5kMDA2TXUtdDh5LTNNVjdkUkFZX3EwVWpOeFRvY2kwc1JfdUJKRFkwdnJt?oc=5",
+        "published_at_utc": "2026-12-14T21:19:59+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Nvidia's Huang discloses more foreign affairs, deepening security concerns - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONjhSUF8yckV2ZlRDQW81bWRjMDN6UDBiOFg4Y0xfVjc5UHJhUW8wRk0tUGxneXVMN2pUVVE0Vy1QRHluel8zamZHUEt5clhNVG5aN3ZxZ0ZfNkRtV01Qckltdl9iS1FHc2tFWHgyVnFYM1BMRlRORlJTSFdaOFNxeXVaN3M1YnRvRHNqTkdGaVI5M3l1UHB1RzdB?oc=5",
+        "published_at_utc": "2026-12-16T03:45:27+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Google overhauls its Gemini AI agent to better compete with Muse and Dots - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNeWxZZ2ZtcUdjdjdVXzVhbjdoOG9ZRmJ0c3RnOThvczBmbXZ0bXNsODIycUduTjdtaGdfU3ZybjZUbEVmSUh6cXc2UGVCRnlHTS1sRVl3WGN2SUpTak9tNUtlOThsRDdGUlQzN2wzU1lBekhYTmtWdEtWbjB6Q2UyRFRJN0JFdkVjOGd1U0xNUURiTDRXVlR2T2J6UEc?oc=5",
+        "published_at_utc": "2026-12-14T18:37:35+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "NVIDIA Stock: Do We Keep Buying? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOXzJMTURkV3FGQzh3MFlMUWxUVHd4SUtPdVJ6MENvUmYxdTRvU3VtRTlNZ3NNM0pYNTlTNklRSlo3YkxsZWNqaVNDSGZocUVvSWRvU3dTb1lJSHRMa3NramZsNmg5c29tZTJ5TjU3U0I0dVF5YzRnQWVYaG1iYnNLWEV0TS1BS1U?oc=5",
+        "published_at_utc": "2026-12-16T17:31:57+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      }
+    ]
+  },
+  "valuation_completion_required": false,
+  "coverage": {
+    "rolling_days": 90,
+    "rows": 1392
+  },
+  "candidates": [
+    {
+      "ticker": "OCL.AX",
+      "observed_at_utc": "2026-12-17T00:07:08.221922+00:00",
+      "first_detected_at_utc": "2026-12-17T00:06:48.745181+00:00",
+      "quote_at_utc": "2026-12-16T23:47:02+00:00",
+      "price": 6.965,
+      "currency": "AUD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/OCL.AX?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03179790",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "PRIMARY_ANNUAL_FINANCIALS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "OLL.AX",
+      "observed_at_utc": "2026-12-17T00:07:08.221922+00:00",
+      "first_detected_at_utc": "2026-12-17T00:06:48.745181+00:00",
+      "quote_at_utc": "2026-12-15T22:59:08+00:00",
+      "price": 0.008,
+      "currency": "AUD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/OLL.AX?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03179865",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "PRIMARY_ANNUAL_FINANCIALS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "PKY.AX",
+      "observed_at_utc": "2026-12-17T00:07:08.221922+00:00",
+      "first_detected_at_utc": "2026-12-17T00:06:48.745181+00:00",
+      "quote_at_utc": "2026-12-16T04:58:31+00:00",
+      "price": 0.014,
+      "currency": "AUD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PKY.AX?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03179888",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "PRIMARY_ANNUAL_FINANCIALS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "PME.AX",
+      "observed_at_utc": "2026-12-17T00:07:08.221922+00:00",
+      "first_detected_at_utc": "2026-12-17T00:06:48.745181+00:00",
+      "quote_at_utc": "2026-12-16T23:47:04+00:00",
+      "price": 227.37,
+      "currency": "AUD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PME.AX?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03179763",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "PRIMARY_ANNUAL_FINANCIALS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "PRAX",
+      "observed_at_utc": "2026-12-17T00:07:08.221922+00:00",
+      "first_detected_at_utc": "2026-12-02T23:42:58.416538+00:00",
+      "quote_at_utc": "2026-12-16T21:17:24+00:00",
+      "price": 355.93,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/PRAX?range=1d&interval=1m&includePrePost=true",
+      "event_id": "PRAX-PDUFA-2026-12-27",
+      "event_date": "2026-12-27",
+      "event_status": "REVIEWED_PRIMARY_EVENT",
+      "source_url": "https://investors.praxismedicines.com/news-releases/news-release-details/praxis-precision-medicines-provides-corporate-update-and-21",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "RY",
+      "observed_at_utc": "2026-12-17T00:07:08.221922+00:00",
+      "first_detected_at_utc": "2026-12-16T03:19:10.657547+00:00",
+      "quote_at_utc": "2026-12-16T22:33:11+00:00",
+      "price": 176.59,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/RY?range=1d&interval=1m&includePrePost=true",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.prnewswire.com/news-releases/royal-bank-of-canada-completes-acquisition-of-yarra-capital-management-831350342.html",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "SECTOR_SPECIFIC_CASH_FLOW_OR_EVENT_SCENARIOS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "SPL.AX",
+      "observed_at_utc": "2026-12-17T00:07:08.221922+00:00",
+      "first_detected_at_utc": "2026-12-17T00:06:48.745181+00:00",
+      "quote_at_utc": "2026-12-16T23:45:43+00:00",
+      "price": 0.49,
+      "currency": "AUD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SPL.AX?range=1mo&interval=1d",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03179856",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "PRIMARY_ANNUAL_FINANCIALS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT",
+        "DEBT_AND_FUNDING_RECONCILIATION"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    },
+    {
+      "ticker": "STLD",
+      "observed_at_utc": "2026-12-17T00:07:08.221922+00:00",
+      "first_detected_at_utc": "2026-12-16T22:15:20.793287+00:00",
+      "quote_at_utc": "2026-12-16T22:06:44+00:00",
+      "price": 199.94,
+      "currency": "USD",
+      "quote_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/STLD?range=1d&interval=1m&includePrePost=true",
+      "event_id": null,
+      "event_date": null,
+      "event_status": null,
+      "source_url": "https://www.prnewswire.com/news-releases/steel-dynamics-provides-fourth-quarter-2026-earnings-guidance-302969856.html",
+      "decision": "URGENT_RESEARCH_BLOCKED",
+      "financial_disposition": "EVIDENCE_BLOCKED",
+      "conditional_limit": null,
+      "validated_entry_limit": null,
+      "blockers": [
+        "CURRENT_CAP_TABLE_AND_FINANCING_REVIEW",
+        "SECTOR_MULTIPLE_CALIBRATION",
+        "CATALYST_SPECIFIC_FORWARD_ECONOMICS",
+        "BROKER_EXECUTION_AND_AUD_COSTS",
+        "BROKER_BID_ASK_AND_EXECUTION",
+        "VERIFY_SUBSTANTIVE_CATALYST_FROM_PRIMARY_DOCUMENT"
+      ],
+      "execution_verified": false,
+      "actual_fill": null,
+      "orders_enabled": false
+    }
+  ]
+}
