@@ -1,0 +1,833 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2026-12-17T06:19:40.120853+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "OK",
+        "count": 16
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "OK",
+        "count": 1
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "OK",
+        "count": 1
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 8
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 9
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 74,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "3181c33308aa82968eab9178993df8efc21ff21b3e424e310665eee9bc9ae524",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 13,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    },
+    "supplemental_sources": {
+      "prn_financial": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_technology": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_biotech": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_drugs": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "prn_all": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_press": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_official_html": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "openfda_drugsfda": {
+        "status": "LEADS_RETRIEVED",
+        "count": 100,
+        "source_url": "https://api.fda.gov/drug/drugsfda.json",
+        "dataset_last_updated": "2026-12-16",
+        "matching_applications": 236,
+        "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
+      }
+    },
+    "social_search_index": {
+      "reddit_stocks": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "reddit_asx": {
+        "status": "LEADS_RETRIEVED",
+        "count": 10,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "hotcopper": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "stocktwits": {
+        "status": "LEADS_RETRIEVED",
+        "count": 28,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "public_x": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      }
+    },
+    "social_lead_count": 40,
+    "social_lead_sample": [
+      {
+        "title": "Anthropic Is Now Valued at $2.31 Trillion while NVIDIA\u2019s Valuation is down to $3.07 Trillion. - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRWZmcWJGd183Z1UxV0ptYUZ5UFpFZHltcDlQcS1wbVFuWldrU3pBb1V1YzVqT2dQMkd4c2JkN0hIanc0eklvODVTVzZncVNpaUg0LUtOTUxpNEhxcFhuR0l4X0tWdi12NGZfZnZPa256TjNSUDBqaElVSUNJcDg2anZPZy1JSV9rQlhhMUZkV1ItbndPZV9SbWpWNA?oc=5",
+        "published_at_utc": "2026-12-14T16:39:33+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "The Anthropic Paradox - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9CdzhLUTRCb0Nuc2xMbXZKZTZQTkVDbUdhYVZfWUZHZGpHbzZZSjZwUzRCTVh4WnFXNnNqWE9WWmJ0akZhZzZBWlZtSTUtYUpKNjBzT0tucmk2YlB5M3FBSTRBX0hkZF9vQ2lxZWZrY01MMDJra21SS3ZiZw?oc=5",
+        "published_at_utc": "2026-12-14T18:54:09+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Oracle stock pops on earnings beat and 80% jump in cloud revenue - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZlBvUHJVbGVkcmtzRVVXNXhMQnU4eGFRYWpCYU5xejNtSk9WQm51cGVaME96U040WjFoUnV3VHFyOF9hOElUZEx5Wms5YkxuRF82bk5zUVl4ZVBPNGhNcTdndksyY2J5Vmd3Y3lSUURydE1oMU5kMDA2TXUtdDh5LTNNVjdkUkFZX3EwVWpOeFRvY2kwc1JfdUJKRFkwdnJt?oc=5",
+        "published_at_utc": "2026-12-14T21:19:59+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Nvidia's Huang discloses more foreign affairs, deepening security concerns - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONjhSUF8yckV2ZlRDQW81bWRjMDN6UDBiOFg4Y0xfVjc5UHJhUW8wRk0tUGxneXVMN2pUVVE0Vy1QRHluel8zamZHUEt5clhNVG5aN3ZxZ0ZfNkRtV01Qckltdl9iS1FHc2tFWHgyVnFYM1BMRlRORlJTSFdaOFNxeXVaN3M1YnRvRHNqTkdGaVI5M3l1UHB1RzdB?oc=5",
+        "published_at_utc": "2026-12-16T03:45:27+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Google overhauls its Gemini AI agent to better compete with Muse and Dots - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNeWxZZ2ZtcUdjdjdVXzVhbjdoOG9ZRmJ0c3RnOThvczBmbXZ0bXNsODIycUduTjdtaGdfU3ZybjZUbEVmSUh6cXc2UGVCRnlHTS1sRVl3WGN2SUpTak9tNUtlOThsRDdGUlQzN2wzU1lBekhYTmtWdEtWbjB6Q2UyRFRJN0JFdkVjOGd1U0xNUURiTDRXVlR2T2J6UEc?oc=5",
+        "published_at_utc": "2026-12-14T18:37:35+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "NVIDIA Stock: Do We Keep Buying? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOXzJMTURkV3FGQzh3MFlMUWxUVHd4SUtPdVJ6MENvUmYxdTRvU3VtRTlNZ3NNM0pYNTlTNklRSlo3YkxsZWNqaVNDSGZocUVvSWRvU3dTb1lJSHRMa3NramZsNmg5c29tZTJ5TjU3U0I0dVF5YzRnQWVYaG1iYnNLWEV0TS1BS1U?oc=5",
+        "published_at_utc": "2026-12-16T17:31:57+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      }
+    ]
+  },
+  "valuation_completion_required": false,
+  "primary_source_health": {
+    "directory": {
+      "status": "OK",
+      "count": 6001
+    },
+    "8-K": {
+      "status": "OK",
+      "count": 79,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    },
+    "6-K": {
+      "status": "OK",
+      "count": 93,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    }
+  },
+  "coverage": {
+    "tracked": 5777,
+    "identified": 3321,
+    "provisional_limits": 0,
+    "carried_forward": 5278
+  },
+  "limitations": "Primary filing references require content review; scenarios require reviewed packets; no automatic orders.",
+  "candidates": [
+    {
+      "lead_id": "5ccb3cbd5a563f26def8",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNSTdUSkhMamhZZHhhN3J6cENWeEFpX1ZmUE5JdkVpUnR3WUN1UXAtNTF6bHlqb0NRb21rN2FRT2NMZmdMTU1CRVNDR0xTOUR2ank1VXNfYVA5ZDBNUnQ0OXhzOGFPV1lZUnpNMjJhc210akhNT1FzSEM5NlJ6N0cxSWx6TUNMMElnUWxTX001YklQby1mZi1NaGoxdEw?oc=5",
+      "headline": "Viridian Therapeutics Future Growth - Simply Wall St",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-11T08:00:00+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "5ee6fe6ea2a8248de82c",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/casebioscience-appoints-internationally-renowned-reproductive-biologist-professor-david-albertini-phd-to-scientific-advisory-board-302970201.html",
+      "headline": "CaseBioscience\u00ae Appoints Internationally Renowned Reproductive Biologist Professor David Albertini, PhD, to Scientific Advisory Board",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T05:11:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "66079199495a291bb41a",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/landisgyr-announces-intention-to-launch-a-new-share-repurchase-program-and-cancellation-of-treasury-shares-302970222.html",
+      "headline": "Landis+Gyr Announces Intention to Launch a New Share Repurchase Program and Cancellation of Treasury Shares",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T05:45:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "73d3ad849a0d67a90d7c",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/spacex-announces-lock-up-waiver-for-elon-musks-contribution-of-class-a-shares-to-trump-accounts-302970153.html",
+      "headline": "SpaceX Announces Lock-Up Waiver for Elon Musk's Contribution of Class A Shares to Trump Accounts",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T04:22:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "8a819efa79bb188bf6bd",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/wuxi-biologics-ireland-wins-partnership-alliance-of-the-year-at-the-2026-pharma-industry-awards-302970148.html",
+      "headline": "WuXi Biologics Ireland Wins Partnership Alliance of the Year at the 2026 Pharma Industry Awards",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T04:18:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "91911feaebd12a3464bd",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/landisgyr-kundigt-absicht-zur-lancierung-eines-neuen-aktienruckkaufprogramms-sowie-zur-vernichtung-eigener-aktien-an-302970211.html",
+      "headline": "Landis+Gyr k\u00fcndigt Absicht zur Lancierung eines neuen Aktienr\u00fcckkaufprogramms sowie zur Vernichtung eigener Aktien an",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T05:45:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "99aa50d22b24d8f179cc",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/aubay-et-cgi-annoncent-un-projet-de-rapprochement-des-activites-daubay-avec-cgi-302970300.html",
+      "headline": "Aubay et CGI annoncent un projet de rapprochement des activit\u00e9s d'Aubay avec CGI",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T06:12:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "9d1e37cfc1f2dfb95a23",
+      "ticker": "MET-PF",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/metlife-data-breach-investigation-edelson-lechtzin-llp-probes-class-action-claims-after-customer-data-is-exposed-302970129.html",
+      "headline": "MetLife Data Breach Investigation: Edelson Lechtzin LLP Probes Class Action Claims After Customer Data Is Exposed",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T03:54:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "METLIFE INC",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "a15a5c643f9e5b8e92c7",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/aubay-and-cgi-announce-a-proposal-to-combine-aubay-operations-with-cgi-302970287.html",
+      "headline": "Aubay and CGI announce a proposal to combine Aubay operations with CGI",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T06:05:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b033620e2e3aee4eb99f",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5MUUpGLXcxUi00OFRINlZDdk42b09jY2JGWFcyeE1mRm9qY2V6RTB6RnF6bkZYY2lfcW15aUtQQ1A4WDh3MDBTZGRlSWdIaG44U3AtSVFjZlIxRTJ3ZEl0M2NrTVZiZw?oc=5",
+      "headline": "iShares VI Public Limited Company - iShares MSCI Europe Mid Cap UCITS ETF (QDVV.MU) Seasonal returns chart - Yahoo Finance UK",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-16T19:15:16+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b58c8f18e12b11ce3942",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/lotte-biologics-to-participate-in-the-2027-jp-morgan-healthcare-conference-302970157.html",
+      "headline": "LOTTE Biologics to Participate in the 2027 J.P. Morgan Healthcare Conference",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T04:29:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b87a997d3422083716dc",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU3V6ckRPNkUwSXVEUlBCZXZUeHM0X0hXVnoyM2tablBvY3Y3RTBLOEFnc0ZGdHJ3QTllOG5CamYtaG94SldzQnpqbVh5TFNZb01fV1A3eU9LOE5UNi1sZkhwZmVSQmJBQzdtbmZiWUtvcGlXSTVRYUhnQUx4eWhsTk9DV2MwRjhDQ2dBWkhPdlo2VFVqRzFHVEFtTmNnWWM?oc=5",
+      "headline": "TSMC confirms new $22.6 billion factory in Texas - Reuters",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T01:37:52+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "c75af759d56f5a966ffc",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/pickleball-building-bridges-of-friendship-between-china-and-the-us-302970237.html",
+      "headline": "Pickleball: Building Bridges of Friendship Between China and the U.S.",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T05:39:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "cc4a3ce356a4ce040b13",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPeDBQamNBM1NyR19nSDVoVUM1ckxiZGtrTm45RURvZGJvbW91aHRNU21EbHc2ZC0zbWUzZlZ1MUtHNk42LU1XR29ZbGhlZU5aV05ETVhfNF8wUklXR3AtclAwNE5yaVNJNU12TF9hVEdRN0ZTLThZNVVkRTBrd01IRDdzRHU0aDhTSFVJeEtoMWVSTlBxUjdfNGh6MjhoM1B6QXZBNGZ1a0txVFBiMzlud1RxVDdLS1dPRHZ3OHRRbUg?oc=5",
+      "headline": "What Do Australian Clinical Labs' (ASX:ACL) FY26 Results Mean for Its Pathology Business? - Kalkine",
+      "ticker_pointers": [
+        "ACL"
+      ],
+      "published_at_utc": "2026-12-17T04:13:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e03c0b8fdafbae530873",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/lotte-biologics-to-participate-in-the-2027-jp-morgan-healthcare-conference-302970147.html",
+      "headline": "LOTTE Biologics to Participate in the 2027 J.P. Morgan Healthcare Conference",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T04:17:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "eb70e2194404aebe6528",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/xcmg-lance-la-septieme-phase-du-projet--africa-water-cellar--en-ethiopie-302970243.html",
+      "headline": "XCMG lance la septi\u00e8me phase du projet \u00ab Africa Water Cellar \u00bb en \u00c9thiopie",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T05:42:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ee59e6064270268bac58",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/aubay-and-cgi-announce-a-proposal-to-combine-aubay-operations-with-cgi-302970253.html",
+      "headline": "Aubay and CGI announce a proposal to combine Aubay operations with CGI",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T06:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "efd2aa58e2050183ca95",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/primax-and-merry-strategic-partnership-to-drive-growth-in-multimodal-sensing-and-edge-ai-302970284.html",
+      "headline": "Primax and Merry Strategic Partnership to Drive Growth in Multimodal Sensing and Edge AI",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T06:04:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "f229c627e9045a88fa86",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/sinolink-financial-holding-leverages-cross-border-synergies-to-deepen-financial-services-helping-consolidate-hong-kongs-status-as-an-international-financial-centre-302970226.html",
+      "headline": "Sinolink Financial Holding leverages cross-border synergies to deepen financial services, helping consolidate Hong Kong's status as an international financial centre",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T05:30:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "fb823ea0ab6754754b28",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/albanesecormier-expands-texas-footprint-with-acquisition-of-the-fountains-at-farah-a-595-061-square-foot-power-lifestyle-center-in-el-paso-872767595.html",
+      "headline": "AlbaneseCormier Expands Texas Footprint with Acquisition of The Fountains at Farah, a 595,061 Square Foot Power-Lifestyle Center in El Paso",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T04:21:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "last_observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    }
+  ]
+}
