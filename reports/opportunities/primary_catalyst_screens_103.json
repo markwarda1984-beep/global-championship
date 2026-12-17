@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-17T11:16:27.947448+00:00",
+  "published_at_utc": "2026-12-17T16:17:52.268479+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -54,8 +54,8 @@
     },
     "EARNINGS_CATALYSTS": {
       "google": {
-        "status": "EMPTY_VALID_FEED",
-        "count": 0
+        "status": "OK",
+        "count": 1
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -65,7 +65,7 @@
     "SMMT_WATCH": {
       "google": {
         "status": "OK",
-        "count": 8
+        "count": 10
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -75,7 +75,7 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 6
+        "count": 7
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -83,17 +83,15 @@
       }
     },
     "fda_calendar": {
-      "status": "NO_PARSED_EVENTS_REVIEW_COVERAGE",
-      "count": 0,
+      "status": "UNAVAILABLE",
       "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
-      "response_sha256": "cd5e681ab5b16d2f0c2736b60e35f58f414c9de647aba7df245af3af92acd2ea",
-      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+      "error": "HTTPError"
     },
     "clinicaltrials_phase3": {
       "status": "OK",
-      "count": 74,
+      "count": 75,
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "response_sha256": "3181c33308aa82968eab9178993df8efc21ff21b3e424e310665eee9bc9ae524",
+      "response_sha256": "93d9c9561969ed449ed65dcc03f22c89c6335fcd5be98f1f70774b31fccb694a",
       "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
     },
     "fda_notice_fallback": {
@@ -108,7 +106,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
         "query": null,
-        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
+        "observed_at_utc": "2026-12-17T16:17:52.268479+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_technology": {
@@ -116,7 +114,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
+        "observed_at_utc": "2026-12-17T16:17:52.268479+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_biotech": {
@@ -124,38 +122,37 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
+        "observed_at_utc": "2026-12-17T16:17:52.268479+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_drugs": {
-        "status": "EMPTY_OR_NO_RECENT_ROWS_COVERAGE_UNVERIFIED",
+        "status": "UNAVAILABLE",
         "count": 0,
         "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
-        "query": null,
-        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
-        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+        "error": "HTTPError",
+        "http_status": 404
       },
       "prn_all": {
         "status": "LEADS_RETRIEVED",
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
+        "observed_at_utc": "2026-12-17T16:17:52.268479+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_press": {
-        "status": "EMPTY_OR_NO_RECENT_ROWS_COVERAGE_UNVERIFIED",
+        "status": "UNAVAILABLE",
         "count": 0,
         "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
-        "query": null,
-        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
-        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+        "error": "HTTPError",
+        "http_status": 404
       },
       "fda_official_html": {
-        "status": "LEADS_RETRIEVED",
-        "count": 10,
+        "status": "UNAVAILABLE",
+        "count": 0,
         "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
-        "coverage": "Official dated links; verify linked announcement"
+        "error": "HTTPError",
+        "http_status": 404
       },
       "openfda_drugsfda": {
         "status": "LEADS_RETRIEVED",
@@ -172,30 +169,31 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
+        "observed_at_utc": "2026-12-17T16:17:52.268479+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "reddit_asx": {
         "status": "LEADS_RETRIEVED",
-        "count": 8,
+        "count": 9,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
+        "observed_at_utc": "2026-12-17T16:17:52.268479+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "hotcopper": {
-        "status": "UNAVAILABLE",
-        "count": 0,
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
         "source_url": "https://news.google.com/rss/search",
-        "error": "HTTPError",
-        "http_status": 429
+        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-17T16:17:52.268479+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "stocktwits": {
         "status": "LEADS_RETRIEVED",
         "count": 29,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
+        "observed_at_utc": "2026-12-17T16:17:52.268479+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "public_x": {
@@ -203,19 +201,12 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
+        "observed_at_utc": "2026-12-17T16:17:52.268479+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       }
     },
     "social_lead_count": 40,
     "social_lead_sample": [
-      {
-        "title": "Anthropic Is Now Valued at $2.31 Trillion while NVIDIA\u2019s Valuation is down to $3.07 Trillion. - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRWZmcWJGd183Z1UxV0ptYUZ5UFpFZHltcDlQcS1wbVFuWldrU3pBb1V1YzVqT2dQMkd4c2JkN0hIanc0eklvODVTVzZncVNpaUg0LUtOTUxpNEhxcFhuR0l4X0tWdi12NGZfZnZPa256TjNSUDBqaElVSUNJcDg2anZPZy1JSV9rQlhhMUZkV1ItbndPZV9SbWpWNA?oc=5",
-        "published_at_utc": "2026-12-14T16:39:33+00:00",
-        "provider": "reddit_stocks",
-        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
-      },
       {
         "title": "The Anthropic Paradox - Reddit",
         "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9CdzhLUTRCb0Nuc2xMbXZKZTZQTkVDbUdhYVZfWUZHZGpHbzZZSjZwUzRCTVh4WnFXNnNqWE9WWmJ0akZhZzZBWlZtSTUtYUpKNjBzT0tucmk2YlB5M3FBSTRBX0hkZF9vQ2lxZWZrY01MMDJra21SS3ZiZw?oc=5",
@@ -224,16 +215,16 @@
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
       {
-        "title": "Oracle stock pops on earnings beat and 80% jump in cloud revenue - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZlBvUHJVbGVkcmtzRVVXNXhMQnU4eGFRYWpCYU5xejNtSk9WQm51cGVaME96U040WjFoUnV3VHFyOF9hOElUZEx5Wms5YkxuRF82bk5zUVl4ZVBPNGhNcTdndksyY2J5Vmd3Y3lSUURydE1oMU5kMDA2TXUtdDh5LTNNVjdkUkFZX3EwVWpOeFRvY2kwc1JfdUJKRFkwdnJt?oc=5",
-        "published_at_utc": "2026-12-14T21:19:59+00:00",
+        "title": "Anthropic Is Now Valued at $2.31 Trillion while NVIDIA\u2019s Valuation is down to $3.07 Trillion. - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRWZmcWJGd183Z1UxV0ptYUZ5UFpFZHltcDlQcS1wbVFuWldrU3pBb1V1YzVqT2dQMkd4c2JkN0hIanc0eklvODVTVzZncVNpaUg0LUtOTUxpNEhxcFhuR0l4X0tWdi12NGZfZnZPa256TjNSUDBqaElVSUNJcDg2anZPZy1JSV9rQlhhMUZkV1ItbndPZV9SbWpWNA?oc=5",
+        "published_at_utc": "2026-12-14T16:39:33+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
       {
-        "title": "Nvidia's Huang discloses more foreign affairs, deepening security concerns - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONjhSUF8yckV2ZlRDQW81bWRjMDN6UDBiOFg4Y0xfVjc5UHJhUW8wRk0tUGxneXVMN2pUVVE0Vy1QRHluel8zamZHUEt5clhNVG5aN3ZxZ0ZfNkRtV01Qckltdl9iS1FHc2tFWHgyVnFYM1BMRlRORlJTSFdaOFNxeXVaN3M1YnRvRHNqTkdGaVI5M3l1UHB1RzdB?oc=5",
-        "published_at_utc": "2026-12-16T03:45:27+00:00",
+        "title": "Oracle stock pops on earnings beat and 80% jump in cloud revenue - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZlBvUHJVbGVkcmtzRVVXNXhMQnU4eGFRYWpCYU5xejNtSk9WQm51cGVaME96U040WjFoUnV3VHFyOF9hOElUZEx5Wms5YkxuRF82bk5zUVl4ZVBPNGhNcTdndksyY2J5Vmd3Y3lSUURydE1oMU5kMDA2TXUtdDh5LTNNVjdkUkFZX3EwVWpOeFRvY2kwc1JfdUJKRFkwdnJt?oc=5",
+        "published_at_utc": "2026-12-14T21:19:59+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
@@ -250,6 +241,13 @@
         "published_at_utc": "2026-12-16T17:31:57+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Dow tumbles nearly 800 points and wipes out 2026 gains as Nvidia shares drop - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdURWVUpwV2RuR2UydFZnQXl5RjhzYXNCLUl6Z0YzbUtDWGQ1ZHhNR1kybXpVQVNfRFZxUXhYaUxGYnVlbVJYaDlXUkl5aDFWZUFUMkxKVFpGd2FVb25XT05vUUZkVEt2N0xUZ0JtdkJ5eVotdkc0emFvTzVvNmN6U3N0WFlrY2x0NFdUc1I4Nlc3RXNmZFRZd3N4UjltaTg?oc=5",
+        "published_at_utc": "2026-12-15T21:06:58+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       }
     ]
   },
@@ -257,7 +255,7 @@
   "candidates": [
     {
       "ticker": "AA",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526499474/0001193125-26-499474-index.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526500410/0001193125-26-500410-index.htm",
       "status": "PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED",
       "issuer_windows": [],
       "material_flags": [
@@ -269,60 +267,103 @@
       "primary_event_validated": false,
       "documents": [
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526499474/d170864dex991.htm",
-          "sha256": "7b7c33a3401f6bfc0b7b7ca4aca1e4f84ca664fb71a9b5baa39cea044f7d6ca3"
+          "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526500410/d208876dex991.htm",
+          "sha256": "b42aa9059662d762787421cf9e9dc3bcfce5b942cf924dcab02dab8063464207"
         }
       ],
-      "observed_at_utc": "2026-12-17T11:16:50.568362+00:00"
+      "observed_at_utc": "2026-12-17T16:18:02.447724+00:00"
     },
     {
-      "ticker": "AEC",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1519469/000117184326008079/0001171843-26-008079-index.htm",
+      "ticker": "ACN",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/0001467373-26-000056-index.htm",
+      "status": "PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED",
+      "issuer_windows": [],
+      "material_flags": [
+        "financial results",
+        "guidance"
+      ],
+      "risk_flags": [],
+      "primary_event_validated": false,
+      "documents": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/q1fy27earnings8-kexhibit.htm",
+          "sha256": "6275be9b2c284da301cd8fba24dad810bafec8bc6a160be4d9ae2adbe6b7e6a9"
+        }
+      ],
+      "observed_at_utc": "2026-12-17T16:18:02.807023+00:00"
+    },
+    {
+      "ticker": "AGCC",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2060016/000121390026130292/0001213900-26-130292-index.htm",
+      "status": "PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED",
+      "issuer_windows": [],
+      "material_flags": [],
+      "risk_flags": [],
+      "primary_event_validated": false,
+      "documents": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2060016/000121390026130292/0001213900-26-130292-index.htm",
+          "sha256": "387e15a7b90efeac05acbaf291fcdc78db997e4615c92ebf3cf5fc9a8bd9e6f3"
+        }
+      ],
+      "observed_at_utc": "2026-12-17T16:18:02.866026+00:00"
+    },
+    {
+      "ticker": "AIBZ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2100457/000106299326006592/0001062993-26-006592-index.htm",
       "status": "PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED",
       "issuer_windows": [
         {
-          "issuer_window_text": "April 2026",
-          "excerpt": "n and production acceleration. Receipt of mining permit for the JD-8 Mine: following feedback from the relevant government agencies, the Company submitted the Revised Plan of Operations to both DOE and DRMS in April 2026. In October 2026, the Colorado Mined Land Reclamation Board approved the JD-8 mining permit application and, following the Company\u2019s posting of the required re",
+          "issuer_window_text": "January 2027",
+          "excerpt": "s been secured for backup power, with the power build-out expected to proceed in parallel with the facility itself. Bitzero expects to provide milestone updates on building permits and connection agreements in January 2027. Management Commentary \"For an AI tenant, the value of a megawatt depends on when it can be put to work,\" said Mohammed Bakhashwain, Founder and CEO of Bitze",
           "date_status": "UNREVIEWED_ISSUER_WINDOW_EXACT_DATE_UNKNOWN",
           "event_date": null,
-          "source_url": "https://www.sec.gov/Archives/edgar/data/1519469/000117184326008079/exh_991.htm",
-          "source_document_sha256": "07fdaf38d8e5d5a5384cfd6d9cc360a7634cb73cf2743763ad7e1be1b27c68eb"
-        },
-        {
-          "issuer_window_text": "early 2028",
-          "excerpt": "er \u2013 and more direct - access to ore at the Wood mine could provide meaningful capex reduction and an accelerated path to production. The Company continues to execute on its plan to reach uranium production in early 2028. \u201cAnfield is proud to contribute to the national effort to expand domestic nuclear capacity and strengthen U.S. energy security.\u201d This progress aligns with Anf",
-          "date_status": "UNREVIEWED_ISSUER_WINDOW_EXACT_DATE_UNKNOWN",
-          "event_date": null,
-          "source_url": "https://www.sec.gov/Archives/edgar/data/1519469/000117184326008079/exh_991.htm",
-          "source_document_sha256": "07fdaf38d8e5d5a5384cfd6d9cc360a7634cb73cf2743763ad7e1be1b27c68eb"
-        },
-        {
-          "issuer_window_text": "early 2028",
-          "excerpt": "d; potential alternative access to the Wood mine and any resulting capital cost reduction or acceleration of production; the planned drilling program at SM-18; the Company\u2019s plan to reach uranium production in early 2028; the receipt of regulatory approvals for the debt settlement transactions; and uranium market conditions. Forward-looking statements involve risks, uncertainti",
-          "date_status": "UNREVIEWED_ISSUER_WINDOW_EXACT_DATE_UNKNOWN",
-          "event_date": null,
-          "source_url": "https://www.sec.gov/Archives/edgar/data/1519469/000117184326008079/exh_991.htm",
-          "source_document_sha256": "07fdaf38d8e5d5a5384cfd6d9cc360a7634cb73cf2743763ad7e1be1b27c68eb"
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2100457/000106299326006592/exhibit99-1.htm",
+          "source_document_sha256": "0cabb8648fa0e5ee721dcb2c4a6599d27817ecc48ea9d121e31257b5eebfe030"
         }
       ],
       "material_flags": [],
+      "risk_flags": [
+        "dilution"
+      ],
+      "primary_event_validated": false,
+      "documents": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2100457/000106299326006592/form6k.htm",
+          "sha256": "6193eb3b6ea71bdd23d7f48b5e8b35eca270423dcc1081add8d7eae9306d7542"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2100457/000106299326006592/exhibit99-1.htm",
+          "sha256": "0cabb8648fa0e5ee721dcb2c4a6599d27817ecc48ea9d121e31257b5eebfe030"
+        }
+      ],
+      "observed_at_utc": "2026-12-17T16:18:03.093673+00:00"
+    },
+    {
+      "ticker": "ALAR",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1725332/000121390026130301/0001213900-26-130301-index.htm",
+      "status": "PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED",
+      "issuer_windows": [],
+      "material_flags": [
+        "financial results"
+      ],
       "risk_flags": [],
       "primary_event_validated": false,
       "documents": [
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1519469/000117184326008079/f6k_121626.htm",
-          "sha256": "fda910f531411c3bc7984c94b0814b96d99312a1c4e1e3d1ec278a4821ad3864"
+          "url": "https://www.sec.gov/Archives/edgar/data/1725332/000121390026130301/ea0315850-6k_alarum.htm",
+          "sha256": "fb5cb625750247c6e0d8725ce36caef633bc0c8c5d37295ee20f10d177a88707"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1519469/000117184326008079/exh_991.htm",
-          "sha256": "07fdaf38d8e5d5a5384cfd6d9cc360a7634cb73cf2743763ad7e1be1b27c68eb"
+          "url": "https://www.sec.gov/Archives/edgar/data/1725332/000121390026130301/ea031585001ex99-1.htm",
+          "sha256": "8bd4ba6b1e28d605994c5a9a1e5d378c2b1d553789e16be6d4ed40ab9283984b"
         }
       ],
-      "observed_at_utc": "2026-12-17T11:16:50.894173+00:00"
+      "observed_at_utc": "2026-12-17T16:18:03.281003+00:00"
     },
     {
-      "ticker": "AIAI",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/2096362/000149315226057050/0001493152-26-057050-index.htm",
+      "ticker": "ALL-PJ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000168/0000899051-26-000168-index.htm",
       "status": "PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED",
       "issuer_windows": [],
       "material_flags": [],
@@ -330,15 +371,15 @@
       "primary_event_validated": false,
       "documents": [
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/2096362/000149315226057050/0001493152-26-057050-index.htm",
-          "sha256": "53ed54187a230e9a02bc9dba036016bcf5c667ff5341c7b89c685030e8c83fa5"
+          "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000168/exhibit99newsrelease121726.htm",
+          "sha256": "138e285f9938fc6df1edbda71d4e225b61f8351ad2200f92135949b06519b986"
         }
       ],
-      "observed_at_utc": "2026-12-17T11:16:50.930707+00:00"
+      "observed_at_utc": "2026-12-17T16:18:03.382922+00:00"
     },
     {
-      "ticker": "AIFU",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1413855/000121390026129926/0001213900-26-129926-index.htm",
+      "ticker": "ALPS",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2025774/000149315226057146/0001493152-26-057146-index.htm",
       "status": "PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED",
       "issuer_windows": [],
       "material_flags": [],
@@ -346,97 +387,43 @@
       "primary_event_validated": false,
       "documents": [
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1413855/000121390026129926/ea0315546-6k_aifu.htm",
-          "sha256": "5942717ead5d12faff05379e3fce1802a5b609651f12ad13531b2ce613e2a5df"
+          "url": "https://www.sec.gov/Archives/edgar/data/2025774/000149315226057146/form6-k.htm",
+          "sha256": "63ab0c4b8886b3625b78a8378cdc379dd8d05406b65a5a0cbff0a8e9320b3b3f"
         },
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1413855/000121390026129926/ea031554601ex99-1.htm",
-          "sha256": "d51c3eda5a70a3631a9f7cba831869c779a91a03e32b0df76ce7ef71cffaf2ff"
+          "url": "https://www.sec.gov/Archives/edgar/data/2025774/000149315226057146/ex99-1.htm",
+          "sha256": "1047c3ed8ccdc1df5ad6e1589a50e4d8ce57d3c3655921b8ff7fdc14aa3fb301"
         }
       ],
-      "observed_at_utc": "2026-12-17T11:16:51.153816+00:00"
+      "observed_at_utc": "2026-12-17T16:18:03.586389+00:00"
     },
     {
-      "ticker": "AIRE",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1859199/000121390026130172/0001213900-26-130172-index.htm",
+      "ticker": "AQMS",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1621832/000143774926040093/0001437749-26-040093-index.htm",
       "status": "PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED",
       "issuer_windows": [],
-      "material_flags": [],
-      "risk_flags": [],
+      "material_flags": [
+        "clinical results",
+        "commercial launch",
+        "fda"
+      ],
+      "risk_flags": [
+        "convertible",
+        "private placement"
+      ],
       "primary_event_validated": false,
       "documents": [
         {
-          "url": "https://www.sec.gov/Archives/edgar/data/1859199/000121390026130172/0001213900-26-130172-index.htm",
-          "sha256": "bfedb037d6da940ebdab8b8fb967355c7482371325800a4bf723cc1ac382b789"
+          "url": "https://www.sec.gov/Archives/edgar/data/1621832/000143774926040093/ex_1059704.htm",
+          "sha256": "b8b7c102c90a2e5e2d0590030c2217e63d534c2b21552dfcf06bcb2243871800"
         }
       ],
-      "observed_at_utc": "2026-12-17T11:16:51.200402+00:00"
-    },
-    {
-      "ticker": "ANDE",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/821026/000082102626000163/0000821026-26-000163-index.htm",
-      "status": "PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED",
-      "issuer_windows": [
-        {
-          "issuer_window_text": "Q3 2027",
-          "excerpt": " and Indiana, increasing The Andersons\u2019 annual ethanol production capacity by more than 40 percent. With the completion of this transaction, and the Clymers, Indiana debottlenecking project, to be completed in Q3 2027, The Andersons\u2019 combined ethanol production platform is expected to produce over 760 million gallons annually. \u201cHarvestone aligns exceptionally well with our R",
-          "date_status": "UNREVIEWED_ISSUER_WINDOW_EXACT_DATE_UNKNOWN",
-          "event_date": null,
-          "source_url": "https://www.sec.gov/Archives/edgar/data/821026/000082102626000163/ande_harvestoneclosingpres.htm",
-          "source_document_sha256": "52a26d51421520ecea79d757b5efe4f70818178d6bd1dfe9b57d42837a26f16d"
-        }
-      ],
-      "material_flags": [],
-      "risk_flags": [],
-      "primary_event_validated": false,
-      "documents": [
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/821026/000082102626000163/ande_harvestoneclosingpres.htm",
-          "sha256": "52a26d51421520ecea79d757b5efe4f70818178d6bd1dfe9b57d42837a26f16d"
-        }
-      ],
-      "observed_at_utc": "2026-12-17T11:16:51.353528+00:00"
-    },
-    {
-      "ticker": "ARGX",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1697862/000110465926137865/0001104659-26-137865-index.htm",
-      "status": "PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED",
-      "issuer_windows": [],
-      "material_flags": [],
-      "risk_flags": [],
-      "primary_event_validated": false,
-      "documents": [
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1697862/000110465926137865/tm2632000d1_6k.htm",
-          "sha256": "cc7b9f4fb30f60b678a3d8c38fa53087afc3287cc42f68a088df4b21549ffd7b"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1697862/000110465926137865/tm2632000d1_ex99-1.htm",
-          "sha256": "c2236b93b4cebd96e6ec25bb6ec4974c9b86f81dc797d643b021e29fe0dd6521"
-        }
-      ],
-      "observed_at_utc": "2026-12-17T11:16:51.451594+00:00"
-    },
-    {
-      "ticker": "ASAN",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1477720/000162828026079881/0001628280-26-079881-index.htm",
-      "status": "PRIMARY_TEXT_SCREENED_NOT_ECONOMICS_REVIEWED",
-      "issuer_windows": [],
-      "material_flags": [],
-      "risk_flags": [],
-      "primary_event_validated": false,
-      "documents": [
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1477720/000162828026079881/0001628280-26-079881-index.htm",
-          "sha256": "1f140db34b868d680098f63fe41619134affe8f36d5fd0bc46ee011cc2979b72"
-        }
-      ],
-      "observed_at_utc": "2026-12-17T11:16:51.532739+00:00"
+      "observed_at_utc": "2026-12-17T16:18:03.695003+00:00"
     }
   ],
   "coverage": {
     "screens": 8,
-    "issuer_window_leads": 4
+    "issuer_window_leads": 1
   },
   "limitations": "Issuer wording only; quarter/month windows are not invented exact event dates."
 }
