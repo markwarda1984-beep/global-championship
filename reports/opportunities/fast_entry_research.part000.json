@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-17T06:19:40.120853+00:00",
+  "published_at_utc": "2026-12-17T11:16:27.947448+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -25,7 +25,7 @@
     "BIOTECH_READOUTS": {
       "google": {
         "status": "OK",
-        "count": 16
+        "count": 17
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -35,7 +35,7 @@
     "BIOTECH_FDA": {
       "google": {
         "status": "OK",
-        "count": 1
+        "count": 2
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -54,8 +54,8 @@
     },
     "EARNINGS_CATALYSTS": {
       "google": {
-        "status": "OK",
-        "count": 1
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -75,7 +75,7 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 9
+        "count": 6
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -83,9 +83,11 @@
       }
     },
     "fda_calendar": {
-      "status": "UNAVAILABLE",
+      "status": "NO_PARSED_EVENTS_REVIEW_COVERAGE",
+      "count": 0,
       "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
-      "error": "HTTPError"
+      "response_sha256": "cd5e681ab5b16d2f0c2736b60e35f58f414c9de647aba7df245af3af92acd2ea",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
     },
     "clinicaltrials_phase3": {
       "status": "OK",
@@ -106,7 +108,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
         "query": null,
-        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_technology": {
@@ -114,7 +116,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_biotech": {
@@ -122,37 +124,38 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_drugs": {
-        "status": "UNAVAILABLE",
+        "status": "EMPTY_OR_NO_RECENT_ROWS_COVERAGE_UNVERIFIED",
         "count": 0,
         "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
-        "error": "HTTPError",
-        "http_status": 404
+        "query": null,
+        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_all": {
         "status": "LEADS_RETRIEVED",
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_press": {
-        "status": "UNAVAILABLE",
+        "status": "EMPTY_OR_NO_RECENT_ROWS_COVERAGE_UNVERIFIED",
         "count": 0,
         "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
-        "error": "HTTPError",
-        "http_status": 404
+        "query": null,
+        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_official_html": {
-        "status": "UNAVAILABLE",
-        "count": 0,
+        "status": "LEADS_RETRIEVED",
+        "count": 10,
         "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
-        "error": "HTTPError",
-        "http_status": 404
+        "coverage": "Official dated links; verify linked announcement"
       },
       "openfda_drugsfda": {
         "status": "LEADS_RETRIEVED",
@@ -169,31 +172,30 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "reddit_asx": {
         "status": "LEADS_RETRIEVED",
-        "count": 10,
+        "count": 8,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "hotcopper": {
-        "status": "LEADS_RETRIEVED",
-        "count": 30,
+        "status": "UNAVAILABLE",
+        "count": 0,
         "source_url": "https://news.google.com/rss/search",
-        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
-        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+        "error": "HTTPError",
+        "http_status": 429
       },
       "stocktwits": {
         "status": "LEADS_RETRIEVED",
-        "count": 28,
+        "count": 29,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "public_x": {
@@ -201,7 +203,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-17T06:19:40.120853+00:00",
+        "observed_at_utc": "2026-12-17T11:16:27.947448+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       }
     },
@@ -386,15 +388,15 @@
       "priority_reason": "REVIEWED_CATALYST_WITHIN_14_DAYS"
     },
     {
-      "lead_id": "7c9f0c91210cd1665e53",
+      "lead_id": "eb19fe82e45f2fa96793",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNWVM1bzFsTGpJMW56M2xwWVd3bjNoaUszbF9hYUNQdzRzY2w3dURuV0p0RlJxR2pWdDJvNjl6bzFPMlR3TGlKZXBBSXBMcmFzNkVwNVJXSWN4Y1FBN2s5Q1lOcW55UzctRXJKQ2hUblVBdjhfVDA3SndNQTZKeG1TX25pd3ozX3gwUzR5b0dYYklzTWYxVXBsS2ZheGpxUXhqNHBfVG15ZGdzYS1vd2lxRnFReDhzTjNQM0xXY0U3ai0yaVVvamtzY2pBOUZtaGMzUEQ3cjQxRQ?oc=5",
-      "headline": "Australian Agricultural Company (ASX:AAC) Separates Beef Earnings From Herd Valuation in Half-Year Results - Kalkine",
+      "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZmxzdi02TklLSEJtS0c2MDdYYkw2YURVM2M3RDZpZ2I3cDBwaVRENXRlMmdTV3hBOUlZeEx5LTd0OGk0Y21mTHFIYTZvc3l2QURRd2xGcEhuWFVtUEU4S0tpSVFmRTVWajhBLUZ5bURNNTdrNEREOXZYeFJwVF92NWFtR3A3TkdKQks5LXNaWWJpbW15ZjVQMEdNY3dGWVZhN3FVaE4zeURlVWI3TXpMZFV4RVlvTHpkSEhuX3F2OXJxaUdvbzd5TlNEU3phczhHRWFzQw?oc=5",
+      "headline": "What Do Cogstate's (ASX:CGS) Record FY26 Results and Contract Wins Mean for Its Clinical Trial Business? - Kalkine",
       "ticker_pointers": [
-        "AAC"
+        "CGS"
       ],
-      "published_at_utc": "2026-12-14T12:55:00+00:00",
+      "published_at_utc": "2026-12-17T08:35:00+00:00",
       "region": "Asia_Pacific",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -407,15 +409,15 @@
       "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
     },
     {
-      "lead_id": "cb39d9b7f6da84f114bd",
+      "lead_id": "7c9f0c91210cd1665e53",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQOFlrQnBzc2hLbjNNM0E1SjdLRk1OMjM0TUk5Mmh1YmNqTnFxUGNuYmZaclEtdm9FREpaWUtXY3l0dnBPYk40YjhoOENpSUxiNEQ2Qk5jaHFWQ1hSN1BXOEpHdG42aEh3UGEwQXZxS3BPVjk5aVByeFI5UmNwbWtZdDNjTk5NS1lwTWhCRjVZdXY4ZVJyeXZxby1tVXgyN0FDRFo5WEpB?oc=5",
-      "headline": "What Does Macquarie's 1H27 Result Mean for Its Earnings Mix (ASX:MQG)? - Kalkine",
+      "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNWVM1bzFsTGpJMW56M2xwWVd3bjNoaUszbF9hYUNQdzRzY2w3dURuV0p0RlJxR2pWdDJvNjl6bzFPMlR3TGlKZXBBSXBMcmFzNkVwNVJXSWN4Y1FBN2s5Q1lOcW55UzctRXJKQ2hUblVBdjhfVDA3SndNQTZKeG1TX25pd3ozX3gwUzR5b0dYYklzTWYxVXBsS2ZheGpxUXhqNHBfVG15ZGdzYS1vd2lxRnFReDhzTjNQM0xXY0U3ai0yaVVvamtzY2pBOUZtaGMzUEQ3cjQxRQ?oc=5",
+      "headline": "Australian Agricultural Company (ASX:AAC) Separates Beef Earnings From Herd Valuation in Half-Year Results - Kalkine",
       "ticker_pointers": [
-        "MQG"
+        "AAC"
       ],
-      "published_at_utc": "2026-12-16T05:57:00+00:00",
+      "published_at_utc": "2026-12-14T12:55:00+00:00",
       "region": "Asia_Pacific",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -449,15 +451,15 @@
       "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
     },
     {
-      "lead_id": "dcbe97f2b3494d45e797",
+      "lead_id": "cb39d9b7f6da84f114bd",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcm9JMkUxcU1UVDJBd3R0SHZKNkgwU2hDU2xURUNZZ2loa0RzMzUyQ290LWZzN2ttcXhMVzhhbi1VTjhER29xTUp4SG1NSU9kc0xLWXRKaTlKb1lWM1dRNHFiMzNzNVVKOHNQc3pKQTBtR29zdVRDZTcyNXA0elg5T1B2R3FUa1lHRkprcFRLRklVTWNDa3pDZlAtLW1wN1RTYkV4RmlfVmt2Tmh3?oc=5",
-      "headline": "How Is OncoSil Medical (ASX:OSL) Preparing for Its German Clinical Trial? - Kalkine",
+      "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQOFlrQnBzc2hLbjNNM0E1SjdLRk1OMjM0TUk5Mmh1YmNqTnFxUGNuYmZaclEtdm9FREpaWUtXY3l0dnBPYk40YjhoOENpSUxiNEQ2Qk5jaHFWQ1hSN1BXOEpHdG42aEh3UGEwQXZxS3BPVjk5aVByeFI5UmNwbWtZdDNjTk5NS1lwTWhCRjVZdXY4ZVJyeXZxby1tVXgyN0FDRFo5WEpB?oc=5",
+      "headline": "What Does Macquarie's 1H27 Result Mean for Its Earnings Mix (ASX:MQG)? - Kalkine",
       "ticker_pointers": [
-        "OSL"
+        "MQG"
       ],
-      "published_at_utc": "2026-12-16T02:35:00+00:00",
+      "published_at_utc": "2026-12-16T05:57:00+00:00",
       "region": "Asia_Pacific",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -479,6 +481,48 @@
         "CGS"
       ],
       "published_at_utc": "2026-12-16T05:14:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "URGENT_RESEARCH",
+      "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
+    },
+    {
+      "lead_id": "dcbe97f2b3494d45e797",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcm9JMkUxcU1UVDJBd3R0SHZKNkgwU2hDU2xURUNZZ2loa0RzMzUyQ290LWZzN2ttcXhMVzhhbi1VTjhER29xTUp4SG1NSU9kc0xLWXRKaTlKb1lWM1dRNHFiMzNzNVVKOHNQc3pKQTBtR29zdVRDZTcyNXA0elg5T1B2R3FUa1lHRkprcFRLRklVTWNDa3pDZlAtLW1wN1RTYkV4RmlfVmt2Tmh3?oc=5",
+      "headline": "How Is OncoSil Medical (ASX:OSL) Preparing for Its German Clinical Trial? - Kalkine",
+      "ticker_pointers": [
+        "OSL"
+      ],
+      "published_at_utc": "2026-12-16T02:35:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "URGENT_RESEARCH",
+      "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
+    },
+    {
+      "lead_id": "986b7f127497671bbec6",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcXlnaWxzalZOVzZBYWZZWFFLTV8tOE9HZEtnRGZpU01JeWV2RWJqTFZhWEdtWi1uSHc0NzIwMktZRzdIMFRwYWtZb1c5TWV1T1RBT3RLOVQ0LTN1OS12eG05eXdCRm84QWRHOS1yN3c2U0k5OHZianMyQVVRN1JtWVl1Wmx1dWpwSlFFa0pKSGYxaGU3VVYxdzg0WkctdjVYQmxWemNsYUF2UHEt?oc=5",
+      "headline": "What Do Waterco\u2019s (ASX:WAT) FY26 Earnings Reveal About Its Dividend Outlook? - Kalkine",
+      "ticker_pointers": [
+        "WAT"
+      ],
+      "published_at_utc": "2026-12-17T06:03:00+00:00",
       "region": "Asia_Pacific",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -521,27 +565,6 @@
         "NWS"
       ],
       "published_at_utc": "2026-12-14T06:19:00+00:00",
-      "region": "Asia_Pacific",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "URGENT_RESEARCH",
-      "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
-    },
-    {
-      "lead_id": "d247b6146bda0901397d",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMVY4SWFEY1JoRzZBLTlVWFZ4dlp2SVdvZzNVU2RjY01TQXVVSU1KQTljMzdrTzZHNkNBZGY5cC1nYlRHU0NKT25sa3RXYnc0RzRSTEVPRTZRNXE3dmdOakE5RFo5U3NNdHBtdzU2YWM0aWpxNUVKUGNFNERndG1tUUgtbmp2OTI5N3p4Z2w3WlA0QjUzUG1jNnRhM0VzajFoLUljbG92WE9JX1Q1UWQ1bUtiYWlsZw?oc=5",
-      "headline": "What Does Pro Medicus's (ASX:PME) A$185 Million Northwell Health Contract Involve? - Kalkine",
-      "ticker_pointers": [
-        "PME"
-      ],
-      "published_at_utc": "2026-12-17T01:29:00+00:00",
       "region": "Asia_Pacific",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -680,6 +703,69 @@
       "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
     },
     {
+      "lead_id": "55f0439297a02a08d770",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNY0Z2NG5qRGdIams4NVBCSlhiVm91UUFjMVJLVTB4bjB0TzJPRFhhQm5TUDctbFphSklTUW1hUUFMaWpxc0k4MFM5bWJvNlBlQlNlYmh6MW5Fa291b2ZxUU1ubTZFZFFsaGFoenJPcUJGV0ExZmFzSnZpNUQwZjdrNHQ3S1JQdHVPYjRnQS1KeGV6LUZLa1BXMTdCa29ZdWdMbHI1SmpJV1N5TzRKV25tdlJJSmRGVGdrS3FCcEp1MEhIWGgtZUE?oc=5",
+      "headline": "Monadelphous Group (ASX:MND): Paraburdoo Airport Contract Adds to Kerman's Project Portfolio - Kalkine",
+      "ticker_pointers": [
+        "MND"
+      ],
+      "published_at_utc": "2026-12-17T06:57:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "URGENT_RESEARCH",
+      "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
+    },
+    {
+      "lead_id": "c35907a1932101023f55",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSzBDNG1wZnlYNFo5bW1jb1dsTzJfc1BhM1pSREdnMTVTc0FhaTJ5X08yU2YwQmQ1cHd1em4wNzhreUtwQ19Ya3o1ekhaRkg4ZUpBSGpfejdROW03cDNhOHhkSzhfcGl1UGhzYmNQeER2YlQ1UDJnS2RYZXprUDhYajFFQ3BFc3FfQndWQ0JSV2NjSm5pUm42YjZvdXpROHBUaE9OUXRRc3JRNnFxSnlqSGowQ3N5S1B2Mno4?oc=5",
+      "headline": "What Shaped GrainCorp Limited (ASX:GNC) FY26 Earnings and Its Outlook for FY27? - Kalkine",
+      "ticker_pointers": [
+        "GNC"
+      ],
+      "published_at_utc": "2026-12-11T06:32:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "URGENT_RESEARCH",
+      "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
+    },
+    {
+      "lead_id": "830d5738a725501fd16a",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMm5ZQ0JHdEpvYl8wTlNYaVJkQnZJeklMSmxPbmo5N1RxQmhtQTVBenhEcXY5Um12N1gzR2JnN21heG5qOFdTa3JGR1FMMVdrMlVkSk9DY2RiMWhJY183NHVab2VvdHFLYTJCRFA2MmRqSm9vZjFxcHhHQVhIVW5POUdUWnI0THBjN0tyU3NPOERXcnVRdTVVN2xoUWlUNjQtdG9DLTdXT19BbHRY?oc=5",
+      "headline": "Metcash (ASX:MTS) Grows Revenue as Cost Pressures Reshape Half-Year Earnings - Kalkine",
+      "ticker_pointers": [
+        "MTS"
+      ],
+      "published_at_utc": "2026-12-14T12:55:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "URGENT_RESEARCH",
+      "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
+    },
+    {
       "lead_id": "b1b2dc8867c2801f146b",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
@@ -701,6 +787,27 @@
       "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
     },
     {
+      "lead_id": "9b3ee28ff9b6b3459909",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZG8zX1NRTTBpQ1ZrS2FyQVFnQ3o2WlpyUGxqV1ZSZGJWLVBtZFIxU3hTM2FlN3JkWC13Z2tBdUx4SU1GNGR1dHkxRWVia3lrZDM0TWNDUkdYUzZybWdmMFc0NFFYR214Q1BxV0tfZWdVak14S2QxTzFMVWNTR2FWcU9vZGtGSGc2N3pXRG03TmlWZVU4MGl4MnZNanBubzkwcHNqYlZMczAzdlgtOVVRSG1fYw?oc=5",
+      "headline": "Can AGL Energy (ASX:AGL) Hold Earnings Steady as Batteries Replace Coal? - Kalkine",
+      "ticker_pointers": [
+        "AGL"
+      ],
+      "published_at_utc": "2026-12-11T13:17:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "URGENT_RESEARCH",
+      "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
+    },
+    {
       "lead_id": "c390a3ed4c776425802d",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
@@ -710,6 +817,27 @@
         "WEB"
       ],
       "published_at_utc": "2026-12-15T10:25:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "URGENT_RESEARCH",
+      "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
+    },
+    {
+      "lead_id": "1ad9b2122d815f6cd7dc",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYW1NclM3SVRfUTRDU3BQZ0FjTHZsc1VUZ0l2NzhqRHpfTlR2RURqXzdDOEtYTkV0OC1yZEg5VC1MT25QRWhaOGpoa0sxaUhVa2dfMS1kXzkyTGNObnJEZENQZmE5OEhwNFNTelBpRFF4aFRLamtCalNXMEIxM0drZXAxck5UbWNEYnk2QXdUa3Njd0dNZV96V3EwMlpVUUJIekQ3QkM3NldaMnZqd2ZIaDM2dw?oc=5",
+      "headline": "Can Aspen Group (ASX:APZ) Deliver 20% Earnings Growth from Affordable Housing? - Kalkine",
+      "ticker_pointers": [
+        "APZ"
+      ],
+      "published_at_utc": "2026-12-11T13:17:00+00:00",
       "region": "Asia_Pacific",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -764,58 +892,16 @@
       "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
     },
     {
-      "lead_id": "6ca1d9be43689950bc30",
+      "lead_id": "a2740d215b0db54f3e81",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQRm9JdzJqM3ZiaE5WQjBlbVJDVmNzUVpfLUE2TExiTlRNLTg0bnhzVl9XNnU3dVZWUXBHRk4zd3c3NEFLWEFFdjRId3ZMOU8yN2JoNldKTzFRUkhQeGFEN3dSX2RUQTFNaXhiT0RZMWJIUzFYcWpadlRzQktKVnhVUEwybUlOVVRnRXZuTFJYTXZ0WnR3SE1seXdkMTBVY25TVUVNejhLV1RycjZzR2dibUJYejVtWnRyYXdUWGRsSDN6Z1ZVd1BPMWJ3M2FGcThjMW13?oc=5",
-      "headline": "How Is GQG (ASX:GQG) Managing Earnings as Client Outflows Continue? The Numbers Behind the Fund Manager - Kalkine",
+      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNFBiV2JFVFhNYmR2MVNDT3JIeXhkMEFZLU92TE5CQ29oZFNsbXJTcnduNGZTT0thNWNpV2V5OW81NUJZRGl6VzNJT2FGUlpua1JBUGM4ei03dDFOQlFFVjEtV1pkNkY4Q1Y0REp4ZVRfMk5XTlVEaTN1YzRmRnVfVnJnc3FNaHo4UXlFNkNDdU15VDRhR2RfRUdsOFFINm4wWXBrbUpFOHlaVGtoRlh1bWhlbw?oc=5",
+      "headline": "Aura Biosciences (AURA) Names Michael Goldstein To Board Ahead Of Bel-Sar Phase 3 Readout - Nasdaq",
       "ticker_pointers": [
-        "GQG"
+        "AURA"
       ],
-      "published_at_utc": "2026-12-14T06:34:00+00:00",
-      "region": "Asia_Pacific",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "URGENT_RESEARCH",
-      "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
-    },
-    {
-      "lead_id": "01c5aeab9c78bd709da3",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNG9feml6V05Hc3NUMVlIN3hydnI0RXA1NGh2Ykdlc0lXM18yd1dkV1hOVEJrUkJaakJqcnRrdkFsTU1TdWhYMWZnMzN3YkhWMXIxdkhfcW1lQTVaaEJjQVFWM2xNc3BoWlJZbzBHSE8waDdRN0Q2b1QzMFlkcXBJUExYaG9aXzhmVk1ZVGJVVTV2dzZ2ZWlFQnVJNmZaSVFjLTRLX0VzeDhOQjMwYTZDVVRSb05yVnFZN0RtOUdzSzljS1lRN2FsMjNXVzZfNXdwUF84Vg?oc=5",
-      "headline": "What Does Australian Ethical's Record FY26 Earnings Result Mean for Its Funds Under Management (ASX:AEF)? - Kalkine",
-      "ticker_pointers": [
-        "AEF"
-      ],
-      "published_at_utc": "2026-12-15T09:57:00+00:00",
-      "region": "Asia_Pacific",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "URGENT_RESEARCH",
-      "priority_reason": "RECENT_MATERIAL_HEADLINE_REQUIRES_PRIMARY_CONFIRMATION"
-    },
-    {
-      "lead_id": "ebf5c7fc8c359fb03f51",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPaVV0cGVfV0hwdFhfYVF1RTVEeHgweU9iTnE0YVBMU2lfSGhpVHVNVjZRR0FNREJacTZSLXRfNnhISGhvbUprVDJEcHg2S2J4WXRvQ0NWWkhOLUQ0N2dVdk9wTnFzMURCUTJVYmNnVWxoMUQ1ZVgzQW1zaTFscFpFS3VCNXNkZ0dPT281Zy1RdGs4M3hMWkZBc2N0Q00yOXFsYzFsVEdpYVFOZFZYam5BWXV5cEdBUW1XUFF6eVRTblc2R09iMjgyX0NsSXRwR29MS1U1eGVn?oc=5",
-      "headline": "What Does Stockland's FY26 Result Mean for Its Residential and Investment Management Earnings (ASX:SGP)? - Kalkine",
-      "ticker_pointers": [
-        "SGP"
-      ],
-      "published_at_utc": "2026-12-14T06:17:00+00:00",
-      "region": "Asia_Pacific",
+      "published_at_utc": "2026-12-17T08:11:00+00:00",
+      "region": "BIOTECH_READOUTS",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
       ],
@@ -1350,25 +1436,6 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "ef55bc4f612b0c65e566",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQa2pkSnBNY2x0M09xSEZieDRMdjFrcXBOME0zNjBWelhtWm9pZG5Iclk3VlIwTFdnbF9YWUNYODNMRUx2b210VHNzNnhzNFhCWGRTcmNaUEdqTGhlSzdoN0tHY2t3MUExSUY3dnJQTkgtNThKODF4RVE3Nmg1MjBTVWI2R3ZkeFJxVXlFOVJLYmlLM1NPTUs4b21weFZFYlFTVlRhNkQ5cnRjd9IBrwFBVV95cUxPSUpwM3lYWkpvVHJDZ29WanpQS29TTjkweDR6a00xcWUzRU5OMlJ4Tm5kck5YbXVNdGE5emdZVmZxZUpUeXI2MHhGZUgwVE1MWHBlaEZJVW1uQndmaU95bHhOandMZHdXaE9KLU4wWkI1bGJoWldPWjZFRWdjcDF3aVZYZ2F4MTE0LWx2S0d2Q2pHUzNDaUNHSk5kd2xCc0I5Y1VWel8zdVJESERhRG9N?oc=5",
-      "headline": "Nvidia should do the chip sector a favor and cut its guidance, analyst says as peers slash earnings estimates - CNBC",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-14T05:46:19+00:00",
-      "region": "Americas",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
       "lead_id": "f24e74032b39b55cf841",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
@@ -1416,6 +1483,25 @@
       "headline": "TSMC confirms new $22.6 billion factory in Texas - Reuters",
       "ticker_pointers": [],
       "published_at_utc": "2026-12-17T01:37:52+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "ef55bc4f612b0c65e566",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQa2pkSnBNY2x0M09xSEZieDRMdjFrcXBOME0zNjBWelhtWm9pZG5Iclk3VlIwTFdnbF9YWUNYODNMRUx2b210VHNzNnhzNFhCWGRTcmNaUEdqTGhlSzdoN0tHY2t3MUExSUY3dnJQTkgtNThKODF4RVE3Nmg1MjBTVWI2R3ZkeFJxVXlFOVJLYmlLM1NPTUs4b21weFZFYlFTVlRhNkQ5cnRjd9IBrwFBVV95cUxPSUpwM3lYWkpvVHJDZ29WanpQS29TTjkweDR6a00xcWUzRU5OMlJ4Tm5kck5YbXVNdGE5emdZVmZxZUpUeXI2MHhGZUgwVE1MWHBlaEZJVW1uQndmaU95bHhOandMZHdXaE9KLU4wWkI1bGJoWldPWjZFRWdjcDF3aVZYZ2F4MTE0LWx2S0d2Q2pHUzNDaUNHSk5kd2xCc0I5Y1VWel8zdVJESERhRG9N?oc=5",
+      "headline": "Nvidia should do the chip sector a favor and cut its guidance, analyst says as peers slash earnings estimates - CNBC",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-14T05:46:19+00:00",
       "region": "Americas",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1485,13 +1571,32 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "60ddc2b7158f86ba7439",
+      "lead_id": "963ca45da5bb6574790a",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxPLUZJZ0E0dWxCY254UFZ3Z0Juc25oTUprTWhjVDlmSVdIb003ZjBZX0kweEpFbTVoSWRXdjNEcVRSemdXOGx4VElZRG56RUpUOGd3Ni14cUxQLVZNWXlpOEU5WTc2RTZsaDF2LUJWZWdMc1VwQkJTWHd1MkQ0akhxbjhveVJvSUhhZ193eHdhcFliUHRTcENrdWhMOVktMUZNeTY1ai1ibnd1Z2tFNFBKUEYzckNnQVV6QUI1RUZuM0hIdFlqUW5PblVlZnNhUUdERURDNS00R191bkhNMGdlYnd0cGw2ekFMZXU4R1kxc1pNVE5nTG5FbDlSbmlwN21mVi1CdkI4bjQwSUJzWktqOENoamVrclRKZWtRQWlZMmJLcDE2ejhOc3RneThrRHdoanRDLXMweFJON2fSAcACQVVfeXFMTjRfb1JVQjlLcnpBamVhQ2JrYU9MbkFIQ1J1eXpVZFQ2Tl9oTmNvcGp3azg1LUIzTVNXNkNFT0w1WnpLQzNucmJ5NHV5UGY2SUN6cEZLY3BhOUtfODJfM0xCd0tQM3V5dEszcWdEVUd1NDdEaEI3MVJaMzdWV0I3RUIzR3lvRVQ1d25CYnBzSHFMZzFkZVVZRGM5NzdwY2tKY1pzdjBKSk1mZnhpdlJBZUJVTnJINGpvNEU4aXJCVEhCNHdMN3c0X0JPSXVoek5pWUl3RjVIV2txM253VmtMXzNyU2ItOGNGZzlfVGNGSVVyVElBUFhvMW5FSTVDZG9vR3B6bzVMS3Y4d1RWMWd0NUI0c2EyWGphYUNUVjNSZG1ZYkNsNTRQV093eGhscC04YllwRkI4ZEF2ZHQ2Yi0tSnc?oc=5",
-      "headline": "India's critical minerals contract with Canada hits a China reality check - The Economic Times",
+      "source_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE05V1RmR2JtbjVQMU41V1FFTXhndmlBUy1QN0FvdHo2bFVRbkRXLWRXVVVaNmVTcXVMd3ljbTRHc21FYkxqWDFYUGVPU0taUUFwc0FhM3lLWQ?oc=5",
+      "headline": "Earnings Calendar for: - Yahoo Finance",
       "ticker_pointers": [],
-      "published_at_utc": "2026-12-15T08:00:00+00:00",
+      "published_at_utc": "2026-12-13T08:00:00+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "f4aee1c498b369ee8b5a",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5YTmI5RlR6b2drYzdCVER3aUJLSEsxYjhmVE9FU2l3U2F0NEo5RTNNNWpyYVdnMzg2bTVXMi1Nc1Zmb3k0UGRCRmxjb3hORDVMNTYwa0lSN204LU96bVlBaDRuOFRKbUhDMmlvWGZoX05kZzlpQmc?oc=5",
+      "headline": "KOSPI Barely Holds 5,064 Line... Expectations for Bargain Hunting Rise on Sharp U.S. Semiconductor Rebound - BigGo Finance",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-12T22:55:00+00:00",
       "region": "Americas",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1544,13 +1649,15 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "bd14f0a443cae5561ea4",
+      "lead_id": "002d09431fb3d6a1a210",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOaWE5bnN3S0dXeTQxdC05V1VFUkZ6NW1KOGIxN096U2hyTnQwYmtqak1sTHdrQ1pUdkdkS3lFbXRfc2pzZ1k5d3RmY2hrYjBGQjMwNk1lSFhaa2NzNHVyOVlySVE1dUFSUzVzRzZOeXJvZm1EbGZaZXdLNlNZcnhnRUp2LU53US11ckFyMWNB?oc=5",
-      "headline": "Apple-Micron $8.5 Billion Deal Lifts Semiconductor Stocks, Nasdaq Rises 1.5% - \uc870\uc120\uc77c\ubcf4",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-16T23:58:29+00:00",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1KaFRKd2R1MkR1cVVFRkJiRXhRSGhfQTNyNFZaYlowQWdkelJ1d3JET3gxRnhlQ2pIWTROWW1RMTVkcGZMSkY4VE91WmVfWTRhanpOdw?oc=5",
+      "headline": "Barrick Mining Corporation (ABX.TO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+      "ticker_pointers": [
+        "ABX.TO"
+      ],
+      "published_at_utc": "2026-12-16T01:47:56+00:00",
       "region": "Americas",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1563,15 +1670,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "002d09431fb3d6a1a210",
+      "lead_id": "2e79dd93d6228e392b2d",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1KaFRKd2R1MkR1cVVFRkJiRXhRSGhfQTNyNFZaYlowQWdkelJ1d3JET3gxRnhlQ2pIWTROWW1RMTVkcGZMSkY4VE91WmVfWTRhanpOdw?oc=5",
-      "headline": "Barrick Mining Corporation (ABX.TO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
-      "ticker_pointers": [
-        "ABX.TO"
-      ],
-      "published_at_utc": "2026-12-16T01:47:56+00:00",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5mR1JPUHVpUG5BYTNod3NjbjRDYnRsNXRELTB1LWpiMHl0ckp2Ni13MzBZbnhFTE45WkNvR2otV2NGMXdzRUlZbjVSa1pCWl9OV0ZqUkt3NVJjWVEySHlNX0VGaU93cnYzaWthVDhWUnJnbENKbWc?oc=5",
+      "headline": "Nikkei Average Jumps 1,500 Yen Intraday as Semiconductor Stocks Draw Buying on Reports of U.S.-China Cooperation - BigGo Finance",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T03:05:00+00:00",
       "region": "Americas",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1603,15 +1708,13 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "0f954ded4011b4f7b17b",
+      "lead_id": "60ddc2b7158f86ba7439",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFA3N3hJcnVCcTBYV3FzTDdMWlIwd2hidnUzM09CZER2RUdPSmc1YklUa0F4S1FtN3JqLU5EUzhvVXY3RGZVRkVUaHRDUTNDQQ?oc=5",
-      "headline": "Barrick Mining Corporation (B) Stock Price, News, Quote & History - Yahoo! Finance Canada",
-      "ticker_pointers": [
-        "B"
-      ],
-      "published_at_utc": "2026-12-15T21:07:38+00:00",
+      "source_url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxPLUZJZ0E0dWxCY254UFZ3Z0Juc25oTUprTWhjVDlmSVdIb003ZjBZX0kweEpFbTVoSWRXdjNEcVRSemdXOGx4VElZRG56RUpUOGd3Ni14cUxQLVZNWXlpOEU5WTc2RTZsaDF2LUJWZWdMc1VwQkJTWHd1MkQ0akhxbjhveVJvSUhhZ193eHdhcFliUHRTcENrdWhMOVktMUZNeTY1ai1ibnd1Z2tFNFBKUEYzckNnQVV6QUI1RUZuM0hIdFlqUW5PblVlZnNhUUdERURDNS00R191bkhNMGdlYnd0cGw2ekFMZXU4R1kxc1pNVE5nTG5FbDlSbmlwN21mVi1CdkI4bjQwSUJzWktqOENoamVrclRKZWtRQWlZMmJLcDE2ejhOc3RneThrRHdoanRDLXMweFJON2fSAcACQVVfeXFMTjRfb1JVQjlLcnpBamVhQ2JrYU9MbkFIQ1J1eXpVZFQ2Tl9oTmNvcGp3azg1LUIzTVNXNkNFT0w1WnpLQzNucmJ5NHV5UGY2SUN6cEZLY3BhOUtfODJfM0xCd0tQM3V5dEszcWdEVUd1NDdEaEI3MVJaMzdWV0I3RUIzR3lvRVQ1d25CYnBzSHFMZzFkZVVZRGM5NzdwY2tKY1pzdjBKSk1mZnhpdlJBZUJVTnJINGpvNEU4aXJCVEhCNHdMN3c0X0JPSXVoek5pWUl3RjVIV2txM253VmtMXzNyU2ItOGNGZzlfVGNGSVVyVElBUFhvMW5FSTVDZG9vR3B6bzVMS3Y4d1RWMWd0NUI0c2EyWGphYUNUVjNSZG1ZYkNsNTRQV093eGhscC04YllwRkI4ZEF2ZHQ2Yi0tSnc?oc=5",
+      "headline": "India's critical minerals contract with Canada hits a China reality check - The Economic Times",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T08:00:00+00:00",
       "region": "Americas",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1624,15 +1727,32 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "bfe3094afeec24e67432",
+      "lead_id": "223c3458d8ce58523a31",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOSUZNUTlBNnBkemtiVHVYSFotOVpydUtLRGxIWnpzbG90RTJodGNIY1hNSWRkVTh2cXl6Sk14OXR5RXVQMXJscldoMTZtVHI5cnBLTzlBUnlxdkxRMnZHYWVlcHc2TmVxN2oyWk1yYkk4aWRrRk1URU95LV80Ylo0QkZUU0E?oc=5",
-      "headline": "Perseus Mining (ASX:PRU) Stock Forecast & Analyst Predictions - Simply Wall St",
-      "ticker_pointers": [
-        "PRU"
+      "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB1N2d4NnYwN0JiU181Tm9vV0dUM1c1NWVMUHNCdlZFVmRSZXpmRFp3TnBQUVJXYnFYV1VlNVBIZXU0TzY4bE5BNTd4NGpIT21aYlZHMy1qSW1HWDFH?oc=5",
+      "headline": "Layoff Tracker: Capricor will nearly halve workforce while pushing Duchenne therapy forward - BioSpace",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T08:00:00+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
       ],
-      "published_at_utc": "2026-12-11T08:00:00+00:00",
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "bd14f0a443cae5561ea4",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOaWE5bnN3S0dXeTQxdC05V1VFUkZ6NW1KOGIxN096U2hyTnQwYmtqak1sTHdrQ1pUdkdkS3lFbXRfc2pzZ1k5d3RmY2hrYjBGQjMwNk1lSFhaa2NzNHVyOVlySVE1dUFSUzVzRzZOeXJvZm1EbGZaZXdLNlNZcnhnRUp2LU53US11ckFyMWNB?oc=5",
+      "headline": "Apple-Micron $8.5 Billion Deal Lifts Semiconductor Stocks, Nasdaq Rises 1.5% - \uc870\uc120\uc77c\ubcf4",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-16T23:58:29+00:00",
       "region": "Americas",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1645,15 +1765,32 @@
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
     },
     {
-      "lead_id": "82a33017c93df310f101",
+      "lead_id": "dbd07b3c1fdb44ffdb38",
       "ticker": null,
       "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE15QlQwWm1SUkpQYkhSamNlRmVQSVY3a1psUkJwVkxCU1FMaWJfTTgxLU1nQ3p5SkNXUnF3TWN0UnNFRUVtMHVXUEkwV2F3d0ZZ?oc=5",
-      "headline": "Taiwan Semiconductor Manufacturing Company Limited (TSM) stock price, news, quote and history - Yahoo Finance Singapore",
-      "ticker_pointers": [
-        "TSM"
+      "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5TMVdITXl1SjZpSl9ZRW02T25IV0xMb3hnTkVFQ0c4d0JaQXIzYk9ZRGFtUkI1NklJZHRwMHZSR2ZqYmttWUtQWHE5b3dsWXhvekR4QlR3?oc=5",
+      "headline": "G Mining Ventures Corp. (GMIN.TO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-16T20:35:18+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
       ],
-      "published_at_utc": "2026-12-15T00:07:11+00:00",
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
+    },
+    {
+      "lead_id": "a2f8d241ee7f44cf9d3b",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9iYk1lTWUtWEwyaU1CZTJ6S2k1TzN4NUhzNERnR3VSZmRsQkVhbjJydXdHejk4V1ZxQlNYRDBHSlNvbnBfN2ZVU1BMdlFtWU0?oc=5",
+      "headline": "If Micron Technology Posts Strong Results, Will Samsung Electronics and SK hynix Rise Too? A Look at Past Performance - \ub9e4\uc77c\uacbd\uc81c",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T06:28:17+00:00",
       "region": "Americas",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
@@ -1777,139 +1914,6 @@
       "ticker_pointers": [],
       "published_at_utc": "2026-12-14T08:00:00+00:00",
       "region": "Americas",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "f523d60b61983e09d83e",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQMVBQM2hpenZOUUx1Y2pTa0hIVWQxZzVaTThJeGpuaW9ZLXhTSXEwbzhPS1RhWFlEclg5OFpyQ3p0YmhkU2o5Q0hOVmIxc1lsMEVDdmpQWHAzRzcybU1PSndacHRtLV9BTE9fM3FLZ2VXNkJsdlJ0cVRuWFVvZ0N1Tk1aa2VWTFk?oc=5",
-      "headline": "ON Semiconductor (NasdaqGS:ON) Stock Forecast & Analyst Predictions - Simply Wall St",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-14T08:00:00+00:00",
-      "region": "Americas",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "682717810e830c6421bc",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNM205N1RQLUlhSk1WdTkxMFFhdV9UWTA5YjhYeVFhdU9PeUpUNUw2alFZWEJZcGwxeDVjbWFHeWJuUmRSVmVRMzI5cldHRDFOWGwzdloyMkRMYkpkZDB2NWNlSmx5TWtFQ1M1VE1sUEZZR1JmT2pWRWEzVXJXV2VvZGdvV0V3Vm1QSEp4UENlNFdKR2xjRXNsTXl5aWIwd1Y5amJGbXhVWUhmSTR6Yk5NUFlhMA?oc=5",
-      "headline": "FDA proposes drug stability guidance relevant to Pasadena biotech companies - Pasadena Now",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-16T13:39:32+00:00",
-      "region": "Americas",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "b3829d378a9f469e0b01",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPeVBYUGdWUmFKc3BNM2NpTHhqTHp1b0pEQWd3bFV6RFJtZi1OV25SZV83UW1qZFBBaWczQnh5d3o2WlRWV083Wk5qU3FiX0Rfb3RpUzNYM3lLYXBxVm9COEw4cUtiTmdQdG9nUlFwWjdxdnFBcDFOc29sT3QtUEpzNk1kM2NxVmVQRmY4d19QbGVpU1B1emFDOGtmdlMwclUzSTZPWkRGaG1McjlVTTRHWDktVFA3dw?oc=5",
-      "headline": "Broadcom stock rises as Bernstein names chipmaker its top semiconductor pick - Invezz",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-15T20:22:56+00:00",
-      "region": "Americas",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "6c1c9a9b690f2cb22c1b",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPdU43MGJtX09oNXVwNXgzQWxHLTlPVl9JMzFnZTdnMEVVODhnNGRXTjV6bURlajZGSF9mdXB3MGRjSXFmMVY2eDhMNENQTFIyVFZ4elZNblM2c21GYU9Ud2Z2VGtuSjlfM3I2YUtDLWY4SFpZXy1ycmJUUHNmdXB1aEZIZVRYVzBYaXc?oc=5",
-      "headline": "Europe\u2019s Industrial Crisis Is Not a Labour Cost Problem - Social Europe",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-16T11:00:00+00:00",
-      "region": "Europe",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "c9566341bb127e825189",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOeUlKQjg0SmFTSUlWem9qaFNEWTIyVTJiMWFoVW9yVmFJR28zUUp5RUNrcHZSUGgyMGZWN1JtekZPLU9keWN3bDdpT3BIdTNVRk9wWE5ERzYtbVhrZkpFcS1GTk05X0k1cWFRcWJiaU4tcklYenJBWHh3a2NsSGhWRDVQemtJS2hRdDc0WHFRaC1RalMzWmNUeERhUnVLcVAwUjBaUkdaTlVfTU5vZ29XYm40bFVZWXNWN0lxZzdZMjJFbl80TFl6YU13ZkIwQTlEMGtseXAxajgtaS1XVTlsdEdn?oc=5",
-      "headline": "Hydrogen Europe - Hydrogen Europe",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-14T12:11:06+00:00",
-      "region": "Europe",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "a5ea1cfab304c381b5f3",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVHJKeUJvY0xFNERxaENXQ0pfeEF2WDZzVFM3b25OaUlyNDdhc204SWhnUFBEU1BLamxiYV9xUEk1QW90MjlSVmNuZS14emNnR2lkREhrTmNfS3VQeDJzeElrR3RvcC1RLVlucG5FZXBpNHpsOGZYekw5eXBibjdnbkw4N2V5NGI4MkNWa1ZvV2tSdHlyY3FRTUw4cVFhUlBjYzk3aGpYSy1USVhBeVVlOFA1c9IBuAFBVV95cUxQZDFHQk0yZDhLd0tQTmtkQkEzQTFOMFhaeW5DUHJxaFRUMmt2VFVyVmxILWNEME0wbDVNbnRGM3pma0M4ZjVNX0RQdHRYN1JvNE5SNDM4Yk1rOUllSHNxQVBoOVVCa2F0VFg4M0gyRjdXOVhTQUlyeHpvdXBOSHJBWDVPNy1DcmtWWHJPYXREX0ltZTVoX3dyR29kSTdNQnBzcmtReVJmbXFmbU1WbHJ1MDJGbjRPWmtn?oc=5",
-      "headline": "T\u00fcrkiye\u2019s industrial future at risk under Europe\u2019s \u201cMade in Europe\u201d rules - Middle East Monitor",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-13T11:39:00+00:00",
-      "region": "Europe",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH"
-    },
-    {
-      "lead_id": "206fe596c71e9953cf3a",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUTNyVXV4UlkzNjF4WkMwS2Juc1VieGh1ZlJKZm1lcGNMR2pDTUZGVjlDcTJZOXhwMmgyUGNFMEVZSjNER3U1UzJzQjh1dy1zdG15WWt5Z0JJZkROMDRqaVJtOUd4aElzV3NYcEtFbkRzenN4N1Z5cXRlc2xueURlNDdHeGVMTjNvMHhSTjZ5Und1T0wxSVlPeExvM3VNeHZWRk56SGxHVjJqR2FmWEhrV1Y5YVAxUWRWMWc?oc=5",
-      "headline": "What the Serbian Munitions Factory Explosion Reveals about the Fragility of Europe\u2019s Arsenal - Modern War Institute -",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-14T17:33:04+00:00",
-      "region": "Europe",
       "missing_inputs": [
         "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
       ],
