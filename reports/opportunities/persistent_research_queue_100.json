@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-18T11:16:24.464080+00:00",
+  "published_at_utc": "2026-12-18T16:15:08.763230+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -18,8 +18,12 @@
     },
     "Asia_Pacific": {
       "google": {
-        "status": "OK",
-        "count": 30
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       }
     },
     "BIOTECH_READOUTS": {
@@ -55,7 +59,7 @@
     "EARNINGS_CATALYSTS": {
       "google": {
         "status": "OK",
-        "count": 2
+        "count": 1
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -63,16 +67,6 @@
       }
     },
     "SMMT_WATCH": {
-      "google": {
-        "status": "UNAVAILABLE",
-        "error": "HTTPError"
-      },
-      "bing": {
-        "status": "EMPTY_VALID_FEED",
-        "count": 0
-      }
-    },
-    "NVDA_WATCH": {
       "google": {
         "status": "OK",
         "count": 10
@@ -82,6 +76,48 @@
         "count": 0
       }
     },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 9
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "global_newswire_fallback": {
+      "status": "COVERAGE_UNVERIFIED",
+      "count": 0,
+      "source_url": "https://www.globenewswire.com/rssfeed",
+      "attempts": [
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/subjectcode/17-Press%20Releases",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/rssfeed",
+          "http_status": 403
+        }
+      ],
+      "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
+    },
+    "independent_newswire_fallback": {
+      "status": "OK",
+      "count": 20,
+      "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+      "coverage": "Bounded general issuer distribution leads; ticker and materiality unverified"
+    },
     "fda_calendar": {
       "status": "UNAVAILABLE",
       "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
@@ -89,9 +125,9 @@
     },
     "clinicaltrials_phase3": {
       "status": "OK",
-      "count": 75,
+      "count": 72,
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "response_sha256": "2c9b8f56c99fec2dd359f43faa3063a4cd17f60b41f9363d9a531c0d88e74697",
+      "response_sha256": "61f3e0c58c1d3af31687c7d7baef1ff2f22af2a52f56911c95cc23f1246deaa1",
       "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
     },
     "fda_notice_fallback": {
@@ -106,7 +142,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
         "query": null,
-        "observed_at_utc": "2026-12-18T11:16:24.464080+00:00",
+        "observed_at_utc": "2026-12-18T16:15:08.763230+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_technology": {
@@ -114,7 +150,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-18T11:16:24.464080+00:00",
+        "observed_at_utc": "2026-12-18T16:15:08.763230+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_biotech": {
@@ -122,7 +158,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-18T11:16:24.464080+00:00",
+        "observed_at_utc": "2026-12-18T16:15:08.763230+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_drugs": {
@@ -137,7 +173,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-18T11:16:24.464080+00:00",
+        "observed_at_utc": "2026-12-18T16:15:08.763230+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_press": {
@@ -146,6 +182,21 @@
         "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
         "error": "HTTPError",
         "http_status": 404
+      },
+      "regional_Asia_Pacific": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "(\"contract award\" OR \"clinical results\" OR \"raises guidance\") (Australia OR Japan OR India OR Singapore) when:3d",
+        "observed_at_utc": "2026-12-18T16:15:08.763230+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "gdelt_Asia_Pacific": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://api.gdeltproject.org/api/v2/doc/doc",
+        "error": "HTTPError",
+        "http_status": 429
       },
       "fda_official_html": {
         "status": "UNAVAILABLE",
@@ -169,7 +220,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-18T11:16:24.464080+00:00",
+        "observed_at_utc": "2026-12-18T16:15:08.763230+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "reddit_asx": {
@@ -177,7 +228,7 @@
         "count": 7,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-18T11:16:24.464080+00:00",
+        "observed_at_utc": "2026-12-18T16:15:08.763230+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "hotcopper": {
@@ -185,7 +236,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-18T11:16:24.464080+00:00",
+        "observed_at_utc": "2026-12-18T16:15:08.763230+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "stocktwits": {
@@ -193,7 +244,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-18T11:16:24.464080+00:00",
+        "observed_at_utc": "2026-12-18T16:15:08.763230+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "public_x": {
@@ -201,7 +252,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-18T11:16:24.464080+00:00",
+        "observed_at_utc": "2026-12-18T16:15:08.763230+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       }
     },
@@ -215,9 +266,9 @@
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
       {
-        "title": "11 month update on r/stocks favourite stocks - down -7.55% - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQV25QM3k5VDRjMnBicDZsWmlnWHlCdlVPQlVzVlhzU0N3YWg0NVlVMVA2UGU5TERkQm5TeXdVX25CRE1aYWVjNFluMDhjdE85ZG9QU3A5dHlpT0tXdGlfTXZDbkZLb3ZvQnU0c2tSM1FKdHp6TEtVV21lOEJOYXdaa0xRamJ2blVXZlg5M25qNlRHUnlIR0xnQUZZWGZUVUk?oc=5",
-        "published_at_utc": "2026-12-15T14:26:34+00:00",
+        "title": "Worried About Recent Volatility? Just Look At The Past 40 Years - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOY3NMNG1CRWZsQXhjRWZzWk14N3JQQktjZk51M2VGVXV2aEsyVVM4bUFJTWNSdW5BZU1vRF9oa09nLTdxblhOUV9rU05qcHJsSDEzMlVvT3lBOUY1QmFZbEl2Ym1tdmI1MXhlVjVQWkw4VG56bmN0dDVaMnFZUHhvN1RoV0JWMEg2c0RzdDR0ZndscFRRaDMwUldQU0F3UnM?oc=5",
+        "published_at_utc": "2026-12-18T13:34:28+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
@@ -264,15 +315,15 @@
     },
     "6-K": {
       "status": "OK",
-      "count": 94,
+      "count": 91,
       "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
     }
   },
   "coverage": {
-    "tracked": 6435,
-    "identified": 3703,
+    "tracked": 6597,
+    "identified": 3794,
     "provisional_limits": 0,
-    "carried_forward": 5928
+    "carried_forward": 6097
   },
   "limitations": "Primary filing references require content review; scenarios require reviewed packets; no automatic orders.",
   "parts": [
@@ -393,7 +444,13 @@
     "persistent_research_queue_100.part114.json",
     "persistent_research_queue_100.part115.json",
     "persistent_research_queue_100.part116.json",
-    "persistent_research_queue_100.part117.json"
+    "persistent_research_queue_100.part117.json",
+    "persistent_research_queue_100.part118.json",
+    "persistent_research_queue_100.part119.json",
+    "persistent_research_queue_100.part120.json",
+    "persistent_research_queue_100.part121.json",
+    "persistent_research_queue_100.part122.json",
+    "persistent_research_queue_100.part123.json"
   ],
-  "record_count": 6435
+  "record_count": 6597
 }
