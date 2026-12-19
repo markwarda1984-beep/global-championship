@@ -1,0 +1,1001 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2026-12-19T03:16:22.961496+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "OK",
+        "count": 17
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "OK",
+        "count": 2
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "OK",
+        "count": 2
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 9
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 10
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 72,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "61f3e0c58c1d3af31687c7d7baef1ff2f22af2a52f56911c95cc23f1246deaa1",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 11,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    },
+    "supplemental_sources": {
+      "prn_financial": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_technology": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_biotech": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_drugs": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "prn_all": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_press": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_official_html": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "openfda_drugsfda": {
+        "status": "LEADS_RETRIEVED",
+        "count": 100,
+        "source_url": "https://api.fda.gov/drug/drugsfda.json",
+        "dataset_last_updated": "2026-12-18",
+        "matching_applications": 240,
+        "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
+      }
+    },
+    "social_search_index": {
+      "reddit_stocks": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "reddit_asx": {
+        "status": "LEADS_RETRIEVED",
+        "count": 8,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "hotcopper": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "stocktwits": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "public_x": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      }
+    },
+    "social_lead_count": 40,
+    "social_lead_sample": [
+      {
+        "title": "Samsung ups Texas investment from $37 billion to $133 billion, will build three more chip fabs - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPY1dEQ0pVU2Y4UlJQc2I0SHA2Z0ItYXNJTTNMcUl3RzVfSGY1MDluSFZueUpHbDlqdFExc19QTFBLYXAzUTVNbjNmbmFEQURtWmNOOEF5UUt1QWJtdTVpQ3IzUnBUdGIzTUNlX0NnOGoxWGMyQVdGMFl2MzFzU09QbTh2S3hZQWU3bjEySV91YXNsc2RsVmI2V0xnNC1yQQ?oc=5",
+        "published_at_utc": "2026-12-17T20:58:57+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Anyone else think stocks and their investors behave like maniacs? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNOFJ3WEdzLTVnOVVzcFRvUnU5eXhlOEVReFp6SGhmVFRqb3NUYVpxaGdSZTgxeWFkYkNFUVVMRXNRYkJya3p4U0FUcERTOXVVR2x6LW05ZzRiYTRwWUFLVE1yUjYySUs5aFIxLXpCOWJOUklfem1rNXRKLUZ4V19ZOVlsS29UMkp5TnhfOHNYV2FQdV9MQnJLaldR?oc=5",
+        "published_at_utc": "2026-12-17T16:37:40+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "NVIDIA Stock: Do We Keep Buying? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOXzJMTURkV3FGQzh3MFlMUWxUVHd4SUtPdVJ6MENvUmYxdTRvU3VtRTlNZ3NNM0pYNTlTNklRSlo3YkxsZWNqaVNDSGZocUVvSWRvU3dTb1lJSHRMa3NramZsNmg5c29tZTJ5TjU3U0I0dVF5YzRnQWVYaG1iYnNLWEV0TS1BS1U?oc=5",
+        "published_at_utc": "2026-12-16T17:31:57+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Worried About Recent Volatility? Just Look At The Past 40 Years - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOY3NMNG1CRWZsQXhjRWZzWk14N3JQQktjZk51M2VGVXV2aEsyVVM4bUFJTWNSdW5BZU1vRF9oa09nLTdxblhOUV9rU05qcHJsSDEzMlVvT3lBOUY1QmFZbEl2Ym1tdmI1MXhlVjVQWkw4VG56bmN0dDVaMnFZUHhvN1RoV0JWMEg2c0RzdDR0ZndscFRRaDMwUldQU0F3UnM?oc=5",
+        "published_at_utc": "2026-12-18T13:34:28+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Can someone actually explain why NVIDIA isn't like previous doomers? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNRmY5MmZFVEFSclJYb01WMENtSzd4UTVpY2g2cnV2OUFaQWpOd1JVckpLWHRQMFQyVmdTTUVIX0J6SVo2UG92MVZ2ZjdGdndzS1k0Y1V3NlNlMHB5ODROTk5uQ1picWZ0NjNtWXVYbXpYRWRiWFlkZVdGaGFwVG9LVUU0NHNrbUpzd0dGTWJwdlNaVFhwS1BWeGpkWW9VUWpV?oc=5",
+        "published_at_utc": "2026-12-17T05:00:42+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Nvidia's Huang discloses more foreign affairs, deepening security concerns - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONjhSUF8yckV2ZlRDQW81bWRjMDN6UDBiOFg4Y0xfVjc5UHJhUW8wRk0tUGxneXVMN2pUVVE0Vy1QRHluel8zamZHUEt5clhNVG5aN3ZxZ0ZfNkRtV01Qckltdl9iS1FHc2tFWHgyVnFYM1BMRlRORlJTSFdaOFNxeXVaN3M1YnRvRHNqTkdGaVI5M3l1UHB1RzdB?oc=5",
+        "published_at_utc": "2026-12-16T03:45:27+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      }
+    ]
+  },
+  "valuation_completion_required": false,
+  "primary_source_health": {
+    "directory": {
+      "status": "OK",
+      "count": 6002
+    },
+    "8-K": {
+      "status": "OK",
+      "count": 80,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    },
+    "6-K": {
+      "status": "OK",
+      "count": 87,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    }
+  },
+  "coverage": {
+    "tracked": 6876,
+    "identified": 3971,
+    "provisional_limits": 0,
+    "carried_forward": 6374
+  },
+  "limitations": "Primary filing references require content review; scenarios require reviewed packets; no automatic orders.",
+  "candidates": [
+    {
+      "lead_id": "6020a7523aa724f37826",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/privacy-bee-pcmags-no-1-data-removal-service-gives-your-mailbox-an-unsubscribe-button-302972110.html",
+      "headline": "Privacy Bee, PCMag's No. 1 Data Removal Service, Gives Your Mailbox an Unsubscribe Button",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-19T00:54:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "6b8e897eb01874fa70b8",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/landconnect-publishes-a-plain-language-guide-to-the-2026-farm-bill-302972082.html",
+      "headline": "LandConnect publishes a plain-language guide to the 2026 Farm Bill",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-19T00:41:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "6bf9116f8793e5e24088",
+      "ticker": "MDLN",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/medline-mdln-investors-kahn-swick--foti-alerts-shareholders-to-class-action--lead-plaintiff-deadline-january-25-2027-302972051.html",
+      "headline": "Medline (MDLN) Investors: Kahn Swick & Foti Alerts Shareholders to Class Action -- Lead Plaintiff Deadline January 25, 2027",
+      "ticker_pointers": [
+        "MDLN"
+      ],
+      "published_at_utc": "2026-12-19T03:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Medline Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "7ec12892637ea4486ae8",
+      "ticker": "BABA",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/alibaba-group-holding-limited-notice-of-january-19-2027-application-deadline-for-class-action-lawsuit---contact-lewis-kahn-esq-at-kahn-swick--foti-llc-before-application-deadline-302972026.html",
+      "headline": "Alibaba Group Holding Limited Notice of January 19, 2027 Application Deadline for Class Action Lawsuit - Contact Lewis Kahn, Esq. at Kahn Swick & Foti, LLC, Before Application Deadline",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-19T03:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Alibaba Group Holding Ltd",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "8060935258f7db7d4205",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/iqiyis-yunchus-vengeance-captivates-global-audiences-highlighting-the-cross-cultural-appeal-of-chinese-storytelling-302972111.html",
+      "headline": "iQIYI's \"Yunchu's Vengeance\" Captivates Global Audiences, Highlighting the Cross-Cultural Appeal of Chinese Storytelling",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-19T01:19:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "87176accbfda8c9ad5e9",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/organ-donors-and-kidney-patients-receive-top-national-service-honors-302972112.html",
+      "headline": "/C O R R E C T I O N - American Association of Kidney Patients/",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-19T03:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "8718cad726540d33ba93",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNYURvUU1oWGxISHRfa1FyeWZnYk1Ia2FUamNLVUM1NFV5aDFCdTI4Q3FoWWZwNW9mM3dZZG8taHBuR1JST0NyRWVsMVhIWXhYb0hTUnU0ZnBoVHc1R25VUmhHZnRfd3JuUDJ2YnIzUzNIZTI0Z0gwNHhJdEUxbzJxRGJEQnp3S29jMzY4VWFId2s0Q0tuVkdjY09tYzA3bWVwSWw4NC1qNmhNMjc0ZUtMUU9RaHcwUmxUNWc2WnFSaWdpZUU?oc=5",
+      "headline": "East West Bancorp Announces Earnings Call Dates and Investor Conferences - scanx.trade",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-19T00:08:19+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "8fdec17bc92fc4e7dbce",
+      "ticker": "HIMS",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/hims--hers-health-investigation-initiated-kahn-swick--foti-llc-investigates-the-officers-and-directors-of-hims--hers-health-inc---hims-302972077.html",
+      "headline": "Hims & Hers Health Investigation Initiated: Kahn Swick & Foti, LLC Investigates the Officers and Directors of Hims & Hers Health, Inc. - HIMS",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-19T03:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Hims & Hers Health, Inc.",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "988cd7dbbd96a8ce9d03",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/atlanticnet-ceo-10-tech-predictions-that-will-shape-ai-cybersecurity-and-infrastructure-in-2027-302972104.html",
+      "headline": "Atlantic.Net CEO: 10 Tech Predictions That Will Shape AI, Cybersecurity and Infrastructure in 2027",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-19T00:37:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "98ccbafcc356c697f3cc",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBiR1AwTkxUSzJQQVlKZ0dzbEJBNmZUTmtkZ3B2MkhXMTNiTDVkTU9FeWx0TDl0QkUwdl9zdldCRzk4U1lJWDFRLVpXSFMtRloxbjAyX2tneFd3cHRwZ0lBelM5Z2hGQnZnbUhFR3BKS1pxZllsX1FsNnZGSQ?oc=5",
+      "headline": "EU, Ukraine Sign Defense Industry Pact to Scale Up Drone and Missile Defenses - The Defense Post",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-17T14:55:54+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "9c522b8162333fe20e4b",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOc1pGOWs3Q09TZ0RReXYxcWZFWlFpQVhDTi10cmZPM0d2V0FFRnRGZ0RrME5HOTZtaFBUQzR3bUdRdnpUVWppcThLQVZvcE93Sk5JUEw2WUx4TTdkcTFmWXp2YlhoanhDZC10Tm1zVnBIdmI0RjkwOUZCTjZRcFoxRWVObno2aXVsenk5YjJ6TzdXUnI2bFdZb3poSUJGdHFLV2sxa2U4QVFranJOMEpHZkduQmFXbUlxUFBadGlIVTVrOGVkbzZ3YjhIN0hTOGhlZjdVWkFxSDc?oc=5",
+      "headline": "EU and Ukraine sign defence industrial partnership to scale up production of battle-proven counter-drone systems - Defence Industry Europe",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-18T09:38:47+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "a1401f314770af3ca190",
+      "ticker": "TCOM",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/tripcom-tcom-investors-kahn-swick--foti-alerts-shareholders-to-class-action--lead-plaintiff-deadline-january-29-2027-302972045.html",
+      "headline": "Trip.com (TCOM) Investors: Kahn Swick & Foti Alerts Shareholders to Class Action -- Lead Plaintiff Deadline January 29, 2027",
+      "ticker_pointers": [
+        "TCOM"
+      ],
+      "published_at_utc": "2026-12-19T03:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Trip.com Group Ltd",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "cb75eff7c32098814f22",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/cooper-heating--cooling-donates-59-000-in-equipment-to-three-denver-area-trade-schools-to-support-the-future-of-skilled-trades-302972105.html",
+      "headline": "Cooper Heating & Cooling Donates $59,000 in Equipment to Three Denver-Area Trade Schools to Support the Future of Skilled Trades",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-19T00:38:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "cb7dbb5cd9e2cd854491",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNVdaVnFhQ0lpTkN4cFdQVDk0QVAxeWo0UjE5M0sxdmhWUkYwbzJ2WTc3Nk9YaFBtaklYMV9lS2IzSUtnY2VCX1VyMmlhNVdOMFJWSWk3WDZNRU9WY0pBM0tJZHozWWNpVGNxMkwtMDFERUlRMldaRjQzMEpsVEFfNS10ZmdrdUlDNHU2MThpWlFNSkdmMlhCbW40RzRzZG9HbFpDMVhORGJieFRvbU1ZdjdmNThPMFdrek45ZkJMQXBfazYy?oc=5",
+      "headline": "U.S. military tests high-energy lasers against drone swarms, signals readiness to buy from industry - Defence Industry Europe",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T21:30:37+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "cd6637bd03e87231a1a2",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPQmcxUmlGZEVUMGJEZGFiUWZlNTZFUDFiR1cwV18wTHRMeW90YkJMaDFzZXVkaVVhdGktUExJQmhlZnNLd3M3TklFcmN2b3JDbmJ4aHFuR1hyMzVFZno1QUQ2allkRDdCMm5rODRqc0pZWGhfbjkwZFBwTVRqbVFqLVhQajV2aEhxbUtLNTQ4TXlNdUh2OWN4Umk4bEF6YlhzLWhsbXF4eUx1dlk4S3kyaDRpQk1CTUh3SVlVanhOTlJaamRCSkVFcHo4N25lcExpYURnX2tB?oc=5",
+      "headline": "Commission report confirms common procurement is key in strengthening defence readiness - https://defence-industry-space.ec.europa.eu/",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-18T14:33:03+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "dab523a89e75ce011848",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/aleksandr-pritsker-brings-new-jerseys-luxury-real-estate-lifestyle-and-entrepreneurial-spirit-to-real-shows-network-with-black-star-living--built-different-302972113.html",
+      "headline": "Aleksandr Pritsker Brings New Jersey's Luxury Real Estate, Lifestyle and Entrepreneurial Spirit to REAL Shows Network with Black Star Living - Built Different",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-19T01:28:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e26dab252e2d314d44e5",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/boeing-ba-investors-kahn-swick--foti-alerts-shareholders-to-class-action--lead-plaintiff-deadline-february-2-2027-302972080.html",
+      "headline": "Boeing (BA) Investors: Kahn Swick & Foti Alerts Shareholders to Class Action -- Lead Plaintiff Deadline February 2, 2027",
+      "ticker_pointers": [
+        "BA"
+      ],
+      "published_at_utc": "2026-12-19T03:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "eb1158fa287cc7fdf469",
+      "ticker": "TKLF",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPNnNKWHpIOXc3c2hveGwzYW5scm1QbTNJM2huRVdDdmE2NndKVlo4U2pSSV9tTUlITldKLVhTQnAyN21uTHRzbzVNMVFtV25GeEpYbU93N2VGRHUxcXVIRFBQYkF2M2JSb1ZqUTdCNTJkaWJFdU9oZk9QM2dFNVJGSFpFLTdsU3kxb3BHNDNORjRpZnhvQmk4MFZqWTVMcGthSDRpQktEVV84Qkt3ZGhORjBaTmdoR3Q2eElKVDVadGVwT3lLb19uanlNanRIV1RoNDZ2ekdOWWhxRldDQTE4?oc=5",
+      "headline": "Tokyo Lifestyle Co., Ltd. Reports First Six Months of Fiscal Year 2027 Financial Results - TradingView",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-18T11:00:00+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Tokyo Lifestyle Co., Ltd.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ed18e6844a40aa467153",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQdUpWTUxfQXpZZEVDU3drQkhuVG5xNkZvdExWRDZMc1FZVzlWclJpc01LdjNLdmJhMnNRLVVTWXFlRnFXM0xpeEo4ZFZSMGpzenM4R3pwcVlRMnZGVzJKTjlzenJyLV9UdkZHZ3ZxSGppQnlVa1Y0NVhYZnpsV2hqWk9aSXFZSW1tNlI5UnN3cWpPYUQwRXdSOWgtV2daUnVSbDU3UV9YTEQyOXBsa1NkdlQ4dGlhOXdWSnJYRXg3VjZnZnRqaHZXLW15aUtnNFhGS2E3cnVvVUQxN25odFBJMHlqSW5OcFZvdXFTUW5MbldBUFRR?oc=5",
+      "headline": "Spain's Discredited Ceuta Allegations Resurface in Reports of Possible EU Exclusion of Morocco From 'Made in Europe' - Morocco World News",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-13T16:36:36+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ef2c513c4d40f14cd883",
+      "ticker": "FRVO",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/fervo-energy-frvo-ipo-investors-kahn-swick--foti-alerts-shareholders-to-class-action--lead-plaintiff-deadline-january-19-2027-302972063.html",
+      "headline": "Fervo Energy (FRVO) IPO Investors: Kahn Swick & Foti Alerts Shareholders to Class Action -- Lead Plaintiff Deadline January 19, 2027",
+      "ticker_pointers": [
+        "FRVO"
+      ],
+      "published_at_utc": "2026-12-19T03:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Fervo Energy Co",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "f3d524eadf4b8f901e70",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/burnham-holdings-inc-announces-annual-meeting-date-302972125.html",
+      "headline": "Burnham Holdings, Inc. Announces Annual Meeting Date",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-19T02:35:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "fa3435160ffba93e4822",
+      "ticker": "SKHY",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/nasdaq-skhy-investigation-sk-hynix-inc-investors-are-encouraged-to-contact-kessler-topaz-meltzer--check-llp-302972071.html",
+      "headline": "NASDAQ: SKHY Investigation: SK hynix Inc. Investors are Encouraged to Contact Kessler Topaz Meltzer & Check, LLP",
+      "ticker_pointers": [
+        "SKHY"
+      ],
+      "published_at_utc": "2026-12-19T00:46:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "SK hynix Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "fdb81dbab40c4e95b537",
+      "ticker": "AUR",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/aur-investigation-notice-kessler-topaz-meltzer--check-llp-encourages-aurora-innovation-inc-aur-investors-to-contact-the-firm-302972075.html",
+      "headline": "AUR Investigation Notice: Kessler Topaz Meltzer & Check, LLP Encourages Aurora Innovation, Inc. (AUR) Investors to Contact the Firm",
+      "ticker_pointers": [
+        "AUR"
+      ],
+      "published_at_utc": "2026-12-19T00:47:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Aurora Innovation, Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "last_observed_at_utc": "2026-12-19T03:16:22.961496+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    }
+  ]
+}
