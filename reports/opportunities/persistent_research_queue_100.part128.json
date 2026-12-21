@@ -1,0 +1,1275 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2026-12-21T09:37:03.269439+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "OK",
+        "count": 12
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "OK",
+        "count": 3
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "OK",
+        "count": 1
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 9
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 9
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 72,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "3440d383c8e9da2ba4fd6087b84793323084a8bbec873386e1395beeaa58e2d8",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 10,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    },
+    "supplemental_sources": {
+      "prn_financial": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_technology": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_biotech": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_drugs": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "prn_all": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_press": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_official_html": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "openfda_drugsfda": {
+        "status": "LEADS_RETRIEVED",
+        "count": 100,
+        "source_url": "https://api.fda.gov/drug/drugsfda.json",
+        "dataset_last_updated": "2026-12-18",
+        "matching_applications": 190,
+        "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
+      }
+    },
+    "social_search_index": {
+      "reddit_stocks": {
+        "status": "LEADS_RETRIEVED",
+        "count": 29,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "reddit_asx": {
+        "status": "LEADS_RETRIEVED",
+        "count": 5,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "hotcopper": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://news.google.com/rss/search",
+        "error": "HTTPError",
+        "http_status": 429
+      },
+      "stocktwits": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "public_x": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      }
+    },
+    "social_lead_count": 40,
+    "social_lead_sample": [
+      {
+        "title": "How are we not in a massive AI bubble when free models running on a laptop can already write most of my code? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMjFfV2RGaEtta2F0QTN5UHpuaGkxNGt5WWhIZG41UkhZNllvdjBqVmRPWWpzVzlFNDAzTmpzMUFZcVpkS2F2ZEU4TjNHQjlGTlhaM1hsajRIc3hhRTVyenJUNE84Tl9GeDRXZHRQbEcybVl0N2tIdGh3X2VBXy0xcDNSMlRQWkV3TzZaME13QzE2bUtDVjk3by11TU91dw?oc=5",
+        "published_at_utc": "2026-12-19T19:55:21+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "MU put up 87% gross margins and $172B in RPO, yet JPM, BofA, and Wells Fargo cut targets 30\u201339%. Read the Q&A and 8-K, here is what stood o - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUzIySjE4eDNSc29rb3A5STd0RVBOSmEwcWNWa3dwVVpSZVhnR0Q3NjBmNTJRUWdkenAxSkN1cFJuOGdISGxPRHRZMDV3b3BZa1U0QnhsQ2h4NEIyMnM3THBKNUdaUkdVa1B3cjdyeHhlZmtlRVUwdVdvWVhQQW9ENm9obEJxUkg0TVh0b0NlZkYzYzB0c0dYcWNNOG8?oc=5",
+        "published_at_utc": "2026-12-19T16:01:22+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Worried About Recent Volatility? Just Look At The Past 40 Years - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOY3NMNG1CRWZsQXhjRWZzWk14N3JQQktjZk51M2VGVXV2aEsyVVM4bUFJTWNSdW5BZU1vRF9oa09nLTdxblhOUV9rU05qcHJsSDEzMlVvT3lBOUY1QmFZbEl2Ym1tdmI1MXhlVjVQWkw4VG56bmN0dDVaMnFZUHhvN1RoV0JWMEg2c0RzdDR0ZndscFRRaDMwUldQU0F3UnM?oc=5",
+        "published_at_utc": "2026-12-18T13:34:28+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Nike and Lululemon stocks are both 80 % down in five years. Which one is currently the better buy? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPWHF0emo4azlGTm9BSlZVVVFwY0hpQU95SXo0QUhhQmVVX09LbTFuVEFCa2psZEVXTmtSeTlreEdIcXdvNFV4aUlCUVVkanJQc0EyVnFXTWRHR2tJQVVOMEEwLXpjTWxLdGNZakNGWFlhYTBwcDVZNmFnaVhBZ3Fxa1Vqb2J6OGYtY09qNzIzRGRQRWJKMnpEb0UzOA?oc=5",
+        "published_at_utc": "2026-12-19T20:55:04+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Senate approves chip export control bills amid Nvidia scandal, sends to House - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNM0FmUlhTanNZUmpIM1RQTmxHaGRTaG9XTy1MRjhXdnM3Tm1ubWFERWlIdVdtODdrQ2lPSHEzOHlqZzRfeFFCcTB0c09qTGdUNktLaXpXMVZrWW40SG5tQWJ3aElVN3pUdThGdnV4S3VvbEZjNUNacDJDZkZ5eFc3N0k1VnMtSDRub3VFNy1iUFowUEdrQU5jazZtVks?oc=5",
+        "published_at_utc": "2026-12-20T18:28:48+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "ANT Valuation and Risks - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1tamJQZzdEaWtwNzhzbjZ4THVhZEFqTTNKbWNaMFZtb0x2SFloYjhuQ0J3SUtVTzRsSW9CTGM1ejl1dFExLWpYYmNJOE44YjM3WFpQSkRZaExNdkpSUGQ3YldmeU1qYmE5d2U5NmRubzBVS2JvUjhvblR6RV9Qdw?oc=5",
+        "published_at_utc": "2026-12-19T15:41:30+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      }
+    ]
+  },
+  "valuation_completion_required": false,
+  "primary_source_health": {
+    "directory": {
+      "status": "OK",
+      "count": 6002
+    },
+    "8-K": {
+      "status": "OK",
+      "count": 80,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    },
+    "6-K": {
+      "status": "OK",
+      "count": 87,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    }
+  },
+  "coverage": {
+    "tracked": 7047,
+    "identified": 3987,
+    "provisional_limits": 0,
+    "carried_forward": 6555
+  },
+  "limitations": "Primary filing references require content review; scenarios require reviewed packets; no automatic orders.",
+  "candidates": [
+    {
+      "lead_id": "3617eca6c5aa361db461",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/huawei-appgallery-editors-choice-awards-2026-302970309.html",
+      "headline": "HUAWEI AppGallery Editors' Choice Awards 2026",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "3e8223d103c7831e4277",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/operaciones-aduaneras-especiales-en-el-puerto-de-libre-comercio-de-hainan-un-ano-despues-302972657.html",
+      "headline": "Operaciones aduaneras especiales en el Puerto de Libre Comercio de Hainan, un a\u00f1o despu\u00e9s",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:34:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "40b924f122beecc95f42",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/report-202627-par-realadvisor--memes-pentes-67--moins-cher--1-million-deuros-permet-dacquerir-41-m-a-saint-moritz-ou-225-m-dans-les-alpes-francaises-302971913.html",
+      "headline": "Report 2026/27 par RealAdvisor : M\u00eames pentes, 67 % moins cher : 1 million d'euros permet d'acqu\u00e9rir 41 m\u00b2 \u00e0 Saint-Moritz ou 225 m\u00b2 dans les Alpes fran\u00e7aises.",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "4718e592ac10eee3c92a",
+      "ticker": "TRIB",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTDJ1ZnYwNjQwbE5nMTBablI0Ym1BSDJ3UFZQNGxhcmdaRm5TQ3Q5Vnpoc2ZGWHgyNUhKTXI2Sms5WElzRDdEY1JHNFpVcmFhR25IaWRpOTdETWxLZWw2UE5mVHVqdzRYQjl2M0s5T2NIbklhRVFpUENtc0c5d016TzJuMVBQS19WMXJIclE1VUZvdmdFTFdteWxZYXZKbXZqNnJPaWEyZWg3ZDFfQ0RLZXdZTE9yOWRjMjNNQm1hX0RUS0JVSTBVNjRB?oc=5",
+      "headline": "Trinity Biotech to transition ADS trading from Nasdaq to OTC market - TradingView",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-15T22:30:53+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "TRINITY BIOTECH PLC",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "4cbad1aa2b0cd35de8b7",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/eurocontrol-vergibt-auftrag-an-sero-systems-zur-weiterentwicklung-der-sherlock-aviation-monitoring-platform-302971900.html",
+      "headline": "EUROCONTROL vergibt Auftrag an SeRo Systems zur Weiterentwicklung der Sherlock Aviation Monitoring Platform",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T07:30:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "50752ae139de5aa978a9",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/huawei-appgallery-editors-choice-awards-2026-302969212.html",
+      "headline": "HUAWEI AppGallery Editors' Choice Awards 2026",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "546eb53bba1e28582036",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/huawei-appgallery-editors-choice-awards-2026-302969769.html",
+      "headline": "HUAWEI AppGallery Editors' Choice Awards 2026",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "5793fe6215cfda2ec0b5",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/eurocontrol-attribue-a-sero-systems-un-contrat-destine-a-faire-progresser-la-sherlock-aviation-monitoring-platform-302971960.html",
+      "headline": "EUROCONTROL attribue \u00e0 SeRo Systems un contrat destin\u00e9 \u00e0 faire progresser la Sherlock Aviation Monitoring Platform",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T07:30:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "5951c3f856e6c78ac488",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/hisense-brings-its-social-kitchen-vision-to-life-with-global-debut-of-puresmart-duo-in-dubai-302972597.html",
+      "headline": "Hisense Brings Its Social Kitchen Vision to Life with Global Debut of PureSmart Duo in Dubai",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T09:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "59aad88b72077679a2a3",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeWdBMEc0LWppZ3RHUV9QZldGRXFsbzlHQXQtZDFpOUtZa29WV3VFU2ZFQmN3WmVmTUdZTWJVcHo4cldkRDJMWXBsTjZyUS1ISjZBaEh5Vlo2SkM3cEo4UG1PRnU4dTVIN2lCVTlKOHhUbWprT0szZE95RXBhblNMVHRzUHVwck5uWUJVNUlVMFhPUmI3RV9faV9kNlBac2lQTDVSdmRSN3gzUQ?oc=5",
+      "headline": "Europe\u2019s biotech food future depends on winning consumer trust - Innovation News Network",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T07:00:08+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "5eaad02344ddb54f90e1",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/improved-pharma-highlights-polymorph-stability-analysis-beyond-dsc-melting-points-anchored-by-ritonavir-research-302972100.html",
+      "headline": "Improved Pharma Highlights Polymorph Stability Analysis Beyond DSC Melting Points, Anchored by Ritonavir Research",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:01:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "7229459cbceea83927d1",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/gac-lanza-el-suv-familiar-aion-i60-en-hong-kong-302972677.html",
+      "headline": "GAC lanza el SUV familiar AION i60 en Hong Kong",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T09:07:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "774881a0ac9ac74fcf93",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/european-alpine-property-report-202627-von-realadvisor-gleiche-pisten-67--gunstiger-fur-1-million-euro-bekommt-man-41-m-in-st-moritz-oder-225-m-in-den-franzosischen-alpen-302971917.html",
+      "headline": "European Alpine Property Report 2026/27 von RealAdvisor: Gleiche Pisten, 67 % g\u00fcnstiger: F\u00fcr 1 Million Euro bekommt man 41 m\u00b2 in St. Moritz oder 225 m\u00b2 in den franz\u00f6sischen Alpen.",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "7bed4e0f135290517dad",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/xinjiang-today-luxury-hotels-bet-big-302972645.html",
+      "headline": "Xinjiang Today: Luxury hotels bet big",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:02:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "8650693d71430fc477c1",
+      "ticker": "AAPG",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OeW5KZGVUQXVkVVhvZUpiVEJBdk41RDJScHJRSV9MNC1DQjlwck80SmdyWDNYeUltWUFvZkpkVFMtTTJ5UnRlalVkNXNqem5jRDFBQXl6dFA5dw?oc=5",
+      "headline": "Ascentage Pharma Group International - American Depository Shares (AAPG) Stock Price, News, Quote & History - FinancialContent",
+      "ticker_pointers": [
+        "AAPG"
+      ],
+      "published_at_utc": "2026-12-20T20:32:00+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "ASCENTAGE PHARMA GROUP INTERNATIONAL",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "8997e3c52a2ff1f11e36",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/huawei-appgallery-editors-choice-awards-2026-302971106.html",
+      "headline": "HUAWEI AppGallery Editors' Choice Awards 2026",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "8b70d64ea91e1637b95e",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNV255SkhadUhobGF5TlJreVMxOFpjNWNsRWNDU3ZQVkJjalZqQ3B3ZUhXWkU4Tm5HNE5qc0NrbXhDNmxWNWF3SnVKRW84alFxbHFneUJBQVZfelk0b2QyMDBlcXFwc05yS3E4R0FiSXNFOF9tTVIwak5jV0l6Q0g4YUJwVVYyZTZuS1V0NVNaYXJlemhpRWV5Vjg1S3R3Q2NocmI2bFhCek1tUXFYYnc?oc=5",
+      "headline": "ALSTOM S.A: Alstom advances its industrial transformation through agreement on the future of its Kassel site - Yahoo Finance",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-18T17:00:00+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "9885c0a83d7f0ac1a291",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOVFZZXNwNXdVcVRaMUdaMTBPZlc4a1JBTmNnTy1rSzdiQzhCelJzZUF3RjRMeWd4Wnd2em5INjBmVTJJLVkwVnJndEhZeVF5SDdZWG9wX0J1T1U5Zk9UUWJfNDhNbExsWjFmM1lMcXpDcWNZQmptaTdUaVg1eWQwVFl2T0FNWXhjWEQyejlfMEQ4SWVjWjEtSldjX1I1WWQx?oc=5",
+      "headline": "Will 2027 confirm PD-1xVEGF\u2019s potential as the next Keytruda? - Fierce Pharma",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:00:10+00:00",
+      "region": "SMMT_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "9e1814a69006bcefb5f4",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNdWd5QzhidHFWT1FzTHpnRGl5MkVuT2JGbnlGUFZLNjc3SXdJR1lKNHM0Wm4wRTZEYzZZOXlvTXc2czJjdHJlbnRfWXlxQ1J1YnhOc3Y3Y1NpcE1OUlJ0MlkwZlI5YTR1ejVuUUxHbjY1NUJWQ2pQUXhac0FSb3gxUURaWkp2bGFjbVFxRV9JTEV1TlV4WVRBT0lGX3VNWUpGaWFDYXZ5OA?oc=5",
+      "headline": "U.S. chip stocks fall after Micron\u2019s post-earnings slump - Yahoo Finance",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-18T08:13:55+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "accd6af4b89a1451c74f",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/eurocontrol-awards-sero-systems-contract-to-advance-sherlock-aviation-monitoring-platform-302971863.html",
+      "headline": "EUROCONTROL Awards SeRo Systems Contract to Advance Sherlock Aviation Monitoring Platform",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T07:30:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "add5b23026b995c495b4",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/2027-trend-remote-raving-rises-as-clubgoers-seek-more-intentional-immersive-music-experiences-302971746.html",
+      "headline": "2027 TREND: REMOTE RAVING RISES AS CLUBGOERS SEEK MORE INTENTIONAL, IMMERSIVE MUSIC EXPERIENCES",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T09:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "af5be7937676fbcf08d3",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/penetron-crystalline-waterproofing-specified-for-below-grade-concrete-at-new-ritz-carlton-tower-in-florida-302971114.html",
+      "headline": "Penetron Crystalline Waterproofing Specified for Below-Grade Concrete at New Ritz-Carlton Tower in Florida",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T09:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b135d8ebefbb8383cf90",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/desay-sv-y-alibaba-cloud-unen-fuerzas-302972250.html",
+      "headline": "Desay SV y Alibaba Cloud unen fuerzas",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "bb95bf3ef707535d08e7",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/eurocontrol-awards-sero-systems-contract-to-advance-sherlock-aviation-monitoring-platform-302971852.html",
+      "headline": "EUROCONTROL Awards SeRo Systems Contract to Advance Sherlock Aviation Monitoring Platform",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T07:30:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "be452707a2a08aa10ba5",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/gausium-mira-cleaning-robots-roll-out-across-1-300-tesco-express-stores-302972604.html",
+      "headline": "Gausium Mira Cleaning Robots Roll Out Across 1,300 Tesco Express Stores",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:45:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ded03754d5cdc6572ed2",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/hisense-brings-its-social-kitchen-vision-to-life-with-global-debut-of-puresmart-duo-in-dubai-302972594.html",
+      "headline": "Hisense Brings Its Social Kitchen Vision to Life with Global Debut of PureSmart Duo in Dubai",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T09:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e2b96637bf5aa4cad58a",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/from-basketball-to-boxing-in-under-60-seconds-smc2s-app-powered-gym-that-transforms-itself-lands-at-ces-2027-302972687.html",
+      "headline": "From Basketball to Boxing in Under 60 Seconds: SMC2's App-Powered Gym That Transforms Itself Lands at CES 2027",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T09:21:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e5a73d304c9d59b0cfa3",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNNnVqMzJTdDMxT2Fvd0g5cWdZZEc3Qnd5RmNCd3Q2OFJYbUI4LVJUR2YxdmJOM0VETXR1b0p4cnhHNWxwZFlwTGswRXQ4RWFrWTV6ME9vb3ZUaHI2c2hkMFI1SUpPMEZuSkZsYlc0azRVRTE4cVBDOThWeUdHbFFBVWl3SnhDMnFpZ0wxbnRTSE5ZTUhtUC1tV0Y5NkRVbTdYVG9wcmMzQUtFZzhxUjh4U1R5bkhfNE9iaUNlWUJBVWt1MjlkRzAw?oc=5",
+      "headline": "Smiths Marks 175 Years in Business - London Stock Exchange",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-18T20:27:35+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e92b03198a02c1453af8",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/share-buybacks-in-ericsson-during-the-period-december-14--december-18-2026-302972639.html",
+      "headline": "Share buybacks in Ericsson during the period December 14 - December 18, 2026",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T07:53:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ea487ce572677b961abb",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/tendencia-para-2027-auge-de-las-fiestas-a-distancia-302971958.html",
+      "headline": "Tendencia para 2027: auge de las fiestas a distancia",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T09:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "eca680d2afb3ec04078d",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/vivez-des-vacances-dhiver-inoubliables-a-denver-la-mile-high-city-302972272.html",
+      "headline": "Vivez des vacances d'hiver inoubliables \u00e0 Denver, la Mile High City",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "eda9ecb37e63c86a8c6b",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbGVVRzJYa3BISmo4aGY5QXo4ZUpXUTdwMDFvcjgxcDdVS29sVzJ1SUtLbFJiMjUxeHR4LWl3REdHSE9MOExoQUpHRXkzTmFrNGhsTXNubi1zSGphRTlzNGpSRU01OUlMRnA3akg0UDY1WmVxU0ljeUFTSVZNT3BvVlNzM1JnZEUtS0t0d0ptX2ZnaUxLN0E?oc=5",
+      "headline": "EGFR Non-Small Cell Lung Cancer Clinical Trial Pipeline - openPR.com",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:25:26+00:00",
+      "region": "SMMT_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "f506385bd7bb34b89f58",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNWlJraWNCNHgyc0J6aXk0WEFPaDZEbEpFNFg5M0l4bWdtamdsOTgyWjd0Q2szSmc3ektIV0JVU1p4WnpHQkppTjFHb09lN0NRbHBvVDlIcnNUNG9Bc0lNX3FXR0p5M3JWOHZiMTRyeTRfc3pEcUdBX2FIMVhXV0wzdGNRLVg1SkVrUjFvUFI1b0pMN3VaZzFUQkE0TkYzLTh2ZVhlS3NMQnNmQVdRb3RuVC1vUDluWTRweWNuenoxSmZyUVFMWmw0TjllQ0RVZHoyZFpqSkhVeXdrRlNSTVlCTDhueEpjRFhHZldLSTE1Q3VlM0k?oc=5",
+      "headline": "Gilead\u2019s $7.8B Cancer Bet, 3 FDA Deadlines And A New S&P 500 Entrant \u2014 Biotech Stocks To Watch This Week - TradingView",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T02:29:00+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "f627198accef64e4855e",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE50N1FxWDgxTTQ5TmdPbUtwMl92RnViR2RhaE1UYWZrckphUlIzM080TFhDWEh2TFpiaE1zazFsaWtpVGJ5SmJsOXhpY2QwUVlLYXFBLWttdVVBYk4wQWlPdUJHMnJDZ2Y5Y3VNYTlaLUVndXo1T1N2Z3p6MkdzQQ?oc=5",
+      "headline": "FDA proposes first major trial-rule overhaul since 1987, selects nine teams for fast - \ub354\ud30c\ub9c8\ub274\uc2a4",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T03:17:59+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "f63e72fabb0c0348302d",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/honor-magic9-pro-max-lights-up-burj-khalifa-unveiling-a-new-era-of-smartphone-cinematography-302972678.html",
+      "headline": "HONOR MAGIC9 PRO MAX LIGHTS UP BURJ KHALIFA, UNVEILING A NEW ERA OF SMARTPHONE CINEMATOGRAPHY",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T09:11:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "fe540f6f81fc0e69fe02",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/gausium-mira-cleaning-robots-roll-out-across-1-300-tesco-express-stores-302972595.html",
+      "headline": "Gausium Mira Cleaning Robots Roll Out Across 1,300 Tesco Express Stores",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T08:45:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "last_observed_at_utc": "2026-12-21T09:37:03.269439+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    }
+  ]
+}
