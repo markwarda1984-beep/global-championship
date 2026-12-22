@@ -1,6 +1,6 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-22T12:58:25.731952+00:00",
+  "published_at_utc": "2026-12-22T21:01:49.518356+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
@@ -25,7 +25,7 @@
     "BIOTECH_READOUTS": {
       "google": {
         "status": "OK",
-        "count": 9
+        "count": 10
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -34,8 +34,8 @@
     },
     "BIOTECH_FDA": {
       "google": {
-        "status": "OK",
-        "count": 1
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -64,8 +64,8 @@
     },
     "SMMT_WATCH": {
       "google": {
-        "status": "OK",
-        "count": 9
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -89,9 +89,9 @@
     },
     "clinicaltrials_phase3": {
       "status": "OK",
-      "count": 76,
+      "count": 72,
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "response_sha256": "aebfacce33e7b0d3fd0ffe2d06709e148b4d0496d47f58f7e02b54195c885b1a",
+      "response_sha256": "a435877f49239c603af0690d803faed796263837962406db7f57ed25cf5c1bea",
       "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
     },
     "fda_notice_fallback": {
@@ -106,7 +106,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
         "query": null,
-        "observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
+        "observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_technology": {
@@ -114,7 +114,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
+        "observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_biotech": {
@@ -122,7 +122,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
+        "observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_drugs": {
@@ -137,7 +137,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
+        "observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_press": {
@@ -166,34 +166,33 @@
     "social_search_index": {
       "reddit_stocks": {
         "status": "LEADS_RETRIEVED",
-        "count": 29,
+        "count": 23,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
+        "observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "reddit_asx": {
         "status": "LEADS_RETRIEVED",
-        "count": 9,
+        "count": 10,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
+        "observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "hotcopper": {
-        "status": "LEADS_RETRIEVED",
-        "count": 30,
+        "status": "UNAVAILABLE",
+        "count": 0,
         "source_url": "https://news.google.com/rss/search",
-        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+        "error": "HTTPError",
+        "http_status": 429
       },
       "stocktwits": {
         "status": "LEADS_RETRIEVED",
-        "count": 29,
+        "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
+        "observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "public_x": {
@@ -201,37 +200,23 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
+        "observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       }
     },
     "social_lead_count": 40,
     "social_lead_sample": [
       {
-        "title": "Nike and Lululemon stocks are both 80 % down in five years. Which one is currently the better buy? - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPWHF0emo4azlGTm9BSlZVVVFwY0hpQU95SXo0QUhhQmVVX09LbTFuVEFCa2psZEVXTmtSeTlreEdIcXdvNFV4aUlCUVVkanJQc0EyVnFXTWRHR2tJQVVOMEEwLXpjTWxLdGNZakNGWFlhYTBwcDVZNmFnaVhBZ3Fxa1Vqb2J6OGYtY09qNzIzRGRQRWJKMnpEb0UzOA?oc=5",
-        "published_at_utc": "2026-12-19T20:55:04+00:00",
+        "title": "S&P 500 rises for a fourth session as tech stocks extend rally - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPV194U2VzaC1zRlV5VkJWZTdhQVQya2pxYzZUcFk5TzNMa0dRRU15eU9XQjBQbkJXczNMTVpQMDg2OWdOcDg1ZTJ4RFFubTdRM1p1eTMzXzZFNXUtdWlLZVFkNHc5ZmQ0MHBvdVlBYkQtdDNRY3hqQ2hUS21lOVZNbmpXYWVVaEhhWHdmY2I0cDdETWVkNko3UERQT2lYRWM?oc=5",
+        "published_at_utc": "2026-12-21T21:22:27+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
       {
-        "title": "MU put up 87% gross margins and $172B in RPO, yet JPM, BofA, and Wells Fargo cut targets 30\u201339%. Read the Q&A and 8-K, here is what stood o - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUzIySjE4eDNSc29rb3A5STd0RVBOSmEwcWNWa3dwVVpSZVhnR0Q3NjBmNTJRUWdkenAxSkN1cFJuOGdISGxPRHRZMDV3b3BZa1U0QnhsQ2h4NEIyMnM3THBKNUdaUkdVa1B3cjdyeHhlZmtlRVUwdVdvWVhQQW9ENm9obEJxUkg0TVh0b0NlZkYzYzB0c0dYcWNNOG8?oc=5",
-        "published_at_utc": "2026-12-19T16:01:22+00:00",
-        "provider": "reddit_stocks",
-        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
-      },
-      {
-        "title": "ANT Valuation and Risks - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1tamJQZzdEaWtwNzhzbjZ4THVhZEFqTTNKbWNaMFZtb0x2SFloYjhuQ0J3SUtVTzRsSW9CTGM1ejl1dFExLWpYYmNJOE44YjM3WFpQSkRZaExNdkpSUGQ3YldmeU1qYmE5d2U5NmRubzBVS2JvUjhvblR6RV9Qdw?oc=5",
-        "published_at_utc": "2026-12-19T15:41:30+00:00",
-        "provider": "reddit_stocks",
-        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
-      },
-      {
-        "title": "I see alot of posts misattributing Nike\u2019s decline to the wrong things - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMlpiSG9MMFhmZ2t2VnRpYjVaeVVXWDdqVnM0eXBlc3c1VDdxUmZJUDM1aGQ1R0RjTk91MDNlcElRSFVETGRmN1BfZFlYVHhLWmwyT3JtMFVwc2J3T3ZKbWU5SDBnelhidS1heEhkWEhlckhUOVZXWTF6QlBTM2MyYVdxVHQ3ZDhBalBScnVPa19pZGRSbTVsVzZtWlBIeFk?oc=5",
-        "published_at_utc": "2026-12-21T22:48:18+00:00",
+        "title": "Senate approves chip export control bills amid Nvidia scandal, sends to House - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNM0FmUlhTanNZUmpIM1RQTmxHaGRTaG9XTy1MRjhXdnM3Tm1ubWFERWlIdVdtODdrQ2lPSHEzOHlqZzRfeFFCcTB0c09qTGdUNktLaXpXMVZrWW40SG5tQWJ3aElVN3pUdThGdnV4S3VvbEZjNUNacDJDZkZ5eFc3N0k1VnMtSDRub3VFNy1iUFowUEdrQU5jazZtVks?oc=5",
+        "published_at_utc": "2026-12-20T18:28:48+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
@@ -243,9 +228,23 @@
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
       {
-        "title": "Senate approves chip export control bills amid Nvidia scandal, sends to House - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNM0FmUlhTanNZUmpIM1RQTmxHaGRTaG9XTy1MRjhXdnM3Tm1ubWFERWlIdVdtODdrQ2lPSHEzOHlqZzRfeFFCcTB0c09qTGdUNktLaXpXMVZrWW40SG5tQWJ3aElVN3pUdThGdnV4S3VvbEZjNUNacDJDZkZ5eFc3N0k1VnMtSDRub3VFNy1iUFowUEdrQU5jazZtVks?oc=5",
-        "published_at_utc": "2026-12-20T18:28:48+00:00",
+        "title": "I see alot of posts misattributing Nike\u2019s decline to the wrong things - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMlpiSG9MMFhmZ2t2VnRpYjVaeVVXWDdqVnM0eXBlc3c1VDdxUmZJUDM1aGQ1R0RjTk91MDNlcElRSFVETGRmN1BfZFlYVHhLWmwyT3JtMFVwc2J3T3ZKbWU5SDBnelhidS1heEhkWEhlckhUOVZXWTF6QlBTM2MyYVdxVHQ3ZDhBalBScnVPa19pZGRSbTVsVzZtWlBIeFk?oc=5",
+        "published_at_utc": "2026-12-21T22:48:18+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "ASTS soars on big three MNO partnership announcement - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQeWlZLWFqLXhndktqazdNaUJPbV8xbmxyUldIUkk0VWVtbTkzeWVEMndwNU9YOUY0dEItR0hzQWFzX3ZZcWRfVk50bl8wSEYtby1CbkhmT05mS2JfbkctV3l4SXpkRG0zSEtWWi1IcXhHTkxOSnVRUWtCanY5aTZYNVhueDZuNlNNVmczd3FWYldlTHc?oc=5",
+        "published_at_utc": "2026-12-21T18:34:29+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "QQQ bought ANT around $155.07 on Dec. 18 at its ATH. Where is the SEC? How is this not a pump and dump on retail investors? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSUVuRFlMWFlORXdiTEkwVGQyOUwyTlJydmVibllXQUtHTkphLTJrM2F6MjJ6Q2czZ1Vwa1kyX3JUcUE1M241MmNrVDlhRlJyNmtrelZRRVZzWHA0cDJ2alN6Z3dYWFZSeWszZG56RE9JNDdBUWVRY3pKR3JORF9MTVlZS1luWGN0M1lVUXNscENaV1ZBaXFpUXJXRllYa2M?oc=5",
+        "published_at_utc": "2026-12-22T18:42:29+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       }
@@ -259,104 +258,23 @@
     },
     "8-K": {
       "status": "OK",
-      "count": 78,
+      "count": 63,
       "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
     },
     "6-K": {
       "status": "OK",
-      "count": 88,
+      "count": 90,
       "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
     }
   },
   "coverage": {
-    "tracked": 7610,
-    "identified": 4360,
+    "tracked": 7753,
+    "identified": 4443,
     "provisional_limits": 0,
-    "carried_forward": 7121
+    "carried_forward": 7275
   },
   "limitations": "Primary filing references require content review; scenarios require reviewed packets; no automatic orders.",
   "candidates": [
-    {
-      "lead_id": "1b914e70a6e14cb4f2f4",
-      "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
-      "source_url": "https://www.prnewswire.com/news-releases/transcosmos-and-sankyu-system-launch-closed-beta-test-on-geek-jack-for-b2c-automated-fitting-tool-to-resolve-the-issue-of-unwearable-vrchat-outfits-302973456.html",
-      "headline": "transcosmos and Sankyu System launch closed beta test on Geek Jack for B2C automated fitting tool to resolve the issue of \"unwearable\" VRChat outfits",
-      "ticker_pointers": [],
-      "published_at_utc": "2026-12-22T11:05:00+00:00",
-      "region": "GLOBAL_ISSUER_DISTRIBUTION",
-      "missing_inputs": [
-        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
-      ],
-      "comprehensive_valuation_dependency": false,
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "research_priority": "STANDARD_RESEARCH",
-      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
-      "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
-      "carried_forward": false,
-      "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
-      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
-    },
-    {
-      "lead_id": "1d63a74768d1fb67535b",
-      "ticker": "SKE",
-      "issuer": "Skeena Resources Ltd",
-      "exchange": "NYSE",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1713748/000117184326008212/0001171843-26-008212-index.htm",
-      "published_at_utc": "2026-12-22T06:50:04-05:00",
-      "headline": "6-K - Skeena Resources Ltd (0001713748) (Filer)",
-      "form": "6-K",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-      "research_priority": "STANDARD_RESEARCH",
-      "missing_inputs": [
-        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
-      ],
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "comprehensive_valuation_dependency": false,
-      "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
-      "carried_forward": false,
-      "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
-      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
-    },
-    {
-      "lead_id": "1ee219c62d24abcafd7e",
-      "ticker": "NIPG",
-      "issuer": "NIP Group Inc.",
-      "exchange": "NASDAQ",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1966233/000149315226057717/0001493152-26-057717-index.htm",
-      "published_at_utc": "2026-12-21T20:05:01-05:00",
-      "headline": "6-K - NIP Group Inc. (0001966233) (Filer)",
-      "form": "6-K",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-      "research_priority": "STANDARD_RESEARCH",
-      "missing_inputs": [
-        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
-      ],
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false,
-      "comprehensive_valuation_dependency": false,
-      "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
-      "carried_forward": false,
-      "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
-      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
-    },
     {
       "lead_id": "28159a570a056387c851",
       "ticker": "CUVL",
@@ -376,11 +294,11 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -403,11 +321,11 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -430,18 +348,18 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "29876d25d626c523be41",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/antarctic-expeditions-near-30-000--what-happens-when-travel-plans-go-wrong-302972814.html",
       "headline": "Antarctic Expeditions Near $30,000. What Happens When Travel Plans Go Wrong?",
       "ticker_pointers": [],
@@ -459,11 +377,14 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "2bd02c27605363a43c92",
@@ -484,11 +405,11 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -511,18 +432,18 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "34a4fe316e7f6bbb3260",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/soco-expands-cold-chain-packaging-options-with-biobased-gel-ice-pack-material-302973506.html",
       "headline": "SOCO Expands Cold Chain Packaging Options With Biobased Gel Ice Pack Material",
       "ticker_pointers": [],
@@ -540,16 +461,19 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "34afb8065eaa4abdae41",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/rznomics-appoints-global-rd-expert-formerly-with-pfizer-to-strengthen-us-research-capabilities-302973357.html",
       "headline": "Rznomics Appoints Global R&D Expert Formerly with Pfizer to Strengthen U.S. Research Capabilities",
       "ticker_pointers": [],
@@ -567,16 +491,19 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "35fda1b6b8da41b8dc67",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/clase-magistral-internacional-con-cadaveres-en-italia-la-ciencia-que-respalda-a-aphranel-biostructurer-302973550.html",
       "headline": "Clase magistral internacional con cad\u00e1veres en Italia: la ciencia que respalda a aphranel\u00ae Biostructurer\u2122",
       "ticker_pointers": [],
@@ -594,16 +521,19 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "3901876c65d822909ccd",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/mcdermott-completes-multi-scope-subsea-campaign-in-brazil-302973229.html",
       "headline": "McDermott Completes Multi-Scope Subsea Campaign in Brazil",
       "ticker_pointers": [],
@@ -621,16 +551,19 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "3ea303162226a5b4e044",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/secomea-welcomes-eurazeo-as-new-growth-partner-302973622.html",
       "headline": "Secomea welcomes Eurazeo as new growth partner",
       "ticker_pointers": [],
@@ -648,11 +581,14 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "3f8b0b0b582004309fac",
@@ -673,18 +609,18 @@
       "research_priority": "STANDARD_RESEARCH",
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "42320ff318cd031870c1",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/viva-ventures-and-armenco-real-estate-partners-acquire-andurils-corporate-headquarters-in-costa-mesa-302973343.html",
       "headline": "Viva Ventures and Armenco Real Estate Partners Acquire Anduril's Corporate Headquarters in Costa Mesa",
       "ticker_pointers": [],
@@ -702,11 +638,14 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "4768a37e4217fbf9df3a",
@@ -727,11 +666,11 @@
       "research_priority": "STANDARD_RESEARCH",
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -754,11 +693,11 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -781,18 +720,18 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "4f279d696275a0f598eb",
       "ticker": "EG",
-      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/everest-medicines-to-present-at-the-45th-annual-jp-morgan-healthcare-conference-302973595.html",
       "headline": "Everest Medicines to Present at the 45th Annual J.P. Morgan Healthcare Conference",
       "ticker_pointers": [],
@@ -810,22 +749,17 @@
       "issuer": "EVEREST GROUP, LTD.",
       "exchange": "NYSE",
       "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
-      "valuation_preview": {
-        "scenarios": null,
-        "provisional_entry_limit": null,
-        "break_even_binary_success_pct": null,
-        "missing": [
-          "DATED_REVIEWED_SCENARIO_PACKET"
-        ]
-      },
+      "valuation_preview": null,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation": null
     },
     {
       "lead_id": "52ad2378dcc4465eaa71",
@@ -846,11 +780,11 @@
       "research_priority": "STANDARD_RESEARCH",
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -873,18 +807,18 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "583d2f03ed72e70f4705",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/bay-area-gas-water-heater-phaseout-delayed-what-homeowners-should-do-now-302973157.html",
       "headline": "Bay Area gas water heater phaseout delayed: What homeowners should do now",
       "ticker_pointers": [],
@@ -902,11 +836,14 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "587e58c9f1b188a22dc6",
@@ -938,18 +875,18 @@
         ]
       },
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "59511726573d0019c919",
       "ticker": "AZN",
-      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNaEU3V0wzQTZGOUwzSkFpN0d1d1hCUE9ZYjlNQzg4UWRySVFCYjJwMWNGdFpNOUgtM0xSdGFqdHY3ZzNhaG0ybHJQTEU5bEJTTEJqU09KVG5TT2JEdWdZMmY2eXQwVnNhSzFENmF3X19udS1Tc1k1bDI1WWkzZzFVM2lkVEhvYWZrNDlzSFNDV3Z0MFRFVTFPV2tieF9tSXFXZ3hZenUzR1oxeGZwWXRTNzB0U0Y4dVFnRjEw?oc=5",
       "headline": "AstraZeneca Updates Kidney Disease Study as Investors Await Results - TipRanks",
       "ticker_pointers": [],
@@ -967,22 +904,17 @@
       "issuer": "ASTRAZENECA PLC",
       "exchange": "NYSE",
       "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
-      "valuation_preview": {
-        "scenarios": null,
-        "provisional_entry_limit": null,
-        "break_even_binary_success_pct": null,
-        "missing": [
-          "DATED_REVIEWED_SCENARIO_PACKET"
-        ]
-      },
+      "valuation_preview": null,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation": null
     },
     {
       "lead_id": "5bb8dbe522444f2f16fc",
@@ -1003,11 +935,11 @@
       "research_priority": "STANDARD_RESEARCH",
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -1030,18 +962,18 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "6108124cd5ae6c3608e5",
       "ticker": "GPUS-PD",
-      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/hyperscale-data-reaffirms-2027-guidance-of-60-million-to-80-million-in-adjusted-ebitda-following-michigan-permit-approval-expects-to-cut-operating-expenses-by-approximately-21-million-302973361.html",
       "headline": "Hyperscale Data Reaffirms 2027 Guidance of $60 Million to $80 Million in Adjusted EBITDA Following Michigan Permit Approval; Expects to Cut Operating Expenses by Approximately $21 Million",
       "ticker_pointers": [],
@@ -1059,22 +991,17 @@
       "issuer": "Hyperscale Data, Inc.",
       "exchange": "NYSE",
       "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
-      "valuation_preview": {
-        "scenarios": null,
-        "provisional_entry_limit": null,
-        "break_even_binary_success_pct": null,
-        "missing": [
-          "DATED_REVIEWED_SCENARIO_PACKET"
-        ]
-      },
+      "valuation_preview": null,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation": null
     },
     {
       "lead_id": "63f9e305a49ac22c3300",
@@ -1095,18 +1022,18 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "65553860a54e0fa58587",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/ecarx-reaches-13-million-vehicles-installations-globally-with-flyme-auto-deployments-surpassing-4-million-302973425.html",
       "headline": "ECARX Reaches 13 Million Vehicles Installations Globally with Flyme Auto Deployments Surpassing 4 Million",
       "ticker_pointers": [],
@@ -1124,11 +1051,14 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "68e692e8a64295aba6c9",
@@ -1149,18 +1079,18 @@
       "research_priority": "STANDARD_RESEARCH",
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "6cb30e72378dc3d74cc4",
       "ticker": "YFOR",
-      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/yyforce-nasdaq-yfor-appoints-dr-ren-diao-as-chief-architecture-officer-to-accelerate-group-wide-ai-transformation-302971486.html",
       "headline": "YYForce (NASDAQ: YFOR) Appoints Dr. Ren Diao as Chief Architecture Officer to Accelerate Group-Wide AI Transformation",
       "ticker_pointers": [
@@ -1180,22 +1110,17 @@
       "issuer": "YYForce Inc.",
       "exchange": "NASDAQ",
       "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
-      "valuation_preview": {
-        "scenarios": null,
-        "provisional_entry_limit": null,
-        "break_even_binary_success_pct": null,
-        "missing": [
-          "DATED_REVIEWED_SCENARIO_PACKET"
-        ]
-      },
+      "valuation_preview": null,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation": null
     },
     {
       "lead_id": "6d2840a34c016d4b2009",
@@ -1216,11 +1141,11 @@
       "research_priority": "STANDARD_RESEARCH",
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -1233,7 +1158,7 @@
       "published_at_utc": "2026-12-21T18:38:47-05:00",
       "headline": "8-K - INSIGHT ENTERPRISES INC (0000932696) (Filer)",
       "form": "8-K",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "research_priority": "STANDARD_RESEARCH",
       "missing_inputs": [
         "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
@@ -1245,11 +1170,14 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "7457ce805b3dad12cd5b",
@@ -1270,18 +1198,18 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "75f1fd9ef707edaddb41",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/secomea-welcomes-eurazeo-as-new-growth-partner-302973621.html",
       "headline": "Secomea welcomes Eurazeo as new growth partner",
       "ticker_pointers": [],
@@ -1299,11 +1227,14 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "769451105bb767b1fc84",
@@ -1324,18 +1255,18 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "79024b9f70af550693ce",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/trading-terminal-and-benzinga-extend-collaboration-for-real-time-audio-market-news-302973152.html",
       "headline": "Trading Terminal and Benzinga Extend Collaboration for Real-Time Audio Market News",
       "ticker_pointers": [],
@@ -1353,11 +1284,14 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "7b05f83eaa81b235ac6e",
@@ -1378,11 +1312,11 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -1405,18 +1339,18 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "7e0780e30be65f168d8b",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/amma-publishing-proudly-announces-gift-of-custody--a-mothers-quest-for-a-merry-christmas-302973397.html",
       "headline": "AMMA Publishing Proudly Announces 'Gift of Custody' - A Mother's Quest For A 'Merry Christmas'",
       "ticker_pointers": [],
@@ -1434,11 +1368,14 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "7e605918c0cac301e9e4",
@@ -1459,18 +1396,18 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "80442d1038e6df1c6842",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/care-options-for-kids-acquires-home-to-stay-expanding-home-nursing-for-adults-and-children-302972786.html",
       "headline": "Care Options for Kids Acquires Home to Stay, Expanding Home Nursing for Adults and Children",
       "ticker_pointers": [],
@@ -1488,11 +1425,14 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "81cb2f1a63f72e78204e",
@@ -1513,11 +1453,11 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -1540,18 +1480,18 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "8482d59c22a781c69766",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/instamed-pharmaceuticals-reports-170-growth-over-last-year-nationwide-reach-completes-irb-approved-human-clinical-study-and-forms-seven-member-scientific-advisory-board-302972154.html",
       "headline": "InstaMed Pharmaceuticals Reports 170% Growth Over Last Year, Nationwide Reach, Completes IRB-Approved Human Clinical Study, and Forms Seven-Member Scientific Advisory Board",
       "ticker_pointers": [],
@@ -1569,11 +1509,14 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "88d4b683e1fa8d359af5",
@@ -1594,11 +1537,11 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -1621,18 +1564,18 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "8bb046277c6184a8f6e7",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/strydent-autonomous-technologies-announces-successful-demonstration-of-a-one-way-attack-detonation-using-its-autonomous-underwater-vehicles-in-georgia-302973619.html",
       "headline": "Strydent Autonomous Technologies Announces Successful Demonstration of a One-Way Attack Detonation Using Its Autonomous Underwater Vehicles in Georgia",
       "ticker_pointers": [],
@@ -1650,11 +1593,14 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "8ca0897f832907c3effe",
@@ -1675,11 +1621,11 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -1702,11 +1648,11 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -1719,7 +1665,7 @@
       "published_at_utc": "2026-12-21T18:39:34-05:00",
       "headline": "8-K/A - SOAR AI, Inc. (0001853070) (Filer)",
       "form": "8-K",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "research_priority": "STANDARD_RESEARCH",
       "missing_inputs": [
         "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
@@ -1731,16 +1677,19 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "91bcabb0b637e66dc385",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/arrowfly-healthcare-recognizes-winners-of-inaugural-product-of-the-year-awards-302973230.html",
       "headline": "Arrowfly Healthcare Recognizes Winners of Inaugural Product of the Year Awards",
       "ticker_pointers": [],
@@ -1758,11 +1707,14 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "94d11f88fbb190878fff",
@@ -1783,11 +1735,11 @@
       "research_priority": "STANDARD_RESEARCH",
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -1810,18 +1762,18 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
     {
       "lead_id": "96524cbd3b4485e6de4e",
       "ticker": null,
-      "status": "ISSUER_IDENTITY_RESEARCH",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
       "source_url": "https://www.prnewswire.com/news-releases/harbour-biomeds-partner-solstice-oncology-doses-first-patient-in-phase-2-trial-of-porustobart-in-combination-with-pembrolizumab-for-neoadjuvant-treatment-of-mss-colon-cancer-302973510.html",
       "headline": "Harbour BioMed's Partner, Solstice Oncology, Doses First Patient in Phase 2 Trial of Porustobart in Combination with Pembrolizumab for Neoadjuvant Treatment of MSS Colon Cancer",
       "ticker_pointers": [],
@@ -1839,11 +1791,14 @@
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
       "observation_count": 1,
-      "carried_forward": false,
+      "carried_forward": true,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
-      "review_due_at_next_existing_check": true
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     },
     {
       "lead_id": "9c41ef6ef9088afb30bc",
@@ -1864,11 +1819,11 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -1891,11 +1846,11 @@
       "research_priority": "STANDARD_RESEARCH",
       "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
     },
@@ -1918,13 +1873,43 @@
       "orders_enabled": false,
       "comprehensive_valuation_dependency": false,
       "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
-      "observation_count": 1,
+      "last_observed_at_utc": "2026-12-22T21:01:49.518356+00:00",
+      "observation_count": 2,
       "carried_forward": false,
       "lifecycle": "OPEN_RESEARCH",
-      "age_hours": 0.0,
+      "age_hours": 8.06,
       "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
       "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "a09fd7a70e9770858dec",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://www.prnewswire.com/news-releases/krensavage-asset-management-urges-vanda-to-engage-bausch-302973366.html",
+      "headline": "Krensavage Asset Management Urges Vanda to Engage Bausch",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-22T12:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-22T12:58:25.731952+00:00",
+      "last_observed_at_utc": "2026-12-22T12:58:25.731952+00:00",
+      "observation_count": 1,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 8.06,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
     }
   ]
 }
