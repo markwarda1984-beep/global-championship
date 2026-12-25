@@ -1,0 +1,540 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2026-12-25T01:45:09.636499+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "OK",
+        "count": 9
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "OK",
+        "count": 3
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "OK",
+        "count": 2
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 9
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 6
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 72,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "087d87a0d71b5b24d172355cc43854099afabc411c1f44003f3f6b541c7f049f",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 11,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    },
+    "supplemental_sources": {
+      "prn_financial": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_technology": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_biotech": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_drugs": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "prn_all": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_press": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_official_html": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "openfda_drugsfda": {
+        "status": "LEADS_RETRIEVED",
+        "count": 100,
+        "source_url": "https://api.fda.gov/drug/drugsfda.json",
+        "dataset_last_updated": "2026-12-22",
+        "matching_applications": 195,
+        "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
+      }
+    },
+    "social_search_index": {
+      "reddit_stocks": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "reddit_asx": {
+        "status": "LEADS_RETRIEVED",
+        "count": 6,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "hotcopper": {
+        "status": "LEADS_RETRIEVED",
+        "count": 28,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "stocktwits": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "public_x": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      }
+    },
+    "social_lead_count": 40,
+    "social_lead_sample": [
+      {
+        "title": "QQQ bought ANT around $155.07 on Dec. 18 at its ATH. Where is the SEC? How is this not a pump and dump on retail investors? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSUVuRFlMWFlORXdiTEkwVGQyOUwyTlJydmVibllXQUtHTkphLTJrM2F6MjJ6Q2czZ1Vwa1kyX3JUcUE1M241MmNrVDlhRlJyNmtrelZRRVZzWHA0cDJ2alN6Z3dYWFZSeWszZG56RE9JNDdBUWVRY3pKR3JORF9MTVlZS1luWGN0M1lVUXNscENaV1ZBaXFpUXJXRllYa2M?oc=5",
+        "published_at_utc": "2026-12-22T18:42:29+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Enron real time talk - comments pulled from Yahoo! finance message boards between 1998 to 2001 - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNbW1YWDRra29TcURjSnJPYVNVblB3YjZGSGJVZWdMWUdYY3U1aU5xSGktZC02Nnh1UEZlX1NtS1p4SENtRmpSTlFBTHRUMlFWRVkwZ2F0UURPOTE4WjhDZ2pBTXVrQnpLYUZ5SXhQOGxLdXdja3Vka1QyTm1Kb0xqUWZHTU9SMG5ES3VlRzAzUjl3eG1Uak4zaURyUU40Zw?oc=5",
+        "published_at_utc": "2026-12-23T20:25:30+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "SpaceX is reportedly on track to buy 250 billion dollars of Nvidia chips in 2027. Is that a strength or a concentration risk? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWGhIOGkzalFMb0Vmc1dsQ3NKZHlnMmlPRmdkUXRVTUVvQUNHZ3JxSWtubTg0ZWdxNFNmc3o3M0pBcEdpX3poM2h5VlItMEdJblF1ZFJTUW5NZTdfU1c0ZnNiQ3hXUmtrSDRQSGtiY1NGQ2NOdXRDdUcyU3RRQ0g1NEE4ZTQ4QTJVUlBDRUVVdEo5SWh4RkJSR29GUEZKSlE?oc=5",
+        "published_at_utc": "2026-12-23T21:38:44+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Anyone else read Anthropic's IPO prospectus? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObXJUdjJOUkYxQ2ozR2FiWC1EZWxmNFlwbE8tV2VfUmlZSWxYa3g5ODBGM2Z1LVl0Z0V0cnVIT3ROQnB5YV9tckxXZDF6WHB4V1Ribll0ODRBQWZUOFdWemxYXzRSLXNuMFoyQkgxaWZ1NGdqeXJsZVNYaVhseXlTQk1ZZGJDanAySUtuQTNVU0RJaXdJeDNZ?oc=5",
+        "published_at_utc": "2026-12-23T14:53:37+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "NFLX: Maximum pessimism has been reached - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcDNjVS1RU1dGd0pQQjhPbFRGeWd3aUUtMVdUcWhzNTRlOVlQU2ZxSkVQWGxEalNyRTR3OVFCTHJFUTZyM2RZRTRsYnlucVVVYjF0bTRGODdZZTF3ZHUtdmxOZ2FYX2Zmcy1ZNGhMMmJkYzRxaHppNFg3LVJNMXpXVXVJTWt5TEg5ZlpXQ1psSm9hZGc?oc=5",
+        "published_at_utc": "2026-12-22T23:43:12+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Are the cannabis stocks completely ashed? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZzNDNTJlMnRpdHZVb1dOZ0R0WTR4bWF0eXBTeE04SllvVm4yLV9JbFBYZ0MwS2J6SnFVdUdkdkxqN2x4c3Nva0pFZFZubi1RQnlwTEI1UXpJb2d2emdNUFpiVUIxZV9VZnVsZXV4ZHlVd2lTck5rSXdld09rMjB2LWN1ZjJGd19vR3NiOUwwbEhWZ1lw?oc=5",
+        "published_at_utc": "2026-12-23T10:47:00+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      }
+    ]
+  },
+  "valuation_completion_required": false,
+  "primary_source_health": {
+    "directory": {
+      "status": "OK",
+      "count": 5997
+    },
+    "8-K": {
+      "status": "OK",
+      "count": 81,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    },
+    "6-K": {
+      "status": "OK",
+      "count": 84,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    }
+  },
+  "coverage": {
+    "tracked": 8493,
+    "identified": 4863,
+    "provisional_limits": 0,
+    "carried_forward": 8004
+  },
+  "limitations": "Primary filing references require content review; scenarios require reviewed packets; no automatic orders.",
+  "candidates": [
+    {
+      "lead_id": "d108203e235139891298",
+      "ticker": "MRNA",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNRG1ubUF0NVd3WHNBT0xoT2xZYXIzd0RtcVFYQVpmMjYwSTE3dFJCWE1JWEtIZVhSZGxoemRqNXhWMjhCTzVUM1hkbFpqMzI0THpRalNINEVkbkhuNWhBOGI3MnI4RVY1WFNuTmo3bHNTUm5ER2I2b2kzTlNJYjdVTXdOQnN0NF9yU253dWdyZWlsZll0Tk9wSzR1WFRYcTJaRHItRzI4LTV1WmF1a2tEODMtQk9zelhBRzBRaDNLbEpRZW9xWnI1SmVKdUZnc0N2MFM1QVE2Zy1xM2o1cXdPTDdfMl9Sc2M?oc=5",
+      "headline": "Moderna CEO St\u00e9phane Bancel Just Announced Great News for Investors - The Globe and Mail",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-24T22:59:17+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Moderna, Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "last_observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e62eb44b74b6152c0bac",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/centerspace-announces-anticipated-closing-date-of-merger-with-independence-realty-trust-declares-dividend-in-connection-with-pending-merger-302974896.html",
+      "headline": "Centerspace Announces Anticipated Closing Date of Merger with Independence Realty Trust; Declares Dividend in Connection with Pending Merger",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-24T18:05:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "last_observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e828614811cf0c3027c6",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22ANDA217944%22&limit=1",
+      "headline": "ENCUBE \u2014 FDA recorded approved submission ANDA217944 ORIG",
+      "ticker_pointers": [],
+      "published_at_utc": null,
+      "region": "BIOTECH_FDA",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "last_observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e8894f8e3f94b46ad839",
+      "ticker": "PLUG",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTnFXX0lNZ0J5eGYwSXF0X1BIRXgza3dfZDFCelE5LXVrcVM1UjNNQzI4dU9FTUdvdlhHY1FtbzhjbTJhT1l1QTRJVXI1SUZ1TUFzaXh2ei1UdVRvQzVPOW5lWlRMT0I1SEtmS3hYUXNOS0ZsWFFEWm5NdXhtV0cxQTJpb3NBWVhqNzAyb1loS1Vvdy1EczJJYTFfUkFpZw?oc=5",
+      "headline": "Plug Power Secures Hydrogen Liquefier Order in Industrial Gas Sector - Nasdaq",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-18T12:57:00+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "PLUG POWER INC",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "last_observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ebae4edee2264b3760f2",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPRDRvQXJGRUphSS1pbDlTQlpmaFJoWk8yXzlJX2twck53T2drYWdwSUNJQXBQbi1LUjNHbEx3anY3T1FQNTRORUV4R1FaSEdRa0h0Y1FjajRfUnJDODJCcmJWNW4tN29SMWl3NnJqZm9BV3d4M3RTemVoWi1fT2l0YmZiZFNWSC1zMVZwRHB0ZFU0dU9KeFA4eU5vUEZNZXRjQWxudVYxVDl0eThKd0V3YlZqNXdVbmEyZUhyVTJLazVJYU5iRnVxVmZqX0g2bS1SZGc?oc=5",
+      "headline": "Earnings call transcript: Oracle Japan posts strong H1 2027 growth, keeps guidance - Investing.com",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-22T09:08:38+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "last_observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ec7c9d2d8bd5bba5a2a8",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-freedom-holdings-corp---frhc-302974884.html",
+      "headline": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims On Behalf of Investors of Freedom Holdings Corp. - FRHC",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-24T17:40:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "last_observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "f964468f0d7f6d90504a",
+      "ticker": "LFST",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-lifestance-health-group-inc---lfst-302974889.html",
+      "headline": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims On Behalf of Investors of LifeStance Health Group, Inc. - LFST",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-24T17:50:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "LifeStance Health Group, Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "last_observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "fb62febb331145f917da",
+      "ticker": "GOF",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/gof-investors-have-opportunity-to-lead-guggenheim-strategic-opportunities-fund-securities-fraud-lawsuit-302974915.html",
+      "headline": "GOF Investors Have Opportunity to Lead Guggenheim Strategic Opportunities Fund Securities Fraud Lawsuit",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-24T23:35:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "GUGGENHEIM STRATEGIC OPPORTUNITIES FUND",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "last_observed_at_utc": "2026-12-25T01:45:09.636499+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    }
+  ]
+}
