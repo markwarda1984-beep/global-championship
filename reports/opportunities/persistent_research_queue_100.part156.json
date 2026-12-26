@@ -1,0 +1,1831 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2026-12-26T16:39:49.590467+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "OK",
+        "count": 9
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "OK",
+        "count": 4
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 24
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 9
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 7
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 72,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "b91fd34b4143be1bb660ddb42fa38a4972f643a02ff8d0546df3ccbbff837c38",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 11,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    },
+    "supplemental_sources": {
+      "prn_financial": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_technology": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_biotech": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_drugs": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "prn_all": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_press": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_official_html": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "openfda_drugsfda": {
+        "status": "LEADS_RETRIEVED",
+        "count": 100,
+        "source_url": "https://api.fda.gov/drug/drugsfda.json",
+        "dataset_last_updated": "2026-12-22",
+        "matching_applications": 186,
+        "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
+      }
+    },
+    "social_search_index": {
+      "reddit_stocks": {
+        "status": "LEADS_RETRIEVED",
+        "count": 28,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "reddit_asx": {
+        "status": "LEADS_RETRIEVED",
+        "count": 4,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "hotcopper": {
+        "status": "LEADS_RETRIEVED",
+        "count": 27,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "stocktwits": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "public_x": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      }
+    },
+    "social_lead_count": 40,
+    "social_lead_sample": [
+      {
+        "title": "Long-term investors: 4\u20135 individual stocks vs. index ETFs which strategy worked better for you - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPR2R3RHUwTTRmVTBVdU5QaXBFdmNybDUyeGh5ZktJNHJxQmhmZksxaTg5bWhxTi00c2dvSzJ2cWFGMF9hU25xS0x1TzFSYXBqWWYtcmtFWEw5RVc2SUxDNURkakJEQTBNNThaRTBsTWlTamdWalBGXzBjWUItWXlxOER5VzA5VFdMWENlcUo1VndtM3hXX25jLUE2ZmxNTVk?oc=5",
+        "published_at_utc": "2026-12-23T19:58:56+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Are we underestimating quantum stocks? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWFEwaHlrQ2VsYzZtQjZleVZFS253T2ZFVVJGM0Vnb3hFTTJScHl3Y19fcVdKc29pVlI2Mm9NY2xnTkExeUY5N1lmQ2lxazFvVUd2NWhDendkVE5adVNfSHRVZGVXWUpvTWpIQ3NMMW9LN3VjTFJJQlRiUkJmR3F1VnJveE5JYmVLXzhjYWNBTFY?oc=5",
+        "published_at_utc": "2026-12-24T14:29:45+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "SpaceX is reportedly on track to buy 250 billion dollars of Nvidia chips in 2027. Is that a strength or a concentration risk? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWGhIOGkzalFMb0Vmc1dsQ3NKZHlnMmlPRmdkUXRVTUVvQUNHZ3JxSWtubTg0ZWdxNFNmc3o3M0pBcEdpX3poM2h5VlItMEdJblF1ZFJTUW5NZTdfU1c0ZnNiQ3hXUmtrSDRQSGtiY1NGQ2NOdXRDdUcyU3RRQ0g1NEE4ZTQ4QTJVUlBDRUVVdEo5SWh4RkJSR29GUEZKSlE?oc=5",
+        "published_at_utc": "2026-12-23T21:38:44+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "r/Stocks Daily Discussion & Options Trading Thursday - Dec 24, 2026 - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQNkJhMVlpU01ZdktiQXZJMGhhcnZ4eHZ2Y3lPV0FYbXlqSTJPRWhoSlpnazdld3JFQkpKbWFvN3N0eUtCbmw1Zk9fcER3Wi15Ml9vcjhhMk1EaHJhZG5SdUhlNW5xZU1uQ0FZeWtpS3pGb1RKay16R0Y0NW1Mb1g0b1RzTWpja2Q0QmR0RTlsV0ZmWnRlYmctQkJvVUJ2LUtj?oc=5",
+        "published_at_utc": "2026-12-24T10:32:12+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Korean real estate expert says 'If 80% of your assets are in real estate, you're taking on more risk than Samsung or SK hynix stock' - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNdTItajRpTDFDejlEVzRQU1ZPUHZsWmdyZGpyT1ZUekxQdDQ0R0NvbWZlci1EVzZ0cUNtQXlyVDZlWDVyMDhEUjl4YThPTHNjcXJRY09oejdmNEtKNnZZUHhFMFFuZndzVkxFbWpxNEs5djNGdkFORjc4LXRlVjQ5YnFSQzE3aTU5WWF6VDRiSS1IUENjX3dOSUpn?oc=5",
+        "published_at_utc": "2026-12-24T23:52:44+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Thoughts on Anthropic\u2019s $2T valuation? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNT2ZCSnFqTWVyNDVfNWxqSmoxRU52Yi1lR2hPLUcxNERHb29fMG1WVEM2X01RRUFTSmdGbHpSdWRvc2JFZGVkRThCQTY2YkNlRlNoakVaODdSM2dneUxPX3E3RzdZa3hPaHF3bkdQZGFVQkNiTXJNTjJ6bVBkNUN6MVJjem54bWN0Yk04dmVB?oc=5",
+        "published_at_utc": "2026-12-25T07:26:12+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      }
+    ]
+  },
+  "valuation_completion_required": false,
+  "primary_source_health": {
+    "directory": {
+      "status": "OK",
+      "count": 5997
+    },
+    "8-K": {
+      "status": "OK",
+      "count": 81,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    },
+    "6-K": {
+      "status": "OK",
+      "count": 84,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    }
+  },
+  "coverage": {
+    "tracked": 8578,
+    "identified": 4880,
+    "provisional_limits": 0,
+    "carried_forward": 8092
+  },
+  "limitations": "Primary filing references require content review; scenarios require reviewed packets; no automatic orders.",
+  "candidates": [
+    {
+      "lead_id": "04d073de388ef7644a55",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://www.prnewswire.com/news-releases/gac-acquiert-une-reconnaissance-mondiale-se-classant-deuxieme-au-niveau-mondial-pour-son-service-apres-vente-a-letranger-et-premiere-au-niveau-mondial-pour-les-evaluations-des-proprietaires-parmi-les-marques-automobiles-chinoise-302974968.html",
+      "headline": "GAC acquiert une reconnaissance mondiale, se classant deuxi\u00e8me au niveau mondial pour son service apr\u00e8s-vente \u00e0 l'\u00e9tranger et premi\u00e8re au niveau mondial pour les \u00e9valuations des propri\u00e9taires parmi les marques automobiles chinoises.",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-25T09:31:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "observation_count": 3,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
+    },
+    {
+      "lead_id": "09a6ea116cab1c21717a",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5YdGhDTTYxX2FxeGNpZXBBd25TSW5EZ1N4MUlheVU0aUNXU2V2emUwUG04dVZQWlBZZk1xU0cwZlJSTW1FWm5ZVWlxdk8temcxSmlIbER0UnB2emJiTWdKcDFn?oc=5",
+      "headline": "[Macauto FY2026 Q3 Earnings Call] Hit by FX Losses and Cutthroat Competition, First Three Quarters EPS of NT$3.22 Halved Versus Full-Year 2025; Company Targets High-Single-Digit Growth in 2027 - finance.biggo.com",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-23T08:34:00+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 4,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "12acf3a15a3658c78712",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22ANDA210887%22&limit=1",
+      "headline": "BIONPHARMA \u2014 FDA recorded approved submission ANDA210887 ORIG",
+      "ticker_pointers": [],
+      "published_at_utc": null,
+      "region": "BIOTECH_FDA",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "observation_count": 1,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
+    },
+    {
+      "lead_id": "14f081de2549e3e1444e",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/chongqings-mountain-bounty-from-local-farms-to-the-world-302974994.html",
+      "headline": "Chongqing's Mountain Bounty: From Local Farms to the World",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-25T15:09:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 4,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "324bd1735e9bec71e6c5",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4yV1ZmRVZRMjFQVm5WTk1uNzZPMG9leXRnWnNyM0tpYzR0VUxmTnpzMUw2OWpxRmhOSk1WdEpvMXRBUzg5UVA5djFvV2NmeXlqUU5uNEFn?oc=5",
+      "headline": "Seattle Biotech Sana Wins FDA OK to Test Potential One-Time Type 1 Diabetes Treatment Without Immunosuppression - Lynnwood Times",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-25T02:16:35+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "observation_count": 1,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
+    },
+    {
+      "lead_id": "7d1c98805ded1e9eb041",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNa3Vta0pxMlFaSHk3NEFaNUxXRHg2a3F5amk0X3cwaV9tUDR4UGNvS3lEMzl3RmxsZXdIcjg5NzNvWC03TmtZeDVFZmRIeFdIeUhaMW10cHhqRU1fWmstaWFLRjN1SlBaUS03emRGWWdBbjBVTzkwMTRJbG9QMDVEUVdsc9IBlwFBVV95cUxPZVVPM3B6OHE3d2FrVEc3RU1Yamwta2NjRDltTnZPOVdHc2syX3NUN0lJa3RFTWVyb0ZpQmRwNzh0c0ljb1pIWmw4dWVtelAxeWdqMWN1QlZFeXdXNjZrNzJvLWxfMVpjalFWb0REb0FicEJPbkVxejRycnRQYzE0ck84WC1KVVJ2dGlTOXkzbVhnaHNjcWxR?oc=5",
+      "headline": "European Union and the Netherlands push back on new US chip restrictions in latest trade dispute - 104.5 WOKV",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-22T08:46:39+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "observation_count": 1,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
+    },
+    {
+      "lead_id": "8a54a31e1850b9b3c7d9",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA3SHo4ZkpUbFdqUG82ZVZqdUEwUTVLeHZuemp5clhHdWVHWVh2a0FWUWQzdG5MQ3k5LXZSUm84MWxoak9RYmVOTU1hb1dkNE04VTh6ZklqZ3dRWEZiODZEUkp6VFlMWWEzRG1wZ2tmRzEtSERpREJYRVZDMTJ3aEk?oc=5",
+      "headline": "CES 2027 Stocks to Watch, 4-9 January: What Can Move Them? - Admirals",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-25T13:52:36+00:00",
+      "region": "NVDA_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 4,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "90ba08de332e3bfcfbc9",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/waterdrop-filter-partners-with-ronald-mcdonald-house-southern-california-to-support-families-of-children-receiving-medical-care-302974980.html",
+      "headline": "Waterdrop Filter Partners with Ronald McDonald House\u00ae Southern California to Support Families of Children Receiving Medical Care",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-25T17:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 4,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "9185aaab0e44ebf84e10",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/tax-lures-and-fake-alerts-surge-after-new-years-guard-your-data-with-spyhunter-302974600.html",
+      "headline": "Tax Lures and Fake Alerts Surge After New Year's: Guard Your Data With SpyHunter",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-25T13:23:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 4,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "93a399379bf074e0426f",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNaHpsdmo1bFhBdFhmR1ozQXFCVjNOWmI4MldsSkt5ejdQN0hXRFdHYkFqSm9zeTVQeGxpYmdfZXhDQURwT3FqTUpURUZiMjQtcXh3QkFZREszVkFtTDZoOG81SDduSU93Q0tLWkZrdWYtOWUwQ1g3ZndrV3hjbklzcXVFLU9OWlRIb1NVdUpiQm5OS0t3QjE0WTdKMHpFVWJ5ay1tTWYtb21rQUVmSUVSag?oc=5",
+      "headline": "2026: Rebounding markets, revolutionary treatments and rare disease controversy - BioSpace",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-23T12:37:00+00:00",
+      "region": "SMMT_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 4,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b8b9272aed446dda8f60",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://www.prnewswire.com/news-releases/switching-business-energy-suppliers-for-small-businesses-2026-love-energy-savings-reviewed-for-simplifying-the-energy-switching-process-by-expert-consumers-302974705.html",
+      "headline": "Switching Business Energy Suppliers for Small Businesses (2026): Love Energy Savings Reviewed for Simplifying the Energy Switching Process by Expert Consumers",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-25T11:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "observation_count": 3,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
+    },
+    {
+      "lead_id": "c01b90dbd9d8b163b5e6",
+      "ticker": "AADX",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://www.prnewswire.com/news-releases/applied-aerospace--defense-inc-nyse-aadx-ipo-investors-class-action-lawsuit-filed--lead-plaintiff-deadline-february-22-2027--contact-bronstein-gewirtz--grossman-302974520.html",
+      "headline": "Applied Aerospace & Defense, Inc. (NYSE: AADX) IPO Investors: Class Action Lawsuit Filed - Lead Plaintiff Deadline February 22, 2027 - Contact Bronstein, Gewirtz & Grossman",
+      "ticker_pointers": [
+        "AADX"
+      ],
+      "published_at_utc": "2026-12-25T11:45:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Applied Aerospace & Defense, Inc.",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": null,
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "observation_count": 3,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation": null
+    },
+    {
+      "lead_id": "c89a62208c8cb710814a",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQYUoxaHozeWVpWEZ6R2RPWW9hQUZoV1d3d29feDRnUkNVSEg2RjU2U05pQUFkZWU0cFhSVENUdElyTnhxemV3MmVmOFQ1Y1BQVHdta3NDNHROMFU3b3RyNl9HRTFHWXFUanNMeVk0Y2ZIR2xBUERmOW1oeXdpX0h2VjYxYWNnTkpxRmhmZTVTbkhiNkhRakVzbDFHUGcyTmoxdG82aUNMa0Z1aWJvcGNvREdEX3FEcXVZWUcyMkN2Y0tHa1kxY3FV?oc=5",
+      "headline": "\u2018Sovereign\u2019 is a label that needs to be scrutinised: Europe\u2019s first cloud contract is based on US technology - Il Sole 24 ORE",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-23T21:22:06+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "observation_count": 1,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
+    },
+    {
+      "lead_id": "ce2acfa5fe830ce838c8",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNV243cDRlRXlLbExjWEJaT2k3OHhWdWN1b0daaE5VeloxcDk5Qk1aYnd1eHdsUzFIcjRTUkF6QkdwUkVlZHBPdlVEaXhiNmJoUzV5WHNkdklYbFNibmx2RllHcXBVeUN0bEJzWjFDM0hWZ0ZrM0JWLXlONW1pS0F1UFZfQ3Z3YWMyZHp5Y3dFdzdSTE9Iek5wQ0l5Y0c0aFdXZEJaR2dRek4xLTBfWXlZQ2dSV3ZRUQ?oc=5",
+      "headline": "News - EUIPO",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-22T08:00:00+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "observation_count": 1,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
+    },
+    {
+      "lead_id": "d7133ad0970954ebe8c9",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://www.prnewswire.com/news-releases/gac-erlangt-weltweite-anerkennung-das-unternehmen-belegt-weltweit-den-zweiten-platz-im-bereich-des-kundendienstes-im-ausland-und-den-ersten-platz-bei-den-besitzerbewertungen-unter-den-chinesischen-automarken-302974974.html",
+      "headline": "GAC erlangt weltweite Anerkennung: Das Unternehmen belegt weltweit den zweiten Platz im Bereich des Kundendienstes im Ausland und den ersten Platz bei den Besitzerbewertungen unter den chinesischen Automarken",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-25T10:21:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "observation_count": 3,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
+    },
+    {
+      "lead_id": "e9e880d6b1f42eda3e19",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQYXZJY3Q0NXZ4VXZPT3dSZzF6QjlFdVJ0cFBzNmJTQllCLXBQaTFtRE84azBtLVRvTF9KQTNCdUFsdno5emJaWFZSUnNLa1NNeEtINmFjRnB6TjUwcHY1aFNVdWs2M2NmTkdSTFhlYTRyWThBemRLRFJqQ2haWk10MGFsaw?oc=5",
+      "headline": "Barrick invokes force majeure at Reko Diq in Pakistan - Mining.com",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T12:55:02+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-26T01:43:48.808029+00:00",
+      "observation_count": 2,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
+    },
+    {
+      "lead_id": "f0220a563c1af1857a52",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8taUN1WWF1WDY5S3ZzN3p3aHlfaEtERS0zNTBZajJVODE3REFQT1htbTJPSGhvRjlXTm9FWUxNbFJ1Q1JzUko3TnEtRHFlVG5lRlJQdklackZCZllyanJaLUU0dkpzaDFTd2pUMWRCeUV0R0tfQlE?oc=5",
+      "headline": "Defense orders lift MilDef\u2019s growth outlook - Taipei Times",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-25T16:00:00+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-25T17:24:19.884548+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 4,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 23.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "6cc47a180543429e3f18",
+      "ticker": "VERA",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZEZIMDYxUVVvSHZKX2JIQ1lSV080SDNFZzFzaEpuRlZUVGpSSWJxbUVrdnFfWFctM1ZoX2tmckc4RDJZVk8zYTFWQzA4dHMtdzJQR1Y2S3lyTjYxbm94UmZ1WVNObDRKWHlPNTdpNi12dUl5amRvUEV5SS00TVBoX3M2M2xVRUthQllsSkc2WnMxdEdRdEhTNTNRaVJQMVM5clItZVp2Ukt3Y0tfUS1aRzhNMnBpNHd4?oc=5",
+      "headline": "Vera Therapeutics to Present at J.P. Morgan on Jan. 12, 2027 - StockTitan",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-22T21:30:00+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Vera Therapeutics, Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-26T01:43:48.808029+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 3,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 14.93,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "746f587ed2a8f58bc761",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNTGlpaU1iVjdMQ2ZWcjhyc3ljZE1iLXprR1RaWEl2ZUZjRzIwNmMwcGw1N0pFR3JoV1p0RGswYlJXYTJXUDAyWFFqeWFuRWFmT2F2YUtQVUJZMkk5cXAxejg1MmZmanNpcDdCN1BPZF84aGVVVDFyYnpOQjc5SHhINUJ5SUU5VXJYUmVWOUllV1M3RUZSTFVuTzlTYlRaajhjY04wWV9NR3lNVWpybUhtaEFudnBnVnU1?oc=5",
+      "headline": "Definium's DT120 Meets Primary Endpoint in Phase 3 GAD Trial - scanx.trade",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-19T04:27:39+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T01:43:48.808029+00:00",
+      "last_observed_at_utc": "2026-12-26T01:43:48.808029+00:00",
+      "observation_count": 1,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 14.93,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
+    },
+    {
+      "lead_id": "85fb70a2616ff08143cd",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA209637%22&limit=1",
+      "headline": "NOVO \u2014 FDA recorded approved submission NDA209637 SUPPL",
+      "ticker_pointers": [],
+      "published_at_utc": null,
+      "region": "BIOTECH_FDA",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T01:43:48.808029+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 3,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 14.93,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "9a0a618a3d31dc021351",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSkhaQ0VyVV82OXljQ1JRVkM3UFQtTzE5WktWRVI4RlBiLWFqNFRBUDB3S1kyWWF6eTYwZDJTcXlRcVJPdUI3SW9Vd08yczdxbVliV05MR2ZxTDQ5cTZYbmkxcG40SFJXLXlaMUdaX0FZdm9HeTBERFRLTG1Lck5XYnRIQ2F5SDJDYUtYeG1ELWRsSnp3VzJIT3pwaW4tNVRpa0NoR05kMWZZMktZcW5WNnQzTnBuaXlT?oc=5",
+      "headline": "COMPASS Pathways shares skyrocket, what you need to know - StockStory",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-25T10:25:09+00:00",
+      "region": "BIOTECH_FDA",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T01:43:48.808029+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 3,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 14.93,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b52c1e5240b35b2b122f",
+      "ticker": "SNDK",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNS1h5WWt5RnlnNWFOWENHXzlkQjhBS09oaGVHZkRCaXBzTnJYT0NfN0RYckVienZoVzJBTm14aURVT0FFN0pjdzZldVBNTk5JN3VfVkdmQi0zMEFGRFdvRnBHMXFBUXlvcGM1RzlFaWQ1dWw5VVVSeEhhZ0pGeVBjNHZDallsMGhYeGlCV0FPYkczSzFxZ2VXeVk2XzlxRENiSndpN0Z5OHctZzVva0E?oc=5",
+      "headline": "SanDisk stock faces a fresh threat heading into 2027 - TradingView",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-23T09:57:29+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Sandisk Corp",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-26T01:43:48.808029+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 3,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 14.93,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "d5f7ca021e4f81e9db0b",
+      "ticker": "NOW",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/servicenow-inc-now-investors-have-opportunity-to-lead-securities-fraud-class-action-lawsuit---kessler-topaz-meltzer--check-llp-302974366.html",
+      "headline": "ServiceNow, Inc. (NOW) Investors Have Opportunity to Lead Securities Fraud Class Action Lawsuit - Kessler Topaz Meltzer & Check, LLP",
+      "ticker_pointers": [
+        "NOW"
+      ],
+      "published_at_utc": "2026-12-25T23:15:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "ServiceNow, Inc.",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-26T01:43:48.808029+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 3,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 14.93,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "039ca8dd7dab1843c9b0",
+      "ticker": "MDT",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE42Z1lMUnpzX0lVU2hZOTBNY0txanB1aS1RMzZ4T3VKNjB5ZnpUbUFFa3hSdXoxQ2JsOXY5dDV4UUM1QU9TRzd4MDdPSlVUaFNMR2RKbnZfMlQtaTItU1otSzhGdWR2MHczQ095dW5n?oc=5",
+      "headline": "Medtronic (NYSE:MDT) - Stock Analysis - Simply Wall St",
+      "ticker_pointers": [
+        "MDT"
+      ],
+      "published_at_utc": "2026-12-23T08:00:00+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Medtronic plc",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": null,
+      "first_detected_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "last_observed_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "observation_count": 1,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 7.65,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation": null
+    },
+    {
+      "lead_id": "3c578cb7744f0984a469",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE56dktaX280bWJ4S203UXJCSHpjdnliQXZDeDdGQTQ2OGlOSkF2aVlPblZXb092c0VVSEhTTTZLY3VudU9XMVl2OExZUGgtTXFuZmFQOENnUFNXTTRCQUtmN3VWY09wb3RWZ1J1Wjh4QlJhTnd2QUE?oc=5",
+      "headline": "Nikkei Average Falls for First Time in Four Days as Selling Pressure Hits AI, Semiconductor Stocks; U.S. Export Control Bill Passage Weighs - BigGo Finance",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-22T07:05:00+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 2,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 7.65,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "678e4e2055a4fd797bcf",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQT1k4TmdJeGpVMzg2ODFZNHczYkF2RWxIcE55TUlMLXBxdV8ydE1COW1vNHlFWGQ2WTNrbVlCckpPUk43R0dfM1IxSldkeG94Sjd4ZEI2T1VGVDJtMC1iT0d5M3k5M0VMOGtreG5VbFN5RlNhVVlBbTg3b2pIVnJFY3BHbU5CSnlqQ3dzRmRPa1BTc2hEZHlwV2NRdFZ0cWZTcEdrOEpmZUJ5VzFvZ01jcE1lU1VLYXpWQ0JvUVpRa0hVVWR5T1hV?oc=5",
+      "headline": "Novo Nordisk Updates Early Type 1 Diabetes Study: What Investors Should Watch - TipRanks",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-22T16:30:21+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "last_observed_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "observation_count": 1,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 7.65,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
+    },
+    {
+      "lead_id": "75908ed1e0a141591173",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE4wVW85cjlza3JYNDJKQUdadFE3X3FWdE04OFVraFc4TnlrX1A1MExWNWZSNUV4V1ZTcXoxOTBiVUtLN0EwXzFRbmp3Ukk4S0U0WUlnQ3hNMnY3T0xVenFOc3YyY1RobHRtZ1lSOUEzNFVNbjc4SDE5Sg?oc=5",
+      "headline": "Celltrion plans January FDA filing for obesity candidate CT-G32 - \ub354\ud30c\ub9c8\ub274\uc2a4",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-22T03:10:41+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 2,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 7.65,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "959d3b946e3ab1b222fd",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdlV3WnJ2cGo1Q2ZBYzlJYTZ3UE9fanBKTHRpTW95Y24xbEpuZzF6R1hWVmQ2UTNzN0NCbUlLNEJIbU05TEppU2toVGU1MEdUUjg2UnhXRWlDcUpHTkZWUUJtQjkzd2JzdGotUUdrb3RwNjRzMEZDb2tRZXBpUEFJd0RNaHVUNkNoSkxMVXJ1TjI3UTlCeml0RWlxbjVKNjlMTkJJT0NMemVUOFk5ZkRpYw?oc=5",
+      "headline": "Inventiva: Navigating In The Dark, But With Substantial Upside Potential (NASDAQ:IVA) - Seeking Alpha",
+      "ticker_pointers": [
+        "IVA"
+      ],
+      "published_at_utc": "2026-12-22T16:57:24+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 2,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 7.65,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ccd1b492a60544d68059",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA0ZVdfTEhjYkpPZFJNNHpjcTJ1VW94UnRaVU9vbVRnRmllM0xyVE5kYW9FdUxNd2VZUGVjWVBLLXg4dUVpM3JmY250YXQwVkJReEdsb0hScFYxU2hiQXVJc3pRLV9Zanp1eXFvdk1jR3VadlZJZVRyUTZZNW45UQ?oc=5",
+      "headline": "NVIDIA Q1 FY2028 revenue guidance? Odds and Predictions - MLQ.ai",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T01:18:19+00:00",
+      "region": "NVDA_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 2,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 7.65,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ecdadd19727726876253",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQcDBLMGw2LWRobGJWTTBwazlkVFFGRHdlMFlXeENaM1JpTjVDdjNIVWEwU1h2V1FZeUlsY0lKQ1hlYkxmNjk1ZVBzSzRPUGxOTlBzZ0dwTU5mcVI2T2d6b2s1Z0VtcDVBcDZFb1paeEhQMlBwOFBTUjFiR2syejBHS3J3?oc=5",
+      "headline": "Engitix achieves IBD drug discovery milestone in Takeda partnership - Manufacturing Chemist",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-23T13:18:09+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 2,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 7.65,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ef7e352ca4468c423e15",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPWmYwaUY4bW9XOXJaTG1HSjlVVHVVSkl6YXFSU2UwbEtIT01feGQyaTFGUnBOWjJWQXNab1l2dXExVFRhUl9IUk1mR3Y2b2FYTHRPOUk4SjNmRk1vZjBfeTJUU3dwV3JsSDVMLXVtakpZTk0yTUgyR0Flbm5XbWRDdkZad284Rmp1TGliMmpScmRkQQ?oc=5",
+      "headline": "Endeavour Group (ASX:EDV) Stock Forecast & Analyst Predictions - Simply Wall St",
+      "ticker_pointers": [
+        "EDV"
+      ],
+      "published_at_utc": "2026-12-23T08:00:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "last_observed_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "observation_count": 1,
+      "carried_forward": true,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 7.65,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null
+    },
+    {
+      "lead_id": "f968720b89f19a80c1e8",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/huaan-securities-industry-research-centre-supporting-emerging-industries-through-sector-research-302975031.html",
+      "headline": "Huaan Securities Industry Research Centre: Supporting Emerging Industries Through Sector Research",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T08:06:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 2,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 7.65,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "fbde49f4148fffbfc1d0",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB0REpXT3JGTG1qOTdQQnRMN213WG9TekpoeUlJaC1uR2ZCeWxITW8wZXdOdzlsM0steS1GN1pQMnZQc1UzSnZmU1Q5NkFFdWt0ZUVKMUZXVjk4UF9RcGhpNw?oc=5",
+      "headline": "[5889.T FY2026 Q3 Earnings Call] Japan Eyewear's Q3 Operating Profit Rises 18.1% to \u00a55.1 Billion, Margin Improves to 33.5%; Management Says No Impact from Tax-Free System Change - finance.biggo.com",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T22:34:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T09:00:54.454654+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 2,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 7.65,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "0939c4647b16a91f5b4e",
+      "ticker": "GOOGN",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/googl-goog-googm-googn-investors-have-opportunity-to-lead-alphabet-inc-securities-lawsuit-302974660.html",
+      "headline": "GOOGL, GOOG, GOOGM, GOOGN Investors Have Opportunity to Lead Alphabet Inc. Securities Lawsuit",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T15:01:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Alphabet Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "250c2544a7c75d29d41a",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5HSnZfOWxzd0RscTl5NFVTMUNfbVpVSGtRVXZ6R3R3eVJrTjhNc2VMMVp1d21mNXFlN0d0SjgwVVk4MmdlYkNlcDd5MGgybm00RmttNXZlRzh1cnJXeWpRR3pBVFlBcmp4bnlYa3hROHVKS2lNZkE?oc=5",
+      "headline": "Three Focal Points for the New Year Market: Yaskawa Electric Earnings, U.S. Employment Report, and CES - BigGo Finance",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T08:35:00+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "32e5448ab1a395f6658c",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/fsa-store-gives-account-holders-one-last-opportunity-to-make-the-most-of-remaining-fsa-funds-with-spend-more-save-more-sale-302973870.html",
+      "headline": "FSA Store\u00ae Gives Account Holders One Last Opportunity to Make the Most of Remaining FSA Funds With \"Spend More, Save More\" Sale",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T13:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "3ac75212e0ad9b04c8b8",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/joy-organics-leads-the-way-in-thc-free-innovation-as-federal-hemp-restrictions-reshape-the-industry-302975010.html",
+      "headline": "Joy Organics Leads the Way in THC-Free Innovation as Federal Hemp Restrictions Reshape the Industry",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T12:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "3dc6a2f3f8c861d70c9c",
+      "ticker": "TCOM",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/tcom-investors-have-opportunity-to-lead-tripcom-group-limited-securities-fraud-lawsuit-302974643.html",
+      "headline": "TCOM Investors Have Opportunity to Lead Trip.com Group Limited Securities Fraud Lawsuit",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T14:24:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Trip.com Group Ltd",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "41e5dfd05372656d0959",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE16MFJfdkpPakRONmhuRG9TSl92X2YxMElSeGYyT2hHa09WWGhpWDNuZi1lRmFQTk1fVzBHNjhucHlGZlRqQTZ6MFVIdTdVN1p3ZGhoTlVfeWlYOUMwRWtVdHdqaHJORFNLakl3UEVjTkdLdw?oc=5",
+      "headline": "The Collapse of Industrial Europe - Jacobin",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T13:54:27+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "4261b27b7961c3f9552f",
+      "ticker": "ABR-PF",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/abr-deadline-abr-investors-have-opportunity-to-lead-arbor-realty-trust-inc-securities-fraud-lawsuit-302974655.html",
+      "headline": "ABR Deadline: ABR Investors Have Opportunity to Lead Arbor Realty Trust, Inc. Securities Fraud Lawsuit",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T15:27:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "ARBOR REALTY TRUST INC",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "58564e5cdb67d1194596",
+      "ticker": "TIGR",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/up-fintech-deadline-tigr-investors-have-opportunity-to-lead-up-fintech-holding-limited-securities-fraud-lawsuit-filed-by-the-rosen-law-firm-302972510.html",
+      "headline": "Up Fintech Deadline: TIGR Investors Have Opportunity to Lead UP Fintech Holding Limited Securities Fraud Lawsuit Filed by The Rosen Law Firm",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T11:20:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "UP Fintech Holding Ltd",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "6898655dfcfa7184ad2f",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/gundam-con2027-goes-global-three-stage-shows-stream-with-live-english-interpretation-featuring-director-kamiyama-seed-cast-and-the-rogue-orbit-team-302974667.html",
+      "headline": "GUNDAM-Con2027 Goes Global: Three Stage Shows Stream With Live English Interpretation Featuring Director Kamiyama, SEED Cast and the ROGUE ORBIT Team",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T12:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "7e25ae7adc553b891e5d",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWkZDakE2OEVSdTFmMnNidUpodjRrWHBqaEM5VlRLejBKclJ5aEFMeWFuWU9Sd3FyWjYtaEdvMzhGWnI2MkhVblhlejFqOG1NUU54ajZIa0tjcGRNSUhhT3hGUzUzczBJanNxajJGUmZ2UWEtTGtrejBwX3FwRWFqQm1ta2lDMTJ4NExsZQ?oc=5",
+      "headline": "CHARBONE Completes First UHP Helium Sale and Shipment to Europe - Yahoo! Finance Canada",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-21T12:25:00+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "8b70fafc013bcb4545fe",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/care-starts-with-knowing-nexsolace-brings-echo-e1-to-pet-owners-across-los-angeles-302975013.html",
+      "headline": "Care Starts with Knowing: Nexsolace Brings Echo E1 to Pet Owners Across Los Angeles",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T14:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "8c046b466fb9d40e4a11",
+      "ticker": "MCK",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNVVNyaXRHVWt3T01LNTBHZzVsSmlycWxiNDIteXJtWlkzQktiWUJncGZ0LVJTbC1uOHI4MzBzdHh0Z2lDSmdEV1JwaC1OcXVnUV9mLWc3RURGeXpQUmJFUXBvUnlDZW5rY0dFS1BBbUJWNUdZQklOQUtrY1RnS1Y4dkp2NlZKRlJDYk9ibGtGZGtOdUFDXzBMRHFuM01UZFpQZ0JCeGI5akNqWVZTSnp0TEJ3dExDdngxMVY0SA?oc=5",
+      "headline": "McKesson Sets Fiscal Q3 2027 Earnings Release for Feb. 3 - StockTitan",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-23T13:00:00+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "MCKESSON CORP",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "99403c7c0a45759469a8",
+      "ticker": "PTLO",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/portillos-deadline-ptlo-investors-have-opportunity-to-lead-portillos-inc-securities-fraud-lawsuit-302972526.html",
+      "headline": "Portillo's Deadline: PTLO Investors Have Opportunity to Lead Portillo's Inc. Securities Fraud Lawsuit",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T14:25:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Portillo's Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "a8c29dd9378aa43e19d6",
+      "ticker": "YRD",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/yiren-deadline-yrd-investors-have-opportunity-to-lead-yiren-digital-ltd-securities-fraud-lawsuit-filed-by-the-rosen-law-firm-302972514.html",
+      "headline": "Yiren Deadline: YRD Investors Have Opportunity to Lead Yiren Digital Ltd. Securities Fraud Lawsuit Filed by The Rosen Law Firm",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T14:12:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Yiren Digital Ltd.",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "a98efdf04ad347a159b0",
+      "ticker": "BMEA",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQMHpDbERIanZ1NVFQbE9aM05YaHRHOHJMWTZ1V1hWZGRZVXVPdWtXRUczd3c2MV9mclNqeWQ1b2JfSEt6Z1p2TzVWWEJlUHRRUjEwNTh6ZVBvdXZiVUNfVFI5Tzl6a19ZOU9DeVU5Q0ZfbTFJSGVrWE5YbEhFSG5XLWRHWjN0UWhD?oc=5",
+      "headline": "Biomea Fusion (Nasdaq:BMEA) - Stock Analysis - Simply Wall St",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-22T00:44:49+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Biomea Fusion, Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "bb797a8a32675c5401c5",
+      "ticker": "MDLN",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/mdln-investors-have-opportunity-to-lead-medline-inc-securities-fraud-lawsuit-302972532.html",
+      "headline": "MDLN Investors Have Opportunity to Lead Medline Inc. Securities Fraud Lawsuit",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T14:53:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Medline Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "eb33a15f1f8d2adc67f1",
+      "ticker": "BBW",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/build-a-bear-deadline-bbw-investors-have-opportunity-to-lead-build-a-bear-workshop-inc-securities-fraud-lawsuit-first-filed-by-the-rosen-law-firm-302972520.html",
+      "headline": "Build-A-Bear Deadline: BBW Investors Have Opportunity to Lead Build-A-Bear Workshop, Inc. Securities Fraud Lawsuit First Filed by The Rosen Law Firm",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-26T14:40:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "BUILD-A-BEAR WORKSHOP INC",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "last_observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    }
+  ]
+}
