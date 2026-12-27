@@ -1,13 +1,17 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2026-12-26T16:39:49.590467+00:00",
+  "published_at_utc": "2026-12-27T01:01:44.349547+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
     "Americas": {
       "google": {
-        "status": "OK",
-        "count": 30
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       }
     },
     "Europe": {
@@ -18,14 +22,18 @@
     },
     "Asia_Pacific": {
       "google": {
-        "status": "OK",
-        "count": 30
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       }
     },
     "BIOTECH_READOUTS": {
       "google": {
-        "status": "OK",
-        "count": 9
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -45,7 +53,7 @@
     "ISSUER_EVENTS": {
       "google": {
         "status": "OK",
-        "count": 24
+        "count": 23
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -54,8 +62,8 @@
     },
     "EARNINGS_CATALYSTS": {
       "google": {
-        "status": "EMPTY_VALID_FEED",
-        "count": 0
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -65,7 +73,7 @@
     "SMMT_WATCH": {
       "google": {
         "status": "OK",
-        "count": 9
+        "count": 8
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -75,12 +83,44 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 7
+        "count": 6
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
         "count": 0
       }
+    },
+    "global_newswire_fallback": {
+      "status": "COVERAGE_UNVERIFIED",
+      "count": 0,
+      "source_url": "https://www.globenewswire.com/rssfeed",
+      "attempts": [
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/subjectcode/17-Press%20Releases",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/rssfeed",
+          "http_status": 403
+        }
+      ],
+      "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
+    },
+    "independent_newswire_fallback": {
+      "status": "OK",
+      "count": 20,
+      "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+      "coverage": "Bounded general issuer distribution leads; ticker and materiality unverified"
     },
     "fda_calendar": {
       "status": "UNAVAILABLE",
@@ -91,7 +131,7 @@
       "status": "OK",
       "count": 72,
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "response_sha256": "b91fd34b4143be1bb660ddb42fa38a4972f643a02ff8d0546df3ccbbff837c38",
+      "response_sha256": "a397715d4aa4af5b400729ab512b36c66254a6d2901d6add469c3072063d7810",
       "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
     },
     "fda_notice_fallback": {
@@ -106,7 +146,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
         "query": null,
-        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "observed_at_utc": "2026-12-27T01:01:44.349547+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_technology": {
@@ -114,7 +154,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "observed_at_utc": "2026-12-27T01:01:44.349547+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_biotech": {
@@ -122,7 +162,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "observed_at_utc": "2026-12-27T01:01:44.349547+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_drugs": {
@@ -137,7 +177,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
         "query": null,
-        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "observed_at_utc": "2026-12-27T01:01:44.349547+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_press": {
@@ -146,6 +186,37 @@
         "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
         "error": "HTTPError",
         "http_status": 404
+      },
+      "regional_Americas": {
+        "status": "LEADS_RETRIEVED",
+        "count": 19,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "(\"contract award\" OR \"clinical results\" OR \"raises guidance\") (US OR Canada OR Brazil) when:3d",
+        "observed_at_utc": "2026-12-27T01:01:44.349547+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "gdelt_Americas": {
+        "status": "EMPTY_OR_NO_RECENT_ROWS_COVERAGE_UNVERIFIED",
+        "count": 0,
+        "source_url": "https://api.gdeltproject.org/api/v2/doc/doc",
+        "query": "(\"contract award\" OR \"clinical results\" OR \"raises guidance\") (US OR Canada OR Brazil)",
+        "observed_at_utc": "2026-12-27T01:01:44.349547+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "regional_Asia_Pacific": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://news.google.com/rss/search",
+        "error": "HTTPError",
+        "http_status": 429
+      },
+      "gdelt_Asia_Pacific": {
+        "status": "EMPTY_OR_NO_RECENT_ROWS_COVERAGE_UNVERIFIED",
+        "count": 0,
+        "source_url": "https://api.gdeltproject.org/api/v2/doc/doc",
+        "query": "(\"contract award\" OR \"clinical results\" OR \"raises guidance\") (Australia OR Japan OR India OR Singapore)",
+        "observed_at_utc": "2026-12-27T01:01:44.349547+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_official_html": {
         "status": "UNAVAILABLE",
@@ -166,10 +237,10 @@
     "social_search_index": {
       "reddit_stocks": {
         "status": "LEADS_RETRIEVED",
-        "count": 28,
+        "count": 25,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "observed_at_utc": "2026-12-27T01:01:44.349547+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "reddit_asx": {
@@ -177,15 +248,15 @@
         "count": 4,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "observed_at_utc": "2026-12-27T01:01:44.349547+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "hotcopper": {
         "status": "LEADS_RETRIEVED",
-        "count": 27,
+        "count": 23,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "observed_at_utc": "2026-12-27T01:01:44.349547+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "stocktwits": {
@@ -193,7 +264,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "observed_at_utc": "2026-12-27T01:01:44.349547+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "public_x": {
@@ -201,30 +272,16 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2026-12-26T16:39:49.590467+00:00",
+        "observed_at_utc": "2026-12-27T01:01:44.349547+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       }
     },
     "social_lead_count": 40,
     "social_lead_sample": [
       {
-        "title": "Long-term investors: 4\u20135 individual stocks vs. index ETFs which strategy worked better for you - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPR2R3RHUwTTRmVTBVdU5QaXBFdmNybDUyeGh5ZktJNHJxQmhmZksxaTg5bWhxTi00c2dvSzJ2cWFGMF9hU25xS0x1TzFSYXBqWWYtcmtFWEw5RVc2SUxDNURkakJEQTBNNThaRTBsTWlTamdWalBGXzBjWUItWXlxOER5VzA5VFdMWENlcUo1VndtM3hXX25jLUE2ZmxNTVk?oc=5",
-        "published_at_utc": "2026-12-23T19:58:56+00:00",
-        "provider": "reddit_stocks",
-        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
-      },
-      {
         "title": "Are we underestimating quantum stocks? - Reddit",
         "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWFEwaHlrQ2VsYzZtQjZleVZFS253T2ZFVVJGM0Vnb3hFTTJScHl3Y19fcVdKc29pVlI2Mm9NY2xnTkExeUY5N1lmQ2lxazFvVUd2NWhDendkVE5adVNfSHRVZGVXWUpvTWpIQ3NMMW9LN3VjTFJJQlRiUkJmR3F1VnJveE5JYmVLXzhjYWNBTFY?oc=5",
         "published_at_utc": "2026-12-24T14:29:45+00:00",
-        "provider": "reddit_stocks",
-        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
-      },
-      {
-        "title": "SpaceX is reportedly on track to buy 250 billion dollars of Nvidia chips in 2027. Is that a strength or a concentration risk? - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWGhIOGkzalFMb0Vmc1dsQ3NKZHlnMmlPRmdkUXRVTUVvQUNHZ3JxSWtubTg0ZWdxNFNmc3o3M0pBcEdpX3poM2h5VlItMEdJblF1ZFJTUW5NZTdfU1c0ZnNiQ3hXUmtrSDRQSGtiY1NGQ2NOdXRDdUcyU3RRQ0g1NEE4ZTQ4QTJVUlBDRUVVdEo5SWh4RkJSR29GUEZKSlE?oc=5",
-        "published_at_utc": "2026-12-23T21:38:44+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
@@ -248,27 +305,26 @@
         "published_at_utc": "2026-12-25T07:26:12+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Turning off automatic dividend reinvestment in a taxable account to rebalance with new cash - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOTGR0dTBCVHZwTWM0bEpkXzJ3bEZzRU9HOUJYdEtxbkxkUkoyb3BUTVlCNi11Qjhuc1l5X196UDVMWXpDZFJlZWUxS0pCMzB3VG9ZZjJwdmhLUFRuMnl0NGNKN19xMGYxUkhPS2YtckluS2RtUFVOWnczRk41WUs1QWdrSy1VMUt4R3Vfakswc1h5Zlprak5RUjNpeTBub0E?oc=5",
+        "published_at_utc": "2026-12-25T10:38:23+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "ANT broke $160 this morning - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOQ011bTNWdzlCRlh1YzA5UDZNYXZPa0FzVS02TFVvNEpOMGE2cE8xTUd0TkFnY3BnOFZIalFGZFl6emJ2YTI1RnpUb3ZCOWVNX2Z4UFh1Z2F0WVBLQWY4ZzQyaXZJNWtsSmNPTGZkZEZLd3dISmV6LWFiQ3hJWlZoUnd3?oc=5",
+        "published_at_utc": "2026-12-24T14:55:54+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       }
     ]
   },
   "valuation_completion_required": false,
   "horizon_days": 14,
   "events": [
-    {
-      "event_id": "NCT07073768",
-      "event_date": "2026-12-26",
-      "event_type": "TRIAL_PRIMARY_COMPLETION_ESTIMATE",
-      "title": "Comparison Between Efficacy of Trelagliptin and Sitagliptin in Type II Diabetic Patients",
-      "ticker": null,
-      "issuer": "Khyber Medical College, Peshawar",
-      "source_url": "https://clinicaltrials.gov/study/NCT07073768",
-      "source_updated_at": "2025-07-18",
-      "date_status": "ESTIMATED",
-      "date_is_readout_or_fda_decision": false,
-      "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
-      "binary_event_risk": true,
-      "days_ahead": 0
-    },
     {
       "event_id": "NCT07736495",
       "event_date": "2026-12-27",
@@ -282,7 +338,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 1
+      "days_ahead": 0
     },
     {
       "ticker": "PRAX",
@@ -296,7 +352,7 @@
       "newer_update_or_early_decision_check_required": true,
       "source_url": "https://investors.praxismedicines.com/news-releases/news-release-details/praxis-precision-medicines-provides-corporate-update-and-21",
       "validation_status": "REVIEWED_PRIMARY_EVENT",
-      "days_ahead": 1
+      "days_ahead": 0
     },
     {
       "event_id": "NCT03729804",
@@ -311,7 +367,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 2
+      "days_ahead": 1
     },
     {
       "event_id": "NCT07226076",
@@ -326,7 +382,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 2
+      "days_ahead": 1
     },
     {
       "event_id": "NCT04658862",
@@ -341,7 +397,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 4
+      "days_ahead": 3
     },
     {
       "event_id": "NCT05062837",
@@ -356,7 +412,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 4
+      "days_ahead": 3
     },
     {
       "event_id": "NCT06559969",
@@ -371,7 +427,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 4
+      "days_ahead": 3
     },
     {
       "event_id": "NCT06658353",
@@ -386,7 +442,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 4
+      "days_ahead": 3
     },
     {
       "event_id": "NCT06678685",
@@ -401,7 +457,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 4
+      "days_ahead": 3
     },
     {
       "event_id": "NCT07055295",
@@ -416,7 +472,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 4
+      "days_ahead": 3
     },
     {
       "event_id": "NCT07161843",
@@ -431,7 +487,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 4
+      "days_ahead": 3
     },
     {
       "event_id": "NCT07174297",
@@ -446,7 +502,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 4
+      "days_ahead": 3
     },
     {
       "event_id": "NCT02446405",
@@ -461,7 +517,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT03859128",
@@ -476,7 +532,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT03927885",
@@ -491,7 +547,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT04170283",
@@ -506,7 +562,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT04273607",
@@ -521,7 +577,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT04637282",
@@ -536,7 +592,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT04841811",
@@ -551,7 +607,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT05619302",
@@ -566,7 +622,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT05657925",
@@ -581,7 +637,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT05931276",
@@ -596,7 +652,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT06104566",
@@ -611,7 +667,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT06280495",
@@ -626,7 +682,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT06281119",
@@ -641,7 +697,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT06330337",
@@ -656,7 +712,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT06613997",
@@ -671,7 +727,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT06660394",
@@ -686,7 +742,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT06674343",
@@ -701,7 +757,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT06710080",
@@ -716,7 +772,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT06971094",
@@ -731,7 +787,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT07136805",
@@ -746,7 +802,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT07199504",
@@ -761,7 +817,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT07249632",
@@ -776,7 +832,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT07279610",
@@ -791,7 +847,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT07496034",
@@ -806,7 +862,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT07538284",
@@ -821,7 +877,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT07670507",
@@ -836,7 +892,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 5
+      "days_ahead": 4
     },
     {
       "event_id": "NCT05926349",
@@ -851,7 +907,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 10
+      "days_ahead": 9
     },
     {
       "event_id": "NCT07540442",
@@ -866,7 +922,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 10
+      "days_ahead": 9
     },
     {
       "event_id": "NCT06495918",
@@ -881,7 +937,7 @@
       "date_is_readout_or_fda_decision": false,
       "validation_status": "REGISTRY_DATE_ONLY_NOT_CONFIRMED_READOUT",
       "binary_event_risk": true,
-      "days_ahead": 13
+      "days_ahead": 12
     }
   ],
   "coverage": "Official FDA meetings and registered phase 3 completion estimates; issuer dates only when reviewed. Not all PDUFA or readout dates are publicly announced."
