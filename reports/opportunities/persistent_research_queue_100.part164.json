@@ -1,0 +1,1711 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2026-12-29T03:59:59.418133+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "OK",
+        "count": 5
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 16
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 8
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 75,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "40a4212b50fd4f254d583cc2e424631b44af53c5b3f1baffca023ab776274811",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 12,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    },
+    "supplemental_sources": {
+      "prn_financial": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_technology": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_biotech": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_drugs": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "prn_all": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_press": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_official_html": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "openfda_drugsfda": {
+        "status": "LEADS_RETRIEVED",
+        "count": 100,
+        "source_url": "https://api.fda.gov/drug/drugsfda.json",
+        "dataset_last_updated": "2026-12-22",
+        "matching_applications": 172,
+        "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
+      }
+    },
+    "social_search_index": {
+      "reddit_stocks": {
+        "status": "LEADS_RETRIEVED",
+        "count": 18,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "reddit_asx": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://news.google.com/rss/search",
+        "error": "HTTPError",
+        "http_status": 429
+      },
+      "hotcopper": {
+        "status": "LEADS_RETRIEVED",
+        "count": 12,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "stocktwits": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "public_x": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      }
+    },
+    "social_lead_count": 40,
+    "social_lead_sample": [
+      {
+        "title": "On Liberation Day, if you bought an equal-weighted share of Apple, Disney and Nike stocks, thinking blue chips are safe\u2026 - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWWxMY1p4NDB1dkJzZlR0SHRZcFpaaEZ6b1Zka0ZqRDBWdmN2YklVUk5kUkVOOVJ1V2dtQ2xfWmp5TjFkaVFNMUUyWXdRQk0wZTBILUJ2Q1VaSW40X1Vma09TYWpxWjFBNzlfV3NOLW8xZHJhZFhtbnJWdGlBY0pZTXhjdy1lWlZHNU5sNnFka3MzZU5SLTdhdHlodmMxZkU?oc=5",
+        "published_at_utc": "2026-12-27T15:58:47+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Three weeks into 23/5 trading, it really feels like the old 4pm close was protecting retail more than we realized - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeEgzTDlXM2VieXBGWnFzUGlwblN0TmFhSHNfUlEtY2pEMmVtVDRaODlrYVhOaDhVc0JGcnQ5NXNMdFdNc19XYWllOWJOelN5LUZPLWNwS3BoakZFWENQSF9GNnMzeXJwbnpHcjRQelVJRUVRbWp0bjlteFVtOFN2clRTY3Z3VjRVeUZqWVJxT3Y4VnRkdnUtU3BoSWJYbFU3?oc=5",
+        "published_at_utc": "2026-12-26T08:18:55+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Which stocks could benefit the most from accelerated AI development by 2030? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQQ0VILThLNmdSS1c3NHBMWWZPdjdKRzhpRnR0LW4tMHp5dnUxYW9wbXlqcEIyYlZiWWJYNTUtYmprVjVERDZfdzBSdkNmTEhkQ2hrZnBfSUwyTGoyZFBPcW1SU1gwNWZiaXpqMTVORXlMenI1UEFtY24yTVZEZkNzbWFPRlNJZmJIc3BtTlRIbnJGekh4?oc=5",
+        "published_at_utc": "2026-12-26T21:59:02+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "COKE, the real thing? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE81WDdzQWJveENvMW1UN19PSjcwNlFQR3d6cUVGR2JBZURiWDJOXzdwZHEydUJVbFZtaHEwUTM1cmJrc1ZGdThwLTJXSDVhblNsUmtfa0k2NzRCV1FDRnZ5NFF0MjRWNzBrVmZYVHNSMkFEN2lGT0VSeA?oc=5",
+        "published_at_utc": "2026-12-28T20:37:56+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "US removes CXMT the world's fourth-largest DRAM producer from Pentagon's list of Chinese military companies - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdlYwWjM4MkRVYkUwVzlYT2d6Y2Z4NWFyOWhDVVItX21TY1hUZjc4VlhibVFQZVB3RWNjVWJGNFMzUE1DOVRsUGZxcTd5bmNMQmhGX3EtRUR1Yko3WmxUUzNDcnp5UVhoWU45OUlMOHJSanozM3FpR1FhUllnekN0a204R2pWOUFNejl4c1B6UV9Hck9vdzVOeVlVTQ?oc=5",
+        "published_at_utc": "2026-12-28T15:56:29+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "TGT vs NKE next year\u2026 - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5WQmtld09yanlVcm02S05YbWcwMGF0WnN4YUNDMWNpbW96Y0RMQnJMLUVWeERHQk1SSU1tVVVIWldEb093V0xFSWlCWk9MbGFTSDFMb2lSYUhKMVB3T2ViYTEyWm1SN1NPbFJiWk9CNHRhLVJhNU1ieWx3?oc=5",
+        "published_at_utc": "2026-12-28T14:54:00+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      }
+    ]
+  },
+  "valuation_completion_required": false,
+  "primary_source_health": {
+    "directory": {
+      "status": "OK",
+      "count": 5990
+    },
+    "8-K": {
+      "status": "OK",
+      "count": 78,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    },
+    "6-K": {
+      "status": "OK",
+      "count": 86,
+      "coverage": "Latest 100 filing references; not exhaustive or validated catalysts"
+    }
+  },
+  "coverage": {
+    "tracked": 9030,
+    "identified": 5167,
+    "provisional_limits": 0,
+    "carried_forward": 8572
+  },
+  "limitations": "Primary filing references require content review; scenarios require reviewed packets; no automatic orders.",
+  "candidates": [
+    {
+      "lead_id": "8d92b64f780116eb0e20",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5aY0xOMHMwSlVZUVRUUXlHaU8zSXBqdWNYRlo1QUVnSmJnd3E5OFF1Xzk2WUtmLXZEdGNCNGEtUUpxTFRrN1dfZ1VFN0RSTXpR?oc=5",
+      "headline": "Newmont Mining Corporation (NEM) stock price, news, quote and history - Yahoo Finance UK",
+      "ticker_pointers": [
+        "NEM"
+      ],
+      "published_at_utc": "2026-12-26T19:14:10+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "8fa07b8991f53ab2a540",
+      "ticker": "NUS",
+      "issuer": "NU SKIN ENTERPRISES, INC.",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1021561/000114036126049661/0001140361-26-049661-index.htm",
+      "published_at_utc": "2026-12-28T17:10:41-05:00",
+      "headline": "8-K - NU SKIN ENTERPRISES, INC. (0001021561) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "905226a6e3db46d1b0ed",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/vzmore-stellt-ax9-max-gen-2-auf-der-ces-2027-vor-und-bringt-lpcamm2-arbeitsspeicher-in-mini-pcs-302975582.html",
+      "headline": "VZMORE stellt AX9 Max Gen 2 auf der CES 2027 vor und bringt LPCAMM2-Arbeitsspeicher in Mini-PCs",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-29T00:23:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "931e89511040ee6806da",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/photos-with-geiko-geisha-haruha-in-kanazawa-ishikawa-a-winter-keepsake-in-front-of-a-gold-folding-screen-302975626.html",
+      "headline": "Photos With Geiko (Geisha) Haruha in Kanazawa, Ishikawa: A Winter Keepsake in Front of a Gold Folding Screen",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-29T02:32:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "97a2fac034790b6220bd",
+      "ticker": "AGPU",
+      "issuer": "AXE COMPUTE INC.",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1446159/000117184326008281/0001171843-26-008281-index.htm",
+      "published_at_utc": "2026-12-28T17:15:16-05:00",
+      "headline": "8-K - AXE COMPUTE INC. (0001446159) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "9953dc910b1ff351aa84",
+      "ticker": "PSHG",
+      "issuer": "Performance Shipping Inc.",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1481241/000114036126049652/0001140361-26-049652-index.htm",
+      "published_at_utc": "2026-12-28T16:30:43-05:00",
+      "headline": "6-K - Performance Shipping Inc. (0001481241) (Filer)",
+      "form": "6-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "9d895127c7de7357365c",
+      "ticker": "OFAL",
+      "issuer": "OFA Group",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2036307/000149315226058503/0001493152-26-058503-index.htm",
+      "published_at_utc": "2026-12-28T17:12:06-05:00",
+      "headline": "8-K - OFA Group (0002036307) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "9ed86bdd3fde2196593b",
+      "ticker": "MKC-V",
+      "issuer": "MCCORMICK & CO INC",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/63754/000199937126028632/0001999371-26-028632-index.htm",
+      "published_at_utc": "2026-12-28T17:01:35-05:00",
+      "headline": "8-K - MCCORMICK & CO INC (0000063754) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "a1f55a018c5ed2fe1e2d",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/asus-rog-to-unveil-next-generation-gaming-technologies-and-preview-zephyrus-at-ces-2027-302975613.html",
+      "headline": "ASUS ROG to Unveil Next-Generation Gaming Technologies and Preview Zephyrus at CES 2027",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-29T02:01:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "a45ec9a9fdc8949ec726",
+      "ticker": "KGC",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/kinross-gold-corporation-class-action-reminder---robbins-llp-encourages-kgc-investors-to-contact-the-firm-before-january-5-for-information-about-their-rights-302975553.html",
+      "headline": "Kinross Gold Corporation Class Action Reminder - Robbins LLP Encourages KGC Investors to Contact the Firm Before January 5 for Information About Their Rights",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-29T01:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "KINROSS GOLD CORP",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "a976a18a5e14cccfc33a",
+      "ticker": "MSS",
+      "issuer": "Maison Solutions Inc.",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026133097/0001213900-26-133097-index.htm",
+      "published_at_utc": "2026-12-28T16:08:23-05:00",
+      "headline": "8-K - Maison Solutions Inc. (0001892292) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "aaef02599dbf14e1bb76",
+      "ticker": "INFQ-WT",
+      "issuer": "Infleqtion, Inc.",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2007825/000162828026081325/0001628280-26-081325-index.htm",
+      "published_at_utc": "2026-12-28T16:56:45-05:00",
+      "headline": "8-K - Infleqtion, Inc. (0002007825) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "aaf05570c44f1f5719b5",
+      "ticker": "SES",
+      "issuer": "SES AI Corp",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1819142/000181914226000084/0001819142-26-000084-index.htm",
+      "published_at_utc": "2026-12-28T16:15:21-05:00",
+      "headline": "8-K - SES AI Corp (0001819142) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ac0ab4ffddf13bb50d2a",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPRmVYX1RWNnh2QWdyUll2M2Nvb29GZG1IZ24ydXduWHQxbjFEdlF6NmQ3WXJfMGdxbV9VTUJWMGQ4LXRKaTJoWXY1akkxSUZKd3pZcVRyalo1WTNZWlRjS1IzbUhHalRsMURYdWE4ZW03QU1LSGdCWGRKc0dqNkxaUkc4ZzNrbC1reU5FckI5QU1yWVg1bW1iSTZzU3dfUVlmVFdaS3hFSXlKUEV1QU44WHpIY1N1N1NkamRCdkVFQWRUUl9XZFdVejZmVlM3RDVkS082eUJZM1VlaVFNYndRVw?oc=5",
+      "headline": "Contract secures design for ESA\u2019s FORUM satellite - ESA",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-28T19:56:34+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ac7589386c8b07b67214",
+      "ticker": "VOYA-PB",
+      "issuer": "Voya Financial, Inc.",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1535929/000153592926000206/0001535929-26-000206-index.htm",
+      "published_at_utc": "2026-12-28T16:16:13-05:00",
+      "headline": "8-K - Voya Financial, Inc. (0001535929) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b01366d152dc502b22f8",
+      "ticker": "DTSQU",
+      "issuer": "DT Cloud Star Acquisition Corp",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2017950/000149315226058483/0001493152-26-058483-index.htm",
+      "published_at_utc": "2026-12-28T17:00:15-05:00",
+      "headline": "8-K - DT Cloud Star Acquisition Corp (0002017950) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b098a45670fd3ea2e3be",
+      "ticker": "CHOW",
+      "issuer": "ChowChow Cloud International Holdings Ltd",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2041829/000149315226058485/0001493152-26-058485-index.htm",
+      "published_at_utc": "2026-12-28T17:00:16-05:00",
+      "headline": "6-K - ChowChow Cloud International Holdings Ltd (0002041829) (Filer)",
+      "form": "6-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b2cd02a96574280eeb82",
+      "ticker": "RETO",
+      "issuer": "ReTo Eco-Solutions, Inc.",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1687277/000121390026133155/0001213900-26-133155-index.htm",
+      "published_at_utc": "2026-12-28T17:01:22-05:00",
+      "headline": "6-K - ReTo Eco-Solutions, Inc. (0001687277) (Filer)",
+      "form": "6-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "b46e1d7947d57e9bc5fc",
+      "ticker": "CRTO",
+      "issuer": "Criteo S.A.",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1576427/000162828026081280/0001628280-26-081280-index.htm",
+      "published_at_utc": "2026-12-28T16:19:12-05:00",
+      "headline": "8-K - Criteo S.A. (0001576427) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ba7f11cb263cc672e761",
+      "ticker": "STUB",
+      "issuer": "StubHub Holdings, Inc.",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1337634/000162828026081290/0001628280-26-081290-index.htm",
+      "published_at_utc": "2026-12-28T16:22:26-05:00",
+      "headline": "8-K - StubHub Holdings, Inc. (0001337634) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "bef077bbc4aa3e9ebbf7",
+      "ticker": "AZTR",
+      "issuer": "Azitra, Inc.",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1701478/000149315226058451/0001493152-26-058451-index.htm",
+      "published_at_utc": "2026-12-28T16:35:23-05:00",
+      "headline": "8-K - Azitra, Inc. (0001701478) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "c0d34a55eab4700f6ef1",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/global-times-china-a-partner-helps-global-south-chart-development-path-302975614.html",
+      "headline": "Global Times: China a partner helps Global South chart development path",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-29T02:01:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "c19262b628f2bb89033a",
+      "ticker": "GNLX",
+      "issuer": "GENELUX Corp",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1231457/000149315226058414/0001493152-26-058414-index.htm",
+      "published_at_utc": "2026-12-28T16:10:42-05:00",
+      "headline": "8-K - GENELUX Corp (0001231457) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "c1c980e7c449f24d1705",
+      "ticker": "CCOI",
+      "issuer": "COGENT COMMUNICATIONS HOLDINGS, INC.",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1158324/000110465926141023/0001104659-26-141023-index.htm",
+      "published_at_utc": "2026-12-28T16:35:33-05:00",
+      "headline": "8-K - COGENT COMMUNICATIONS HOLDINGS, INC. (0001158324) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "c2b14d3833f790bac055",
+      "ticker": "BKKT",
+      "issuer": "Bakkt, Inc.",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1820302/000162828026081309/0001628280-26-081309-index.htm",
+      "published_at_utc": "2026-12-28T16:28:00-05:00",
+      "headline": "8-K - Bakkt, Inc. (0001820302) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "c4791d7e86b8761cc080",
+      "ticker": "AIFC",
+      "issuer": "AI Financial Corp",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/862861/000149315226058522/0001493152-26-058522-index.htm",
+      "published_at_utc": "2026-12-28T17:29:04-05:00",
+      "headline": "8-K - AI Financial Corp (0000862861) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "c64664fbbdf25f499a5a",
+      "ticker": "PGACU",
+      "issuer": "PANTAGES CAPITAL ACQUISITION Corp",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2030829/000121390026133123/0001213900-26-133123-index.htm",
+      "published_at_utc": "2026-12-28T16:30:31-05:00",
+      "headline": "8-K - PANTAGES CAPITAL ACQUISITION Corp (0002030829) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "c9e73c55924dc3080895",
+      "ticker": "FTHY",
+      "issuer": "FIRST TRUST HIGH YIELD OPPORTUNITIES 2027 TERM FUND",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1810523/000144554626009810/0001445546-26-009810-index.htm",
+      "published_at_utc": "2026-12-28T16:15:13-05:00",
+      "headline": "8-K - FIRST TRUST HIGH YIELD OPPORTUNITIES 2027 TERM FUND (0001810523) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "cc4fce19a3d682ffe8d0",
+      "ticker": "PTLO",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/robbins-llp-urges-ptlo-stockholders-to-contact-the-firm-for-information-about-the-portillos-inc-class-action-lawsuit-302975554.html",
+      "headline": "Robbins LLP Urges PTLO Stockholders to Contact the Firm for Information About the Portillo's Inc. Class Action Lawsuit",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-29T01:21:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Portillo's Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "cdf26efd5ee9039d2b29",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/iaso-bios-global-expansion-saudi-arabia--saudi-food-and-drug-authority-sfda-approves-equecabtagene-autoleucel-injection-fucaso-302975612.html",
+      "headline": "IASO Bio's Global Expansion: Saudi Arabia | Saudi Food and Drug Authority (SFDA) Approves Equecabtagene Autoleucel Injection (FUCASO)",
+      "ticker_pointers": [
+        "SFDA",
+        "FUCASO"
+      ],
+      "published_at_utc": "2026-12-29T01:53:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "d0c3e10ed77927f0315f",
+      "ticker": "GAME",
+      "issuer": "GameSquare Holdings, Inc.",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1714562/000149315226058513/0001493152-26-058513-index.htm",
+      "published_at_utc": "2026-12-28T17:19:13-05:00",
+      "headline": "8-K - GameSquare Holdings, Inc. (0001714562) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "d40c84d14d9aa80dd9b6",
+      "ticker": "CABO",
+      "issuer": "Cable One, Inc.",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1632127/000095015726001385/0000950157-26-001385-index.htm",
+      "published_at_utc": "2026-12-28T16:49:29-05:00",
+      "headline": "8-K - Cable One, Inc. (0001632127) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "d898d08449110064a0da",
+      "ticker": "ARR-PC",
+      "issuer": "Armour Residential REIT, Inc.",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1428205/000142820526000140/0001428205-26-000140-index.htm",
+      "published_at_utc": "2026-12-28T16:19:05-05:00",
+      "headline": "8-K - Armour Residential REIT, Inc. (0001428205) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "d9afc4c7238b290ebc37",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPbjJWN2FUVEFkTmlMRE13NzVubVJQSHpyU2JyaVBudmotYW16WldCcUtBcGFSaHBRR1QzbFhRZ0FaZlNYamhKU3FnWExGcjgzZEFIM20yLUlpZFFQN1FELTZQMDZtTXdoSGt1eTV4NU51aXVGcEVWLV95Qm9wSHFDQ3cwSVNmZ1ZNcXdYbDV3OURhM3RWYldtZUYyY3czREdjZ0hKcjVqeFNsTVVLZmdFeUhhQkdwbTBULWFyV0Z6akl0R3RBYnhBTTZn?oc=5",
+      "headline": "FDA accepts Merck-Moderna\u2019s cancer vaccine, Compass psilocybin treatment - NewsBreak: Local News & Alerts",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-23T16:14:22+00:00",
+      "region": "SMMT_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "defe488e88c6a9bfec30",
+      "ticker": "AVAL",
+      "issuer": "Grupo Aval Acciones Y Valores S.A.",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1504764/000095010326019877/0000950103-26-019877-index.htm",
+      "published_at_utc": "2026-12-28T17:25:17-05:00",
+      "headline": "6-K - Grupo Aval Acciones Y Valores S.A. (0001504764) (Filer)",
+      "form": "6-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e29579f03202adfc2f63",
+      "ticker": "KULR",
+      "issuer": "KULR Technology Group, Inc.",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1662684/000110465926141005/0001104659-26-141005-index.htm",
+      "published_at_utc": "2026-12-28T16:16:44-05:00",
+      "headline": "8-K - KULR Technology Group, Inc. (0001662684) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e5b028e722218364755a",
+      "ticker": "GDHG",
+      "issuer": "GOLDEN HEAVEN GROUP HOLDINGS LTD.",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1928340/000121390026133124/0001213900-26-133124-index.htm",
+      "published_at_utc": "2026-12-28T16:30:32-05:00",
+      "headline": "6-K - GOLDEN HEAVEN GROUP HOLDINGS LTD. (0001928340) (Filer)",
+      "form": "6-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e5c24f44651e26a4b204",
+      "ticker": "SXTPW",
+      "issuer": "60 DEGREES PHARMACEUTICALS, INC.",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1946563/000121390026133107/0001213900-26-133107-index.htm",
+      "published_at_utc": "2026-12-28T16:15:23-05:00",
+      "headline": "8-K - 60 DEGREES PHARMACEUTICALS, INC. (0001946563) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e711321e1f7c4a549cd3",
+      "ticker": "MNTK",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/robbins-llp-urges-mntk-stockholders-who-lost-money-investing-in-montauk-renewables-inc-to-contact-the-firm-for-information-about-leading-the-class-action-302975552.html",
+      "headline": "Robbins LLP Urges MNTK Stockholders Who Lost Money Investing in Montauk Renewables, Inc. to Contact the Firm for Information About Leading the Class Action",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-29T01:08:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Montauk Renewables, Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e7559a86de969973f830",
+      "ticker": "ZBH",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/zimmer-biomet-to-present-at-the-45th-annual-jp-morgan-healthcare-conference-302975341.html",
+      "headline": "Zimmer Biomet to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-28T21:15:00+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "ZIMMER BIOMET HOLDINGS, INC.",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "e9bc93e54dfdff7cbd87",
+      "ticker": "BB",
+      "issuer": "BLACKBERRY Ltd",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000179/0001070235-26-000179-index.htm",
+      "published_at_utc": "2026-12-28T16:12:13-05:00",
+      "headline": "8-K - BLACKBERRY Ltd (0001070235) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ea23b3ff7cf38fa5f7a2",
+      "ticker": "DERM",
+      "issuer": "Journey Medical Corp",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1867066/000110465926141034/0001104659-26-141034-index.htm",
+      "published_at_utc": "2026-12-28T16:59:50-05:00",
+      "headline": "8-K - Journey Medical Corp (0001867066) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ea286dd3c1633a598cb4",
+      "ticker": "HPAIW",
+      "issuer": "Helport AI Ltd",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2001699/000121390026133109/0001213900-26-133109-index.htm",
+      "published_at_utc": "2026-12-28T16:15:30-05:00",
+      "headline": "6-K - Helport AI Ltd (0002001699) (Filer)",
+      "form": "6-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ec5603dd054dc86a03da",
+      "ticker": "CTVA",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/ctva-investors-have-opportunity-to-lead-corteva-inc-securities-fraud-lawsuit-302975526.html",
+      "headline": "CTVA Investors Have Opportunity to Lead Corteva, Inc. Securities Fraud Lawsuit",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-29T02:20:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Corteva, Inc.",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "f1ebcfc6b2db1b2710b0",
+      "ticker": "KCHVU",
+      "issuer": "Kochav Defense Acquisition Corp.",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2053799/000121390026133112/0001213900-26-133112-index.htm",
+      "published_at_utc": "2026-12-28T16:16:08-05:00",
+      "headline": "8-K - Kochav Defense Acquisition Corp. (0002053799) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "f533788bab9c76c4bb8f",
+      "ticker": "YOUL",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/youlife-group-incs-lanyu-xingtu-and-galbots-astradata-enter-into-strategic-cooperation-to-advance-global-embodied-ai-data-collection-302975236.html",
+      "headline": "Youlife Group Inc.'s Lanyu Xingtu and Galbot's AstraData Enter into Strategic Cooperation to Advance Global Embodied AI Data Collection",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-29T01:00:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Youlife Group Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "faaf33c645dc4746a102",
+      "ticker": null,
+      "status": "ISSUER_IDENTITY_RESEARCH",
+      "source_url": "https://www.prnewswire.com/news-releases/flex-set-to-join-sp-500-ionq-to-join-sp-midcap-400-others-to-join-sp-smallcap-600-302975560.html",
+      "headline": "/C O R R E C T I O N - S&P Dow Jones Indices/",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-28T23:50:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "fbe94e15354aaa41a3d4",
+      "ticker": "DXF",
+      "issuer": "Eason Technology Ltd",
+      "exchange": "NYSE",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1499494/000147793226007772/0001477932-26-007772-index.htm",
+      "published_at_utc": "2026-12-28T17:00:21-05:00",
+      "headline": "6-K - Eason Technology Ltd (0001499494) (Filer)",
+      "form": "6-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "fef248c221abf0f805d8",
+      "ticker": "HNRG",
+      "issuer": "HALLADOR ENERGY CO",
+      "exchange": "NASDAQ",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/788965/000162828026081311/0001628280-26-081311-index.htm",
+      "published_at_utc": "2026-12-28T16:28:17-05:00",
+      "headline": "8-K - HALLADOR ENERGY CO (0000788965) (Filer)",
+      "form": "8-K",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "missing_inputs": [
+        "MATERIAL_EVENT_AND_FINANCIAL_EVIDENCE_REVIEW"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "comprehensive_valuation_dependency": false,
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    },
+    {
+      "lead_id": "ffaa641a741f9a909830",
+      "ticker": "BBW",
+      "status": "PRIMARY_CATALYST_RESEARCH_REQUIRED",
+      "source_url": "https://www.prnewswire.com/news-releases/robbins-llp-urges-bbw-stockholders-to-contact-the-firm-for-information-about-the-build-a-bear-workshop-inc-class-action-lawsuit-302975569.html",
+      "headline": "Robbins LLP Urges BBW Stockholders to Contact the Firm for Information About the Build-A-Bear Workshop, Inc. Class Action Lawsuit",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-29T02:06:00+00:00",
+      "region": "GLOBAL_ISSUER_DISTRIBUTION",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "BUILD-A-BEAR WORKSHOP INC",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": {
+        "scenarios": null,
+        "provisional_entry_limit": null,
+        "break_even_binary_success_pct": null,
+        "missing": [
+          "DATED_REVIEWED_SCENARIO_PACKET"
+        ]
+      },
+      "first_detected_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "last_observed_at_utc": "2026-12-29T03:59:59.418133+00:00",
+      "observation_count": 1,
+      "carried_forward": false,
+      "lifecycle": "OPEN_RESEARCH",
+      "age_hours": 0.0,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true
+    }
+  ]
+}
