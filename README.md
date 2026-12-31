@@ -1,4 +1,14 @@
-# Championship 11.1
+# Championship 12.0
+
+Start with [decision coverage](reports/execution_104/decisions_120.json), [issuer checks](reports/execution_104/issuer_checks_120.json) and [follow-up](reports/execution_104/follow_up_120.json) after main publishes. The compatible 11.0 and 11.1 summaries retain their filenames and versions.
+
+Each cycle targets 100 local issuer checks and up to 100 eligible global live reviews, subject to available evidence, provider time and the three-plan stopping rule. These sets overlap. Only the live pathway can propose a conditional entry. Annual income and cash flow must match issuer, dates, currency and filing accession. Annual results cannot replace trailing figures. Specialist routes require reviewed evidence. The 2,000-scenario target measures coverage and never relaxes the evidence rules.
+
+REJECT and WAIT FOR PRICE are excluded from all investment shortlists. A prior veto can remain for seven days while awaiting a renewed decision on the same listing. A missing quote receives DATA UNAVAILABLE. Equities awaiting a decision receive UNSCREENED FOR DECISION. FURTHER RESEARCH identifies an attempted review with unresolved checks. CONDITIONAL BUY requires current dependencies, quote agreement and manual confirmation. BUY NOW stays disabled. Never add individual allocations together. Total trial capital remains A$1,000.
+
+The original SPY cohorts are preserved. The additional ledger records up to 200 recent reviewed decisions with a 30-day repeat filter. Changes of at least 10% in either direction require corporate-action review. These observations do not establish trade performance. The frozen pre-upgrade reference is main commit d146c83df30d03eb3a52f0494fbe39803b4f0348.
+
+## 11.1 research queues
 
 Start with [research priorities](reports/execution_104/TOP10.md), [monitoring and diagnostics](reports/execution_104/research_111.json), [financial review](reports/execution_104/review_500.csv) and [benchmark history](reports/execution_104/benchmark_111.json). These files appear after the first successful execution publication. The compatible 11.0 decision file remains the source of conditional plans.
 
@@ -16,7 +26,7 @@ The execution job runs after a successful main-branch global workflow and retain
 
 All equities receive a rank. Conditional plans come first, then unresolved research, then scoped rejections. Within groups, current references precede missing ones, then reviewed events within 90 days, then historical headroom (the lower of 85% of base and twice bear divided by the reference price, minus one). Ticker breaks ties. The Top 10 requires a dated reference within 24 hours and a plan, event or model. It may be shorter. Historical headroom is a research comparison only. Bank and cyclical hypotheses require specialist review and cannot enter through the generic cash-flow route.
 
-EVIDENCE REQUIRED identifies gaps. REJECT applies to the tested thesis. CONDITIONAL BUY requires an upstream conditional plan and manual confirmation of the current Webull quote, costs, news and available A$1,000 trial budget. Individual caps are alternatives and cannot be summed. BUY NOW is intentionally unavailable without verified execution and portfolio evidence. No broker writes or messages are sent.
+REJECT applies to the tested thesis. Confirm the current Webull quote, costs, news and available A$1,000 trial budget manually. No broker writes or messages are sent.
 
 Delivery starts UNVERIFIED. An external consumer can supply a non-sensitive receipt in settings/receipts_110.json keyed by alert ID with matching alert_id, status DELIVERED, opaque receipt_id and timezone-aware at_utc. RECEIPT_RECORDED indicates a matching record only. Never store addresses, credentials or private account data. Follow-up covers up to 150 recent Top 10 names over 90 days. A sampled gain of 10% after a non-conditional classification flags a review, subject to splits, FX, liquidity and timing. This is neither a simulated fill nor a realised return.
 

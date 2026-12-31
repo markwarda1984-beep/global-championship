@@ -47,7 +47,7 @@ def queues(ranked):
             tags.append('range_gain')
         if tags:
             urgent.append([r['ticker'], tags, move, r['decision']])
-        if r['decision'] == 'REJECT':
+        if r['decision'] in ('REJECT', 'WAIT FOR PRICE'):
             continue
         detailed.append(r)
         if m and head > 0:
@@ -81,6 +81,7 @@ def queues(ranked):
     # No alphabetical padding of the research queue. Rotate missing evidence by age.
     by_id = dict(chosen)
     for r in sorted(detailed, key=lambda x: (
+            not x.get('review120'),
             x['historical'] is None and not x['catalyst'],
             not x['signals']['emerging'] and not x['signals']['micro'],
             not bool(x['signals']['cik']), x.get('attempt') or '')):
@@ -200,7 +201,8 @@ def build(folder, report, ranked, now):
         observations[t] = prior
     dump(monitor_path,dict(screen_utc=stamp, observations=observations, change_pct=moves))
     refresh = [r['ticker'] for r in queue if r['signals']['cik'] and
-               (not r['historical'] or not recent(r.get('observed'), now, 5*86400))]
+               (not r['historical'] or not recent(r.get('observed'), now, 5*86400)
+                or (r.get('review120') or {}).get('financials',{}).get('gap'))]
     data = dict(version='11.1', published_at_utc=report['published_at_utc'], screen_utc=stamp,
                 inputs_current=report['inputs_current'], orders_enabled=False, orders_generated=0,
                 top3=names(top[:3]), top10=names(top), top30=names(top30), top100=names(active),
