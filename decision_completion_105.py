@@ -270,6 +270,10 @@ def global_model_candidates(root,now,excluded=(),limit=3,previous=None,reviewed_
             for row in rows:
                 t=row.get("ticker");m=row.get("historical_model") or {}
                 if not t or t in excluded or m.get("counts_toward_supported_coverage") is not True:continue
+                # Sector-specific historical screens need a separate capital or cycle review.
+                if m.get("method") in ("BANK_INSURER_JUSTIFIED_BOOK", "FULL_CYCLE_NORMALIZED_EARNINGS"):
+                    health["sector_review_required"] += 1
+                    continue
                 s=m.get("scenarios") or {};v=[number(s.get(k)) for k in ("bear","base","bull")]
                 px=number(m.get("price"));observed=stamp(m.get("financial_observed_utc"))
                 import re

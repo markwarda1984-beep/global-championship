@@ -513,6 +513,8 @@ def detailed_evidence(root, rows, existing, now, budget=240, previous=None):
         results=list(pool.map(research,rows))
     return results,client.health
 
+from championship_110 import sector_method
+
 def historical_eligibility(row):
     title=str(row.get('security_title') or '')
     industry=str(row.get('industry') or '')
@@ -522,6 +524,7 @@ def historical_eligibility(row):
         or not re.search(r'\bcommon (stock|shares)\b',title,re.I)
         or re.search(r'\b(class|preferred|warrant|unit|rights|depositary|adr)\b',title,re.I)):
         return 'VERIFIED_DOMESTIC_SINGLE_COMMON_SHARE_BASIS_REQUIRED'
+    if sector_method(row):return None
     if (sector not in ('Technology','Industrials','Consumer Discretionary','Consumer Staples','Telecommunications')
         or industry in ('','UNKNOWN') or re.search(r'biotech|pharma|bank|insurance|financial|reit|real estate|mining|oil|gas|exploration|asset management|holding compan',industry,re.I)):
         return 'SPECIALIST_OR_UNVERIFIED_SECTOR_MODEL_REQUIRED'
@@ -551,10 +554,11 @@ def global_historical_model(row, record, quote, now, cfg):
         return blocked('CURRENT_DATED_USD_PRICE_REQUIRED')
     normalized,audit=reconcile(series,'USD',None,None,now)
     if not normalized:return blocked(*audit['flags'])
-    vals,assumptions,flags=scenario_values('NORMALIZED_EARNINGS_AND_DCF',combine_periods(normalized),normalized,cfg,now)
+    method=sector_method(row) or 'NORMALIZED_EARNINGS_AND_DCF'
+    vals,assumptions,flags=scenario_values(method,combine_periods(normalized),normalized,cfg,now)
     if not vals or flags:return blocked(*(flags or ['HISTORICAL_MODEL_UNAVAILABLE']))
     return dict(status='PRIMARY_INPUTS_RECONCILED_FORECASTS_HYPOTHETICAL',scenarios=vals,
-        assumptions=assumptions,reconciliation=audit,source_url=series['source_url'],
+        method=method,assumptions=assumptions,reconciliation=audit,source_url=series['source_url'],
         evidence_hash_sha256=series['evidence_hash_sha256'],financial_observed_utc=series['observed_utc'],
         price=quote['price'],currency='USD',entry_limit=None,buy_signal=False,orders_enabled=False,
         counts_toward_supported_coverage=True,missing_inputs=[],
