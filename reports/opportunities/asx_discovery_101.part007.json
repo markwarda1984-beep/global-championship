@@ -1,0 +1,523 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2026-12-31T03:53:05.967429+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "OK",
+        "count": 9
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "OK",
+        "count": 3
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 15
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 4
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 4
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 77,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "7367508484e21dcb595cef62856d9f79eb0f6f676bbf5f890384b527dcc8ccd5",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 12,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    },
+    "supplemental_sources": {
+      "prn_financial": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-31T03:53:05.967429+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_technology": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-31T03:53:05.967429+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_biotech": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-31T03:53:05.967429+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_drugs": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "prn_all": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+        "query": null,
+        "observed_at_utc": "2026-12-31T03:53:05.967429+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_press": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_official_html": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "openfda_drugsfda": {
+        "status": "LEADS_RETRIEVED",
+        "count": 100,
+        "source_url": "https://api.fda.gov/drug/drugsfda.json",
+        "dataset_last_updated": "2026-12-28",
+        "matching_applications": 230,
+        "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
+      }
+    },
+    "social_search_index": {
+      "reddit_stocks": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-31T03:53:05.967429+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "reddit_asx": {
+        "status": "LEADS_RETRIEVED",
+        "count": 7,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-31T03:53:05.967429+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "hotcopper": {
+        "status": "LEADS_RETRIEVED",
+        "count": 28,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-31T03:53:05.967429+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "stocktwits": {
+        "status": "LEADS_RETRIEVED",
+        "count": 29,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-31T03:53:05.967429+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "public_x": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2026-12-31T03:53:05.967429+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      }
+    },
+    "social_lead_count": 40,
+    "social_lead_sample": [
+      {
+        "title": "Nvidia, TSMC flat as Taiwan 'just became a riskier bet' for the AI boom - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNOUVTbTFtNUYtUVNHYWVybm4wQmtVS215WmtYLUJBRUR5N2lFeFkzU1NDMkdMV1FBYndxM2ZoZDg5eDYxdFFFMXJDVVV3dnNqdEplN2FhdzdnbUNodkNLZGlZQUx0VUNuWVctZlNCM2hpTGh0dVNUMUtwUzQ4YmlLbmZueFJ5d1JSamI2aWdWVlpHWENDUENqRE9SbWhKY28?oc=5",
+        "published_at_utc": "2026-12-30T01:56:03+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Anthropic may have a bigger problem than a privacy controversy: Losing user trust in an increasingly competitive AI market - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPM0lmbThuLTgxeThpTVFZNnR0SklCUmwydVZ0V2luSzQyY3Z3RnJKd3lfRklmUUx5ZU1mYWpqazV2bGRPb1d1QTZXb1FqblJIckV6YXo1Q3NhNmJWbDluR2FPc3B1eUtDZk5qelVkWTI1NEV2YnI4UFhNSVhCLURjRDAydm9FZ3I2bUM2YUh1c1dRZTlhQ3pz?oc=5",
+        "published_at_utc": "2026-12-29T16:38:53+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "r/Stocks Daily Discussion & Technicals Tuesday - Dec 29, 2026 - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNaW9KNzBKaHJxeVNaSFVmblJmMWJscjU4bEYxV1dxNFJhX3E0Y1QxSjZzc09aOUlTMXNxS3huWTA1QmVnRC16eGoyY05LazFmV21wOHh3dG04X09zLXJQUVNrbUptNndJWWp1NjFwU1pKSURCUU1LVGVKRDhVS2dhTkt5UllvR2NxcFc4Tkt5NlNDakNFbEM4RlZEdUxodw?oc=5",
+        "published_at_utc": "2026-12-29T18:22:20+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "COKE, the real thing? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE81WDdzQWJveENvMW1UN19PSjcwNlFQR3d6cUVGR2JBZURiWDJOXzdwZHEydUJVbFZtaHEwUTM1cmJrc1ZGdThwLTJXSDVhblNsUmtfa0k2NzRCV1FDRnZ5NFF0MjRWNzBrVmZYVHNSMkFEN2lGT0VSeA?oc=5",
+        "published_at_utc": "2026-12-28T20:37:56+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Whats up with this no-value stock in my portfolio? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOYnBJdjUweHJMMjVNc0FRZTk4RmxBT2RYQjVHSVlZc1RiZHlKWFRNLTdlZmJsQkZOeUFycEZhTGNTN0lCU2JITVZwRFh2dU1BNXo0LW1qZ0tKT1JWckRkc3BDV1o3MjVWbUZDS21Oa2t5QXhqYVF5bmVfek1jV2hvR1pnWDg0bVhWamdaVzJ4b0U4SlgwQld0SXBpb0dSWkE?oc=5",
+        "published_at_utc": "2026-12-29T01:38:53+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "TGT vs NKE next year\u2026 - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5WQmtld09yanlVcm02S05YbWcwMGF0WnN4YUNDMWNpbW96Y0RMQnJMLUVWeERHQk1SSU1tVVVIWldEb093V0xFSWlCWk9MbGFTSDFMb2lSYUhKMVB3T2ViYTEyWm1SN1NPbFJiWk9CNHRhLVJhNU1ieWx3?oc=5",
+        "published_at_utc": "2026-12-28T14:54:00+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      }
+    ]
+  },
+  "valuation_completion_required": false,
+  "coverage": {
+    "status": "PARSED_POINTERS",
+    "count": 618,
+    "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do",
+    "source_attempts": [
+      {
+        "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do",
+        "count": 263,
+        "status": "PARSED_POINTERS"
+      },
+      {
+        "source_url": "https://www.asx.com.au/asx/v2/statistics/prevBusDayAnns.do",
+        "count": 355,
+        "status": "PARSED_POINTERS"
+      }
+    ],
+    "latest_release_at_utc": "2026-12-31T03:42:00+00:00",
+    "coverage": "Current and previous trading day pointers; documents and economics still require review."
+  },
+  "candidates": [
+    {
+      "lead_id": "093df053355adaa22fe2",
+      "ticker": "HVY.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183335",
+      "headline": "Proposed issue of securities - HVY 5\n                                                        \n                                                            pages 13.3KB",
+      "published_at_utc": "2026-12-29T21:18:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "5080c26f67a91a5eb10e",
+      "ticker": "ABX.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183330",
+      "headline": "Change of Director's Interest Notices x 3 9\n                                                        \n                                                            pages 854.9KB",
+      "published_at_utc": "2026-12-29T21:18:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "1dbde3265f13c60856e2",
+      "ticker": "CWY.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183334",
+      "headline": "Becoming a substantial holder 5\n                                                        \n                                                            pages 481.9KB",
+      "published_at_utc": "2026-12-29T21:18:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "f5e1592ee35ee70ab6b3",
+      "ticker": "SIX.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183331",
+      "headline": "Notification regarding unquoted securities - SIX 6\n                                                        \n                                                            pages 14.6KB",
+      "published_at_utc": "2026-12-29T21:17:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "0d5f263af81168b3365a",
+      "ticker": "IGO.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183329",
+      "headline": "Notification regarding unquoted securities - IGO 5\n                                                        \n                                                            pages 12.9KB",
+      "published_at_utc": "2026-12-29T21:17:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "707fd43536f056192bb8",
+      "ticker": "KYP.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183327",
+      "headline": "Update - Notification of buy-back - KYP 6\n                                                        \n                                                            pages 14.5KB",
+      "published_at_utc": "2026-12-29T21:17:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "3ffa246ea77ad01f80fe",
+      "ticker": "STW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183328",
+      "headline": "Daily Fund Update 9\n                                                        \n                                                            pages 182.6KB",
+      "published_at_utc": "2026-12-29T21:17:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "ae607d8d28a922686ed0",
+      "ticker": "SLF.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183325",
+      "headline": "Daily Fund Update 4\n                                                        \n                                                            pages 77.0KB",
+      "published_at_utc": "2026-12-29T21:17:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "0ad29df63f5937c38eb0",
+      "ticker": "SFY.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183326",
+      "headline": "Daily Fund Update 4\n                                                        \n                                                            pages 79.9KB",
+      "published_at_utc": "2026-12-29T21:17:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "c3bfe554275c3abccb5f",
+      "ticker": "VLS.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183324",
+      "headline": "Update - Notification of buy-back - VLS 6\n                                                        \n                                                            pages 14.3KB",
+      "published_at_utc": "2026-12-29T21:16:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "e7c442672bec72cad5e2",
+      "ticker": "CUE.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183323",
+      "headline": "Echelon Palm Valley Drilling Update 2\n                                                        \n                                                            pages 474.8KB",
+      "published_at_utc": "2026-12-29T20:47:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "733467aa9077a21d1c1f",
+      "ticker": "ECH.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183323",
+      "headline": "Echelon Palm Valley Drilling Update 2\n                                                        \n                                                            pages 474.8KB",
+      "published_at_utc": "2026-12-29T20:47:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "f1d0a3162f6c16183b72",
+      "ticker": "CTP.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183323",
+      "headline": "ECH: Echelon Palm Valley Drilling Update 2\n                                                        \n                                                            pages 474.8KB",
+      "published_at_utc": "2026-12-29T20:47:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    }
+  ]
+}
