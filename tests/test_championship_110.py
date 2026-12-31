@@ -41,7 +41,8 @@ class GlobalTest(unittest.TestCase):
         report = c.publish(self.root, self.run_data, NOW)
         self.assertEqual(report['equity_count'], 2)
         self.assertEqual(report['top10'][0]['ticker'], 'NEW')
-        self.assertEqual(report['top10'][0]['decision'], 'EVIDENCE REQUIRED')
+        self.assertEqual(report['top10'][0]['decision'], 'FURTHER RESEARCH')
+        self.assertEqual(report['decisions']['UNSCREENED FOR DECISION'], 1)
         self.assertFalse(report['alerts'])
 
     def test_delivery(self):
@@ -55,7 +56,29 @@ class GlobalTest(unittest.TestCase):
     def test_conflict_and_cap(self):
         for rows in [[self.plan, dict(disposition='NO_BUY_PRICE')], [dict(self.plan, max_aud_allocation=1001)],
                      [dict(self.plan, price=12)], [dict(self.plan, currency='AUD')]]:
-            self.assertEqual(c.classify(rows, 'USD', NOW, True)[0], 'EVIDENCE REQUIRED')
+            result = c.classify(rows, 'USD', NOW, True)
+            self.assertEqual(result[0], 'REJECT' if len(rows)==2 else 'FURTHER RESEARCH')
+            self.assertFalse(result[2])
+
+    def test_stale_veto_and_rotated_out(self):
+        self.run_data['input_vintages']['opportunities']={}
+        self.run_data['global_model_priority_decisions']=[dict(ticker='NEW',disposition='NO_BUY_ON_CASHFLOW')]
+        for i in range(2):
+            report=c.publish(self.root,self.run_data,NOW+timedelta(minutes=i))
+            self.assertFalse(report['inputs_current'])
+            self.assertEqual(report['decisions']['REJECT'],1)
+            self.assertEqual(report['top10'],[])
+            self.assertNotIn('NEW',c.read(self.root/'execution_104/research_111.json')['top100'])
+            self.run_data['global_model_priority_decisions']=[]
+
+    def test_wait_uses_reviewed_limit_only(self):
+        d=dict(self.plan,disposition='NO_BUY_ABOVE_REVIEWED_LIMIT',entry_limit=9)
+        self.assertEqual(c.classify([d],'USD',NOW,False)[0],'WAIT FOR PRICE')
+        self.assertEqual(c.classify([dict(d,entry_limit=None)],'USD',NOW,False)[0],'REJECT')
+
+    def test_conflicting_screen_blocks_plan(self):
+        self.run_data['global_model_priority_decisions']=[dict(self.plan,price=8)]
+        self.assertFalse(c.publish(self.root,self.run_data,NOW)['alerts'])
 
     def test_mixed(self):
         path = self.root/'global/screen.000.json'

@@ -91,8 +91,7 @@ def events(rows, now):
 
 
 def classify(decisions, currency, now, ready):
-    if not ready:
-        return 'EVIDENCE REQUIRED', ['STALE_OR_UNMATCHED_INPUTS'], {}
+    # A stale dependency can veto an entry but must never erase a veto.
     rejects, gaps, plans = [], [], []
     for d in decisions:
         if 'latest_price' in d:
@@ -114,13 +113,24 @@ def classify(decisions, currency, now, ready):
                 gaps.append('RECHECK_PRICE_LIMIT_CURRENCY_OR_BUDGET')
         else:
             gaps.extend(d.get('blockers') or plan.get('blockers') or ['REVIEW_INCOMPLETE'])
-    if plans and not rejects and not gaps and len(plans) == 1:
+    if rejects:
+        wait = all(s == 'NO_BUY_ABOVE_REVIEWED_LIMIT' for s in rejects)
+        if wait and not plans and not gaps and all(
+                positive(d.get('entry_limit')) and d.get('currency') == currency
+                and positive(d.get('latest_price', d.get('price')))
+                and d.get('latest_price', d.get('price')) > d['entry_limit']
+                and recent(d.get('quote_at_utc'), now, 86400) for d in decisions):
+            return 'WAIT FOR PRICE', rejects, {}
+        return 'REJECT', rejects + gaps, {}
+    if not decisions:
+        return 'UNSCREENED FOR DECISION', ['NO_INDIVIDUAL_REVIEW'], {}
+    if plans and not ready:
+        return 'FURTHER RESEARCH', ['STALE_OR_UNMATCHED_INPUTS'] + gaps, {}
+    if plans and not gaps and len(plans) == 1:
         return 'CONDITIONAL BUY', plans[0]['checks'], plans[0]
     if plans:
-        return 'EVIDENCE REQUIRED', ['CONFLICTING_REVIEWS'] + rejects + gaps, {}
-    if rejects:
-        return 'REJECT', rejects, {}
-    return 'EVIDENCE REQUIRED', gaps or ['PRIMARY_DECISION_REVIEW_REQUIRED'], {}
+        return 'FURTHER RESEARCH', ['CONFLICTING_REVIEWS'] + gaps, {}
+    return 'FURTHER RESEARCH', gaps or ['PRIMARY_DECISION_REVIEW_REQUIRED'], {}
 
 
 def rank(folder, execution, now):
@@ -145,7 +155,8 @@ def rank(folder, execution, now):
     if count != coverage['screened_count'] or len(stocks) != coverage['instrument_classification']['screen_by_security_type']['EQUITY']:
         raise ValueError('Coverage mismatch')
     from research_111 import signals
-    models, evidence = {}, {}
+    from decisions_120 import annual_check, evaluate, sector_registry
+    models, evidence, checks = {}, {}, {}
     for name in ('valuation_500', 'valuation_recovery'):
         for row in indexed(base, name, stamp):
             t = row['ticker']
@@ -155,6 +166,8 @@ def rank(folder, execution, now):
                 evidence.setdefault(t, dict(gap=(h.get('missing_inputs') or ['PRIMARY_REVIEW_REQUIRED'])[0],
                                             observed=series.get('observed_utc'), attempt=row.get('last_attempt_at_utc')))
                 m = scenario(row, (stocks[t].get('quote') or {}).get('currency'), now)
+                if series and t not in checks:
+                    checks[t] = annual_check(series, stocks[t], now)
                 if m:
                     models.setdefault(t, m)
     decisions = {}
@@ -164,12 +177,17 @@ def rank(folder, execution, now):
             decisions.setdefault(d.get('ticker'), []).append(d)
     calendar = read(folder / 'opportunities/catalysts_90d.json', {})
     external = calendar.get('events', []) if recent(calendar.get('published_at_utc'), now, 14400) else []
-    catalysts = events(external + execution.get('catalyst_calendars', {}).get('90', []), now)
+    event_inputs = recent(inputs.get('opportunities', {}).get('published_at_utc'), now, 14400)
+    catalysts = events(external + (execution.get('catalyst_calendars', {}).get('90', []) if event_inputs else []), now)
+    sectors = sector_registry(folder, now)
     ranked = []
     for t, stock in stocks.items():
         q = stock.get('quote') or {}
         currency = q.get('currency')
         status, reasons, plan = classify(decisions.get(t, []), currency, now, ready)
+        if plan and (not positive(q.get('price')) or not recent(q.get('as_of_utc'), now, 86400)
+                     or q['price'] > plan['limit'] or abs(q['price']/plan['price'] - 1) > .05):
+            status, reasons, plan = 'FURTHER RESEARCH', ['RECONCILE_SCREEN_AND_DECISION_QUOTES'], {}
         price = plan.get('price', q.get('price'))
         ts = plan.get('as_of', q.get('as_of_utc'))
         valid = bool(positive(price) and currency and recent(ts, now, 86400))
@@ -177,15 +195,20 @@ def rank(folder, execution, now):
         margin = round(100 * (min(.85*m['base'], 2*m['bear']) / price - 1), 2) if m and valid else None
         if not valid:
             reasons = ['CURRENT_DATED_PRICE_REQUIRED'] + reasons
+            if status != 'REJECT':
+                status = 'DATA UNAVAILABLE'
         ranked.append(dict(ticker=t, currency=currency, price=price, as_of=ts, current=valid,
                            decision=status, reasons=reasons, plan=plan, catalyst=event,
                            historical=m, research_headroom_pct=margin,
-                           signals=signals(stock,q), **evidence.get(t,{})))
+                           signals=signals(stock,q), reviewed=bool(decisions.get(t)),
+                           **evidence.get(t,{})))
     def priority(r):
         margin = r['research_headroom_pct']
         return (r['decision'] != 'CONDITIONAL BUY', r['decision'] == 'REJECT', not r['current'],
                 not bool(r['catalyst']), (r['catalyst'] or {}).get('days', 91),
                 margin is None, -margin if margin is not None else 0, r['ticker'])
+    ranked.sort(key=priority)
+    evaluate(folder, ranked, checks, sectors, decisions, now, stamp)
     ranked.sort(key=priority)
     return stamp, ready, ranked
 
@@ -219,7 +242,7 @@ def publish(folder, execution, now):
     out = folder / 'execution_104'
     out.mkdir(exist_ok=True)
     stamp, ready, ranked = rank(folder, execution, now)
-    candidates = [r for r in ranked if r['decision'] != 'REJECT' and r['current'] and (r['plan'] or r['historical'] or r['catalyst'])]
+    candidates = [r for r in ranked if r['decision'] not in ('REJECT','WAIT FOR PRICE') and r['current'] and (r['plan'] or r['historical'] or r['catalyst'])]
     top = candidates[:10]
     with (out / 'global_rank_110.csv').open('w', newline='') as stream:
         writer = csv.writer(stream)
@@ -255,7 +278,7 @@ def publish(folder, execution, now):
     if len(raw) >= 100000:
         raise ValueError('11.0 summary exceeds size limit')
     (out / 'championship_110.json').write_bytes(raw)
-    lines = ['# Championship 11.0 · Global equity research', '',
+    lines = ['# Championship 12.0 · Global equity research', '',
              f"Screen {stamp} · {len(ranked):,} equities · {report['current_quotes']:,} dated prices within 24 hours",
              '', '[Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)', '', 'Manual verification required. No automatic orders. Historical scenarios are hypothetical.', '']
     if not ready:
@@ -272,4 +295,6 @@ def publish(folder, execution, now):
     (out / 'TOP10.md').write_text('\n'.join(lines)+'\n')
     from research_111 import build
     build(folder, report, ranked, now)
+    from decisions_120 import publish_review
+    publish_review(out, report, ranked, execution, now)
     return report

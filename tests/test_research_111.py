@@ -38,7 +38,7 @@ class Research(unittest.TestCase):
         d=dict(disposition='CONDITIONAL_ENTRY',entry_limit=11,max_aud_allocation=20,
                price=10,latest_price=12,currency='USD',orders_enabled=False,
                quote_source='source',quote_at_utc=NOW.isoformat())
-        self.assertEqual(classify([d],'USD',NOW,True)[0],'EVIDENCE REQUIRED')
+        self.assertEqual(classify([d],'USD',NOW,True)[0],'FURTHER RESEARCH')
 
     def test_benchmark(self):
         with TemporaryDirectory() as tmp:
@@ -78,6 +78,10 @@ class Research(unittest.TestCase):
             now=datetime.fromisoformat(coverage['published_at_utc'])
             report=publish(root,execution,now)
             data=read(root/'execution_104/research_111.json')
+            v12=read(root/'execution_104/decisions_120.json')
+            self.assertFalse(set(v12['holds']).intersection(data['top100']))
+            self.assertEqual(sum(v12['counts'].values()),report['equity_count'])
+            print('12.0 replay',v12['counts'],v12['local_checks'],v12['matched_annual_records'],data['top10'])
             self.assertEqual(data['top10'],[r['ticker'] for r in report['top10']])
             self.assertLessEqual(data['review_count'],500)
             print('11.1 replay', report['equity_count'],data['review_count'],len(data['top100']),

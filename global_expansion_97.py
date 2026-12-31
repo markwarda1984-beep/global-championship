@@ -597,8 +597,15 @@ def supplemental_historical_recovery(root, screened, excluded, issuer_counts, no
     batch=recovery_batch(historical,prior,reserve)+recovery_batch(expanded,prior,reserve)
     selected={r['ticker'] for r in batch}
     from research_111 import refresh_targets
+    # Prioritise recoverable gaps over repeated downloads of intact filings.
+    review=read_review_feedback(root,now)
     targeted = refresh_targets(root, {t:r for t,r in eligible.items() if t not in selected},
                                prior, now, min(limit//4, max(0,limit-len(batch))))
+    if review:
+        pool=[r for r in eligible.values() if r['ticker'] not in selected
+              and r['ticker'] in review and r.get('cik')]
+        promoted=recovery_batch(pool,prior,min(limit//8,max(0,limit-len(batch))))
+        targeted=(promoted+[r for r in targeted if r not in promoted])[:limit//4]
     batch += targeted
     selected.update(r['ticker'] for r in targeted)
     batch+=recovery_batch([r for r in eligible.values() if r['ticker'] not in selected],prior,max(0,limit-len(batch)))
@@ -633,6 +640,18 @@ def supplemental_historical_recovery(root, screened, excluded, issuer_counts, no
         'current_supported':sum(bool(r['historical_model'].get('counts_toward_supported_coverage')) for r in output),
         'provider_capacity':health,'blockers':dict(Counter(k for r in output for k in r['historical_model'].get('missing_inputs',[])))}
     return output,summary
+
+def read_review_feedback(root,now):
+    from championship_110 import recent,read
+    try:
+        d=read(root/'reports/execution_104/issuer_checks_120.json',{})
+        if recent(d.get('screen_utc'),now,48*3600):
+            return {r['ticker'] for r in d.get('rows',[]) if r.get('next_check') in (
+                'REFRESH_SEC_SERIES','CURRENT_ANNUAL_USD_FILING_REQUIRED',
+                'RECONCILE_LATEST_PERIOD_AND_ACCESSION','VERIFY_ISSUER_AND_FILING')}
+    except (ValueError,TypeError,KeyError,AttributeError,OSError):
+        pass
+    return set()
 
 def market_session_windows(now):
     """Use actual exchange holidays and session close times; unknown venues stay unknown."""
