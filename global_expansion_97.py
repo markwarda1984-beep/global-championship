@@ -596,6 +596,11 @@ def supplemental_historical_recovery(root, screened, excluded, issuer_counts, no
     reserve=max(1,limit//4) if limit>=2 else 0
     batch=recovery_batch(historical,prior,reserve)+recovery_batch(expanded,prior,reserve)
     selected={r['ticker'] for r in batch}
+    from research_111 import refresh_targets
+    targeted = refresh_targets(root, {t:r for t,r in eligible.items() if t not in selected},
+                               prior, now, min(limit//4, max(0,limit-len(batch))))
+    batch += targeted
+    selected.update(r['ticker'] for r in targeted)
     batch+=recovery_batch([r for r in eligible.values() if r['ticker'] not in selected],prior,max(0,limit-len(batch)))
     previous={ticker:item.get('primary_research') or {} for ticker,item in prior.items()}
     evidence,health=detailed_evidence(root,batch,{},now,budget=120,previous=previous)
@@ -619,7 +624,7 @@ def supplemental_historical_recovery(root, screened, excluded, issuer_counts, no
             last_attempt_at_utc=last_attempt,orders_enabled=False,buy_signal=False,
             prior_supported_model=old.get('historical_model') if (old.get('historical_model') or {}).get('counts_toward_supported_coverage') and not model.get('counts_toward_supported_coverage') else old.get('prior_supported_model')))
     current_reviewed=set(eligible)&(set(prior)|set(updated))
-    summary={'eligible_additional_companies':len(eligible),'attempted_this_run':len(batch),'reviewed_total':len(output),
+    summary={'targeted_refresh_count':len(targeted),'eligible_additional_companies':len(eligible),'attempted_this_run':len(batch),'reviewed_total':len(output),
         'current_equities_reviewed':len(current_reviewed),'current_equities_not_yet_reviewed':len(eligible)-len(current_reviewed),
         'historical_model_route_eligible':len(historical),'expanded_research_route_eligible':len(expanded),
         'new_unique_attempts_this_run':sum(r['ticker'] not in prior for r in batch),
