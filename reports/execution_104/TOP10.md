@@ -1,6 +1,6 @@
 # Championship 11.0 · Global equity research
 
-Screen 2026-12-31T18:45:51.340777+00:00 · 11,596 equities · 9,807 dated prices within 24 hours
+Screen 2026-12-31T18:45:51.340777+00:00 · 11,596 equities · 8,266 dated prices within 24 hours
 
 [Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)
 
@@ -68,24 +68,24 @@ SYNA, RTX, ENPH, AVGO, ADI, TXN, NVDA, CRUS, DIOD, AMD, AMKR, LSCC, MPWR, AMAT, 
 
 **Urgent review across all equities**
 
-561 flags. All batches are listed in the diagnostics.
+463 flags. All batches are listed in the diagnostics.
 
 - AMZE · range_gain · EVIDENCE REQUIRED
-- CMBMF · range_gain · EVIDENCE REQUIRED
 - ZTG · range_gain · EVIDENCE REQUIRED
-- EGTYF · range_gain · EVIDENCE REQUIRED
 - MTXL · range_gain · EVIDENCE REQUIRED
 - WNW · range_gain · EVIDENCE REQUIRED
-- TNDEF · range_gain · EVIDENCE REQUIRED
-- ECIA · range_gain · EVIDENCE REQUIRED
 - WTF · range_gain · EVIDENCE REQUIRED
 - APCRF · range_gain · EVIDENCE REQUIRED
-- SONX · range_gain · EVIDENCE REQUIRED
 - WHLR · range_gain · EVIDENCE REQUIRED
-- AVPMF · range_gain · EVIDENCE REQUIRED
 - DFLI · range_gain · EVIDENCE REQUIRED
-- BFCHD · range_gain · EVIDENCE REQUIRED
+- SGLY · range_gain · EVIDENCE REQUIRED
+- SKFG · range_gain · EVIDENCE REQUIRED
+- PSQHW · range_gain · EVIDENCE REQUIRED
+- ENRD · range_gain · EVIDENCE REQUIRED
+- MAY.AX · range_gain · EVIDENCE REQUIRED
+- GLAI · range_gain · EVIDENCE REQUIRED
+- COPR · range_gain · EVIDENCE REQUIRED
 
 **Checks**
 
-INPUTS_NOT_CURRENT, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT, BENCHMARK_WAITING
+INPUTS_NOT_CURRENT, DROP_OVER_5_PERCENT_CURRENT_QUOTES, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT, BENCHMARK_WAITING
