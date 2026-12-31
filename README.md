@@ -1,3 +1,21 @@
+# Championship 11.0
+
+After the first successful publication, start with the [global Top 10](reports/execution_104/TOP10.md), [all equity ranks](reports/execution_104/global_rank_110.csv) and [decision evidence](reports/execution_104/championship_110.json). Check the timestamps and inputs_current flag before using a report. The original 200-stock bridge remains available for comparison.
+
+The execution job runs after a successful main-branch global workflow and retains an hourly fallback. Every indexed screen and valuation part must match the screen timestamp and row counts. A global input older than 90 minutes, a different decision snapshot, or bridge or opportunity inputs older than four hours suppresses actionable labels. Incomplete files fail publication. The last committed report can therefore be old.
+
+All equities receive a rank. Conditional plans come first, then unresolved research, then scoped rejections. Within groups, current references precede missing ones, then reviewed events within 90 days, then historical headroom (the lower of 85% of base and twice bear divided by the reference price, minus one). Ticker breaks ties. The Top 10 requires a dated reference within 24 hours and a plan, event or model. It may be shorter. Historical headroom is a research comparison only. Bank and cyclical hypotheses require specialist review and cannot enter through the generic cash-flow route.
+
+EVIDENCE REQUIRED identifies gaps. REJECT applies to the tested thesis. CONDITIONAL BUY requires an upstream conditional plan and manual confirmation of the current Webull quote, costs, news and available A$1,000 trial budget. Individual caps are alternatives and cannot be summed. BUY NOW is intentionally unavailable without verified execution and portfolio evidence. No broker writes or messages are sent.
+
+Delivery starts UNVERIFIED. An external consumer can supply a non-sensitive receipt in settings/receipts_110.json keyed by alert ID with matching alert_id, status DELIVERED, opaque receipt_id and timezone-aware at_utc. RECEIPT_RECORDED indicates a matching record only. Never store addresses, credentials or private account data. Follow-up covers up to 150 recent Top 10 names over 90 days. A sampled gain of 10% after a non-conditional classification flags a review, subject to splits, FX, liquidity and timing. This is neither a simulated fill nor a realised return.
+
+Run python -m unittest discover -s tests -v for checks. The snapshot test uses the checked-out global reports. Run python execution_intelligence_104.py for live research and publication files.
+
+---
+
+## Archived instructions for the 200-stock scanner
+
 # Global Investment Championship — 4.0 weekly valuation + 200-stock intensive scanner
 
 **Monitoring only.** No broker access, no orders, no automatic purchases, no credentials.

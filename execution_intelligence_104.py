@@ -788,4 +788,8 @@ def run(root=ROOT, now=None, offline=False):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--offline",action="store_true");args=p.parse_args()
-    print(json.dumps(run(offline=args.offline)["accountability"]))
+    result=run(offline=args.offline)
+    if not args.offline:
+        from championship_110 import publish
+        publish(ROOT/"reports",result,datetime.now(timezone.utc))
+    print(json.dumps(result["accountability"]))
