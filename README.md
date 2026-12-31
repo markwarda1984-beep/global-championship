@@ -1,4 +1,14 @@
-# Championship 11.0
+# Championship 11.1
+
+Start with [research priorities](reports/execution_104/TOP10.md), [monitoring and diagnostics](reports/execution_104/research_111.json), [financial review](reports/execution_104/review_500.csv) and [benchmark history](reports/execution_104/benchmark_111.json). These files appear after the first successful execution publication. The compatible 11.0 decision file remains the source of conditional plans.
+
+Each review rebuilds the Top 3, 10 and 30 from current non-rejected research candidates. These are priorities, not purchase instructions. The active 100 starts with the 30 and draws from up to 20 names per strategy, then fills remaining places from the global ranking. Lists can overlap or be short. Value uses positive historical headroom. Cycle additionally requires a full-cycle model. Micro requires a provider market cap below US$300m and a hypothetical bull value at least twice the reference. Events require reviewed primary evidence. Emerging industries use provider industry classifications. These screens do not reproduce any manager's portfolio or establish probabilities.
+
+The ranked 500 is a financial review queue separate from the original baseline batch. A blank model is a gap. Up to 20 of 80 supplemental refresh slots target ageing or absent evidence from this queue. The rest preserve broad rotation. The active list tracks sampled gains and losses since inclusion for up to 90 days. Across all current equities, urgent batches contain ticker, reasons, provider range change in percent and decision. A rise of 10% over the provider range or a reviewed event within seven days triggers research only. Check sources and splits before interpreting a move.
+
+Each week with fresh matched data, freeze the first eligible USD subset of the Top 10 and compare equal-weight price changes with SPY after 30–37 days. Require timestamps within an hour of SPY and complete follow-up. Report unmatched cohorts as incomplete. This is a forward research diagnostic, excluding dividends, costs, currency conversion, tax and execution. Splits may distort results. The comparison does not measure actual portfolio returns or any named manager's performance.
+
+## Decision and delivery safeguards
 
 After the first successful publication, start with the [global Top 10](reports/execution_104/TOP10.md), [all equity ranks](reports/execution_104/global_rank_110.csv) and [decision evidence](reports/execution_104/championship_110.json). Check the timestamps and inputs_current flag before using a report. The original 200-stock bridge remains available for comparison.
 

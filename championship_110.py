@@ -95,6 +95,8 @@ def classify(decisions, currency, now, ready):
         return 'EVIDENCE REQUIRED', ['STALE_OR_UNMATCHED_INPUTS'], {}
     rejects, gaps, plans = [], [], []
     for d in decisions:
+        if 'latest_price' in d:
+            d = dict(d, price=d['latest_price'])
         plan = d.get('decision_plan') or d.get('reviewed_decision_plan') or d
         status = str(d.get('disposition') or plan.get('disposition') or d.get('status') or '')
         if status.startswith('NO_BUY'):
@@ -142,11 +144,16 @@ def rank(folder, execution, now):
             stocks[row['ticker']] = row
     if count != coverage['screened_count'] or len(stocks) != coverage['instrument_classification']['screen_by_security_type']['EQUITY']:
         raise ValueError('Coverage mismatch')
-    models = {}
+    from research_111 import signals
+    models, evidence = {}, {}
     for name in ('valuation_500', 'valuation_recovery'):
         for row in indexed(base, name, stamp):
             t = row['ticker']
             if t in stocks:
+                h = row.get('historical_model') or {}
+                series = (row.get('primary_research') or {}).get('series') or {}
+                evidence.setdefault(t, dict(gap=(h.get('missing_inputs') or ['PRIMARY_REVIEW_REQUIRED'])[0],
+                                            observed=series.get('observed_utc'), attempt=row.get('last_attempt_at_utc')))
                 m = scenario(row, (stocks[t].get('quote') or {}).get('currency'), now)
                 if m:
                     models.setdefault(t, m)
@@ -172,7 +179,8 @@ def rank(folder, execution, now):
             reasons = ['CURRENT_DATED_PRICE_REQUIRED'] + reasons
         ranked.append(dict(ticker=t, currency=currency, price=price, as_of=ts, current=valid,
                            decision=status, reasons=reasons, plan=plan, catalyst=event,
-                           historical=m, research_headroom_pct=margin))
+                           historical=m, research_headroom_pct=margin,
+                           signals=signals(stock,q), **evidence.get(t,{})))
     def priority(r):
         margin = r['research_headroom_pct']
         return (r['decision'] != 'CONDITIONAL BUY', r['decision'] == 'REJECT', not r['current'],
@@ -211,7 +219,7 @@ def publish(folder, execution, now):
     out = folder / 'execution_104'
     out.mkdir(exist_ok=True)
     stamp, ready, ranked = rank(folder, execution, now)
-    candidates = [r for r in ranked if r['current'] and (r['plan'] or r['historical'] or r['catalyst'])]
+    candidates = [r for r in ranked if r['decision'] != 'REJECT' and r['current'] and (r['plan'] or r['historical'] or r['catalyst'])]
     top = candidates[:10]
     with (out / 'global_rank_110.csv').open('w', newline='') as stream:
         writer = csv.writer(stream)
@@ -262,4 +270,6 @@ def publish(folder, execution, now):
     lines += [f"- {a['ticker']} · {a['id']} · {a['delivery']}" for a in alerts]
     lines += [f"- Review {h['ticker']} · observed peak +{h['peak_pct']}% since {h['start']} · check splits and news" for h in history[-150:] if h.get('miss_review_at')]
     (out / 'TOP10.md').write_text('\n'.join(lines)+'\n')
+    from research_111 import build
+    build(folder, report, ranked, now)
     return report
