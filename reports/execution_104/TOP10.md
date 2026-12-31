@@ -1,6 +1,6 @@
 # Championship 11.0 · Global equity research
 
-Screen 2026-12-31T06:36:40.039293+00:00 · 11,590 equities · 8,868 dated prices within 24 hours
+Screen 2026-12-31T06:57:52.832397+00:00 · 11,590 equities · 8,868 dated prices within 24 hours
 
 [Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)
 
@@ -66,7 +66,7 @@ NVDA, AVGO, RTX, ENPH, DIOD, AMD, ADI, SYNA, MPWR, AMKR, TXN, CRUS, AMAT, MRAM, 
 
 **Urgent review across all equities**
 
-516 flags. All batches are listed in the diagnostics.
+517 flags. All batches are listed in the diagnostics.
 
 - MTXL · range_gain · EVIDENCE REQUIRED
 - NATNF · range_gain · EVIDENCE REQUIRED
