@@ -75,11 +75,23 @@ class Research(unittest.TestCase):
             for name in ['global','opportunities']:
                 (root/name).symlink_to(reports/name,target_is_directory=True)
             execution=read(reports/'execution_104/execution_intelligence_104.json',{})
+            # Use the publication that actually consumed this screen. Never score
+            # later decisions as if available at the earlier collection time.
             now=datetime.fromisoformat(coverage['published_at_utc'])
+            vintage=execution.get('input_vintages',{}).get('global',{}).get('published_at_utc')
+            if vintage==coverage['published_at_utc']:
+                now=max(now,datetime.fromisoformat(execution['published_at_utc']))
+            else:
+                execution={}
             report=publish(root,execution,now)
             data=read(root/'execution_104/research_111.json')
             v12=read(root/'execution_104/decisions_120.json')
             self.assertFalse(set(v12['holds']).intersection(data['top100']))
+            if coverage['published_at_utc']=='2026-12-31T18:45:51.340777+00:00' and execution.get('published_at_utc')=='2026-12-31T22:18:22.012402+00:00':
+                self.assertTrue({'WU','BLDR','ADBE','CRM','PYPL'} <= set(v12['holds']))
+                self.assertEqual(v12['counts']['WAIT FOR PRICE'],2)
+                self.assertEqual(v12['counts']['REJECT'],5)
+                self.assertFalse(report['alerts'])
             self.assertEqual(sum(v12['counts'].values()),report['equity_count'])
             print('12.0 replay',v12['counts'],v12['local_checks'],v12['matched_annual_records'],data['top10'])
             self.assertEqual(data['top10'],[r['ticker'] for r in report['top10']])

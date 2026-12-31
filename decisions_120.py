@@ -83,7 +83,12 @@ def evaluate(folder, ranked, checks, sectors, decisions, now, stamp):
     pool=[r for r in ranked if r['current'] and not r.get('hold')
           and (r['historical'] or r['catalyst'] or r['ticker'] in checks or r['ticker'] in sectors)]
     # Preserve the front of the queue and rotate the rest across companies.
-    selected=pool[:30]+sorted(pool[30:],key=lambda r:(last.get(r['ticker'],''), not bool(r['historical'])))[:70]
+    # Reserve specialist capacity for names that cannot use the generic model.
+    specialist=[r for r in pool[30:] if r['ticker'] in sectors or route(r['signals'])]
+    extra=sorted(specialist,key=lambda r:last.get(r['ticker'],''))[:15]
+    reserved={r['ticker'] for r in extra}
+    rest=[r for r in pool[30:] if r['ticker'] not in reserved]
+    selected=pool[:30]+extra+sorted(rest,key=lambda r:(last.get(r['ticker'],''), not bool(r['historical'])))[:70-len(extra)]
     for r in selected:
         t=r['ticker']
         check=checks.get(t) or {'gap':r.get('gap') or 'PRIMARY_STATEMENTS_REQUIRED'}

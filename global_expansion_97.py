@@ -602,8 +602,10 @@ def supplemental_historical_recovery(root, screened, excluded, issuer_counts, no
     targeted = refresh_targets(root, {t:r for t,r in eligible.items() if t not in selected},
                                prior, now, min(limit//4, max(0,limit-len(batch))))
     if review:
+        from championship_110 import recent
         pool=[r for r in eligible.values() if r['ticker'] not in selected
-              and r['ticker'] in review and r.get('cik')]
+              and r['ticker'] in review and r.get('cik')
+              and not recent(prior.get(r['ticker'],{}).get('last_attempt_at_utc'),now,86400)]
         promoted=recovery_batch(pool,prior,min(limit//8,max(0,limit-len(batch))))
         targeted=(promoted+[r for r in targeted if r not in promoted])[:limit//4]
     batch += targeted
