@@ -256,15 +256,30 @@ def needs_session_recovery(quote,venue,now,windows):
 def quotes(client, selected, now):
     result={}; attempts=Counter()
     # Spark is batched separately from chart fallback; failures do not mean zero prices.
-    def batch_job(batch, host='query1.finance.yahoo.com'):
+    def batch_job(batch, host='query1.finance.yahoo.com', intraday=False):
         found={}
-        url='https://'+host+'/v7/finance/spark?range=5d&interval=1d&symbols='+','.join(x['ticker'] for x in batch)
+        requested={r['ticker']:r for r in batch}
+        params='range=1d&interval=5m' if intraday else 'range=5d&interval=1d'
+        url='https://'+host+'/v7/finance/spark?'+params+'&symbols='+','.join(requested)
         try:
             obj=json.loads(client.get(url,300))
             for item in obj.get('spark',{}).get('result',[]):
-                response=item['response'][0];meta=response['meta']
+                if not isinstance(item,dict) or item.get('symbol') not in requested:continue
+                responses=item.get('response')
+                if not isinstance(responses,list) or not responses or not isinstance(responses[0],dict):continue
+                meta=responses[0].get('meta')
+                if not isinstance(meta,dict):continue
                 if meta.get('symbol') and meta['symbol'].upper()!=str(item.get('symbol','')).upper():continue
                 q=valid_quote(meta.get('regularMarketPrice'),meta.get('regularMarketTime'),NOW())
+                if intraday:
+                    ticker=item['symbol']
+                    row=requested[ticker]
+                    currency='AUD' if row['exchange']=='ASX' else 'USD'
+                    if (q and q['fresh_24h'] and meta.get('symbol')==ticker and meta.get('currency')==currency
+                            and not needs_session_recovery(q,row['exchange'],NOW(),windows)):
+                        found[ticker]=dict(q,source='yahoo_spark_intraday',source_url=url,
+                                           currency=currency,execution_status='NOT_EXECUTABLE')
+                    continue
                 if q:
                     previous=meta.get('chartPreviousClose')
                     move=(q['price']/previous-1)*100 if isinstance(previous,(int,float)) and previous>0 else None
@@ -426,6 +441,22 @@ def quotes(client, selected, now):
         old=result.get(t,{})
         if q.get('fresh_24h') and not old.get('fresh_24h'):attempts['individual_freshness_improvements']+=1
         result[t]=q
+    # Last pass only, under the existing Client deadline, cache and cooldowns.
+    # Use a distinct intraday request. Only regular-market metadata is a trade.
+    gaps=[r for r in selected if r.get('security_type')=='EQUITY'
+          and r.get('exchange') in ('NASDAQ','NYSE','NYSE_AMERICAN','NYSE_ARCA','CBOE','IEX','OTC','ASX')
+          and (not result[r['ticker']].get('fresh_24h') or not result[r['ticker']].get('currency'))]
+    attempts['intraday_equity_candidates']=len(gaps)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        groups=[gaps[i:i+20] for i in range(0,len(gaps),20)]
+        for found,failed in pool.map(lambda group:batch_job(group,intraday=True),groups):
+            attempts['intraday_batch_failures']+=failed
+            for ticker,q in found.items():
+                old=result[ticker]
+                if old.get('currency') and old['currency']!=q['currency']:continue
+                if old.get('as_of_utc') and old['as_of_utc']>=q['as_of_utc']:continue
+                result[ticker]=q
+                attempts['intraday_equities_recovered']+=1
     return result,dict(attempts)
 
 def select(rows, original, priority, count):

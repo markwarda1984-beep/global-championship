@@ -89,6 +89,11 @@ def evaluate(folder, ranked, checks, sectors, decisions, now, stamp):
     reserved={r['ticker'] for r in extra}
     rest=[r for r in pool[30:] if r['ticker'] not in reserved]
     selected=pool[:30]+extra+sorted(rest,key=lambda r:(last.get(r['ticker'],''), not bool(r['historical'])))[:70-len(extra)]
+    # Retain the original rotation and research queue. Also consume every
+    # already matched annual filing, without spending additional SEC requests.
+    core={r['ticker'] for r in selected}
+    selected.extend(r for r in pool if r['ticker'] not in core
+                    and 'fcf_usd' in checks.get(r['ticker'],{}))
     for r in selected:
         t=r['ticker']
         check=checks.get(t) or {'gap':r.get('gap') or 'PRIMARY_STATEMENTS_REQUIRED'}
@@ -113,7 +118,7 @@ def evaluate(folder, ranked, checks, sectors, decisions, now, stamp):
         if m:
             info['historical_base_gap_pct']=round(100*(m['base']/r['price']-1),2)
         info['next_check']=action
-        r['review120']=info
+        r['review120' if t in core else 'additional_review120']=info
         if r['decision']=='UNSCREENED FOR DECISION':
             r.update(decision='FURTHER RESEARCH',reasons=[action])
 
@@ -131,8 +136,10 @@ def publish_review(out, report, ranked, execution, now):
     for entry in reviews:
         rotation[entry['ticker']]=now.isoformat()
     rotation=dict(sorted(rotation.items(),key=lambda x:x[1],reverse=True)[:500])
+    extra=[r['additional_review120'] for r in ranked if 'additional_review120' in r]
+    all_reviews=reviews+extra
     live={r['ticker'] for r in ranked if r['reviewed']}
-    checked={i['ticker'] for i in reviews}
+    checked={i['ticker'] for i in all_reviews}
     gaps=[k for k,v in execution.get('input_vintages',{}).items() if v.get('status')=='STALE_INPUT']
     counts=Counter(report['decisions'])
     follow=observe(out,report,ranked,now)
@@ -149,11 +156,22 @@ def publish_review(out, report, ranked, execution, now):
                  published_at_utc=report['published_at_utc'],screen_utc=report['screen_utc'],
                  inputs_current=report['inputs_current'],stale_dependencies=gaps,counts=dict(counts),
                  upstream_reviewed=len(live),local_checks=len(checked),distinct_reviewed=len(live|checked),
-                 matched_annual_records=sum('fcf_usd' in x['financials'] for x in reviews),
-                 local_target=100,scenario_target=2000,scenarios=report['historical_scenarios'],
+                 matched_annual_records=sum('fcf_usd' in x['financials'] for x in all_reviews),
+                 local_target=100,additional_matched_checks=len(extra),scenario_target=2000,scenarios=report['historical_scenarios'],
                  rotation=rotation,holds=holds,wait_for_price=wait,follow_up=follow)
     dump(path,summary)
-    dump(out/'issuer_checks_120.json',dict(screen_utc=report['screen_utc'],rows=reviews,orders_enabled=False))
+    # Preserve the original inline rows for existing consumers and index
+    # additional evidence within the same per-file publication size guard.
+    for path in out.glob('issuer_checks_120_[0-9]*.json'):
+        path.unlink()
+    parts=[]
+    for start in range(0,len(extra),75):
+        name=f'issuer_checks_120_{len(parts):03}.json'
+        dump(out/name,dict(screen_utc=report['screen_utc'],orders_enabled=False,
+                           rows=extra[start:start+75]))
+        parts.append(name)
+    dump(out/'issuer_checks_120.json',dict(screen_utc=report['screen_utc'],rows=reviews,
+         additional_parts=parts,total_rows=len(all_reviews),orders_enabled=False))
     lines=['## Championship 12.0 decision coverage','',
            f"{len(live)} issuers reviewed by the decision engine and {len(checked)} local evidence checks, covering {len(live|checked)} distinct equities.",
            '',f"{summary['matched_annual_records']} local checks matched annual filing figures. Historical scenarios cover {summary['scenarios']} of the 2,000 target.",
