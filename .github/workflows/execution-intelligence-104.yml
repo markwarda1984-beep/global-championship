@@ -53,8 +53,44 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
+  inspect-screen:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      refresh: ${{ steps.age.outputs.refresh }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            reports/global/coverage.json
+          sparse-checkout-cone-mode: false
+      - id: age
+        run: |
+          python3 - <<'PYTHON'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          try:
+              d = json.loads(Path('reports/global/coverage.json').read_text())
+              age = (datetime.now(timezone.utc)-datetime.fromisoformat(d['published_at_utc'])).total_seconds()
+              refresh = not (d['full_universe_screened'] is True and 0 <= age <= 5400)
+          except (OSError, ValueError, KeyError, TypeError):
+              refresh = True
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              print('refresh=' + str(refresh).lower(), file=f)
+          PYTHON
+  recover-screen:
+    needs: inspect-screen
+    if: needs.inspect-screen.outputs.refresh == 'true'
+    uses: ./.github/workflows/global-expansion.yml
+    secrets:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
   decisions:
-    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    needs: [inspect-screen, recover-screen]
+    if: "!cancelled() && github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')"
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

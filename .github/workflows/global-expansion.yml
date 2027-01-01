@@ -1,6 +1,10 @@
 name: Championship measured global expansion
 on:
   workflow_dispatch:
+  workflow_call:
+    secrets:
+      SEC_USER_AGENT:
+        required: false
   push:
     branches: [main]
     paths:
@@ -14,11 +18,11 @@ on:
       timezone: Australia/Sydney
 permissions:
   contents: write
-concurrency:
-  group: championship-global-expansion
-  cancel-in-progress: false
 jobs:
   measured_screen:
+    concurrency:
+      group: championship-global-expansion
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -47,10 +51,16 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python publish_global_97.py
-      - name: Retrieve published indexes and verify bytes via Contents API
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python verify_global_97.py --published-ref "$(cat .git/global_publish_sha)"
+      - name: Verify all published bytes at the exact remote commit
+        run: |
+          set -euo pipefail
+          published=$(cat .git/global_publish_sha)
+          git fetch origin main
+          git merge-base --is-ancestor "$published" FETCH_HEAD
+          snapshot="$RUNNER_TEMP/published-screen"
+          git worktree add --detach "$snapshot" "$published"
+          trap 'git worktree remove --force "$snapshot"' EXIT
+          python verify_global_97.py --snapshot-root "$snapshot"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
