@@ -1,6 +1,6 @@
 # Championship 12.0 · Global equity research
 
-Screen 2027-01-01T11:46:27.171454+00:00 · 11,596 equities · 7,564 dated prices within 24 hours
+Screen 2027-01-01T13:55:34.526219+00:00 · 11,596 equities · 8,426 dated prices within 24 hours
 
 [Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)
 
@@ -66,13 +66,15 @@ ENPH, SYNA, RTX, PLAB, AVGO, POWI, ADI, TXN, NVEC, RMBS, DIOD, CRUS, NVDA, AMD, 
 
 **Urgent review across all equities**
 
-397 flags. All batches are listed in the diagnostics.
+481 flags. All batches are listed in the diagnostics.
 
 - SHILY · range_gain · UNSCREENED FOR DECISION
 - DTRSY · range_gain · UNSCREENED FOR DECISION
 - WNW · range_gain · UNSCREENED FOR DECISION
 - OMTK · range_gain · UNSCREENED FOR DECISION
 - MTXL · range_gain · UNSCREENED FOR DECISION
+- TNDEF · range_gain · UNSCREENED FOR DECISION
+- ECIA · range_gain · UNSCREENED FOR DECISION
 - APCRF · range_gain · UNSCREENED FOR DECISION
 - WTF · range_gain · UNSCREENED FOR DECISION
 - DFLI · range_gain · UNSCREENED FOR DECISION
@@ -80,9 +82,7 @@ ENPH, SYNA, RTX, PLAB, AVGO, POWI, ADI, TXN, NVEC, RMBS, DIOD, CRUS, NVDA, AMD, 
 - BFCHD · range_gain · UNSCREENED FOR DECISION
 - SGLY · range_gain · UNSCREENED FOR DECISION
 - BRLL · range_gain · UNSCREENED FOR DECISION
-- KNRXF · range_gain · UNSCREENED FOR DECISION
-- PSQHW · range_gain · UNSCREENED FOR DECISION
-- NASC · range_gain · UNSCREENED FOR DECISION
+- RLFTY · range_gain · UNSCREENED FOR DECISION
 
 **Checks**
 
@@ -90,18 +90,18 @@ QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT
 
 ## Championship 12.0 decision coverage
 
-46 issuers reviewed by the decision engine and 1297 local evidence checks, covering 1307 distinct equities.
+46 issuers reviewed by the decision engine and 1365 local evidence checks, covering 1376 distinct equities.
 
-1264 local checks matched annual filing figures. Historical scenarios cover 484 of the 2,000 target.
+1328 local checks matched annual filing figures. Historical scenarios cover 484 of the 2,000 target.
 
 [Decision counts and holds](decisions_120.json) · [Issuer checks](issuer_checks_120.json)
 
 - BUY NOW — 0
 - CONDITIONAL BUY — 0
-- DATA UNAVAILABLE — 4,032
-- FURTHER RESEARCH — 1,300
+- DATA UNAVAILABLE — 3,170
+- FURTHER RESEARCH — 1,369
 - REJECT — 5
-- UNSCREENED FOR DECISION — 6,257
+- UNSCREENED FOR DECISION — 7,050
 - WAIT FOR PRICE — 2
 
 ### Waiting for price
