@@ -200,6 +200,9 @@ def rank(folder, execution, now):
         ranked.append(dict(ticker=t, currency=currency, price=price, as_of=ts, current=valid,
                            decision=status, reasons=reasons, plan=plan, catalyst=event,
                            historical=m, research_headroom_pct=margin,
+                           quote_gap=(None if valid else 'missing_price' if not positive(price)
+                                      else 'missing_currency' if not currency else 'missing_timestamp' if not ts
+                                      else 'expired_or_invalid_timestamp'),
                            signals=signals(stock,q), reviewed=bool(decisions.get(t)),
                            **evidence.get(t,{})))
     def priority(r):
@@ -238,6 +241,46 @@ def follow_up(previous, ranked, stamp, now, universe=None):
     return history
 
 
+def verify_ranking(out, report):
+    """Re-read the serialized ranking. Publish small, lossless fallback parts."""
+    from research_111 import dump
+    path = out / 'global_rank_110.csv'
+    data = path.read_bytes()
+    import io
+    stream = csv.reader(io.StringIO(data.decode('utf-8'), newline=''), strict=True)
+    header = next(stream)
+    seen, counts, parts = set(), Counter(), []
+    def flush(chunk):
+        name = f'rank_120_{len(parts):03}.csv'
+        (out / name).write_bytes(chunk)
+        parts.append(dict(path=name, bytes=len(chunk), sha256=hashlib.sha256(chunk).hexdigest()))
+    for i, row in enumerate(stream, 1):
+        if len(row)!=len(header) or row[0]!=str(i) or not row[1] or row[1] in seen:
+            raise ValueError('Invalid rank, duplicate or incomplete row')
+        seen.add(row[1])
+        counts[row[5]] += 1
+    if not seen or len(seen)!=report['equity_count'] or counts!=Counter(report['decisions']):
+        raise ValueError('Ranking totals disagree')
+    for old in out.glob('rank_120_[0-9]*.csv'):
+        old.unlink()
+    # Concatenate in order before parsing. The header appears only once.
+    buf = bytearray()
+    for line in data.splitlines(keepends=True):
+        if len(line)>90000:
+            raise ValueError('Oversize rank record')
+        if len(buf)+len(line)>90000:
+            flush(buf)
+            buf=bytearray()
+        buf.extend(line)
+    if buf:
+        flush(buf)
+    dump(out/'rank_index_120.json',dict(
+        screen_utc=report['screen_utc'], published_at_utc=report['published_at_utc'],
+        inputs_current=report['inputs_current'], orders_enabled=False,
+        unique_equities=len(seen), counts=dict(counts), sha256=hashlib.sha256(data).hexdigest(),
+        parts=parts))
+
+
 def publish(folder, execution, now):
     out = folder / 'execution_104'
     out.mkdir(exist_ok=True)
@@ -274,6 +317,7 @@ def publish(folder, execution, now):
                   top10=top, alerts=alerts, tracking=history[-150:],
                   upcoming=[dict(ticker=r['ticker'], **r['catalyst']) for r in sorted(
                       (r for r in ranked if r['catalyst']), key=lambda r:r['catalyst']['days'])[:30]])
+    verify_ranking(out, report)
     raw = json.dumps(report, allow_nan=False, separators=(',', ':')).encode()
     if len(raw) >= 100000:
         raise ValueError('11.0 summary exceeds size limit')

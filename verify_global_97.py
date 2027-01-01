@@ -10,9 +10,9 @@ import requests
 
 ROOT=Path(__file__).resolve().parent
 
-def verify(ref=None):
+def verify(ref=None, root=ROOT):
     def fetch(path):
-        if not ref: return (ROOT/path).read_bytes()
+        if not ref: return (root/path).read_bytes()
         r=requests.get('https://api.github.com/repos/markwarda1984-beep/global-championship/contents/'+path,
             params={'ref':ref},headers={'Authorization':'Bearer '+os.environ['GH_TOKEN']},timeout=30)
         r.raise_for_status();return base64.b64decode(r.json()['content'])
@@ -65,4 +65,5 @@ def verify(ref=None):
     print(json.dumps({k:metrics[k] for k in ('universe_count','screened_count','price_retrieved','price_retrieval_pct','fresh_24h_count','detailed_research_count','new_supported_valuations')},indent=2))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--published-ref');a=p.parse_args();verify(a.published_ref)
+    p=argparse.ArgumentParser();p.add_argument('--published-ref');p.add_argument('--snapshot-root',type=Path,default=ROOT)
+    a=p.parse_args();verify(a.published_ref,a.snapshot_root)

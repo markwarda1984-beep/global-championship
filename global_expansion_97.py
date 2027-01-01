@@ -397,6 +397,22 @@ def quotes(client, selected, now):
                 missing_inputs=['MARKET_TIMESTAMP','EXECUTABLE_QUOTE_CONFIRMATION'])
         return ticker,{'price':None,'as_of_utc':None,'fresh_24h':False,'recent_96h':False,'source':None,'missing_reason':'ALL_FREE_PROVIDERS_UNAVAILABLE_OR_BUDGET_EXHAUSTED'}
     # Prioritise completely missing prices, then stale prices; each has a bounded provider budget.
+    # Recover in bulk before spending the remaining time on single symbols, under the existing Client deadline, cache and cooldowns.
+    # Use a distinct intraday request. Only regular-market metadata is a trade.
+    gaps=[r for r in selected if r.get('security_type')=='EQUITY'
+          and r.get('exchange') in ('NASDAQ','NYSE','NYSE_AMERICAN','NYSE_ARCA','CBOE','IEX','OTC','ASX')
+          and (needs_recovery(r) or not result.get(r['ticker'],{}).get('currency'))]
+    attempts['intraday_equity_candidates']=len(gaps)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        groups=[gaps[i:i+20] for i in range(0,len(gaps),20)]
+        for found,failed in pool.map(lambda group:batch_job(group,intraday=True),groups):
+            attempts['intraday_batch_failures']+=failed
+            for ticker,q in found.items():
+                old=result.get(ticker,{})
+                if old.get('currency') and old['currency']!=q['currency']:continue
+                if old.get('as_of_utc') and old['as_of_utc']>=q['as_of_utc']:continue
+                result[ticker]=q
+                attempts['intraday_equities_recovered']+=1
     pending=[r for r in selected if needs_recovery(r)]
     missing=[r for r in pending if not result.get(r['ticker'],{}).get('price')]
     stale=[r for r in pending if result.get(r['ticker'],{}).get('price')]
@@ -417,10 +433,11 @@ def quotes(client, selected, now):
         picked += [r for r in known if r["ticker"] not in seen][:max(0,600-len(picked))]
         attempts["individual_known_calendar_deferred"]=len(known)-len(picked)
         known=picked
+    unknown_total=len(unknown)
     if unknown:
         offset=(int(now.timestamp()//3600)*200)%len(unknown)
         unknown=(unknown[offset:]+unknown[:offset])[:200]
-    attempts['individual_unknown_calendar_deferred']=len(stale)-len(known)-len(unknown)
+    attempts['individual_unknown_calendar_deferred']=unknown_total-len(unknown)
     # Rotate within priority groups so a deadline/cooldown cannot repeatedly starve the same symbols.
     missing.sort(key=lambda r:r['ticker'])
     missing_groups={}
@@ -441,22 +458,6 @@ def quotes(client, selected, now):
         old=result.get(t,{})
         if q.get('fresh_24h') and not old.get('fresh_24h'):attempts['individual_freshness_improvements']+=1
         result[t]=q
-    # Last pass only, under the existing Client deadline, cache and cooldowns.
-    # Use a distinct intraday request. Only regular-market metadata is a trade.
-    gaps=[r for r in selected if r.get('security_type')=='EQUITY'
-          and r.get('exchange') in ('NASDAQ','NYSE','NYSE_AMERICAN','NYSE_ARCA','CBOE','IEX','OTC','ASX')
-          and (not result[r['ticker']].get('fresh_24h') or not result[r['ticker']].get('currency'))]
-    attempts['intraday_equity_candidates']=len(gaps)
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        groups=[gaps[i:i+20] for i in range(0,len(gaps),20)]
-        for found,failed in pool.map(lambda group:batch_job(group,intraday=True),groups):
-            attempts['intraday_batch_failures']+=failed
-            for ticker,q in found.items():
-                old=result[ticker]
-                if old.get('currency') and old['currency']!=q['currency']:continue
-                if old.get('as_of_utc') and old['as_of_utc']>=q['as_of_utc']:continue
-                result[ticker]=q
-                attempts['intraday_equities_recovered']+=1
     return result,dict(attempts)
 
 def select(rows, original, priority, count):
@@ -599,7 +600,26 @@ def recovery_batch(candidates,prior,limit=40):
     """Unattempted equities first, then oldest attempts; the limit is per run only."""
     return sorted(candidates,key=lambda r:((prior.get(r["ticker"]) or {}).get("last_attempt_at_utc") or "",r["ticker"]))[:limit]
 
-def supplemental_historical_recovery(root, screened, excluded, issuer_counts, now, cfg, limit=80):
+def renewal_batch(eligible, prior, now, count):
+    """Prefer expiring supported models, then matched statements, without retrying outages hourly."""
+    from championship_110 import recent
+    due=[]
+    for row in eligible:
+        t=row['ticker']
+        old=prior.get(t) or {}
+        series=(old.get('primary_research') or {}).get('series') or {}
+        if not row.get('cik') or not series or str(series.get('cik'))!=str(row['cik']):
+            continue
+        observed=series.get('observed_utc')
+        if recent(observed,now,6*86400) or recent(old.get('last_attempt_at_utc'),now,86400):
+            continue
+        model=old.get('historical_model') or {}
+        due.append((not model.get('counts_toward_supported_coverage'),
+                    bool(historical_eligibility(row)),observed or '',t,row))
+    return [item[-1] for item in sorted(due)[:count]]
+
+
+def supplemental_historical_recovery(root, screened, excluded, issuer_counts, now, cfg, limit=80, renewal_limit=0):
     """Persist independent supplemental research, revalidate retained evidence with current prices."""
     prior={}
     index=root/'reports/global/valuation_recovery.json'
@@ -642,6 +662,10 @@ def supplemental_historical_recovery(root, screened, excluded, issuer_counts, no
     batch += targeted
     selected.update(r['ticker'] for r in targeted)
     batch+=recovery_batch([r for r in eligible.values() if r['ticker'] not in selected],prior,max(0,limit-len(batch)))
+    # Separate renewal capacity keeps the existing broad rotation intact.
+    seen={r['ticker'] for r in batch}
+    renewals=renewal_batch((r for t,r in eligible.items() if t not in seen),prior,now,renewal_limit)
+    batch.extend(renewals)
     previous={ticker:item.get('primary_research') or {} for ticker,item in prior.items()}
     evidence,health=detailed_evidence(root,batch,{},now,budget=120,previous=previous)
     updated={r['ticker']:r for r in evidence}
@@ -664,7 +688,7 @@ def supplemental_historical_recovery(root, screened, excluded, issuer_counts, no
             last_attempt_at_utc=last_attempt,orders_enabled=False,buy_signal=False,
             prior_supported_model=old.get('historical_model') if (old.get('historical_model') or {}).get('counts_toward_supported_coverage') and not model.get('counts_toward_supported_coverage') else old.get('prior_supported_model')))
     current_reviewed=set(eligible)&(set(prior)|set(updated))
-    summary={'targeted_refresh_count':len(targeted),'eligible_additional_companies':len(eligible),'attempted_this_run':len(batch),'reviewed_total':len(output),
+    summary={'renewal_attempts':len(renewals),'targeted_refresh_count':len(targeted),'eligible_additional_companies':len(eligible),'attempted_this_run':len(batch),'reviewed_total':len(output),
         'current_equities_reviewed':len(current_reviewed),'current_equities_not_yet_reviewed':len(eligible)-len(current_reviewed),
         'historical_model_route_eligible':len(historical),'expanded_research_route_eligible':len(expanded),
         'new_unique_attempts_this_run':sum(r['ticker'] not in prior for r in batch),
@@ -784,7 +808,7 @@ def run(root=ROOT, screen_count=0,budget=900):
                 model_gaps.update(historic.get('missing_inputs') or ['EXISTING_HISTORICAL_MODEL_UNSUPPORTED'])
         elif not row['historical_model'].get('counts_toward_supported_coverage'):
             model_gaps.update(row['historical_model'].get('missing_inputs') or ['NEW_HISTORICAL_MODEL_UNSUPPORTED'])
-    supplemental,supplemental_metrics=supplemental_historical_recovery(root,screened,set(models)|{r['ticker'] for r in detailed},issuer_counts,now,cfg)
+    supplemental,supplemental_metrics=supplemental_historical_recovery(root,screened,set(models)|{r['ticker'] for r in detailed},issuer_counts,now,cfg,renewal_limit=80)
     out=root/'reports/global';out.mkdir(parents=True,exist_ok=True)
     for name in ('universe','screen','valuation_500','valuation_recovery'):
         for old in out.glob(name+'.[0-9]*.json'): old.unlink()

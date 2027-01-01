@@ -155,6 +155,9 @@ def publish_review(out, report, ranked, execution, now):
     summary=dict(version='12.0',orders_enabled=False,orders_generated=0,budget_aud=1000,
                  published_at_utc=report['published_at_utc'],screen_utc=report['screen_utc'],
                  inputs_current=report['inputs_current'],stale_dependencies=gaps,counts=dict(counts),
+                 quote_gaps=dict(Counter(r['quote_gap'] for r in ranked if r.get('quote_gap'))),
+                 unscreened_gaps=dict(Counter(r.get('gap') or 'PRIMARY_STATEMENTS_REQUIRED'
+                    for r in ranked if r['decision']=='UNSCREENED FOR DECISION').most_common(12)),
                  upstream_reviewed=len(live),local_checks=len(checked),distinct_reviewed=len(live|checked),
                  matched_annual_records=sum('fcf_usd' in x['financials'] for x in all_reviews),
                  local_target=100,additional_matched_checks=len(extra),scenario_target=2000,scenarios=report['historical_scenarios'],
