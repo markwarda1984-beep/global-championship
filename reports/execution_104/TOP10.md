@@ -1,10 +1,12 @@
 # Championship 12.0 · Global equity research
 
-Screen 2027-01-01T13:55:34.526219+00:00 · 11,596 equities · 8,426 dated prices within 24 hours
+Screen 2027-01-01T16:46:52.366310+00:00 · 11,596 equities · 8,388 dated prices within 24 hours
 
 [Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)
 
 Manual verification required. No automatic orders. Historical scenarios are hypothetical.
+
+**Stale or unmatched inputs. All actionable labels withheld.**
 
 ## Top 10 research priorities
 
@@ -66,7 +68,7 @@ ENPH, SYNA, RTX, PLAB, AVGO, POWI, ADI, TXN, NVEC, RMBS, DIOD, CRUS, NVDA, AMD, 
 
 **Urgent review across all equities**
 
-481 flags. All batches are listed in the diagnostics.
+478 flags. All batches are listed in the diagnostics.
 
 - SHILY · range_gain · UNSCREENED FOR DECISION
 - DTRSY · range_gain · UNSCREENED FOR DECISION
@@ -75,7 +77,6 @@ ENPH, SYNA, RTX, PLAB, AVGO, POWI, ADI, TXN, NVEC, RMBS, DIOD, CRUS, NVDA, AMD, 
 - MTXL · range_gain · UNSCREENED FOR DECISION
 - TNDEF · range_gain · UNSCREENED FOR DECISION
 - ECIA · range_gain · UNSCREENED FOR DECISION
-- APCRF · range_gain · UNSCREENED FOR DECISION
 - WTF · range_gain · UNSCREENED FOR DECISION
 - DFLI · range_gain · UNSCREENED FOR DECISION
 - AVPMF · range_gain · UNSCREENED FOR DECISION
@@ -83,25 +84,28 @@ ENPH, SYNA, RTX, PLAB, AVGO, POWI, ADI, TXN, NVEC, RMBS, DIOD, CRUS, NVDA, AMD, 
 - SGLY · range_gain · UNSCREENED FOR DECISION
 - BRLL · range_gain · UNSCREENED FOR DECISION
 - RLFTY · range_gain · UNSCREENED FOR DECISION
+- KNRXF · range_gain · UNSCREENED FOR DECISION
 
 **Checks**
 
-QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT
+INPUTS_NOT_CURRENT, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT, BENCHMARK_WAITING
 
 ## Championship 12.0 decision coverage
 
-46 issuers reviewed by the decision engine and 1365 local evidence checks, covering 1376 distinct equities.
+46 issuers reviewed by the decision engine and 1429 local evidence checks, covering 1440 distinct equities.
 
-1328 local checks matched annual filing figures. Historical scenarios cover 484 of the 2,000 target.
+1400 local checks matched annual filing figures. Historical scenarios cover 484 of the 2,000 target.
 
 [Decision counts and holds](decisions_120.json) · [Issuer checks](issuer_checks_120.json)
 
+Entry alerts withheld. Check opportunities.
+
 - BUY NOW — 0
 - CONDITIONAL BUY — 0
-- DATA UNAVAILABLE — 3,170
-- FURTHER RESEARCH — 1,369
+- DATA UNAVAILABLE — 3,208
+- FURTHER RESEARCH — 1,433
 - REJECT — 5
-- UNSCREENED FOR DECISION — 7,050
+- UNSCREENED FOR DECISION — 6,948
 - WAIT FOR PRICE — 2
 
 ### Waiting for price
