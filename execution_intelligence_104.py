@@ -683,7 +683,8 @@ def run(root=ROOT, now=None, offline=False):
     screen=[]
     for p in sorted((root/"reports/global").glob("screen.[0-9][0-9][0-9].json")):
         for r in read(p).get("rows",[]):
-            q=r.get("quote") or {}; m=q.get("change_from_range_start_pct")
+            from research_integrity import checked_move
+            q=r.get("quote") or {}; m=checked_move(q.get("change_from_range_start_pct"))
             if (r.get("security_type")=="EQUITY" and isinstance(m,(int,float)) and math.isfinite(m)
                 and m<=-10 and stamp(q.get("as_of_utc")) and timedelta(0)<=now-stamp(q["as_of_utc"])<=timedelta(hours=24)):
                 screen.append({"ticker":r.get("ticker"),"provider_range_change_pct":m,"quote_at_utc":q["as_of_utc"],

@@ -133,6 +133,21 @@ def classify(decisions, currency, now, ready):
     return 'FURTHER RESEARCH', gaps or ['PRIMARY_DECISION_REVIEW_REQUIRED'], {}
 
 
+def calendar_rows(folder, calendar, now):
+    stamp = calendar.get('published_at_utc')
+    if not recent(stamp, now, 14400):
+        return []
+    rows = list(calendar.get('events', []))
+    for name in calendar.get('parts', []):
+        if not re.fullmatch(r'catalysts_90d\.part[0-9]+\.json', name):
+            return []
+        part = read(folder / name, {})
+        if part.get('published_at_utc') != stamp:
+            return []
+        rows.extend(part.get('events', []))
+    return rows if len(rows) == calendar.get('record_count', len(rows)) else []
+
+
 def rank(folder, execution, now):
     base = folder / 'global'
     coverage = read(base / 'coverage.json')
@@ -176,7 +191,7 @@ def rank(folder, execution, now):
         for d in execution.get(key, []):
             decisions.setdefault(d.get('ticker'), []).append(d)
     calendar = read(folder / 'opportunities/catalysts_90d.json', {})
-    external = calendar.get('events', []) if recent(calendar.get('published_at_utc'), now, 14400) else []
+    external = calendar_rows(folder / 'opportunities', calendar, now)
     event_inputs = recent(inputs.get('opportunities', {}).get('published_at_utc'), now, 14400)
     catalysts = events(external + (execution.get('catalyst_calendars', {}).get('90', []) if event_inputs else []), now)
     sectors = sector_registry(folder, now)
@@ -202,7 +217,8 @@ def rank(folder, execution, now):
                            historical=m, research_headroom_pct=margin,
                            quote_gap=(None if valid else 'missing_price' if not positive(price)
                                       else 'missing_currency' if not currency else 'missing_timestamp' if not ts
-                                      else 'expired_or_invalid_timestamp'),
+                                      else 'latest_close_over_24h' if q.get('session_freshness_status')=='LATEST_COMPLETED_SESSION'
+                                      and recent(ts,now,7*86400) else 'expired_or_invalid_timestamp'),
                            signals=signals(stock,q), reviewed=bool(decisions.get(t)),
                            **evidence.get(t,{})))
     def priority(r):

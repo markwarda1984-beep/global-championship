@@ -96,5 +96,6 @@ class Research(unittest.TestCase):
             print('12.0 replay',v12['counts'],v12['local_checks'],v12['matched_annual_records'],data['top10'])
             self.assertEqual(data['top10'],[r['ticker'] for r in report['top10']])
             self.assertLessEqual(data['review_count'],500)
+            print('Closed replay:',data['quote_gaps'],len(data['closed_session_research']))
             print('11.1 replay', report['equity_count'],data['review_count'],len(data['top100']),
                   {k:len(v) for k,v in data['strategies'].items()},data['urgent_count'],data['issues'])

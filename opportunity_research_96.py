@@ -16,6 +16,7 @@ from pathlib import Path
 from urllib.parse import urlencode, urlparse
 
 import requests
+from research_integrity import earnings_lead
 from bs4 import BeautifulSoup
 from championship_90 import read, write, number, evidence_record
 from research_priority_96 import ticker_pointers, upcoming_candidates, prioritize_queue
@@ -115,10 +116,12 @@ def rss_leads(xml, region, provider, now):
             continue
         # Explicit ticker strings are pointers only; entity identity still needs review.
         matches = ticker_pointers(title)
+        summary = re.sub(r'<[^>]*>', ' ', item.findtext('description', '')[:3000])
+        lead = earnings_lead(' '.join((title+' '+summary).split()), now)
         leads.append({'lead_id': hashlib.sha256(url.encode()).hexdigest()[:20],
             'title': title, 'source_url': url, 'published_at_utc': published.isoformat(),
             'first_observed_at_utc': now.isoformat(), 'region': region,
-            'provider': provider, 'ticker_pointers': matches,
+            'provider': provider, 'ticker_pointers': matches, 'earnings_lead': lead,
             'validation_status': 'SECONDARY_LEAD_PRIMARY_ISSUER_CONFIRMATION_REQUIRED',
             'valuation_required_for_discovery': False, 'buy_signal': False})
     return leads
@@ -135,6 +138,7 @@ def collect(now, fetch=None):
     jobs = []
     for region, query in REGIONS.items():
         jobs.append((region, query))
+    jobs.append(('EARNINGS_DATES', '"will release" OR "will report" "financial results" earnings'))
     jobs.extend([('BIOTECH_READOUTS', 'biotech phase 3 topline results upcoming clinical data readout'), ('BIOTECH_FDA', 'biotech upcoming FDA PDUFA decision advisory committee'), ('ISSUER_EVENTS', 'company announces upcoming investor update clinical results conference call'), ('EARNINGS_CATALYSTS', 'stocks upcoming earnings guidance surprise contract award'), ('SMMT_WATCH', 'Summit Therapeutics ivonescimab clinical trial corporate update'), ('NVDA_WATCH', 'Nvidia earnings guidance product announcement')])
 
     def region_job(item):
@@ -339,7 +343,7 @@ def run(root=ROOT, now=None, offline=False):
     reviewed = read(root/'settings/catalyst_events_96.json',{}).get('events',[])
     valid = []
     for record in reviewed:
-        if not evidence_record(record,now,180):
+        if not evidence_record(record,now,180) or record.get('reviewed_on','') > now.date().isoformat():
             continue
         e = record['facts']
         try:
@@ -350,8 +354,14 @@ def run(root=ROOT, now=None, offline=False):
             valid.append(dict(e,source_url=record['source_url'],validation_status='REVIEWED_PRIMARY_EVENT'))
     for days in (7,14,30,90):
         path=out/f'catalysts_{days}d.json';obj=read(path,{})
-        obj['events']=calendar(events+valid,days,now);write(path,obj)
+        obj['events']=calendar(events+valid,days,now)
+        obj['reviewed_issuer_count']=len(calendar(valid,days,now))
+        obj['review_status']='REVIEWED_EVENTS_PRESENT' if obj['reviewed_issuer_count'] else 'NO_REVIEWED_EVENTS_CHECK_SOURCES'
+        write(path,obj)
     unique = {x['lead_id']:x for x in leads}
+    pending=[dict(x['earnings_lead'],source_url=x['source_url'],published_at_utc=x['published_at_utc'])
+             for x in leads if x.get('earnings_lead')]
+    write(out/'earnings_review.json',dict(base,leads=list({x['source_url']:x for x in pending}.values())))
     write(out/'global_discovery.json',dict(base,leads=list(unique.values()),
         scope='Global regional queries independent of the fixed 200; ticker pointers require issuer identity review'))
     registry = read(root/'reports/discovery_watchlist.json',{}).get('candidates',{})

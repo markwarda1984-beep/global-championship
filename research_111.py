@@ -1,11 +1,11 @@
 """Research queues, prospective scorekeeping and feedback. No trading permissions."""
 import csv
 import json
-import math
 from datetime import datetime
 from pathlib import Path
 from collections import Counter
 
+from research_integrity import checked_move, range_fields, finite
 from championship_110 import positive, recent, read, indexed
 
 
@@ -18,12 +18,16 @@ def dump(path, obj):
 
 def signals(stock, quote):
     move = quote.get('change_from_range_start_pct')
-    if type(move) not in (float, int) or not math.isfinite(move):
-        move = None
+    review = quote.get('move_review')
+    if move is not None and checked_move(move) is None:
+        review = 'VERIFY_PRICE_SCALE_OR_CORPORATE_ACTION'
+    raw = quote.get('raw_move_pct', move) if review else None
+    move = None if review else checked_move(move)
     cap = stock.get('market_cap_provider_snapshot')
     return dict(micro=positive(cap) and cap < 300_000_000,
                 emerging=stock.get('emerging_industry_pointer') is True,
-                move=move, sector=stock.get('sector'), industry=stock.get('industry'),
+                move=move, move_review=review, raw_move_pct=raw if finite(raw) else None,
+                session=quote.get('session_freshness_status'), sector=stock.get('sector'), industry=stock.get('industry'),
                 cik=stock.get('cik'), exchange=stock.get('exchange'))
 
 
@@ -154,6 +158,28 @@ def benchmark(out, stamp, ready, top, ranked, spy, now):
     return book
 
 
+def closed_reviews(rows):
+    """Prioritise checks for the next session without changing live rankings."""
+    reviews=[]
+    for row in rows:
+        if (row.get('current') or row.get('quote_gap')!='latest_close_over_24h'
+                or row.get('hold') or row['decision']!='DATA UNAVAILABLE'
+                or row['signals'].get('move_review')):
+            continue
+        model=row.get('historical')
+        event=row.get('catalyst') or {}
+        margin=None
+        if model and model.get('source') and positive(row.get('price')):
+            margin=round(100*(min(.85*model['base'],2*model['bear'])/row['price']-1),2)
+        if not event.get('date') and (margin is None or margin<=0):
+            continue
+        reviews.append(dict(ticker=row['ticker'],price=row['price'],currency=row['currency'],
+                            as_of=row['as_of'],event=event.get('date'),research_headroom_pct=margin,
+                            source=event.get('source') or (model or {}).get('source'),
+                            buy_signal=False,entry_limit=None))
+    return sorted(reviews,key=lambda r:(r['event'] or '9999',-(r['research_headroom_pct'] or 0),r['ticker']))[:30]
+
+
 def build(folder, report, ranked, now):
     out = folder/'execution_104'
     stamp = report['screen_utc']
@@ -188,6 +214,8 @@ def build(folder, report, ranked, now):
         issues.append('LATEST_BASKET_TRAILED_SPY')
     monitor_path = out/'monitor_111.json'
     baseline = read(monitor_path, {}).get('observations', {})
+    quarantined = [(r['ticker'],r['signals']['move_review'],r['signals'].get('raw_move_pct'))
+                   for r in ranked if r['signals'].get('move_review')]
     observations = {}
     moves = {}
     for r in active:
@@ -197,7 +225,11 @@ def build(folder, report, ranked, now):
         if prior.get('key') != key or not recent(prior.get('start'), now, 90*86400):
             prior = dict(key=key, start=r['as_of'], price=r['price'])
         if datetime.fromisoformat(r['as_of']) >= datetime.fromisoformat(prior['start']):
-            moves[t] = round(100*(r['price']/prior['price']-1),2)
+            fields = range_fields(r['price'], prior.get('price'))
+            if fields.get('move_review'):
+                quarantined.append((t,'MONITOR_'+fields['move_review'],fields.get('raw_move_pct')))
+            elif 'change_from_range_start_pct' in fields:
+                moves[t] = round(fields['change_from_range_start_pct'],2)
         observations[t] = prior
     dump(monitor_path,dict(screen_utc=stamp, observations=observations, change_pct=moves))
     refresh = [r['ticker'] for r in queue if r['signals']['cik'] and
@@ -215,6 +247,13 @@ def build(folder, report, ranked, now):
                 historical_scenarios=report['historical_scenarios'], issues=issues,
                 gaps=dict(Counter(r.get('gap') or 'NO_MODEL' for r in queue if not r['historical']).most_common(10)),
                 urgent_count=len(urgent), urgent_parts=[])
+    data['move_review_count'] = len(quarantined)
+    data['move_review_sample'] = quarantined[:30]
+    data['quote_gaps'] = dict(Counter(r.get('quote_gap') or 'unknown' for r in ranked if not r['current']))
+    closed = [r for r in ranked if r.get('quote_gap')=='latest_close_over_24h']
+    data['closed_session_research'] = closed_reviews(closed)
+    if quarantined:
+        issues.append('PRICE_MOVE_VERIFICATION_REQUIRED')
     for f in out.glob('urgent_111_*.json'):
         f.unlink()
     for i in range(0,len(urgent),250):
@@ -233,6 +272,16 @@ def build(folder, report, ranked, now):
     dump(path,data)
     lines = ['## 11.1 research priorities','', '[Financial review queue](review_500.csv) · [Monitoring and diagnostics](research_111.json) · [SPY comparison](benchmark_111.json)','',
              'Shortlists prioritise research. Only conditional plans have reviewed entry limits.','']
+    lines.extend([f"Equities with quotes under 24 hours old: {report['current_quotes']:,} of {len(ranked):,}. "
+                  f"Latest completed session over 24 hours old: {len(closed):,}. "
+                  f"Price moves awaiting verification: {len(quarantined):,}.",''])
+    if data['closed_session_research']:
+        lines.extend(['**Next-session research only · older closing prices**',''])
+        lines.append('Issuer events first, then positive historical scenario headroom. Refresh quotes and verify fundamentals before considering entry.')
+        for x in data['closed_session_research']:
+            why='event '+x['event'] if x['event'] else 'historical model review'
+            lines.append(f"- {x['ticker']} · {why} · {x['currency']} {x['price']} as of {x['as_of']}")
+        lines.append('')
     for label, tickers in [('First three reviews',data['top3']),('Closest 30',data['top30']),('Active 100',data['top100']),*data['strategies'].items()]:
         lines.extend(['**'+label+'**','',', '.join(tickers) or 'No qualifying names',''])
     lines.extend(['**Urgent review across all equities**','',f'{len(urgent)} flags. All batches are listed in the diagnostics.',''])
