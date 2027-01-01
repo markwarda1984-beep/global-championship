@@ -1,6 +1,6 @@
 # Championship 12.0 · Global equity research
 
-Screen 2027-01-01T00:58:22.478887+00:00 · 11,596 equities · 7,030 dated prices within 24 hours
+Screen 2027-01-01T00:58:22.478887+00:00 · 11,596 equities · 7,022 dated prices within 24 hours
 
 [Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)
 
@@ -68,7 +68,7 @@ ENPH, SYNA, RTX, AVGO, ADI, TXN, NVEC, DIOD, CRUS, NVDA, AMD, LSCC, AMKR, MPWR, 
 
 **Urgent review across all equities**
 
-360 flags. All batches are listed in the diagnostics.
+359 flags. All batches are listed in the diagnostics.
 
 - WNW · range_gain · UNSCREENED FOR DECISION
 - ZTG · range_gain · UNSCREENED FOR DECISION
@@ -88,11 +88,11 @@ ENPH, SYNA, RTX, AVGO, ADI, TXN, NVEC, DIOD, CRUS, NVDA, AMD, LSCC, AMKR, MPWR, 
 
 **Checks**
 
-INPUTS_NOT_CURRENT, DROP_OVER_5_PERCENT_CURRENT_QUOTES, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT, BENCHMARK_WAITING
+INPUTS_NOT_CURRENT, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT, BENCHMARK_WAITING
 
 ## Championship 12.0 decision coverage
 
-21 issuers reviewed by the decision engine and 953 local evidence checks, covering 964 distinct equities.
+21 issuers reviewed by the decision engine and 946 local evidence checks, covering 957 distinct equities.
 
 893 local checks matched annual filing figures. Historical scenarios cover 234 of the 2,000 target.
 
@@ -102,10 +102,10 @@ Entry alerts withheld. Check global.
 
 - BUY NOW — 0
 - CONDITIONAL BUY — 0
-- DATA UNAVAILABLE — 4,566
-- FURTHER RESEARCH — 957
+- DATA UNAVAILABLE — 4,574
+- FURTHER RESEARCH — 950
 - REJECT — 5
-- UNSCREENED FOR DECISION — 6,066
+- UNSCREENED FOR DECISION — 6,065
 - WAIT FOR PRICE — 2
 
 ### Waiting for price
