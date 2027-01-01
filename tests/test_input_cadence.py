@@ -12,9 +12,9 @@ class InputCadence(unittest.TestCase):
             text = (workflows / (name + '.yml')).read_text()
             title = text.splitlines()[0].split(': ',1)[1]
             self.assertIn("      - '" + title + "'", consumer)
-            cron = re.search(r"cron: '([0-9]+) ([0-9,]+) [*] [*] [*]'", text)
-            self.assertIsNotNone(cron)
-            hours = sorted(map(int, cron[2].split(',')))
+            cron = re.findall(r"cron: '([0-9]+) ([0-9,]+) [*] [*] [*]'", text)
+            self.assertTrue(cron)
+            hours = sorted(int(h) for _,group in cron for h in group.split(','))
             self.assertTrue({2,8,10,13,16,21}.issubset(hours))
             gaps = [b-a for a,b in zip(hours,hours[1:]+[hours[0]+24])]
             self.assertLessEqual(max(gaps),3)
