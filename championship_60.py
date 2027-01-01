@@ -198,6 +198,12 @@ def primary_series(ticker:str,raw:dict,now:datetime,cik:int)->dict:
         raise ValueError('SEC CIK or issuer name missing/mismatched')
     f={key:bounded_facts(raw,key,now,annual=(key not in ('shares','equity','assets','liabilities')))
        for key in TAG_MAP}
+    # Preserve fiscal closes even when 12 quarterly observations span less
+    # than the minimum bank history. Keep recent interim facts for other uses.
+    ends={x['end'] for x in f['net_income']}
+    annual=[x for x in f['equity'] if x['end'] in ends][-8:]
+    interim=[x for x in f['equity'] if x['end'] not in ends][-4:]
+    f['equity']=sorted(annual+interim,key=lambda x:x['end'])
     # Recent share count, no silent mixing of 20-year-old share basis.
     shares=[x for x in f['shares'] if dt(x['end']) and (now.date()-dt(x['end'])).days<=500]
     most_recent=max(shares,key=lambda x:x['end']) if shares else None
@@ -316,7 +322,13 @@ def scenario_values(sector:str,periods:list[dict],primary:dict,cfg:dict,now:date
         yrs=cfg['minimum_bank_annual_years']
         inc=contiguous_history(periods,'net_income',yrs,now)
         if not inc:return None,assumptions,['MULTIYEAR_NET_INCOME_INSUFFICIENT']
-        equity=[x for x in primary.get('annual_facts',{}).get('equity',[]) if pos(x.get('value'))]
+        by_end={}
+        for fact in primary.get('annual_facts',{}).get('equity',[]):
+            end=fact.get('end')
+            if end in by_end and by_end[end].get('value')!=fact.get('value'):
+                return None,assumptions,['CONFLICTING_EQUITY_AT_YEAR_END']
+            by_end[end]=fact
+        equity=[by_end[x['year_end']] for x in inc if pos(by_end.get(x['year_end'],{}).get('value'))]
         if len(equity)<yrs:return None,assumptions,['PRIMARY_EQUITY_HISTORY_INSUFFICIENT']
         eq_now=equity[-1];eq_ago=equity[-2]
         if not dated_recent(eq_now['end'],now,550):return None,assumptions,['PRIMARY_EQUITY_STALE']

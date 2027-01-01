@@ -1,5 +1,6 @@
 """Measured, additive discovery/screening. No changes to the original entry gates."""
 import argparse
+from research_integrity import improves, range_fields
 import csv
 import hashlib
 import io
@@ -99,7 +100,7 @@ def security_class(title, explicit_etf=False, asx=False):
     title=str(title or '')
     if explicit_etf or re.search(r'\bETF\b|exchange traded fund',title,re.I):return 'ETF'
     if asx:
-        if re.search(r'\b(?:ABS|RMBS|CMBS) TRUST\b|\bRESIDENTIAL SECURITIES TRUST\b|\bASSET BACKED SECURITIES\b|\bDEBENTURES\b|\bCAPITAL NOTES\b',title,re.I):return 'DEBT_SECURITY'
+        if re.search(r'\b(?:ABS|RMBS|CMBS) TRUST\b|\bMEDALLION TRUST SERIES\b|\bRESIDENTIAL SECURITIES TRUST\b|\bASSET BACKED SECURITIES\b|\bDEBENTURES\b|\bCAPITAL NOTES\b',title,re.I):return 'DEBT_SECURITY'
         if re.search(r'\b(?:AUSTRALIAN SECURITIES & INVESTMENT COMMISSION|AUSTRALIAN COMPETITION & CONSUMER COMMISSION)\b',title,re.I):return 'NON_OPERATING_AGENCY'
         return 'EQUITY'
     if re.search(r'\b(?:preferred|preference) (?:stock|share[s]?)\b|\bPfd\s+Shs\b',title,re.I):return 'PREFERRED'
@@ -201,6 +202,7 @@ def universe(client, original):
 
 def valid_quote(price, stamp, now):
     try:
+        if isinstance(price,bool) or isinstance(stamp,bool):return None
         p=float(price); d=datetime.fromtimestamp(float(stamp),timezone.utc)
         if not math.isfinite(p) or p<=0 or d>now+timedelta(minutes=5): return None
         age=(now-d).total_seconds()
@@ -291,8 +293,8 @@ def quotes(client, selected, now):
                     continue
                 if q:
                     previous=meta.get('chartPreviousClose')
-                    move=(q['price']/previous-1)*100 if isinstance(previous,(int,float)) and previous>0 else None
-                    found[item['symbol']]=dict(q,source='yahoo_spark' if host=='query1.finance.yahoo.com' else 'yahoo_spark_secondary',source_url=url,currency=meta.get('currency'),change_from_range_start_pct=move,volume=meta.get('regularMarketVolume'))
+                    fields=range_fields(q['price'],previous)
+                    found[item['symbol']]=dict(q,source='yahoo_spark' if host=='query1.finance.yahoo.com' else 'yahoo_spark_secondary',source_url=url,currency=meta.get('currency'),volume=meta.get('regularMarketVolume'),**fields)
             return found,False
         except Exception: return found,True
     batches=[selected[offset:offset+20] for offset in range(0,len(selected),20)]
@@ -305,7 +307,7 @@ def quotes(client, selected, now):
         q=result.get(row['ticker'],{})
         # A verified last completed regular session does not need repeated
         # weekend/holiday requests solely to satisfy a literal 24-hour clock.
-        return needs_session_recovery(q,row.get('exchange'),NOW(),windows)
+        return not q.get('currency') or needs_session_recovery(q,row.get('exchange'),NOW(),windows)
     unresolved=[r for r in selected if needs_recovery(r)]
     attempts['closed_session_retries_avoided']=sum(not result.get(r['ticker'],{}).get('fresh_24h') and not needs_recovery(r) for r in selected)
     recovery_batches=[unresolved[i:i+20] for i in range(0,len(unresolved),20)]
@@ -314,7 +316,7 @@ def quotes(client, selected, now):
             attempts['secondary_spark_batch_failures']+=failed
             for ticker,q in found.items():
                 old=result.get(ticker,{})
-                if not old.get('as_of_utc') or q['as_of_utc']>old['as_of_utc']:
+                if improves(old,q):
                     result[ticker]=q
                     attempts['secondary_spark_improvements']+=1
     canonical={r["ticker"] for r in selected}
@@ -345,8 +347,7 @@ def quotes(client, selected, now):
         def consider(q):
             nonlocal best
             if not q.get('price'):return
-            old_stamp=best.get('as_of_utc');new_stamp=q.get('as_of_utc')
-            if (not best.get('price') or (new_stamp and (not old_stamp or new_stamp>old_stamp))):best=q
+            if improves(best,q):best=q
         for host in ('query1.finance.yahoo.com','query2.finance.yahoo.com'):
             intraday=bool(best.get('price') and windows.get(row.get('exchange'),{}).get('open'))
             query='range=1d&interval=5m&includePrePost=true' if intraday else 'range=5d&interval=1d'
@@ -356,7 +357,7 @@ def quotes(client, selected, now):
                 q=valid_quote(meta.get('regularMarketPrice'),meta.get('regularMarketTime'),NOW())
                 if q and (not meta.get('symbol') or meta['symbol'].upper()==ticker.upper()):
                     consider(dict(q,source=host,source_url=url,currency=meta.get('currency')))
-                    if not needs_session_recovery(best,row.get('exchange'),NOW(),windows):return ticker,best
+                    if best.get('currency') and not needs_session_recovery(best,row.get('exchange'),NOW(),windows):return ticker,best
             except Exception: pass
         nasdaq_snapshot=None
         if row.get('exchange') in ('NASDAQ','NYSE','NYSE_AMERICAN','NYSE_ARCA','CBOE','IEX','OTC') and row.get('security_type')=='EQUITY':
@@ -419,7 +420,7 @@ def quotes(client, selected, now):
             for ticker,q in found.items():
                 old=result.get(ticker,{})
                 if old.get('currency') and old['currency']!=q['currency']:continue
-                if old.get('as_of_utc') and old['as_of_utc']>=q['as_of_utc']:continue
+                if not improves(old,q):continue
                 result[ticker]=q
                 attempts['intraday_equities_recovered']+=1
     pending=[r for r in selected if needs_recovery(r)]
@@ -822,7 +823,7 @@ def run(root=ROOT, screen_count=0,budget=900):
     for name in ('universe','screen','valuation_500','valuation_recovery'):
         for old in out.glob(name+'.[0-9]*.json'): old.unlink()
     base=dict(schema_version='9.7',run_started_at_utc=now.isoformat(),published_at_utc=NOW().isoformat(),orders_enabled=False,orders_generated=0)
-    for name,data in [('universe',rows),('screen',screened),('valuation_500',detailed),('valuation_recovery',supplemental)]: indexed(out,name,data,base)
+    for name,data in [('universe',rows),('valuation_500',detailed),('valuation_recovery',supplemental)]: indexed(out,name,data,base)
     measured_at=NOW(); windows=market_session_windows(measured_at); session_counts=Counter()
     for r in screened:
         q=r['quote']; state=session_freshness(q,r.get('exchange'),measured_at,windows)
@@ -833,8 +834,7 @@ def run(root=ROOT, screen_count=0,budget=900):
             except (ValueError,TypeError):q.update(fresh_24h=False,recent_96h=False)
         else:q.update(fresh_24h=False,recent_96h=False)
         q['session_freshness_status']=state;session_counts[state]+=1
-    # Re-publish once after final timestamps are measured; drop obsolete chunks.
-    for old in out.glob('screen.[0-9][0-9][0-9].json'):old.unlink()
+    # Write the screen once, after measuring final session status.
     indexed(out,'screen',screened,base)
     coverage={}
     for dimension in ('country','exchange','sector'):
