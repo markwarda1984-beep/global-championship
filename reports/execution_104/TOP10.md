@@ -90,7 +90,7 @@ QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT
 
 ## Championship 12.0 decision coverage
 
-46 issuers reviewed by the decision engine and 1218 local evidence checks, covering 1228 distinct equities.
+46 issuers reviewed by the decision engine and 1224 local evidence checks, covering 1235 distinct equities.
 
 1206 local checks matched annual filing figures. Historical scenarios cover 484 of the 2,000 target.
 
@@ -99,9 +99,9 @@ QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT
 - BUY NOW — 0
 - CONDITIONAL BUY — 0
 - DATA UNAVAILABLE — 4,032
-- FURTHER RESEARCH — 1,221
+- FURTHER RESEARCH — 1,228
 - REJECT — 5
-- UNSCREENED FOR DECISION — 6,336
+- UNSCREENED FOR DECISION — 6,329
 - WAIT FOR PRICE — 2
 
 ### Waiting for price
