@@ -621,10 +621,11 @@ def renewal_batch(eligible, prior, now, count):
         if not row.get('cik') or not series or str(series.get('cik'))!=str(row['cik']):
             continue
         observed=series.get('observed_utc')
-        if recent(observed,now,6*86400) or recent(old.get('last_attempt_at_utc'),now,86400):
-            continue
         model=old.get('historical_model') or {}
-        due.append((not model.get('counts_toward_supported_coverage'),
+        repair='EQUITY_YEAR_COMPARABILITY_UNVERIFIED' in (model.get('missing_inputs') or [])
+        if recent(observed,now,(1 if repair else 6)*86400) or recent(old.get('last_attempt_at_utc'),now,86400):
+            continue
+        due.append((not model.get('counts_toward_supported_coverage'),not repair,
                     bool(historical_eligibility(row)),observed or '',t,row))
     return [item[-1] for item in sorted(due)[:count]]
 

@@ -158,6 +158,28 @@ def benchmark(out, stamp, ready, top, ranked, spy, now):
     return book
 
 
+def closed_reviews(rows):
+    """Prioritise checks for the next session without changing live rankings."""
+    reviews=[]
+    for row in rows:
+        if (row.get('current') or row.get('quote_gap')!='latest_close_over_24h'
+                or row.get('hold') or row['decision']!='DATA UNAVAILABLE'
+                or row['signals'].get('move_review')):
+            continue
+        model=row.get('historical')
+        event=row.get('catalyst') or {}
+        margin=None
+        if model and model.get('source') and positive(row.get('price')):
+            margin=round(100*(min(.85*model['base'],2*model['bear'])/row['price']-1),2)
+        if not event.get('date') and (margin is None or margin<=0):
+            continue
+        reviews.append(dict(ticker=row['ticker'],price=row['price'],currency=row['currency'],
+                            as_of=row['as_of'],event=event.get('date'),research_headroom_pct=margin,
+                            source=event.get('source') or (model or {}).get('source'),
+                            buy_signal=False,entry_limit=None))
+    return sorted(reviews,key=lambda r:(r['event'] or '9999',-(r['research_headroom_pct'] or 0),r['ticker']))[:30]
+
+
 def build(folder, report, ranked, now):
     out = folder/'execution_104'
     stamp = report['screen_utc']
@@ -229,10 +251,7 @@ def build(folder, report, ranked, now):
     data['move_review_sample'] = quarantined[:30]
     data['quote_gaps'] = dict(Counter(r.get('quote_gap') or 'unknown' for r in ranked if not r['current']))
     closed = [r for r in ranked if r.get('quote_gap')=='latest_close_over_24h']
-    data['closed_session_research'] = [dict(ticker=r['ticker'], price=r['price'],
-        currency=r['currency'], as_of=r['as_of'], event=r['catalyst']['date'])
-        for r in sorted(closed,key=lambda x:((x['catalyst'] or {}).get('days',91),x['ticker']))
-        if r['catalyst'] and 'date' in r['catalyst']][:30]
+    data['closed_session_research'] = closed_reviews(closed)
     if quarantined:
         issues.append('PRICE_MOVE_VERIFICATION_REQUIRED')
     for f in out.glob('urgent_111_*.json'):
@@ -257,9 +276,11 @@ def build(folder, report, ranked, now):
                   f"Latest completed session over 24 hours old: {len(closed):,}. "
                   f"Price moves awaiting verification: {len(quarantined):,}.",''])
     if data['closed_session_research']:
-        lines.extend(['**Upcoming events at older closing prices · research only**',''])
-        lines.extend(f"- {x['ticker']} · {x['event']} · {x['currency']} {x['price']} as of {x['as_of']}"
-                     for x in data['closed_session_research'])
+        lines.extend(['**Next-session research only · older closing prices**',''])
+        lines.append('Issuer events first, then positive historical scenario headroom. Refresh quotes and verify fundamentals before considering entry.')
+        for x in data['closed_session_research']:
+            why='event '+x['event'] if x['event'] else 'historical model review'
+            lines.append(f"- {x['ticker']} · {why} · {x['currency']} {x['price']} as of {x['as_of']}")
         lines.append('')
     for label, tickers in [('First three reviews',data['top3']),('Closest 30',data['top30']),('Active 100',data['top100']),*data['strategies'].items()]:
         lines.extend(['**'+label+'**','',', '.join(tickers) or 'No qualifying names',''])

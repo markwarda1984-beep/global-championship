@@ -1,4 +1,5 @@
 import json
+from collections import Counter
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -7,7 +8,7 @@ from tempfile import TemporaryDirectory
 from championship_60 import scenario_values, DEFAULT_ASSUMPTIONS
 from championship_90 import evidence_record
 from championship_110 import calendar_rows, indexed, read
-from research_111 import signals
+from research_111 import signals, closed_reviews
 from research_integrity import range_fields, improves, earnings_lead
 from global_expansion_97 import security_class, global_historical_model
 
@@ -69,14 +70,26 @@ class Integrity(unittest.TestCase):
         eq.pop(3)
         self.assertFalse(model()[0])
 
+    def test_closed_research_never_becomes_a_plan(self):
+        row=dict(ticker='ABC',price=10,currency='USD',as_of='2026-12-30',signals={},
+                 quote_gap='latest_close_over_24h',decision='DATA UNAVAILABLE',current=False,
+                 historical=dict(source='https://data.sec.gov/',base=15,bear=8))
+        reviews=closed_reviews([row,dict(row,hold=True),dict(row,decision='REJECT'),
+                                dict(row,current=True),dict(row,signals=dict(move_review='check'))])
+        self.assertEqual(len(reviews),1)
+        self.assertFalse(reviews[0]['buy_signal'])
+        self.assertIsNone(reviews[0]['entry_limit'])
+
     def test_replay(self):
         folder=ROOT/'reports/global'
         coverage=read(folder/'coverage.json')
         if not coverage:
             self.skipTest('No published snapshot')
         stamp=coverage['published_at_utc']
+        stocks={r['ticker']:r for r in indexed(folder,'screen',stamp)}
+        issuers=Counter(str(r['cik']) for r in stocks.values() if r.get('cik'))
         quotes={}
-        for r in indexed(folder,'screen',stamp):
+        for r in stocks.values():
             if r['security_type']=='EQUITY':
                 quotes[r['ticker']]=r.get('quote') or {}
         blocked=recovered=0
@@ -86,7 +99,9 @@ class Integrity(unittest.TestCase):
                 if 'EQUITY_YEAR_COMPARABILITY_UNVERIFIED' not in gaps:
                     continue
                 blocked+=1
-                result=global_historical_model(r,r.get('primary_research') or {},
+                stock=stocks[r['ticker']]
+                identity=dict(stock,issuer_listed_tickers=issuers[str(stock.get('cik'))])
+                result=global_historical_model(identity,r.get('primary_research') or {},
                     quotes.get(r['ticker'],{}),datetime.fromisoformat(stamp),DEFAULT_ASSUMPTIONS)
                 self.assertIsNone(result['entry_limit'])
                 recovered+=int(result['counts_toward_supported_coverage'])
