@@ -103,8 +103,9 @@ def security_class(title, explicit_etf=False, asx=False):
         if re.search(r'\b(?:AUSTRALIAN SECURITIES & INVESTMENT COMMISSION|AUSTRALIAN COMPETITION & CONSUMER COMMISSION)\b',title,re.I):return 'NON_OPERATING_AGENCY'
         return 'EQUITY'
     if re.search(r'\b(?:preferred|preference) (?:stock|share[s]?)\b|\bPfd\s+Shs\b',title,re.I):return 'PREFERRED'
-    if re.search(r'\b(?:warrants?)(?:,| to purchase| exercisable|$)|\b(?:redeemable|whole) warrants?\b',title,re.I):return 'WARRANT'
     if re.search(r'\b(?:rights|units),? each (?:consisting|entitling|representing)\b',title,re.I):return 'RIGHT_OR_COMPOSITE_UNIT'
+    if re.search(r'\bwarrants?\b',title,re.I):return 'WARRANT'
+    if re.search(r'\b(?:ETNs?|exchange[- ]traded notes?)\b',title,re.I):return 'DEBT_SECURITY'
     if re.search(r'\b(?:debentures|notes due|bonds due|senior notes|subordinated notes)\b',title,re.I):return 'DEBT_SECURITY'
     return 'EQUITY'
 
@@ -188,6 +189,14 @@ def universe(client, original):
             enriched+=1
         health['nasdaq_metadata']={'status':'OK','records':len(metadata),'enriched':enriched,'source_url':url,'classification_only_not_timestamped_price':True}
     except Exception as exc: health['nasdaq_metadata']={'status':'UNAVAILABLE','error':str(exc)[:160],'source_url':url}
+    # SEC issuer-only rows can lack an exchange security title. Do not
+    # assign a warrant identity from the symbol alone or borrow a common
+    # share's financials. Keep these listings visible in the full screen.
+    for row in rows.values():
+        if (row.get('security_type')=='EQUITY' and not row.get('security_title')
+                and row.get('exchange') in ('NYSE','NYSE_AMERICAN','NYSE_ARCA')
+                and re.fullmatch(r'[A-Z]{1,6}-WT[A-Z]?',row['ticker'])):
+            row['security_type']='UNVERIFIED_WARRANT_SUFFIX'
     return list(rows.values()),health
 
 def valid_quote(price, stamp, now):
