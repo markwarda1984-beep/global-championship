@@ -1,19 +1,23 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2027-01-01T08:30:20.877387+00:00",
+  "published_at_utc": "2027-01-01T10:11:17.577899+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
     "Americas": {
       "google": {
-        "status": "OK",
-        "count": 30
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       }
     },
     "Europe": {
       "google": {
         "status": "OK",
-        "count": 29
+        "count": 30
       }
     },
     "Asia_Pacific": {
@@ -25,7 +29,7 @@
     "BIOTECH_READOUTS": {
       "google": {
         "status": "OK",
-        "count": 9
+        "count": 10
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -75,12 +79,44 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 4
+        "count": 2
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
         "count": 0
       }
+    },
+    "global_newswire_fallback": {
+      "status": "COVERAGE_UNVERIFIED",
+      "count": 0,
+      "source_url": "https://www.globenewswire.com/rssfeed",
+      "attempts": [
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/subjectcode/17-Press%20Releases",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/rssfeed",
+          "http_status": 403
+        }
+      ],
+      "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
+    },
+    "independent_newswire_fallback": {
+      "status": "OK",
+      "count": 20,
+      "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+      "coverage": "Bounded general issuer distribution leads; ticker and materiality unverified"
     },
     "fda_calendar": {
       "status": "UNAVAILABLE",
@@ -106,7 +142,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
         "query": null,
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_technology": {
@@ -114,7 +150,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_biotech": {
@@ -122,7 +158,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_drugs": {
@@ -137,7 +173,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
         "query": null,
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_press": {
@@ -146,6 +182,21 @@
         "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
         "error": "HTTPError",
         "http_status": 404
+      },
+      "regional_Americas": {
+        "status": "LEADS_RETRIEVED",
+        "count": 10,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "(\"contract award\" OR \"clinical results\" OR \"raises guidance\") (US OR Canada OR Brazil) when:3d",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "gdelt_Americas": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://api.gdeltproject.org/api/v2/doc/doc",
+        "error": "HTTPError",
+        "http_status": 429
       },
       "fda_official_html": {
         "status": "UNAVAILABLE",
@@ -169,7 +220,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "reddit_asx": {
@@ -177,15 +228,15 @@
         "count": 11,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "hotcopper": {
         "status": "LEADS_RETRIEVED",
-        "count": 27,
+        "count": 26,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "stocktwits": {
@@ -193,7 +244,7 @@
         "count": 29,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "public_x": {
@@ -201,7 +252,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       }
     },
@@ -215,16 +266,16 @@
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
       {
-        "title": "Nvidia, TSMC flat as Taiwan 'just became a riskier bet' for the AI boom - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNOUVTbTFtNUYtUVNHYWVybm4wQmtVS215WmtYLUJBRUR5N2lFeFkzU1NDMkdMV1FBYndxM2ZoZDg5eDYxdFFFMXJDVVV3dnNqdEplN2FhdzdnbUNodkNLZGlZQUx0VUNuWVctZlNCM2hpTGh0dVNUMUtwUzQ4YmlLbmZueFJ5d1JSamI2aWdWVlpHWENDUENqRE9SbWhKY28?oc=5",
-        "published_at_utc": "2026-12-30T01:56:03+00:00",
+        "title": "Anthropic may have a bigger problem than a privacy controversy: Losing user trust in an increasingly competitive AI market - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPM0lmbThuLTgxeThpTVFZNnR0SklCUmwydVZ0V2luSzQyY3Z3RnJKd3lfRklmUUx5ZU1mYWpqazV2bGRPb1d1QTZXb1FqblJIckV6YXo1Q3NhNmJWbDluR2FPc3B1eUtDZk5qelVkWTI1NEV2YnI4UFhNSVhCLURjRDAydm9FZ3I2bUM2YUh1c1dRZTlhQ3pz?oc=5",
+        "published_at_utc": "2026-12-29T16:38:53+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
       {
-        "title": "Anthropic may have a bigger problem than a privacy controversy: Losing user trust in an increasingly competitive AI market - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPM0lmbThuLTgxeThpTVFZNnR0SklCUmwydVZ0V2luSzQyY3Z3RnJKd3lfRklmUUx5ZU1mYWpqazV2bGRPb1d1QTZXb1FqblJIckV6YXo1Q3NhNmJWbDluR2FPc3B1eUtDZk5qelVkWTI1NEV2YnI4UFhNSVhCLURjRDAydm9FZ3I2bUM2YUh1c1dRZTlhQ3pz?oc=5",
-        "published_at_utc": "2026-12-29T16:38:53+00:00",
+        "title": "Nvidia, TSMC flat as Taiwan 'just became a riskier bet' for the AI boom - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNOUVTbTFtNUYtUVNHYWVybm4wQmtVS215WmtYLUJBRUR5N2lFeFkzU1NDMkdMV1FBYndxM2ZoZDg5eDYxdFFFMXJDVVV3dnNqdEplN2FhdzdnbUNodkNLZGlZQUx0VUNuWVctZlNCM2hpTGh0dVNUMUtwUzQ4YmlLbmZueFJ5d1JSamI2aWdWVlpHWENDUENqRE9SbWhKY28?oc=5",
+        "published_at_utc": "2026-12-30T01:56:03+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
@@ -272,6 +323,82 @@
     "coverage": "Current and previous trading day pointers; documents and economics still require review."
   },
   "candidates": [
+    {
+      "lead_id": "3a4aec29cea5ac21bca4",
+      "ticker": "FSU.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183650",
+      "headline": "Dividend Reinvestment Plan Prices 2\n                                                        \n                                                            pages 170.0KB",
+      "published_at_utc": "2026-12-30T23:01:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "e9ab97eaa8368f0d6b36",
+      "ticker": "VBA.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183649",
+      "headline": "Final Dividend/Distribution for period ending 31 Dec 2026 2\n                                                        \n                                                            pages 182.3KB",
+      "published_at_utc": "2026-12-30T22:58:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "bddd34a9614bc0c866b4",
+      "ticker": "VGR.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183649",
+      "headline": "Final Dividend/Distribution for period ending 31 Dec 2026 2\n                                                        \n                                                            pages 182.3KB",
+      "published_at_utc": "2026-12-30T22:58:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "6aedc2986c0c92324d07",
+      "ticker": "VHG.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183649",
+      "headline": "Final Dividend/Distribution for period ending 31 Dec 2026 2\n                                                        \n                                                            pages 182.3KB",
+      "published_at_utc": "2026-12-30T22:58:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
     {
       "lead_id": "16e266447d66064f9b3d",
       "ticker": "AQT.AX",
@@ -1709,139 +1836,6 @@
       "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
       "research_priority": "STANDARD_RESEARCH",
       "price_sensitive_pointer": true,
-      "missing_inputs": [
-        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
-      ],
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
-      "lead_id": "c57d8da6f313f36dc864",
-      "ticker": "KIT.AX",
-      "issuer": null,
-      "exchange": "ASX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183600",
-      "headline": "Update - Notification of buy-back - KIT 6\n                                                        \n                                                            pages 14.4KB",
-      "published_at_utc": "2026-12-30T21:47:00+00:00",
-      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-      "research_priority": "STANDARD_RESEARCH",
-      "price_sensitive_pointer": false,
-      "missing_inputs": [
-        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
-      ],
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
-      "lead_id": "801b6fc7278ecd50c927",
-      "ticker": "SNC.AX",
-      "issuer": null,
-      "exchange": "ASX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183599",
-      "headline": "Application for quotation of securities - SNC 6\n                                                        \n                                                            pages 13.8KB",
-      "published_at_utc": "2026-12-30T21:47:00+00:00",
-      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-      "research_priority": "STANDARD_RESEARCH",
-      "price_sensitive_pointer": false,
-      "missing_inputs": [
-        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
-      ],
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
-      "lead_id": "0d1a9069b47ee31b267f",
-      "ticker": "KGN.AX",
-      "issuer": null,
-      "exchange": "ASX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183598",
-      "headline": "Update - Notification of buy-back - KGN 6\n                                                        \n                                                            pages 14.7KB",
-      "published_at_utc": "2026-12-30T21:43:00+00:00",
-      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-      "research_priority": "STANDARD_RESEARCH",
-      "price_sensitive_pointer": false,
-      "missing_inputs": [
-        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
-      ],
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
-      "lead_id": "ed842245a27179c0067d",
-      "ticker": "CCO.AX",
-      "issuer": null,
-      "exchange": "ASX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183597",
-      "headline": "Trading Halt 2\n                                                        \n                                                            pages 187.3KB",
-      "published_at_utc": "2026-12-30T21:38:00+00:00",
-      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-      "research_priority": "STANDARD_RESEARCH",
-      "price_sensitive_pointer": true,
-      "missing_inputs": [
-        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
-      ],
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
-      "lead_id": "78da8ac90a62354f7638",
-      "ticker": "LLC.AX",
-      "issuer": null,
-      "exchange": "ASX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183596",
-      "headline": "Lendlease announces sale of MSG North 1\n                                                        \n                                                            \n                                                            \n                                                                page 474.5KB",
-      "published_at_utc": "2026-12-30T21:38:00+00:00",
-      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-      "research_priority": "STANDARD_RESEARCH",
-      "price_sensitive_pointer": true,
-      "missing_inputs": [
-        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
-      ],
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
-      "lead_id": "5c10c46be7d015d8a133",
-      "ticker": "PPK.AX",
-      "issuer": null,
-      "exchange": "ASX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183595",
-      "headline": "Update - Notification of buy-back - PPK 6\n                                                        \n                                                            pages 14.3KB",
-      "published_at_utc": "2026-12-30T21:38:00+00:00",
-      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-      "research_priority": "STANDARD_RESEARCH",
-      "price_sensitive_pointer": false,
-      "missing_inputs": [
-        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
-      ],
-      "entry_limit": null,
-      "buy_signal": false,
-      "orders_enabled": false
-    },
-    {
-      "lead_id": "6a9e267da1651b41e6d7",
-      "ticker": "AIM.AX",
-      "issuer": null,
-      "exchange": "ASX",
-      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183594",
-      "headline": "Update - Notification of buy-back - AIM 6\n                                                        \n                                                            pages 14.3KB",
-      "published_at_utc": "2026-12-30T21:37:00+00:00",
-      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
-      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
-      "research_priority": "STANDARD_RESEARCH",
-      "price_sensitive_pointer": false,
       "missing_inputs": [
         "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
       ],

@@ -1,19 +1,23 @@
 {
   "schema_version": "9.6-independent-research-1",
-  "published_at_utc": "2027-01-01T08:30:20.877387+00:00",
+  "published_at_utc": "2027-01-01T10:11:17.577899+00:00",
   "orders_enabled": false,
   "orders_generated": 0,
   "source_health": {
     "Americas": {
       "google": {
-        "status": "OK",
-        "count": 30
+        "status": "UNAVAILABLE",
+        "error": "HTTPError"
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
       }
     },
     "Europe": {
       "google": {
         "status": "OK",
-        "count": 29
+        "count": 30
       }
     },
     "Asia_Pacific": {
@@ -25,7 +29,7 @@
     "BIOTECH_READOUTS": {
       "google": {
         "status": "OK",
-        "count": 9
+        "count": 10
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
@@ -75,12 +79,44 @@
     "NVDA_WATCH": {
       "google": {
         "status": "OK",
-        "count": 4
+        "count": 2
       },
       "bing": {
         "status": "EMPTY_VALID_FEED",
         "count": 0
       }
+    },
+    "global_newswire_fallback": {
+      "status": "COVERAGE_UNVERIFIED",
+      "count": 0,
+      "source_url": "https://www.globenewswire.com/rssfeed",
+      "attempts": [
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20About%20Public%20Companies",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/RssFeed/subjectcode/17-Press%20Releases",
+          "http_status": 403
+        },
+        {
+          "status": "UNAVAILABLE",
+          "error": "HTTPError",
+          "source_url": "https://www.globenewswire.com/rssfeed",
+          "http_status": 403
+        }
+      ],
+      "coverage": "Direct issuer distribution leads; identity and statement contents require primary reconciliation"
+    },
+    "independent_newswire_fallback": {
+      "status": "OK",
+      "count": 20,
+      "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+      "coverage": "Bounded general issuer distribution leads; ticker and materiality unverified"
     },
     "fda_calendar": {
       "status": "UNAVAILABLE",
@@ -106,7 +142,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
         "query": null,
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_technology": {
@@ -114,7 +150,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "prn_biotech": {
@@ -122,7 +158,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
         "query": null,
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_drugs": {
@@ -137,7 +173,7 @@
         "count": 20,
         "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
         "query": null,
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
       },
       "fda_press": {
@@ -146,6 +182,21 @@
         "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
         "error": "HTTPError",
         "http_status": 404
+      },
+      "regional_Americas": {
+        "status": "LEADS_RETRIEVED",
+        "count": 10,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "(\"contract award\" OR \"clinical results\" OR \"raises guidance\") (US OR Canada OR Brazil) when:3d",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "gdelt_Americas": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://api.gdeltproject.org/api/v2/doc/doc",
+        "error": "HTTPError",
+        "http_status": 429
       },
       "fda_official_html": {
         "status": "UNAVAILABLE",
@@ -169,7 +220,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "reddit_asx": {
@@ -177,15 +228,15 @@
         "count": 11,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "hotcopper": {
         "status": "LEADS_RETRIEVED",
-        "count": 27,
+        "count": 26,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "stocktwits": {
@@ -193,7 +244,7 @@
         "count": 29,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       },
       "public_x": {
@@ -201,7 +252,7 @@
         "count": 30,
         "source_url": "https://news.google.com/rss/search",
         "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
-        "observed_at_utc": "2027-01-01T08:30:20.877387+00:00",
+        "observed_at_utc": "2027-01-01T10:11:17.577899+00:00",
         "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
       }
     },
@@ -215,16 +266,16 @@
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
       {
-        "title": "Nvidia, TSMC flat as Taiwan 'just became a riskier bet' for the AI boom - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNOUVTbTFtNUYtUVNHYWVybm4wQmtVS215WmtYLUJBRUR5N2lFeFkzU1NDMkdMV1FBYndxM2ZoZDg5eDYxdFFFMXJDVVV3dnNqdEplN2FhdzdnbUNodkNLZGlZQUx0VUNuWVctZlNCM2hpTGh0dVNUMUtwUzQ4YmlLbmZueFJ5d1JSamI2aWdWVlpHWENDUENqRE9SbWhKY28?oc=5",
-        "published_at_utc": "2026-12-30T01:56:03+00:00",
+        "title": "Anthropic may have a bigger problem than a privacy controversy: Losing user trust in an increasingly competitive AI market - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPM0lmbThuLTgxeThpTVFZNnR0SklCUmwydVZ0V2luSzQyY3Z3RnJKd3lfRklmUUx5ZU1mYWpqazV2bGRPb1d1QTZXb1FqblJIckV6YXo1Q3NhNmJWbDluR2FPc3B1eUtDZk5qelVkWTI1NEV2YnI4UFhNSVhCLURjRDAydm9FZ3I2bUM2YUh1c1dRZTlhQ3pz?oc=5",
+        "published_at_utc": "2026-12-29T16:38:53+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
       {
-        "title": "Anthropic may have a bigger problem than a privacy controversy: Losing user trust in an increasingly competitive AI market - Reddit",
-        "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPM0lmbThuLTgxeThpTVFZNnR0SklCUmwydVZ0V2luSzQyY3Z3RnJKd3lfRklmUUx5ZU1mYWpqazV2bGRPb1d1QTZXb1FqblJIckV6YXo1Q3NhNmJWbDluR2FPc3B1eUtDZk5qelVkWTI1NEV2YnI4UFhNSVhCLURjRDAydm9FZ3I2bUM2YUh1c1dRZTlhQ3pz?oc=5",
-        "published_at_utc": "2026-12-29T16:38:53+00:00",
+        "title": "Nvidia, TSMC flat as Taiwan 'just became a riskier bet' for the AI boom - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNOUVTbTFtNUYtUVNHYWVybm4wQmtVS215WmtYLUJBRUR5N2lFeFkzU1NDMkdMV1FBYndxM2ZoZDg5eDYxdFFFMXJDVVV3dnNqdEplN2FhdzdnbUNodkNLZGlZQUx0VUNuWVctZlNCM2hpTGh0dVNUMUtwUzQ4YmlLbmZueFJ5d1JSamI2aWdWVlpHWENDUENqRE9SbWhKY28?oc=5",
+        "published_at_utc": "2026-12-30T01:56:03+00:00",
         "provider": "reddit_stocks",
         "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
       },
@@ -255,273 +306,283 @@
   "files": [
     {
       "path": "reports/opportunities/archived_research_103.json",
-      "bytes": 10526,
-      "sha256": "f980c657d8e12ad450dc88129b14deb4c5a1faf1ae1e9ef72f7b360f900da6b6"
+      "bytes": 12450,
+      "sha256": "bb42ef8cd1b4360b64d043a251ff782a3159b0fb88f26667df3eb4bad255d505"
     },
     {
       "path": "reports/opportunities/archived_research_103.part000.json",
-      "bytes": 83886,
-      "sha256": "1d3392317f96d700d3e3d87a7b123f76c1c92236e76b4f43844e71eb34aa0511"
+      "bytes": 83851,
+      "sha256": "f5933f78c909dfc48e701ce83f08c654ef8735e66b5f4290cf49e8d44a68bacf"
     },
     {
       "path": "reports/opportunities/archived_research_103.part001.json",
-      "bytes": 82919,
-      "sha256": "06d9bd0f49ce2792071e8fb94ba8c58722903d24c34c1d827e19ca87c99834d9"
+      "bytes": 83507,
+      "sha256": "75058268848ba5d9f90ecf88fa691dbfe6a75f17c1e3b55aab61097c8c3b8c33"
     },
     {
       "path": "reports/opportunities/archived_research_103.part002.json",
-      "bytes": 83709,
-      "sha256": "81b2eaf53ec8e64057c0026fd3b8a330aadb8f1dd25f70ee73d3975d0a39c28d"
+      "bytes": 84697,
+      "sha256": "338f5e05ac28a42814ba76225fb0c6a12857a3131e9ced915bc391758c8cdd5a"
     },
     {
       "path": "reports/opportunities/archived_research_103.part003.json",
-      "bytes": 41693,
-      "sha256": "1e3381d67a3e64534199ad03ce1a4b4256a5a1061d34b903f1b76854dce74cba"
+      "bytes": 53188,
+      "sha256": "0bc275a938c5ced3388dbeffc41efb9c9c15b80a41f15a8b897d89adcfdaea44"
     },
     {
       "path": "reports/opportunities/asx_discovery_101.json",
-      "bytes": 11145,
-      "sha256": "0788ce74d6731596e0bfb80adc45b39495c6bc0f495f8b663a85b5a42b5cf774"
+      "bytes": 13069,
+      "sha256": "3a554f8626db0b62cc44d4b294c0349846a7c4b378be6c5e7bc82531db127967"
     },
     {
       "path": "reports/opportunities/asx_discovery_101.part000.json",
-      "bytes": 84294,
-      "sha256": "3eccd3b68ce80c106e7fcfbc833a7ef3cc2c13fad1562c59d62ce96e7599da7a"
+      "bytes": 84228,
+      "sha256": "daac08a5cdcb4626398775544b8f4c401d49e1bce633b5150896e239213c1337"
     },
     {
       "path": "reports/opportunities/asx_discovery_101.part001.json",
-      "bytes": 84336,
-      "sha256": "1a414693e8f3b43bb82d7ca662bf84f88da3c30ed773e55b9b8be6b67133966e"
+      "bytes": 84705,
+      "sha256": "2b8024a6ca50cc9f3698ee3351f01b410d2147f240b31957860f5a1455beb072"
     },
     {
       "path": "reports/opportunities/asx_discovery_101.part002.json",
-      "bytes": 84904,
-      "sha256": "80917647b185ccd8acde5d38faea55cae802e7465b3497e7c6bbc6d24fe70a22"
+      "bytes": 84151,
+      "sha256": "7fcf69c53bd7af7bca79b97c2aaf3df19af9373a5da665b66a6d29bc5610ebed"
     },
     {
       "path": "reports/opportunities/asx_discovery_101.part003.json",
-      "bytes": 67927,
-      "sha256": "09ee1da8e93057074c281407aded45bb9bf9930de2e92a4b22397c2437a0d4f5"
+      "bytes": 76073,
+      "sha256": "12706f8c31e1a173e1de33046c7e6a5e146e032b8d1224ddfbb9149d1480649e"
     },
     {
       "path": "reports/opportunities/catalysts_14d.json",
-      "bytes": 17588,
-      "sha256": "91b9d767bb9170886f96a87f589ffaf0d2f03afc41f074d3ef49a9fd19b17b00"
+      "bytes": 19512,
+      "sha256": "a32564bc0674dc0210a93087361c600f852f1b4ca025cecc5d91d00cf6765c89"
     },
     {
       "path": "reports/opportunities/catalysts_30d.json",
-      "bytes": 28073,
-      "sha256": "37a183a5988d1140c937aa516675c2db6a07f4bf7f8edd3d1f26b8d69957f27a"
+      "bytes": 29997,
+      "sha256": "7d30440f04375f01f750676504710127053d9fd5a88aeda73a599e3ef5e99c9b"
     },
     {
       "path": "reports/opportunities/catalysts_7d.json",
-      "bytes": 13671,
-      "sha256": "94c8c80a133a26125f2b94b9885498ea6675741ea24db197e8e09a8ddafdfa63"
+      "bytes": 15595,
+      "sha256": "201b573a88f81406d2b2cee1d597ef797fac27fd5f4ff089838508a61c15251c"
     },
     {
       "path": "reports/opportunities/catalysts_90d.json",
-      "bytes": 52037,
-      "sha256": "8fcc646df490e1e7adcf09b6cc9f5e5ef7faf39a91db2c7941a1ae9ce7a7934f"
+      "bytes": 53961,
+      "sha256": "585c3ea59b74d8b2cdba7cd856a808cba2e5cf1dc5faa60cb0b858a75dd75a6e"
     },
     {
       "path": "reports/opportunities/decision_intelligence_101.json",
-      "bytes": 12618,
-      "sha256": "191e5f1ef69f720d578310fe1de8dc3b5508b5dd5eaf232f6747f64f19818723"
+      "bytes": 14629,
+      "sha256": "ad04ed48ff4651ee856bb39f262400e35ba67a7913a2a0c4269643181007a8c4"
     },
     {
       "path": "reports/opportunities/decision_intelligence_101.part000.json",
-      "bytes": 79400,
-      "sha256": "70fbfeb1ef7505cfee9dfc44265b0b24969a43efdd3d651ebc8760a2cc81acc2"
+      "bytes": 76887,
+      "sha256": "331b1d12821f0f5cce3860716248bed181a2570b842b88c4782c7b75777b2e04"
     },
     {
       "path": "reports/opportunities/decision_intelligence_101.part001.json",
-      "bytes": 76153,
-      "sha256": "d40d771d684329f317649fbe4e220075a140b05048912b7cfc5b3c1f5ef8fd52"
+      "bytes": 55777,
+      "sha256": "b8bbddb22e1ec27f6bb10535ba6b34222cb305e0a6d1be6a39391a8208ca3aa0"
     },
     {
       "path": "reports/opportunities/decision_intelligence_101.part002.json",
-      "bytes": 82856,
-      "sha256": "460c77e1bbb191d1228a5c361e078ae5d4b71bef59990346f4ac47986e5bb8f5"
+      "bytes": 81910,
+      "sha256": "32f756c4d2fba6b9c57034f8a11c27fae43faf71e87aada0d727bfef3e2e5776"
     },
     {
       "path": "reports/opportunities/decision_intelligence_101.part003.json",
-      "bytes": 48395,
-      "sha256": "df4de2e939c5635d1e83f735d48af869bf007505c53b99d48ac4799acf2704fb"
+      "bytes": 50360,
+      "sha256": "02f836ffe8bebc87dcaf18e74e43fac749683ea6e6b7dde6f3f07526c93940d9"
     },
     {
       "path": "reports/opportunities/decision_intelligence_101.part004.json",
-      "bytes": 79428,
-      "sha256": "5c853cce5091506af7100d1f8d46c82fe0395f2c73b10dd1c85737512b3d1933"
+      "bytes": 66802,
+      "sha256": "dd512accdfb827e00e4078fe15c1fb1f2b7c950162b64202db93fcf347530cce"
+    },
+    {
+      "path": "reports/opportunities/decision_intelligence_101.part005.json",
+      "bytes": 73108,
+      "sha256": "8b99968af4b66a7952076a169cd9ec811aadcad9db6eb43003bc33b773c475b7"
     },
     {
       "path": "reports/opportunities/decision_journal_103.json",
-      "bytes": 11692,
-      "sha256": "012a182f3564a7948c17788c2eff6e9b4b3db72ffc3bb40067c270b25f0d44aa"
+      "bytes": 13657,
+      "sha256": "166e544d6f4d5939677e87c3c1aeb0abe6ab5d1191ebb516c502f6888e8d6f7f"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part000.json",
-      "bytes": 84684,
-      "sha256": "d0d5ce79c9be19759738f61304abba54bb89686101954379bee687aab0f820f6"
+      "bytes": 84646,
+      "sha256": "742c07639da64d72ee2d0a3be9cbcac82926e9f324fecb97737b03e5b4b4ac17"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part001.json",
-      "bytes": 84418,
-      "sha256": "df62c22c4b04baa8fc4f3fee750d14bbaa362ea69cbc25b170c3961b6004eaaa"
+      "bytes": 84729,
+      "sha256": "24ce533f6201249a4c5eec581de73caffefa6dfcbf9f34fc7cfee7f6ea902336"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part002.json",
-      "bytes": 84780,
-      "sha256": "9b5041d8a6959a3fbcea23efe2d61ddd25b7e7eaeda4771ccacb4d85b1289457"
+      "bytes": 83982,
+      "sha256": "569a91366329b21dd5e59e9ed4d5d4acd3a976ded7be7be5af53a7574db66cde"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part003.json",
-      "bytes": 84901,
-      "sha256": "4b011802b6b46e45c92dbbbede3a4d1af86f00d1eab3ec72dcc05c19c17fd8ee"
+      "bytes": 84634,
+      "sha256": "36ad610e9ad33a9ca1146c9d4ad7454af98b45e9035165349cc7c4e6d6e09710"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part004.json",
-      "bytes": 84538,
-      "sha256": "5de722bde90d4386fd403d70fb0b1eb35d5a344600378bc4cd270be63de40606"
+      "bytes": 84866,
+      "sha256": "c173877c9bc0717ea3d4e1368865441d199da3e492f129132b9c566ef0d1b50e"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part005.json",
-      "bytes": 84058,
-      "sha256": "6011160ac3939133a2a2391d30f57dbad689171bd7875202721acb52fbdb7da2"
+      "bytes": 83771,
+      "sha256": "d17e26bda4b5b98e39ae203aaa1f54bf94f60be208bac9d3028ee8c227289edd"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part006.json",
-      "bytes": 83837,
-      "sha256": "91dbcfd68b7ca80644fa17d2bc59fe7f5967c62d719e6327cd8572f401e92975"
+      "bytes": 84548,
+      "sha256": "9df11dba06638196d765f816c15ff0f287de08f4407419ebe0a82200a4a81b29"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part007.json",
-      "bytes": 84284,
-      "sha256": "d1c1fc1eb0a741d52154e0e0ab4a13d42bc45e5ced014a429987210bfcb1c330"
+      "bytes": 84573,
+      "sha256": "82f92660b34395588061a8cba9b29a562e0fa2f6af420c6192efd2e7ed0c7833"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part008.json",
-      "bytes": 84062,
-      "sha256": "67a83ffa0d66c4bd63cfa8daa700b3d762848d13278fcf0cd8d99af40c019f8f"
+      "bytes": 84764,
+      "sha256": "254e5f362d016ded1c122f870f89a5772c5b978c694c0e6d4f6519888ae1555f"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part009.json",
-      "bytes": 83939,
-      "sha256": "9503ea69937f158306283ea07ee963327791c356a80670d2f1a84bf2262312ba"
+      "bytes": 84934,
+      "sha256": "77815a00822bd651808be24d9fe001901a6dbabf8b2c974edb59742256039b6a"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part010.json",
-      "bytes": 84292,
-      "sha256": "e67556dc03ffb3024b4fed794232065a13f03e870997e9949df35f8cec9f5b08"
+      "bytes": 84517,
+      "sha256": "8aa886e042eab400bd9d66f220b67da25e60101c33c3db8e84ef2fa6882c8c17"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part011.json",
-      "bytes": 83923,
-      "sha256": "c936530b667d7de55cc07b0f503b6a704904713b8f8196f300ede10578b023e9"
+      "bytes": 84696,
+      "sha256": "0f66fc01d5a60481f5f59a770fa7eb8b741e4b221dd3f55f2920273cf73f6ada"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part012.json",
-      "bytes": 84722,
-      "sha256": "6885f4421710f8542ee4458567e992157c784cfd7ccc8ebc5d02fc1b7f48ef24"
+      "bytes": 84534,
+      "sha256": "e7b8d5b3197c4bcdb037bed392611cd88713085853a2b687b60d68bf439dd01a"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part013.json",
-      "bytes": 84860,
-      "sha256": "ff85965392c85a1ff80ebbe9c141ac9fcdbd97e4ba19ac1a5aec384c28f0e64f"
+      "bytes": 83934,
+      "sha256": "d4204deaa3f0656734beecfcd1a490dbee7fce68d567266f75ebfeba37382bce"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part014.json",
-      "bytes": 84327,
-      "sha256": "22122bf6529d2ea1a7f5d40b72eb067dfdfe79f3e6165d5cb710be30d27794bf"
+      "bytes": 84005,
+      "sha256": "b5d7c85d2a6d0367a4350fd9a838500b707900f0957aa9dc223b6d4e042e54f7"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part015.json",
-      "bytes": 84881,
-      "sha256": "3beb4e86daa1eaa2be288f7d911251e3811f967f17cf2a27f4db054313a48c72"
+      "bytes": 84497,
+      "sha256": "368c45edc5b4cddef8d2fcc00414e719c734eb92e8fbd5819a610ad063e03c05"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part016.json",
-      "bytes": 83739,
-      "sha256": "c74a60c967cd8d104f317f05835aab71f2d3ab33dfceed2a27e3da3164cf5ba3"
+      "bytes": 84893,
+      "sha256": "69e80dbc822e37f2f5432341c557bdf15386aab9ac628e1c6525f94f3f1b8966"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part017.json",
-      "bytes": 84937,
-      "sha256": "cf10d8c982d5e51ecc2eb69e84916de8e2119eafa8af8b642565afe78ae99da9"
+      "bytes": 84584,
+      "sha256": "afb2f6017a6a07bd16db99079aaa970928bf58427a0dd8c6a612ebc35b4c6104"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part018.json",
-      "bytes": 84345,
-      "sha256": "f5feb25935eed203eb6d7df6335f7b0f8e7c53eeb66097ef28c1ef1947d066fe"
+      "bytes": 84418,
+      "sha256": "95c2e2cc572876b3f28569b684d2fcfc670ec8b3ee41b6554bd7b2ee2b1539ca"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part019.json",
-      "bytes": 84469,
-      "sha256": "760b4e5c9705fcee577abdc3c3dad2ce48b6c07bc954e27c81a9610864e04f86"
+      "bytes": 83889,
+      "sha256": "1b513c3642752219cafb0a90222b49cceebdec92a0fd50cc6824d3c096920d8c"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part020.json",
-      "bytes": 84729,
-      "sha256": "433162e6c099034552f764974d014686123f8df15f223b993b23f3c14d3c3302"
+      "bytes": 84446,
+      "sha256": "5e4ea238c62f2ff47d3a383068fda71c51fddebfa0322cd8a6fc1b120ab662ac"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part021.json",
-      "bytes": 83939,
-      "sha256": "616c4585be15ffb4de585fefca6b64c4fd0a578302133d29cd86a1907300d8a5"
+      "bytes": 84262,
+      "sha256": "9c837deed5083a7791d6ba29873c64bab5084338cbc1baa2993ccf8e93ba8668"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part022.json",
-      "bytes": 84081,
-      "sha256": "648703f294220d91a66c3597d74fdf386fa8dbf449b6456f13faaaa138ffad9e"
+      "bytes": 84672,
+      "sha256": "baf7d0c567f73c12850f10f472846248c6fca58555d43a4ae715f844e7a853c2"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part023.json",
-      "bytes": 84028,
-      "sha256": "ce20f498ef40995c62301f74058b785c45eddc1fcc6c4e80cf9997fc10e66bef"
+      "bytes": 84126,
+      "sha256": "ca70107352a840cfb31a6ba910461f851097eba8f2d9b49d7c796655530e65a7"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part024.json",
-      "bytes": 84254,
-      "sha256": "1aabced241bd9eb0462deb1e36aec8e422f56f129d9347190333a0f2d62e2fcb"
+      "bytes": 84903,
+      "sha256": "c8e9a7817b754e50216b00d0cf5a04958ff5ef9f13e3746b8a23247d14b45439"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part025.json",
-      "bytes": 84104,
-      "sha256": "e6d129964229db7291ef4aac70cbd4c3c39ce2a919150e5e8524052accd615b0"
+      "bytes": 84058,
+      "sha256": "816a7620e1acf5ac72b9df062a7179bf8a69e9103ad41e2338dc0cd32aabb8fa"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part026.json",
-      "bytes": 84357,
-      "sha256": "dad2b30821d1331cc407698809a6bd9cb0d51286d86f7e7a0a81a59f7fdf6d01"
+      "bytes": 84782,
+      "sha256": "33fbb147007d521fdda843505207e3081d10623439d3b3cd75337c038e0d937d"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part027.json",
-      "bytes": 84220,
-      "sha256": "09a1956e380a20b60feebfd95ad0a9ae960103ff922ba856fcd9762691e8aff2"
+      "bytes": 84018,
+      "sha256": "8717e402cfe9811730a7e9f124cc968f36d60ff1a621ec1d9672bbb5826838fa"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part028.json",
-      "bytes": 84756,
-      "sha256": "f0862d2ed3d57ac41fe63ac0d190624f998fb5fc85e791614d64d1c179924977"
+      "bytes": 84559,
+      "sha256": "e24d1b5261fdd8bfb08d0b0cb377393686f5b0fc857d70959a7dfc0795ffed9c"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part029.json",
-      "bytes": 84014,
-      "sha256": "bf410d349582f3b6fb0c6412680210d04942927f76ddfb9f0e672bf1e4a58ee1"
+      "bytes": 84161,
+      "sha256": "b9526cdd297eaf14c31a2e8a64b8ef33a93ab7bff505a898d9b94a2ca9b5cca7"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part030.json",
-      "bytes": 84292,
-      "sha256": "9458d8bd9f9808d021bd5b7f89a83a84c7b32ebb1c29b4ece35f2d3aceeb900f"
+      "bytes": 84305,
+      "sha256": "37b91ac8cff1260cabdb3f617902196c98e884c738159883198612a01c9c425a"
     },
     {
       "path": "reports/opportunities/decision_journal_103.part031.json",
-      "bytes": 49997,
-      "sha256": "14ab12cfbe7e3d2c1572bef89519934014af3ed7761a94dfdf03e9312a72c29a"
+      "bytes": 84459,
+      "sha256": "fea3e934c8fc0e84a67bbd8a441d1e8529bc747de51758584bfe3f851851c953"
+    },
+    {
+      "path": "reports/opportunities/decision_journal_103.part032.json",
+      "bytes": 51097,
+      "sha256": "005d42a1d8f3f24acc03acfacb2dba2fc54473c7937f1c720fe54e4f693d729a"
     },
     {
       "path": "reports/opportunities/decision_observations_101.json",
-      "bytes": 10448,
-      "sha256": "dd4b034ef342f3bfdfd62881e9e0f438f601b0b0c72c6efc5879295141852e4b"
+      "bytes": 12372,
+      "sha256": "4afe6dca3adc62d1887a4dfdd67365b0e76a020cf86f9fb00bbea1da1e6ad3b8"
     },
     {
       "path": "reports/opportunities/execution_intelligence_104.json",
@@ -530,998 +591,1023 @@
     },
     {
       "path": "reports/opportunities/fast_entry_research.json",
-      "bytes": 10477,
-      "sha256": "b2c62e9e05716695b05e6144741de499c8e01dae18c580e416124cd3972146fb"
+      "bytes": 12401,
+      "sha256": "0e3189cdc48cf4f9a5bee19820f782121d7a45d5a2c1691f2d50fac850c6c491"
     },
     {
       "path": "reports/opportunities/fast_entry_research.part000.json",
-      "bytes": 84953,
-      "sha256": "9ce3ef832fb8c1cdb4e84457ac6b4a67ff7344c2a933e16d4b022503f160b545"
+      "bytes": 84802,
+      "sha256": "f23ca4a6ee51b6e694bb772d5aefa3c76af39c7ba6f0ae70d4f32bc558845e68"
     },
     {
       "path": "reports/opportunities/fast_entry_research.part001.json",
-      "bytes": 84464,
-      "sha256": "d397fb46102bb443772d6e608c2cbfd2b44a58f4fe38d222b660ff4449add99b"
+      "bytes": 84562,
+      "sha256": "24e9321b4a0a4972330ad6a9313d0c4a2aec28785ffffab496206fa058a50102"
     },
     {
       "path": "reports/opportunities/fast_entry_research.part002.json",
-      "bytes": 84541,
-      "sha256": "a4a76d8e36e7e80a1f82264de218d9bb56e7777e7611cbf5fd3b933c0fc90fd5"
+      "bytes": 84737,
+      "sha256": "17fc45ea21cf7c5a5c6b2c747155ef187290a9b9c3d8c6c396034fe3e4e6bf3e"
     },
     {
       "path": "reports/opportunities/fast_entry_research.part003.json",
-      "bytes": 67083,
-      "sha256": "b320a4704e2edbcdd981f314c3f258104919be666a09f2807a157535d38e3a92"
+      "bytes": 57088,
+      "sha256": "fae38702bc5d6fa332fd984b7184aa83c3c9abee996c515a1388c858dea7975e"
     },
     {
       "path": "reports/opportunities/global_discovery.json",
-      "bytes": 10580,
-      "sha256": "48e6c3f5f78c5394c0e3126469581d7d587fad5cc05a8b0542013444a46dbb40"
+      "bytes": 12467,
+      "sha256": "801b3b69b29b9eab76dacb883c267f00dd76e23dd2a42d7aecdf9652b518ca97"
     },
     {
       "path": "reports/opportunities/global_discovery.part000.json",
-      "bytes": 84872,
-      "sha256": "7be57776864d3bfc67cbdfb8c9b72e18442fcde8720eeea2d4a964ec91c61cd8"
+      "bytes": 84226,
+      "sha256": "255e6087b98babc4c2c09908a630260b8961e063575f598e54fafb6003713e29"
     },
     {
       "path": "reports/opportunities/global_discovery.part001.json",
-      "bytes": 84587,
-      "sha256": "b54247609fdcffc807808d0f85c41409d864195d28fd94153d8b65ab4cf9b587"
+      "bytes": 84498,
+      "sha256": "4f6e00ccede4c36a046ca52cda0db30d9877ee3db3546bc32ebd73521e672856"
     },
     {
       "path": "reports/opportunities/global_discovery.part002.json",
-      "bytes": 84521,
-      "sha256": "208f9157380c2d2d2b964fc170bf0074949632dafdda9461d03874718db768cf"
-    },
-    {
-      "path": "reports/opportunities/global_discovery.part003.json",
-      "bytes": 17983,
-      "sha256": "802777bdafdf1a3e9649393212808b1d88791425f1532d256f321532b750741d"
+      "bytes": 84175,
+      "sha256": "90b55768d4c9c3ab71e4602f10067e96f415b4d701afb1cfc66a85b9edf5076c"
     },
     {
       "path": "reports/opportunities/learning_103.json",
-      "bytes": 44678,
-      "sha256": "cbd6ec614edba3d168306bd80136330eb3e3cb53851c1b82e255365f14383483"
+      "bytes": 46602,
+      "sha256": "27f55b8c56977c272f33555fd81bb9fab9c92f3db9e32979c981d416b69e9a39"
     },
     {
       "path": "reports/opportunities/missed_opportunity_audits.json",
-      "bytes": 19831,
-      "sha256": "f7192be08bb39d0900b0c6d0072e3361cb0bc79900ed911fa07151c496f183ce"
+      "bytes": 21755,
+      "sha256": "c66e560a811c8b931c1fc711f4eed110eefb36c264313473b0b2f138a2188cdf"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.json",
-      "bytes": 20169,
-      "sha256": "63cedaf3d2436592dc772bcf752f71b5f214cc3e41ec38de40f18e2d93c009cd"
+      "bytes": 22393,
+      "sha256": "a18b74777f543f4c2cce1ce83259879fdfca4ddb239bf1c9eeee38bccaa077bc"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part000.json",
-      "bytes": 83672,
-      "sha256": "3b7681c65650179ea30cb02abc69831dbf238158dec75cc4b85fd361e55cb773"
+      "bytes": 84091,
+      "sha256": "4cfff028af4595b9028c355ec58694207df511d1a1f1f5ed6aa55ee63f7cc206"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part001.json",
-      "bytes": 84544,
-      "sha256": "37af014041c437fed40a7fe24e4e7def6248c2f5308cc7a47e78b9836334c27b"
+      "bytes": 84805,
+      "sha256": "62e9e8f4e5bf80425ba5cfdfaa2fc8934204f25fb4092c0bf99e34d446b85c84"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part002.json",
-      "bytes": 83669,
-      "sha256": "22acf2fbf7feff86936a01139e1b65325357e0e7b3daa784e4be0237e5c1bb09"
+      "bytes": 84168,
+      "sha256": "6a024149089f7d70dea049f0aa67f07eb334d4903bc935ccc1c3361f1f0c85b6"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part003.json",
-      "bytes": 83814,
-      "sha256": "1fe9a00f980ad598807f4b62c586c4f408f4b339f00f8f6fef748680d45b681b"
+      "bytes": 83542,
+      "sha256": "68f6985415ab84acb1e86432d23daca7b411c408c1876460478d55e093113861"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part004.json",
-      "bytes": 83951,
-      "sha256": "0b06b28dff8b382d45e715f45fcda195142f5fe4b8da7029d77c7d82bd55f20a"
+      "bytes": 84958,
+      "sha256": "729f559897cbef5a28a9a26feddfec86bcdf8798ec71cebd4b3d0f4f0a36e38c"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part005.json",
-      "bytes": 84986,
-      "sha256": "2a6be46b28771e4f716758afd3c25ff12d85effe1c681f01db0b8106fbaa0bc4"
+      "bytes": 84730,
+      "sha256": "aa1886f79cc612309d67bcf48124311502cb16c3a2ec3d25124b06556d0bc2a1"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part006.json",
-      "bytes": 84756,
-      "sha256": "66e0d2bef410d856245d4f928d7d5449c9131a7e95dd2aa7f6b4a3aea51c839e"
+      "bytes": 84719,
+      "sha256": "d7954655e0e991c569f7b4366cd104155b21c1379e0910381ff35e27cb7b1420"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part007.json",
-      "bytes": 84145,
-      "sha256": "2e95c678edfa3b80118c576b90d01d29cac233cd4f5db3b62d883a34ac057e18"
+      "bytes": 84325,
+      "sha256": "e1f1197616ab26128d1975c6fdd7ca7880a2f7f2ca920df7971573ab93a93d7e"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part008.json",
-      "bytes": 84181,
-      "sha256": "b2365c4e08a6652e634a320c6936487f720fe4bbe72cb079136dcc213ab33b66"
+      "bytes": 83978,
+      "sha256": "f266b41987814656e141f18dba22f7cdecb3d05f89e92fd163e3db1b44071ce4"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part009.json",
-      "bytes": 84766,
-      "sha256": "17098da4be0425c666fb3444f0b5dd72ffdb72b15e07ab1a4d03149ac7a78738"
+      "bytes": 84322,
+      "sha256": "4e2236ca97e9925417491d33bbf2915e47792dfe98c566af6a4e8f02fb39d6ad"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part010.json",
-      "bytes": 84238,
-      "sha256": "b4d30ffe9126019f27b4edbb88ed7e0f62589f1c04f3ee28bc96e94e9840bc0b"
+      "bytes": 84610,
+      "sha256": "dcc9400a8180174ab3e1d34f041e825daa1347309979a04360e7ef7757b64bdf"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part011.json",
-      "bytes": 84073,
-      "sha256": "ed245720377ccff5b90cad45e3e2eb935add7bad5a97fc2cf9f7fbbeadf0f003"
+      "bytes": 84979,
+      "sha256": "2d830996aeb25eaf1c691d42746a761cff3fa57bce2a4725227522beb6c4b282"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part012.json",
-      "bytes": 84422,
-      "sha256": "c4f2af55cdb567a11bc6325f887b3ea649ac2d0190da257f681217eca0d96996"
+      "bytes": 84308,
+      "sha256": "92e14ddb627ad96296c2a80645c3a79d774ffa8e0388e72ff04d52e1a71ce301"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part013.json",
-      "bytes": 83983,
-      "sha256": "212394115e5aaa7991b21a564ea53ab46fc58324c7a96072ed59b6142a6873ca"
+      "bytes": 84610,
+      "sha256": "97184c3070053c82ded714c3521212eb6e230c2f83ac8102ee6b72e3372f9251"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part014.json",
-      "bytes": 83758,
-      "sha256": "24e4e80ef27c9d9626f7ba275155022f82529de388385d7475e8bd3d75736e66"
+      "bytes": 84394,
+      "sha256": "708d0a619f1dcdcb21cf0b72f109470db680490a479e73a380fd0abe4042497b"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part015.json",
-      "bytes": 84997,
-      "sha256": "39bf2fef353b407fb4fd758a6547a756767f9eea12522a7b9861b46cca697137"
+      "bytes": 83999,
+      "sha256": "646b7c697bdd713a5325ede8bb2393239d752f6d231f08a5d8a7616d473ff447"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part016.json",
-      "bytes": 84392,
-      "sha256": "a009dc974f7ec17f864d6e6aa5ad50e0766ad41dbdb255bac74deba70cde4c97"
+      "bytes": 83900,
+      "sha256": "dbdfa45833bf8be71c773b7075dc1f1b4569104fcd796ec249c15753bbdae1dd"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part017.json",
-      "bytes": 83543,
-      "sha256": "eb39a9127769bf2c53cc6c2ccd1e77157fabda7d1cafb5a361a419be043dac76"
+      "bytes": 83914,
+      "sha256": "5f22464e5c8f21967cd116db32ba556e6b032b8982c167adc352d0f8fa3ff228"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part018.json",
-      "bytes": 83511,
-      "sha256": "e494f5766031e2fbbec0fadceb945720f10c8c2a5122f444a1714c34cf3ad8be"
+      "bytes": 83883,
+      "sha256": "da34bef18b7c78a01d49a878b7e59b4ba5aae80c1a4725d41fe9a22c00656f64"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part019.json",
-      "bytes": 84742,
-      "sha256": "0269cf56251ac44ab31e35f18de5f93dd21e09f7db0b32fa2b6ccd7e3de7922f"
+      "bytes": 84357,
+      "sha256": "1a39b78ca25af61fa74a9cac83f6f9c3bbf24d108ebc4b5abf30caf6afcf51ba"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part020.json",
-      "bytes": 84309,
-      "sha256": "68546b76c4570d88aad31eb7fd019fded0416400856d30990b12c5a0216e11bf"
+      "bytes": 84863,
+      "sha256": "494cb7fad53990e4ab573fdfe6025e9688a0c92ea823aa100222efcb58fb0bfa"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part021.json",
-      "bytes": 84583,
-      "sha256": "29c6216b1d8da16e143a3575b3b1838e0a370bf22165c0cf224a40d42ad3f5b8"
+      "bytes": 83981,
+      "sha256": "a9434aae2a13ee94bcc11c8bfcedf78c5007776dcd01a861da6b960a4e9d86ae"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part022.json",
-      "bytes": 84193,
-      "sha256": "811c042c0570b6635915a310487f43f4625e79ad82fb7287be473049e454a770"
+      "bytes": 84151,
+      "sha256": "29c77ac69efa28bebd519881e9e23d398ccbd10893120135631d576488151c92"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part023.json",
-      "bytes": 84921,
-      "sha256": "bb88e7015ed53750d24917259552cbb1a1a59c9ef19d0bce67bd97815084226b"
+      "bytes": 84186,
+      "sha256": "c1f8eefed36bc3ec0dd4bd4403ac0ba9ec5f7edf8f7400399fc3bf2b7e4c42e7"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part024.json",
-      "bytes": 83811,
-      "sha256": "54de8b714c3d1271474b0ff9743dc2ad6e117f82438ca5f9e4af00b4294e3547"
+      "bytes": 84781,
+      "sha256": "9f3eae15c060b495a6471e1244c572dbbc5179d933b098d6a9e3aa64dc9fdae2"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part025.json",
-      "bytes": 83832,
-      "sha256": "cb95c2a2fe6f264f88945e0225bd8e9e0ba95077c6e246ee91a00013969e5a4b"
+      "bytes": 84007,
+      "sha256": "d9f53771b2971abcc064ee3000facf0c5594d253a3a60d31aec1526765a32db4"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part026.json",
-      "bytes": 83646,
-      "sha256": "7de3d17ac22448855f6a0a7ee594b9d48e18634a6d43bd4e3638733b24c2b790"
+      "bytes": 84822,
+      "sha256": "f9b7cfe0905899216bd2f67beb2d807fd2019fb0bf1e9308d6f55df004754b70"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part027.json",
-      "bytes": 84470,
-      "sha256": "f6023698a097bcf7fbbd5a863006ed7dca5ebadf074393363388a6b0d6d77cdd"
+      "bytes": 83745,
+      "sha256": "f0e7bfe6fc1627521c81a64f8c9d60876acb67221f98038c6bfc8b1aa7075f2b"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part028.json",
-      "bytes": 84886,
-      "sha256": "94b42b63ef08873d7f070f505b759a3c803bfb7cdd4fde053f5ae18dda4d9b0a"
+      "bytes": 84589,
+      "sha256": "f66839af0c2263a46ae3bf7ecb674fe5d0e04121c57d966f826fb2c071ccfd94"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part029.json",
-      "bytes": 84204,
-      "sha256": "75d126559eed016e5cd8f6890005225902ca20c01cde974b85f31c2fe852afff"
+      "bytes": 84692,
+      "sha256": "4cd1413b7e965be37137c57bf80db0199cac0f22faf97227bedefbc48c0251ab"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part030.json",
-      "bytes": 84128,
-      "sha256": "e5f20702d822074b7afb7930f0df65f87dac9ed06cf9b19304938e9e47ef85bc"
+      "bytes": 84359,
+      "sha256": "cdcfafe543f13153a90fe339d6e3e707d49edb39023743dd8f5be43c1cc0e49c"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part031.json",
-      "bytes": 84218,
-      "sha256": "5945404ef5b4a0e92b6071f656fe4fe4fca530d29e80ae836602a01ada73ef91"
+      "bytes": 84530,
+      "sha256": "02ee74523335847ec4b7db548bc20a4b2070f782cd2a51611c74b2fdf748180d"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part032.json",
-      "bytes": 84598,
-      "sha256": "f43389ab74d03084505b2a16e5adeffc9c108ae33d0c5d7a96f9e9dbdc4bf67f"
+      "bytes": 84707,
+      "sha256": "25fdf83b30900393dc05c242f9f875a4b4ff79adc4d10bc95767612a3da3ac2a"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part033.json",
-      "bytes": 84627,
-      "sha256": "5c3c633ef49a60b6d9dc58f73ca0e646004263eb3e6f885ee5c397696d9baf5a"
+      "bytes": 84894,
+      "sha256": "fc0495d7f18b9b3f7a4f7696b926b53740eb3945a3efd7afbb9e689025823dac"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part034.json",
-      "bytes": 84400,
-      "sha256": "a101c376d6486c027eb9bc62f3d26fcda5d4bbcfd11111c4e23af8398a76bc56"
+      "bytes": 84629,
+      "sha256": "0fd1113f1c118399dfd465dc2b4763ee09e8876daf76cbec13ee960f420d47e9"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part035.json",
-      "bytes": 84236,
-      "sha256": "465f341c6bd0fa40c651cac69ec76c9c095e41c4bfc650b651cc501cf43092a8"
+      "bytes": 83838,
+      "sha256": "c007016ae54386a5e0996c531e377b119afc6270757eae6f55ec511abfdaca51"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part036.json",
-      "bytes": 83747,
-      "sha256": "f7fd733b7b3fafaab6122a5722985fba48ecc5c6c59efc65dfd038f2d83649b8"
+      "bytes": 84883,
+      "sha256": "f384fb73a751dd522f3fb2164f3e15b4dd0c56cfece22557f2bd0a48df388dba"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part037.json",
-      "bytes": 84008,
-      "sha256": "b6c996be50fe95c49f80ce3eab7f949b4089d980f19c6f769217f4041f6da2b7"
+      "bytes": 84266,
+      "sha256": "c80c645534d8bbaf4cc4d6401026b5f3a71a6d715f0314ab3b2e1256a2114929"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part038.json",
-      "bytes": 84091,
-      "sha256": "bfeef9dcfd3eba0e8dce22443120d2f11cd034591edcb06eca7f6a7545889a03"
+      "bytes": 84540,
+      "sha256": "6eb0b7d0739434580dd0cca9987366f72b41cae662d5459ca3e91ebe337c0379"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part039.json",
-      "bytes": 84069,
-      "sha256": "918093c5822fc398f872dec1bfdb82b79aaa22713fb4f61b3e460e1ee9d348f5"
+      "bytes": 84577,
+      "sha256": "0fcec87d22520972a14e5c4afd403d275fadf6f48590c31a5ea6d768a55ce0a3"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part040.json",
-      "bytes": 84871,
-      "sha256": "0779d4971aeeb5f10bdaa247592152e07cd20647e5ac1766130ffcd5ba060c08"
+      "bytes": 83823,
+      "sha256": "00f9d223bb61fdbcf3275874a4c389025d9e3f717a0b3c0b6853ce2cdca0e286"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part041.json",
-      "bytes": 84416,
-      "sha256": "9c7942ca105145a7ae7faa5bcbae48b58c6f145c472cbf296251c504c861710c"
+      "bytes": 84176,
+      "sha256": "f4d20435601c553b9b12484ae09badefcaa015a2e9cd323254ea0b9451a8d0c4"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part042.json",
-      "bytes": 84219,
-      "sha256": "c2f04993ae94b9222d5eef53d53fa832bb4fdcfd35d8315e09a1119e05372bca"
+      "bytes": 83688,
+      "sha256": "3d56a2dd497afae95179bf39b4ab0f87b7cdcd9ba9ddcd1a095ee0165dc0dc96"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part043.json",
-      "bytes": 84331,
-      "sha256": "6c8658f1240962f36e6f2e3bec3170305f6023785a511d81c2582046255c4314"
+      "bytes": 83872,
+      "sha256": "7ad6697ad2ae4bdc86b494c22e65bb760710fcae8355854abe21815563b36a6a"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part044.json",
-      "bytes": 83817,
-      "sha256": "43046df1b72f6c5150df622a261eb621983dafcee4e79181d0e8b840fe225724"
+      "bytes": 84514,
+      "sha256": "4c1995fd8e704b75ebf54ae7e85433a8866c9e5e589d38304c5dc4ce0a0f68fc"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part045.json",
-      "bytes": 84371,
-      "sha256": "f5d19f2aec2d3221df4f2e5819604aa660ee51b35740f81098faa56f9d684d8e"
+      "bytes": 84796,
+      "sha256": "c869730eb86b2c598248b861feb4957aed80551e35fb193bdd278085d188d8fe"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part046.json",
-      "bytes": 84224,
-      "sha256": "0f9c0a087bf1fb81cab545d1827bd1995ff2a92dcb51ab9a10bf07af4a893e89"
+      "bytes": 84712,
+      "sha256": "ba20a63c6f69df63bf6d47ea39965de828469d4848c815cc9665eab82fdd769e"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part047.json",
-      "bytes": 83860,
-      "sha256": "6c394f3605dca7859b4b5480d64f6a2dcfcfb3d1e072374c81b39df9c186f67d"
+      "bytes": 84869,
+      "sha256": "b9ec43eee6c0b1ec894ae117f99dc28ccd405057971ad6d05010f4b5dbaeed3e"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part048.json",
-      "bytes": 84806,
-      "sha256": "91abc2f986f9a1ff7dd2e777ee2eb3ea836d42ad439857a05543bd4449564925"
+      "bytes": 83936,
+      "sha256": "9b5d02265e832d560d4d82aa59220b56341771a7904c74b4428cfa0643467525"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part049.json",
-      "bytes": 84085,
-      "sha256": "16d71433704ac71917082ee65d79eb44a43e89c83527f1900ade56ce5167a976"
+      "bytes": 83830,
+      "sha256": "0be4fc2f2a5d7c460411eeff4a3b10e7b100d613ec2343f722c5456d2240355b"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part050.json",
-      "bytes": 84134,
-      "sha256": "f1ebb5d38a17acdd6b22518521ef11429cad325c1b9e0deee8a63e83ebdaee41"
+      "bytes": 83934,
+      "sha256": "66f989f01bece5b4c2480f78a97523d9a3ff904b81ac9bff2ba9cb65f5ce27e7"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part051.json",
-      "bytes": 84974,
-      "sha256": "208e0c1259baddbafce1f6f17cd3cca111e64980980abe5bc86bf2361458e2ab"
+      "bytes": 84531,
+      "sha256": "9768df9abd02cef2a4dab51153a576978e0ef94cd07aece39e4c9973e474ee18"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part052.json",
-      "bytes": 84166,
-      "sha256": "1337427109c81ac07e1cf81dd1c2c854d04f3e66789c3b109f2b0daf42e1e2c1"
+      "bytes": 84740,
+      "sha256": "fa93c3025f036d56a566a092a9bb5d57a946e827b8942b3d8ff66679cbd15683"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part053.json",
-      "bytes": 84642,
-      "sha256": "671b7486b230a50e36eb37e88a18f122e30695896c2595a2f2f798ddd1c67069"
+      "bytes": 84893,
+      "sha256": "dfd9123a4eef5f3b33e1c2589a8be2a172ba483c923639bae08e0a3ed0f19cdf"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part054.json",
-      "bytes": 84743,
-      "sha256": "41f872e55a597034a8dac54a47fbef736ffb9ce0f8102f83e819f04a83d4281c"
+      "bytes": 84799,
+      "sha256": "29ebdd98825c781eef91076e60556a6066c830ec5708ce7ae3c7ba6524cab911"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part055.json",
-      "bytes": 83795,
-      "sha256": "20d87d21e3798203a5584404c72daa397ad23dc1e594c0d7ad35a10877b8710b"
+      "bytes": 83827,
+      "sha256": "859940698886062e3d05bfcdcd3d74333c5660911395b178b1b740dff99902d1"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part056.json",
-      "bytes": 83878,
-      "sha256": "8732c39185492de5e929977c717b964fb6eee975b843110c964fbfcadeb5fba8"
+      "bytes": 84390,
+      "sha256": "ec55be7444e4ea09c6bcb3b686e93421634a31a792e0e9e971cd60325f12ab90"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part057.json",
-      "bytes": 84384,
-      "sha256": "c782bd2aba63fe4ad263b4245200458b638729c75c2eb8847e8609669f72deb9"
+      "bytes": 84102,
+      "sha256": "626c3acdb4110dd179f61b3574372c83f291e569c546ce95f35459c2a6f82524"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part058.json",
-      "bytes": 84916,
-      "sha256": "72b85e2990ccfe7c95a224c33bc47b00179a25d60d92bc1aaaf40e0957cb294e"
+      "bytes": 84801,
+      "sha256": "8780c825cf352020130ed2332f271c33024edfca1662a268bee9bbd57d87d62d"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part059.json",
-      "bytes": 83942,
-      "sha256": "fade9a7c4154127138d01aacd2fdd737b86bd865454c973b35f054906993bad6"
+      "bytes": 84690,
+      "sha256": "2681e1d618390b9627f7e557639f9b5578800c50ff3f3038ff1f95dd7256c2be"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part060.json",
-      "bytes": 84371,
-      "sha256": "a47607124eac38bdf5547b3a73bbf9f0f589069bdec7bb5dc28e70c28439bd88"
+      "bytes": 84927,
+      "sha256": "8b242712db2860142a7ed43147db9ca1819e3d4774277f16d8ad10748b7ddd34"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part061.json",
-      "bytes": 84618,
-      "sha256": "493d39aed766f9284fbfe01a0084501699d4f0f45211dc646c09b28b83d2af79"
+      "bytes": 84054,
+      "sha256": "203ca5faabe601b110a05c31441bd4b310dcb76c25514c5326d439615c5458bf"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part062.json",
-      "bytes": 84193,
-      "sha256": "eb8fb31a8cfb8e5558d274535f05db86834256989a528b8817098e36f17fe1a8"
+      "bytes": 84991,
+      "sha256": "8cefde17f2873947a764a862aeb2d903aa1319371fc3751ca39bcbc3488aed86"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part063.json",
-      "bytes": 84341,
-      "sha256": "46dd85852d2f328a2db9f04e74e8d980cb1bb54fa617bbd3e38efd279edc0d16"
+      "bytes": 84836,
+      "sha256": "5320b97aa6dd69a5c8dcee903ff65666bf89557d62aba69359621bbc641b1fcc"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part064.json",
-      "bytes": 84452,
-      "sha256": "68ec2702f2a1c13df6d1eb44429739eb2305519662cc38cff1b7327434bdb6b8"
+      "bytes": 84698,
+      "sha256": "67eed65dc418adaa95d6260ed9c7e0b1a45c1a119ddec89be8b31561d57cb3b7"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part065.json",
-      "bytes": 84796,
-      "sha256": "f95c567752d046ee11f8181e0387c5b612c03219d7964907a2f5a680f948f23d"
+      "bytes": 84457,
+      "sha256": "cefa78cf23acb9a5032f9756f38f1f3fe90c995b1051c37c8b922832d3a5248d"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part066.json",
-      "bytes": 82806,
-      "sha256": "d4f6649cae275a100b26bb5b7c40b15ad6111f9e727c1e287b0120d573039f58"
+      "bytes": 84433,
+      "sha256": "2e422d3c02b59ddeb66436db3fc149bb877c00a30e02b322743aa2d9095216ca"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part067.json",
-      "bytes": 84188,
-      "sha256": "49bb95e0847dcf3c120519d99f48534f26ad7728d56b122bd85ff555eee040b4"
+      "bytes": 84331,
+      "sha256": "d1cc2d07b537fa290b7b65a8c42eed325c5b1d055b25f4b956ca73fb4b83bd0a"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part068.json",
-      "bytes": 84789,
-      "sha256": "efcc0f5e23aab88a5b5bed580d4b85266399f1b264b32236c864feb364483d1d"
+      "bytes": 83925,
+      "sha256": "9ef02a022573eea34a6fe2d1b15e447c81ea2f9746ac62f3a324e93f4a227141"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part069.json",
-      "bytes": 84175,
-      "sha256": "0752219cf81f99aa1e1843c6cf346fbe3d5bf02700ad21c2d91d7721200e59ad"
+      "bytes": 84165,
+      "sha256": "9432fc41baae0ce02a4041d8c130d52e5f5c819c8dca2078ebcfce2c64b64b27"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part070.json",
-      "bytes": 84595,
-      "sha256": "33d196941141e7058fec6aff899ba13183c74e8a7fe7511f67b9cd2870d8a45c"
+      "bytes": 84979,
+      "sha256": "3cb069818bee46478f622412aa21449e9a427af3d3a44cd69bf80354b0bec930"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part071.json",
-      "bytes": 84426,
-      "sha256": "f5b994ef0929fb5f1748b6f674d9182d184ae18b5305ca8a5a456b583a78797f"
+      "bytes": 84396,
+      "sha256": "c391fb5a2b8ff298e90a59c72fc14eeabc73b4ed0935d782d6c929c36dddd7de"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part072.json",
-      "bytes": 83769,
-      "sha256": "55ae6da964ff3821fe10ed51227556bc657bf1f7d2a76c823f067cd7440ced58"
+      "bytes": 84828,
+      "sha256": "23f7641481745251f9e85137842937145f6830dfe904fa4370f9c7e90be0664c"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part073.json",
-      "bytes": 83795,
-      "sha256": "270ddd87743c2cbc613ed739ab68cc408205cec5c52c848ced235db343763c94"
+      "bytes": 83721,
+      "sha256": "71fae9f6b63609d17bd5c50b6a086318ebda0ead3ce693a287ce0632eaa54b0c"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part074.json",
-      "bytes": 83853,
-      "sha256": "e99fd2ecb6b5800ca48f5847292e183f6c07ff83ae361b6484d67d22d5362a85"
+      "bytes": 83673,
+      "sha256": "f4c2b3135b2ff792fc28e2d45253de35f20d0049b96120efdd00984763370134"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part075.json",
-      "bytes": 84304,
-      "sha256": "eb1275a30489d238f68dcf70c6c23910dbe76b5d62829b17b365a7f435107174"
+      "bytes": 83913,
+      "sha256": "48e68961c92d06678411b279d025f839fe561f5a29d473b938c02571439d7518"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part076.json",
-      "bytes": 83808,
-      "sha256": "49e547c15581f7c736cb591201a01efe9ad97ad9e8af4811d4dfb9a044030201"
+      "bytes": 83817,
+      "sha256": "e1da664293564600276570e1b772f1bcadbd68a368536f8f6bf310ce0670cd60"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part077.json",
-      "bytes": 84571,
-      "sha256": "ba752115312b127e0a50f51d5cde9265d98168216e1f54faa3208098c73c501f"
+      "bytes": 84257,
+      "sha256": "07b2e9fd3c4a044f356c5244739974c2a51db7e4aa2d525e2d24100633cbd345"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part078.json",
-      "bytes": 84457,
-      "sha256": "cc4af1960a56e30cd091420f2f8a801aaf1b45fedb979aaa4e968f36fb0e8049"
+      "bytes": 84578,
+      "sha256": "a4b8a7c251327039e5468a64baad27c97cfbb4cdb5d28682c09e2f8a2d6585bc"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part079.json",
-      "bytes": 84070,
-      "sha256": "6a738fe2fadb7578443aaa2c956b061ca470e5285b09b1d14ebec91825ffdf69"
+      "bytes": 84845,
+      "sha256": "91fbb8c2773ea9d7fedc42492d01acacd5fb289494bc1da8f7980d3ecdd1625d"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part080.json",
-      "bytes": 84641,
-      "sha256": "925e45a12bbd0408974aa506f37d7b74d8ef6e101cdc88f1a03778e8d2d9a37d"
+      "bytes": 84373,
+      "sha256": "302c641b57a1052f27a6ca93945aebba9c4cab1c4ce5777aa13eb6b7177cb834"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part081.json",
-      "bytes": 84628,
-      "sha256": "40c323887a0209ac305f1702e063d3057e6821fbd21efa30f75de1847677680a"
+      "bytes": 84434,
+      "sha256": "989fa315e26eea9f74c7e94a113ae080f94ccfd4a9be2e1c806e65f7fd635f2e"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part082.json",
-      "bytes": 84508,
-      "sha256": "f5e5f8ab0056a026fdc51479df8142f1e2094a5f052e2af3cfb9eab788b310d2"
+      "bytes": 83991,
+      "sha256": "bcfad3c71b0d85cbda5fbb65597b028e468cb8421598b2d047e76b7587e3e53f"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part083.json",
-      "bytes": 83775,
-      "sha256": "1afaa8710f001cbddf3203f5e9ddc073f335cb4948ef7beb8962227a8b654852"
+      "bytes": 84091,
+      "sha256": "2ed8f475bd79f5d791062ec814b86d282af23d302afc494b328aacbffe4a3017"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part084.json",
-      "bytes": 84026,
-      "sha256": "947ddea98ee957cb3356d6fa6ca7feadc617c7178553c44b469bd9166911a8a2"
+      "bytes": 84386,
+      "sha256": "398ed838fb5ac907ea15f98766ad4c63d9f3cd30143555ec3c62ea8518c7e99c"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part085.json",
-      "bytes": 84574,
-      "sha256": "4d5fe9e7c554800b4f2d4084dd703155ecce3bd25873a9952d59e125dc008092"
+      "bytes": 84136,
+      "sha256": "11df77f0525648e2b84558fc853e3113b5d86181747df7cad0203de001882cfb"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part086.json",
-      "bytes": 84489,
-      "sha256": "91b1f2c6f12ab65e55975aeb049e1f5c86f0f4ecdbf24059931816d7d811c438"
+      "bytes": 84246,
+      "sha256": "d70fb938989741bf2af958dc2973b04982fcec205cb06e40da1266a0e9a0ec4c"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part087.json",
-      "bytes": 84895,
-      "sha256": "111ad27d025ef554682d3245494b677fda4dd83750dac87234c30ecd6abdf4d9"
+      "bytes": 84677,
+      "sha256": "e74053593330a2993e3fbd5b3441d9373bb4327da7219a25de52340bfe473440"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part088.json",
-      "bytes": 83828,
-      "sha256": "f8dbb4be6e7348a09509e24aa59bfe347eb3c4a19452e8792974e6aac03cecc5"
+      "bytes": 84245,
+      "sha256": "f8cc24e20460678ef194a0952ad08b24768abf87d2daed3dfdb92a75041f6fed"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part089.json",
-      "bytes": 84836,
-      "sha256": "1203f6c414abe16690e8df2cf3ba230a50c44275e07337e0f79b2aba6454e2df"
+      "bytes": 84645,
+      "sha256": "62ce9433fc5d0d66b36c039d3783a5d074032726c7e8d25b1dfad44fad07fede"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part090.json",
-      "bytes": 83900,
-      "sha256": "501dcd50609337a1886d1eeffd7974e80a69b9eabe5fa9b8d7d521a981f2b511"
+      "bytes": 84079,
+      "sha256": "0b9f0b8411a6912c3203be5fd45921aa777969c99bfaaa5fe7e781f3f2cb78fe"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part091.json",
-      "bytes": 84770,
-      "sha256": "33d5db5c70bd03323dc9095bb214f6906ae024041cb95e5b42060b2b08898599"
+      "bytes": 84303,
+      "sha256": "9bafb9826610c4120ffe2b07da79cd95d70d6bdee52abf045d6430277d37dc40"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part092.json",
-      "bytes": 84790,
-      "sha256": "ad7c68cc125a623cdb331066c98b4d99cc95260d5381916285596c3486bac722"
+      "bytes": 83811,
+      "sha256": "104c9b4a441ad2625f6ea836e98a025f969c242296a4857618201d4b34c4dfbe"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part093.json",
-      "bytes": 84664,
-      "sha256": "444049d3f7b3312ef8cc4297d4bcf56f85c04b9aaac311e0099d2345c4b108fb"
+      "bytes": 84390,
+      "sha256": "1ebeb2dd4ff06271fcc1e0ea6bdac52e81e7d6604f967ad7185795644b9119f4"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part094.json",
-      "bytes": 84063,
-      "sha256": "4feb2c84a281b2f6a6c71828a005cd237dd84a94db8f8381fc2f918b47e3268e"
+      "bytes": 84039,
+      "sha256": "f15ccdaa67eb7cfcdf1dcf6dda1b1949a9c8579281f6b6f042f48550ac209bf7"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part095.json",
-      "bytes": 84098,
-      "sha256": "cb438615634534be2e67e1ccee60ce80df236fb02a67f7835b7c70ab8218a79b"
+      "bytes": 84385,
+      "sha256": "7c3b49c6e93c856b45550a232d964b5a34c31d06c2c2eee52fd50aa2d22ebd87"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part096.json",
-      "bytes": 84114,
-      "sha256": "d6cd62e8a7f9c81a10cbe10c6afbab303206554fd7d45bd20c8c8ea3ffc62c7a"
+      "bytes": 84363,
+      "sha256": "7a4c78ce36bc14c444d88cc4a829b9504b99c01c1aca3e3adb4ef6088b61020f"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part097.json",
-      "bytes": 83889,
-      "sha256": "fdf18605b274f988c52ff654098fae5c0e7b7f6b96c03ba76b306f2194fdb993"
+      "bytes": 84578,
+      "sha256": "88766cca09c0290788b09dcf13c23bc4f846ac0a7dfd3dc8db5bb1debd37fd47"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part098.json",
-      "bytes": 84336,
-      "sha256": "b300b1a8a1417a1d075952dc36478891d115798c89ac6dc8a4ee90064d2f9309"
+      "bytes": 84753,
+      "sha256": "0e8a3289ec05bc6954918291c48ecdf74e3893511a5f6140d20516b619e82fe5"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part099.json",
-      "bytes": 83656,
-      "sha256": "d7ff8dbcbab41c14778732cb1f1e25455d64206a1fbac1291c131c42bd041f0f"
+      "bytes": 83839,
+      "sha256": "4f72e1e2d71beb9d5465b256b6f9d18edcb35f5793f7e2d4bb951a42006447ea"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part100.json",
-      "bytes": 84302,
-      "sha256": "a8923ba965d3ee5427ca921767e5fa6499c2829af055830448487f26635eda4c"
+      "bytes": 84740,
+      "sha256": "8fa726ccc4194e78a5335feba5834413fbcdcb670ba555f7053242f5c2c584fb"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part101.json",
-      "bytes": 84878,
-      "sha256": "5b46185ae454adfb4bff9c2621697b347b2b11378197c88bc0a62e813cbe8ed5"
+      "bytes": 84727,
+      "sha256": "8d3642974175a818092707d63f2f1106cd93c5dc282b77cc4f9e4d34d2e35ac7"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part102.json",
-      "bytes": 84250,
-      "sha256": "0f102e3a87a3bc651cd3692a15f39188a0ce0f3f09bd3393cb304c9db2d02ce2"
+      "bytes": 84566,
+      "sha256": "e0c609409c5310dde1f6ce805a794e612dc71ef38379187550a3a9cc6efc8ede"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part103.json",
-      "bytes": 84172,
-      "sha256": "b639ef82d908e1c55612c3cdfea385269efa67a0644dc4b5f9c7f4db028e1d01"
+      "bytes": 83942,
+      "sha256": "230d52a53b214a744c47070a218600ff532f19a55e475d6aa34027bbd98de1b9"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part104.json",
-      "bytes": 84771,
-      "sha256": "b4e980f4c4d9b17d0f1119ffcd8bd0615ba4654383734cbc4717bcfd82233b96"
+      "bytes": 84118,
+      "sha256": "07760c197233456b76bcadc3f8689217d6141ecf4a0a3ab634046d1b8895e320"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part105.json",
-      "bytes": 84527,
-      "sha256": "8cfab0c55d58c57b09e2b42a885c35de08e5496a3d8d4dd0bc728f4fe5ce93d2"
+      "bytes": 83834,
+      "sha256": "bb23bdea189c38349b0368737e11c25fbbecb1e98904d3bacf6aed981249ba34"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part106.json",
-      "bytes": 83879,
-      "sha256": "b52a8184f7615f6bfc0b7f4412f6c5879da12acb7e5e859ba8cbd32da637b6d4"
+      "bytes": 83779,
+      "sha256": "91800c7f961e811b5524c691b38d039018a15481fd2765bd23ab620885c2ce48"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part107.json",
-      "bytes": 84581,
-      "sha256": "4ea3ff4d171f2530ff4156eebffb62c34855f21e82aaab0033009096e6437ccd"
+      "bytes": 84317,
+      "sha256": "f23ecf4b9d93f6027041c6a7cc3a5ff3fe508ed27ad8b767c60203f434914076"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part108.json",
-      "bytes": 84769,
-      "sha256": "39ac1603c81d7fad67de8c99ec0b6d2bebc69f5d73dcc437e7f3d070cf4a7bd6"
+      "bytes": 83923,
+      "sha256": "e2e5e97e82fc90bb84612cb06e220f0354ff613018f7b7f2eb26ab91917187e7"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part109.json",
-      "bytes": 84734,
-      "sha256": "0400579f8b783d1ba535f63b88c3f5167fa501b6b16ff300f2d33ecd3a930dc3"
+      "bytes": 84208,
+      "sha256": "5e8a3b8623d731156dc94a804f91757c01253c8022c8e4763ad30c554ac68cd4"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part110.json",
-      "bytes": 84788,
-      "sha256": "2b2ea869d70959c6e61afd750b563f03ee9e070b2b269566c459d4714c9a9e84"
+      "bytes": 83886,
+      "sha256": "4f108b6c2debf57859574b47d7745ba07b753576aae89be1db9718cbd7fb5ad5"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part111.json",
-      "bytes": 84040,
-      "sha256": "8c8545d181bca84ffb378154352f0204b2a80aa9c8c4cd61e6a505f95f8e9464"
+      "bytes": 84517,
+      "sha256": "094f732d608627d97acb74bc52776ba49404d8a2430f95d46c5ea5fa2f28b62e"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part112.json",
-      "bytes": 84722,
-      "sha256": "ee75c3ebab681d15c39278cbdc66fee73ab105f76dccb05fc8d5020d6420db67"
+      "bytes": 84811,
+      "sha256": "f05dba0b20f7fe3faa50154621c37fb2e933878364208c573b2498c5021dec6c"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part113.json",
-      "bytes": 84523,
-      "sha256": "da8f6e9f0bc0ead9624b9505476c7f713193d31c34f4cc9a1b8eb2790ba9990a"
+      "bytes": 84450,
+      "sha256": "d6f49bf44b4d3696f1486b356ac664a2de60817262d7d243b8dfaaa5737d0b19"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part114.json",
-      "bytes": 83740,
-      "sha256": "9426494adb0905fe2d6955fa40b0d39bd0c73153957c1f6ae3fc9924621a0734"
+      "bytes": 83989,
+      "sha256": "726a6a28e73a1cbae5b8984c12f789be1f0ec67f970b4b2504c5f5b16082417f"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part115.json",
-      "bytes": 84294,
-      "sha256": "02193acb479da43ba1db0623dbd8e37103b8253c91794d1fd2d7bd9aeb33dd0b"
+      "bytes": 84641,
+      "sha256": "e9833f815e9d20feb4c0fe91f800b1bcd34024f3afb5625f7610bb88a32da24f"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part116.json",
-      "bytes": 83984,
-      "sha256": "9caee9f0a0cbbb1d4b0183ffcbdff4e3ae021b5735bfb9894c28e1d0da8463c0"
+      "bytes": 83861,
+      "sha256": "10dd23097a1f7bb7ad2d5b61dc6f1a1aff9d4bcc0014fc8190296f4d94ce2ad2"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part117.json",
-      "bytes": 84790,
-      "sha256": "198e4062ed9efa551f56c8c7c8137e0b7458588ba67d154bae7fd071e269cc33"
+      "bytes": 84197,
+      "sha256": "605abaaebe8db201265abb6d674ff14e8f3edeb6302868a643af16b1f925adcb"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part118.json",
-      "bytes": 83479,
-      "sha256": "efce5c6b414f5c153c9f15574a4b349f8619e0f31690d15a7c202688d94c13b9"
+      "bytes": 84838,
+      "sha256": "4878c99b5063ac4348fa5470d1f80cab50195dd5ab5a669c2f78ce85b24e72a3"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part119.json",
-      "bytes": 84769,
-      "sha256": "c7fda7cf755e39f63e55303ffb7baf45c22573264599cc2fc6e5d79d8369090f"
+      "bytes": 84471,
+      "sha256": "423669827a9be42b0989347ded9ef1b0d0091f6f9b2185c36f7236dd07439587"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part120.json",
-      "bytes": 83907,
-      "sha256": "913865117e5504ddf8dfca65fd17b423183ba34c83a0897d8215c800651f0ed1"
+      "bytes": 84010,
+      "sha256": "d94c192a76723b2f0ab27dbad09615347aba38f985cfb190e61b993f955df0c1"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part121.json",
-      "bytes": 84450,
-      "sha256": "06c33186e87e621c6bba495ef9d8a6fca48aa0e525c2edee71050aef1931db84"
+      "bytes": 84076,
+      "sha256": "8228fff2ed74af39b1a8eeaa0f890253737be128c2577ac85b03d610b74c3a83"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part122.json",
-      "bytes": 84694,
-      "sha256": "bf7457f97b60422a8d297435d33bde5e38f8989d657e4a4ba9a26c12a9b7ae71"
+      "bytes": 84581,
+      "sha256": "be1a872fda9b302757605363b85d1d0acedd7806b31b871bcecd6280d68d0a00"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part123.json",
-      "bytes": 83844,
-      "sha256": "393c12d9c0ae2a01aa340164530a0aff83054928d82562997bbdf5fbd283fd44"
+      "bytes": 84546,
+      "sha256": "0b68aa0b8abaefe55c9fd7fc5e6f23db77cc8488218297b1ceca10a1cdacc942"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part124.json",
-      "bytes": 84786,
-      "sha256": "e52e0961cad89b2833dc7a70f17d76cfe0d08e6f98caddf1964044023781b6a6"
+      "bytes": 83857,
+      "sha256": "0f8e6fca1848e7f6874972d88d7e9a5d88ac236efa572d081e127c2908658097"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part125.json",
-      "bytes": 84107,
-      "sha256": "b1c09cea578c18993f8775a080365e88792ee18c925bca1d1ac88dc8d8db524e"
+      "bytes": 84130,
+      "sha256": "000763bb4af8b7307731b4ffcf58fb1ea5aa37796824b822ddaf26bb99664847"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part126.json",
-      "bytes": 84401,
-      "sha256": "9d2ef2c8de0d07fd670c728c1f469f396548ca94c76a16868d55f710aa821c06"
+      "bytes": 84133,
+      "sha256": "8dad96f6d51a19a2bddf4bf3d78ddd191d6d9f6fe3f867470266a3053d69adbc"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part127.json",
-      "bytes": 84715,
-      "sha256": "5de49979bf23431ba0371444d57d3fa2810e4ee6cdf1a2f2330b904b600a47c1"
+      "bytes": 84412,
+      "sha256": "b695d210aa701029e4849c3a61c1622a149e3b84899f38b8c1bcc3d0fc2039e7"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part128.json",
-      "bytes": 84435,
-      "sha256": "2fd1768fee428e86801a9a37b9b579bf48b9b23fc3ac80d5ebe6533efec62ed3"
+      "bytes": 83591,
+      "sha256": "9e31e53e89cf3cf65e25d32a6b2cc6508e46005e48b5b23192ef19f2818ca506"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part129.json",
-      "bytes": 84690,
-      "sha256": "09048fb97c49229c50de712b3528dc24e17c144c93cb8b961d4f8793afa13675"
+      "bytes": 83800,
+      "sha256": "b8b1215d4c6bf383b3e32fca767422e7c8366b1e7eb63666b0303a36334f03c8"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part130.json",
-      "bytes": 84717,
-      "sha256": "e5e73d5228dbceb744990afe41fc7bb9d5f2c536d5406c2bbc3c3c33d965bfb2"
+      "bytes": 84521,
+      "sha256": "1b272220e0f8b09f92c7e8595ec721f92963c310bd70f0ffaf30db66fc1e02f3"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part131.json",
-      "bytes": 83867,
-      "sha256": "039d457e2cf6b33a62ce91a6e2d57bcc8b08dfd419653c0f7198e808ad86b05c"
+      "bytes": 84204,
+      "sha256": "ae3866329cad8aac87e5640aaeefbc9bd51a9fbf7cff00ab65374aaf108eecf6"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part132.json",
-      "bytes": 83739,
-      "sha256": "eef61f0abfdae4b01b5d0117e9bbb6cdb1a6bc495989a5d5cc7a89cf972176de"
+      "bytes": 83892,
+      "sha256": "0cd0963b33a8d7021164b2b43096bdfd24b10f2f9c5cbbf8e1cea6b6ad3bb4b6"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part133.json",
-      "bytes": 84866,
-      "sha256": "30e9b5edd88969f2287b501e1ce0cc80a5a1951a66a1f9f1617e9b3e56256779"
+      "bytes": 83867,
+      "sha256": "ef34baa750b5b9a98b0e9877818d93c33703b1d288e1ef2b49f3f02eccb44c8e"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part134.json",
-      "bytes": 84546,
-      "sha256": "8fcbdea6dd4fa79b8b331cf290b9075e9b1772b77c524ab507d06b9919de7662"
+      "bytes": 84136,
+      "sha256": "d79f0bd878886224843fb0bb4f918dad12afa6cecb82ab65f191018c57fbd161"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part135.json",
-      "bytes": 84462,
-      "sha256": "1a3f9d2c00638661373d93c46bf48dfda926a8a32a7c3fa887795c92b08e2840"
+      "bytes": 83954,
+      "sha256": "ef6ca49725ba51ae72d890f86480ee0efadc302cadd5c68b753de7e672d019ce"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part136.json",
-      "bytes": 84592,
-      "sha256": "205a248c67f5716f40e08fa06c984975685fe7e87208ad5f4f28ef9d0bd8cd4e"
+      "bytes": 84731,
+      "sha256": "faa328ba4860c6cb76845a746ba16362d5d93576b8e1383cd3e40d93e93a60da"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part137.json",
-      "bytes": 84457,
-      "sha256": "acc550e4e862ef445c694c83961e3aae5ae4bad7fd3c01d5e2aef1715b4cabf4"
+      "bytes": 84113,
+      "sha256": "d37ee819faa13e4ba10a70fa96bdc9c13a951c474e1f096c3e696387c5cab22a"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part138.json",
-      "bytes": 84982,
-      "sha256": "2606f83ccfe685c47a290b923732933f96e5e8e44146074991248431a0282b24"
+      "bytes": 84416,
+      "sha256": "50a67afefedc4909ce2bee135aff42dcf7649044b52d4d753d8ea25e05699b62"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part139.json",
-      "bytes": 84563,
-      "sha256": "1f658c8e7aa7cb8547ac325e150ecdf9f3cc4f200efcb6c13b6456c437564c57"
+      "bytes": 83899,
+      "sha256": "4c6946685eaae22f462337d508a38fd2244ee4f9ce0e9dda465857885cc34a78"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part140.json",
-      "bytes": 84651,
-      "sha256": "1225874d22411ffe3db95f0e76555fb0022aff9b4e0a132141d9c8c0ed680a3b"
+      "bytes": 83945,
+      "sha256": "e5c4cec37be44e20f428c866fe9bde22e8d078c7ad03372eec7e81fa36dabafe"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part141.json",
-      "bytes": 83481,
-      "sha256": "37ab94341206df15d8fc2923922ce663d68739cf024cb368613263aeed7cb465"
+      "bytes": 84878,
+      "sha256": "bfd33ed1151004a8cf0bf4be4fdf3125b5c3bc88dcd96e4375f9e8fe2bd81061"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part142.json",
-      "bytes": 84557,
-      "sha256": "c5e89c8e86c0e32c131819beaff6e7a3e9fa0949a37e026bc4cf9cadfa6d299f"
+      "bytes": 84048,
+      "sha256": "2e583222d675ee9f1021d97ad53e486dce2bf092b59e501efe9469b79b698d63"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part143.json",
-      "bytes": 84116,
-      "sha256": "408701c8a2161a35fbd964af3a750d9dbbcf234e996639ed4c2ef5dfd19381f5"
+      "bytes": 83638,
+      "sha256": "a5ee168b9b3eca95362ebcf9d50bfd1d1d64c709d39063b79710415930567dda"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part144.json",
-      "bytes": 83834,
-      "sha256": "87c1aa754bb44754735f26632abceb6a6c80e97889ce8fff90a85fb4215eacfc"
+      "bytes": 83966,
+      "sha256": "9c62906f727072e232619a53e4eb769ed18ffea490e652744a5b3463a638d000"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part145.json",
-      "bytes": 83950,
-      "sha256": "2c8c763bcc6b70155f154a504c64a95f8aa651fa7051b40f90b21a2bb79cd29e"
+      "bytes": 84355,
+      "sha256": "52b26e5c9f3108a6162e526d5433693fd01dc0bed81253674a044a48502ef52e"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part146.json",
-      "bytes": 84331,
-      "sha256": "0fcb56b7a7edda6564491ccef20155afb36ff3d721520e4939c1fd7a64197b68"
+      "bytes": 84123,
+      "sha256": "7055faf5c792fa6eee582d3daf92a09fdea8aa1eed3f7faebcad33828bf9f463"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part147.json",
-      "bytes": 84251,
-      "sha256": "2979aecf777521b62d5a10cc9a0289082cfbb1dfbd5077f29426a94287f77fca"
+      "bytes": 83433,
+      "sha256": "c2503a550fab7522369abc593e99edf8f50c4dd202bbf5dca95d5126fe3f8ae2"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part148.json",
-      "bytes": 84195,
-      "sha256": "0706d346313955d85ebff5b5ab978f7bb76846b33189573f610c9b0add331fa5"
+      "bytes": 84294,
+      "sha256": "1a801c61deb64e125bf087ddf997615d0ca09546f2119a73cdd80ea849f42a3a"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part149.json",
-      "bytes": 84348,
-      "sha256": "60415e43f8ed268fbae5a9a5d758ec3afbdc0500f1a71eec0b9d30d1a4e37901"
+      "bytes": 83668,
+      "sha256": "2f10b0a7d7174553ae4cfca9cda8b821d8f42833b083bc345c3f4284fa7b803d"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part150.json",
-      "bytes": 84060,
-      "sha256": "f0fc450cc9e657647bb1c427170ce6d25030a6106b63de37198c6e55f35fb355"
+      "bytes": 84469,
+      "sha256": "55686685cc6280f27c095c86f6838fdbd58f615257dd855f06d3fe271a22e098"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part151.json",
-      "bytes": 84218,
-      "sha256": "6bf48924def9600da295cd4b4ad7ed2d0cfc38955a8d7442ecb9fc965458cd7a"
+      "bytes": 84162,
+      "sha256": "fbbd6bde6f86d08718e5cbb82f10c3c6f14975da3d22354b30e276f9656e6a5a"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part152.json",
-      "bytes": 84984,
-      "sha256": "3367dbef9ab81fa2566cacd5fd4c0be689e0ea4b372d953f73d44d3fcad3290f"
+      "bytes": 84305,
+      "sha256": "6ed164e81bab30e315979201ab9db06c05e47b69728b2c6f54637641107f63bf"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part153.json",
-      "bytes": 83660,
-      "sha256": "02606bcb65ef096c1e316dbe53b0216913b8e2ea96663984cfedc6c349dd0bfc"
+      "bytes": 83780,
+      "sha256": "0737582467f9c9ed74ae6b362228d11a71ac637b998f8fe0c6de7422263b0966"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part154.json",
-      "bytes": 84661,
-      "sha256": "34f2b1c526bf285cd1b7271c897f455bf6ad00bd4677968f4717d5e7784ff3c1"
+      "bytes": 84752,
+      "sha256": "51e5a35c8e8588c0efe64a6ecd48b906327597c4ed2da7b60da60be24b76ed66"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part155.json",
-      "bytes": 84431,
-      "sha256": "e470d4d0523c870cf37b63af40491070bf6680ac5be3ded9e4c2758b7b9eaa54"
+      "bytes": 84575,
+      "sha256": "3e38daab228eac27015ce036a465689f4ac779ba7602ac304070da33171fdfe9"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part156.json",
-      "bytes": 84885,
-      "sha256": "ead040d487615a3189ee660153242402b8e6071393ae434614d2fc889a0a3e49"
+      "bytes": 84052,
+      "sha256": "08beed763b7938b27cdadaaf75b41c5ae8bf31d5982b588af7e03977bf6f71af"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part157.json",
-      "bytes": 84712,
-      "sha256": "060fcdc2c98145f68551276780bb54f449b82bd3640deafe1990338bfc5baa51"
+      "bytes": 83671,
+      "sha256": "7a2e71bcde9db67443da973c9b1ceb437d920976430553a10bc0d9588b42df20"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part158.json",
-      "bytes": 84242,
-      "sha256": "024f314543e15cc8644303dc4dda393b18e498307efd75c3dbcd2ededda51d4b"
+      "bytes": 83999,
+      "sha256": "4687a093f7bbe2bffa90ef7274c20d3ae5b7348eafcb7caeb7ebb94fad05816e"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part159.json",
-      "bytes": 84859,
-      "sha256": "6610d85a236961fd00c878840fdede0492fc9b0f784801fa1df07c1605efdb83"
+      "bytes": 84980,
+      "sha256": "e2476af9a064dc0919e848a9c78bfec1e13749bb98d2d371e44e2e7dd930aab9"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part160.json",
-      "bytes": 84748,
-      "sha256": "6bb4075b97111780db2ce98e5b5e41ae7768e3da70312bb5ed64b99301d7cff9"
+      "bytes": 84211,
+      "sha256": "8ac7c9d16a1ec753b4e41f93e96a9a669e850f685b8f47b0848b9aa36f076e6d"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part161.json",
-      "bytes": 83913,
-      "sha256": "add7865d0d7ed6d1b6c7a4bf8cf4f9a07e7f57b22f66a1540b97c3cdd3834af9"
+      "bytes": 84795,
+      "sha256": "348f08d64409e0262798b82aa150e4abea1e9af3c40d391c05224ee3eccac36a"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part162.json",
-      "bytes": 84749,
-      "sha256": "3212dc77360b65debdc276b158c5005ba602f56c511b48005eec882e253ece02"
+      "bytes": 84216,
+      "sha256": "961bf30057f83c5c33f76afb1cce37360f756b6ceacd4bd90fa2aa5ca9f3fb6a"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part163.json",
-      "bytes": 84692,
-      "sha256": "ba1419ea616d0489040d23d04771cf7b363b3a4fc9f0d47135b3085b9e1a7d82"
+      "bytes": 84742,
+      "sha256": "5e56dda2533efba1bb35217bf7e48be0b7f0dba34e0e3e44f1a6161173576e81"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part164.json",
-      "bytes": 84987,
-      "sha256": "bfa870482195cd83703e0e3abf3ff22c7aa8a49295e9671f680b0ec67b1ef5d5"
+      "bytes": 84534,
+      "sha256": "9c43d5c01c7f95ead54e6c8e0d0439bb1255a258765e69ba3a28b27e3fa9d824"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part165.json",
-      "bytes": 84252,
-      "sha256": "67547bc403288f7595a65ce6e964d54570959cd2f19b443b9fddd314f3415bdb"
+      "bytes": 83948,
+      "sha256": "0125cbcc8c5b017eb66ff9cb627c24ce2dd30fa6036f610ea9eb524cc6e29ed2"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part166.json",
-      "bytes": 84754,
-      "sha256": "da98edbbb4a2d181f94251e5a6c4543d1b871676a7350c26a5198eaefcaed5a0"
+      "bytes": 83716,
+      "sha256": "5dfa4fc2e7e239e904725edd42c752fcd03842fe7ff8b658415b40b7448661ac"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part167.json",
-      "bytes": 84704,
-      "sha256": "98c771c2b663ad305426d4f09b4b68cc20a6ade2baf3d75626d7f6bed78ad769"
+      "bytes": 83851,
+      "sha256": "38cb2f067907de8fbe47dd3ccaf77f07641dd75f40b64741e4df389bb236390c"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part168.json",
-      "bytes": 84502,
-      "sha256": "7da9b9e0ea5d44aa50e36ca027a9bb83b3998c2baddb4b9144ed89ea97baf11d"
+      "bytes": 84156,
+      "sha256": "b372adc3569683c1462146928813e6c8859be12b8e135f5ccc184505be349fd1"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part169.json",
-      "bytes": 84502,
-      "sha256": "4819639fad6a2b8427a726555bb7becb8cd3913520f3a2bf2f56db3937780e6c"
+      "bytes": 83997,
+      "sha256": "b1208cea398738971bd9b69a30b9becf549db40430aa726ab3a5df55b952e314"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part170.json",
-      "bytes": 84355,
-      "sha256": "8e8e4fe831abeacc60213899df5154eadddc068fe29cf7d108a3c091abd86132"
+      "bytes": 84660,
+      "sha256": "19485147dc08f2b734f6e5e577a1e2dadf7017a12f3749c29731f61864c67d75"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part171.json",
-      "bytes": 84777,
-      "sha256": "35951fab9fbd63277fe653eb37ca55afc9709a14104cf9ae1388d07a3d2bbb78"
+      "bytes": 83829,
+      "sha256": "0a496a2973416ff5b67d1ae42fa7d1fbb014d5c9e5488133057dea4fa8809147"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part172.json",
-      "bytes": 84977,
-      "sha256": "ee57e63d7bb92d369240cb86ebcc875bb8c1e7c1145cd93ef2488ddd098f0c8b"
+      "bytes": 84648,
+      "sha256": "4e98d1478e3ea7d3546b09f51c925199cbb62e2f6bc080b6d17b8e6137acac48"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part173.json",
-      "bytes": 84205,
-      "sha256": "696d0b79aacd4912a72f27f6988e93fc4524b1ff7d0c4d3c91e57d3ea3833d7c"
+      "bytes": 83960,
+      "sha256": "b00cb54bc76898754393552c20fdc1d94a7e04cd1be02d05e130c368626f0831"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part174.json",
-      "bytes": 84684,
-      "sha256": "5fec4cf5940a8c0e83fe0ca14c74597a1d43fe534d5beeba3978f05fe6691ac3"
+      "bytes": 83789,
+      "sha256": "42e56adef6721b96cfa253781a5d5d3e58943a24c2020062d796fa9bb94591aa"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part175.json",
-      "bytes": 83698,
-      "sha256": "0419df180b12401768e607fdc12143458db991b324ff86d4182f8a6556af3a39"
+      "bytes": 84623,
+      "sha256": "02a5cac33b42d2d9d1c6249e44609945e43bacfbc1eae765f602e09589e503d5"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part176.json",
-      "bytes": 83953,
-      "sha256": "a2a0502ae687e6c487037cf6df91ecd660d274f3efc6501775aae4f21f6609d1"
+      "bytes": 84783,
+      "sha256": "1ad1f5fbc1da7bc558b8e58cc4f25884d1c61c9eabcd7f6ad5ec5a04bc8f56f8"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part177.json",
-      "bytes": 84414,
-      "sha256": "fb3e17658bf729e06b5ab1093f7329a53b686928b969bb113dcc50d01690c66a"
+      "bytes": 84518,
+      "sha256": "e6e2122eebc5e31d1fcf518247fa8cb07b82ea3e8f242990e509a9ec5a9df9f6"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part178.json",
-      "bytes": 84891,
-      "sha256": "a881981a17b13f006a2bfb5a6318b6ecf9bc229b50581df6d883ee416c5888ad"
+      "bytes": 84529,
+      "sha256": "5938721d9739c3461aca25e5e7fc18154c9822f539b15d5d890e1e6d439492de"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part179.json",
-      "bytes": 83936,
-      "sha256": "8dc7c53b741d90d3b1e268a1bf6ebb6846ac2809dc019e9458c4c428e40589aa"
+      "bytes": 84975,
+      "sha256": "442eb2d616b6ffd98265d003b8c635d7c6d6939593561ab706c6cbccb000ca68"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part180.json",
-      "bytes": 84518,
-      "sha256": "82c8bbdae5c665b5008631ed2016335947858c8e72c70ecbcb6875060abaf5cf"
+      "bytes": 84379,
+      "sha256": "1e7b272d724c76abd41da46cd620ac168137e6d863797cea330e1c39c1ea5c62"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part181.json",
-      "bytes": 84447,
-      "sha256": "f0d843416d72dd7382f66b287d019c5dd32ffb2d37367d57039d1cb855cd6467"
+      "bytes": 84235,
+      "sha256": "05d7da319ba9e9a105ab05c2b7ce2cf31219e85325f21a8052355fcaf1014272"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part182.json",
-      "bytes": 84803,
-      "sha256": "4d86667235a671b8f704a55c26c2607e9be2c06733c1383d3c094ef475a50aa3"
+      "bytes": 84116,
+      "sha256": "02bf206747c8f048a9d489239c6d644bf0cd3722bee094c987e124b37b982bf2"
     },
     {
       "path": "reports/opportunities/persistent_research_queue_100.part183.json",
-      "bytes": 70719,
-      "sha256": "def89fd2718f417f9f2a8086e5371d27f45b7ab47f5eb0942934c679e4331c2f"
+      "bytes": 84532,
+      "sha256": "003058d54c572311acf4262409d6e5fafcb23eb64d4de42b2880c492d36d0f0b"
+    },
+    {
+      "path": "reports/opportunities/persistent_research_queue_100.part184.json",
+      "bytes": 84171,
+      "sha256": "2b402e5c59cff578f322fe6afa4ae89016ad9c1f32538cc21517fc9c7f507062"
+    },
+    {
+      "path": "reports/opportunities/persistent_research_queue_100.part185.json",
+      "bytes": 84054,
+      "sha256": "2a185336ae5f60c01a9ea84e081c48e468cd413fd68d56e44d812e6415913328"
+    },
+    {
+      "path": "reports/opportunities/persistent_research_queue_100.part186.json",
+      "bytes": 84424,
+      "sha256": "cc810045b47e85057cb9a3d5078a170024b9a8e8b38d1efeae19d938cae193ca"
+    },
+    {
+      "path": "reports/opportunities/persistent_research_queue_100.part187.json",
+      "bytes": 83356,
+      "sha256": "a5d34eb753f0ff0e6c76555bda51514f2461904f08dae06bd3e5cf3cdb73a570"
+    },
+    {
+      "path": "reports/opportunities/persistent_research_queue_100.part188.json",
+      "bytes": 84894,
+      "sha256": "ec4434b9e12362c36b7351f71f96bd6deb6d778807d5e77f9a5b42c0f705d933"
+    },
+    {
+      "path": "reports/opportunities/persistent_research_queue_100.part189.json",
+      "bytes": 21175,
+      "sha256": "7d0a9f572abface48f924d8565b4e0cd77fc3577ca4b910659973f74d156dd49"
     },
     {
       "path": "reports/opportunities/primary_catalyst_screens_103.json",
-      "bytes": 16201,
-      "sha256": "fa1aa7d764d7fceab91bc9e5f269dce7be6eb1eba038fe06640e9320bdbeb078"
+      "bytes": 18168,
+      "sha256": "1ba7dd4cf18f1ea33b13b835939feb1a97aadb104dd8fc1a8b72f8e7abe3c150"
     },
     {
       "path": "reports/opportunities/sector_research.json",
-      "bytes": 10810,
-      "sha256": "e1e6df63914598b0f9cd9430c5ae23c36c60288ff89e306e5bd19db70249267a"
+      "bytes": 12734,
+      "sha256": "1affad0da0368cbc86f6162df3370b8a37f37bc6068311b0292a7057e4fb295a"
     }
   ]
 }
