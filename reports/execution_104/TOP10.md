@@ -1,6 +1,6 @@
 # Championship 12.0 · Global equity research
 
-Screen 2027-01-01T20:14:06.417150+00:00 · 10,671 equities · 7,590 dated prices within 24 hours
+Screen 2027-01-01T21:52:27.690798+00:00 · 10,671 equities · 22 dated prices within 24 hours
 
 [Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)
 
@@ -10,16 +10,9 @@ Manual verification required. No automatic orders. Historical scenarios are hypo
 
 |Ticker|Reference|Decision|Entry limit|Event (UTC)|First check|
 |---|---|---|---|---|---|
-|MED|USD 10.76|FURTHER RESEARCH|—|—|NORMALIZED_POSITIVE_OWNER_CASHFLOW_AND_EARNINGS_OR_TURNAROUND_THESIS|
-|IMXI|USD 4.55|FURTHER RESEARCH|—|—|NORMALIZE_FORWARD_OWNER_CASHFLOW_AND_WORKING_CAPITAL|
-|CAL|USD 9.07|FURTHER RESEARCH|—|—|NORMALIZE_FORWARD_OWNER_CASHFLOW_AND_WORKING_CAPITAL|
-|JBI|USD 3.52|FURTHER RESEARCH|—|—|NORMALIZE_FORWARD_OWNER_CASHFLOW_AND_WORKING_CAPITAL|
-|CNXC|USD 29.57|FURTHER RESEARCH|—|—|NORMALIZED_POSITIVE_OWNER_CASHFLOW_AND_EARNINGS_OR_TURNAROUND_THESIS|
-|YELP|USD 17.57|FURTHER RESEARCH|—|—|NORMALIZE_FORWARD_OWNER_CASHFLOW_AND_WORKING_CAPITAL|
-|BXC|USD 48.09|FURTHER RESEARCH|—|—|NORMALIZED_POSITIVE_OWNER_CASHFLOW_AND_EARNINGS_OR_TURNAROUND_THESIS|
-|DXC|USD 14.58|FURTHER RESEARCH|—|—|NORMALIZE_FORWARD_OWNER_CASHFLOW_AND_WORKING_CAPITAL|
-|MNRO|USD 6.97|FURTHER RESEARCH|—|—|NORMALIZED_POSITIVE_OWNER_CASHFLOW_AND_EARNINGS_OR_TURNAROUND_THESIS|
-|FLO|USD 5.13|FURTHER RESEARCH|—|—|NORMALIZE_FORWARD_OWNER_CASHFLOW_AND_WORKING_CAPITAL|
+|DAR|USD 48.69|FURTHER RESEARCH|—|—|VERIFY_TTM_FINANCING_AND_DILUTION|
+|CSL|USD 392.22|FURTHER RESEARCH|—|—|VERIFY_TTM_FINANCING_AND_DILUTION|
+|CAT|USD 567.74|FURTHER RESEARCH|—|—|PRIMARY_REVIEW_REQUIRED|
 
 ## Delivery and follow-up
 
@@ -34,19 +27,19 @@ Shortlists prioritise research. Only conditional plans have reviewed entry limit
 
 **First three reviews**
 
-MED, IMXI, CAL
+DAR, CSL, CAT
 
 **Closest 30**
 
-MED, IMXI, CAL, JBI, CNXC, YELP, BXC, DXC, MNRO, FLO, CRWS, JILL, BBW, KBH, OLN, INSE, OXM, CASK, M, GOGO, EFOR, HOG, CCLD, BCC, SGU, MGM, FISV, CRI, CAG, CALM
+DAR, CSL, CAT
 
 **Active 100**
 
-MED, IMXI, CAL, JBI, CNXC, YELP, BXC, DXC, MNRO, FLO, CRWS, JILL, BBW, KBH, OLN, INSE, OXM, CASK, M, GOGO, EFOR, HOG, CCLD, BCC, SGU, MGM, FISV, CRI, CAG, CALM, ENPH, SYNA, RTX, PLAB, AVGO, POWI, ADI, TXN, NVEC, RMBS, DIOD, CRUS, NVDA, AMD, LSCC, AMKR, MPWR, AMAT, ON, ALGM, CCSI, HRI, PRKS, PRGS, SBH, GM, ARKO, ROCK, CROX, ACCS, ZD, FC, UPWK, PZZA, LZB, CE, LEA, APOG, GIS, PRG, CARS, SMPL, PHM, PII, KHC, FOXF, SON, LZ, AGCO, HRB, PMTS, DECK, SPOK, EMN, ESCA, NVR, TG, MIDD, CF, MHO, MHH, ASO, YETI, BKE, BLMN, ADM, RHI, NXST, CBT, WGO
+DAR, CSL, CAT
 
 **value**
 
-MED, IMXI, CAL, JBI, CNXC, YELP, BXC, DXC, MNRO, FLO, CRWS, JILL, BBW, KBH, OLN, INSE, OXM, CASK, M, GOGO
+No qualifying names
 
 **cycle**
 
@@ -54,7 +47,7 @@ No qualifying names
 
 **micro**
 
-MED, IMXI, MNRO, CRWS, JILL, BBW, INSE, CCLD
+No qualifying names
 
 **events**
 
@@ -62,49 +55,29 @@ No qualifying names
 
 **emerging**
 
-ENPH, SYNA, RTX, PLAB, AVGO, POWI, ADI, TXN, NVEC, RMBS, DIOD, CRUS, NVDA, AMD, LSCC, AMKR, MPWR, AMAT, ON, ALGM
+No qualifying names
 
 **Urgent review across all equities**
 
-446 flags. All batches are listed in the diagnostics.
+0 flags. All batches are listed in the diagnostics.
 
-- SHILY · range_gain · UNSCREENED FOR DECISION
-- DTRSY · range_gain · UNSCREENED FOR DECISION
-- WNW · range_gain · UNSCREENED FOR DECISION
-- OMTK · range_gain · UNSCREENED FOR DECISION
-- MTXL · range_gain · UNSCREENED FOR DECISION
-- TNDEF · range_gain · UNSCREENED FOR DECISION
-- ECIA · range_gain · UNSCREENED FOR DECISION
-- WTF · range_gain · UNSCREENED FOR DECISION
-- DFLI · range_gain · UNSCREENED FOR DECISION
-- AVPMF · range_gain · UNSCREENED FOR DECISION
-- SGLY · range_gain · UNSCREENED FOR DECISION
-- BRLL · range_gain · UNSCREENED FOR DECISION
-- KNRXF · range_gain · UNSCREENED FOR DECISION
-- VGES · range_gain · UNSCREENED FOR DECISION
-- SKFG · range_gain · UNSCREENED FOR DECISION
 
 **Checks**
 
-QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT
+DROP_OVER_5_PERCENT_CURRENT_QUOTES, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT, BENCHMARK_WAITING
 
 ## Championship 12.0 decision coverage
 
-46 issuers reviewed by the decision engine and 1589 local evidence checks, covering 1600 distinct equities.
+46 issuers reviewed by the decision engine and 14 local evidence checks, covering 60 distinct equities.
 
-1567 local checks matched annual filing figures. Historical scenarios cover 485 of the 2,000 target.
+2 local checks matched annual filing figures. Historical scenarios cover 485 of the 2,000 target.
 
 [Decision counts and holds](decisions_120.json) · [Issuer checks](issuer_checks_120.json)
 
 - BUY NOW — 0
 - CONDITIONAL BUY — 0
-- DATA UNAVAILABLE — 3,081
-- FURTHER RESEARCH — 1,593
-- REJECT — 5
-- UNSCREENED FOR DECISION — 5,990
-- WAIT FOR PRICE — 2
-
-### Waiting for price
-
-- ADBE · USD 202.2 · reviewed limit 139.4216
-- CRM · USD 152.53 · reviewed limit 87.484
+- DATA UNAVAILABLE — 10,642
+- FURTHER RESEARCH — 14
+- REJECT — 7
+- UNSCREENED FOR DECISION — 8
+- WAIT FOR PRICE — 0
