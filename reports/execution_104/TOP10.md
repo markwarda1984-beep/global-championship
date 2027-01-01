@@ -6,8 +6,6 @@ Screen 2027-01-01T08:12:47.805362+00:00 · 11,596 equities · 7,564 dated prices
 
 Manual verification required. No automatic orders. Historical scenarios are hypothetical.
 
-**Stale or unmatched inputs. All actionable labels withheld.**
-
 ## Top 10 research priorities
 
 |Ticker|Reference|Decision|Entry limit|Event (UTC)|First check|
@@ -88,17 +86,15 @@ ENPH, SYNA, RTX, PLAB, AVGO, POWI, ADI, TXN, NVEC, RMBS, DIOD, CRUS, NVDA, AMD, 
 
 **Checks**
 
-INPUTS_NOT_CURRENT, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT, BENCHMARK_WAITING
+QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT
 
 ## Championship 12.0 decision coverage
 
-40 issuers reviewed by the decision engine and 1125 local evidence checks, covering 1135 distinct equities.
+40 issuers reviewed by the decision engine and 1127 local evidence checks, covering 1135 distinct equities.
 
 1108 local checks matched annual filing figures. Historical scenarios cover 404 of the 2,000 target.
 
 [Decision counts and holds](decisions_120.json) · [Issuer checks](issuer_checks_120.json)
-
-Entry alerts withheld. Check bridge, opportunities.
 
 - BUY NOW — 0
 - CONDITIONAL BUY — 0
