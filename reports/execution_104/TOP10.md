@@ -1,6 +1,6 @@
 # Championship 12.0 · Global equity research
 
-Screen 2027-01-01T21:52:27.690798+00:00 · 10,671 equities · 15 dated prices within 24 hours
+Screen 2027-01-01T22:02:49.696200+00:00 · 10,597 equities · 15 dated prices within 24 hours
 
 [Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)
 
@@ -62,7 +62,7 @@ No qualifying names
 
 **Checks**
 
-DROP_OVER_5_PERCENT_CURRENT_QUOTES, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT, BENCHMARK_WAITING
+QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT, BENCHMARK_WAITING
 
 ## Championship 12.0 decision coverage
 
@@ -74,7 +74,7 @@ DROP_OVER_5_PERCENT_CURRENT_QUOTES, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_CO
 
 - BUY NOW — 0
 - CONDITIONAL BUY — 0
-- DATA UNAVAILABLE — 10,649
+- DATA UNAVAILABLE — 10,575
 - FURTHER RESEARCH — 8
 - REJECT — 7
 - UNSCREENED FOR DECISION — 7
