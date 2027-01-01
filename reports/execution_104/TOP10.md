@@ -1,6 +1,6 @@
 # Championship 12.0 · Global equity research
 
-Screen 2027-01-01T17:55:19.887402+00:00 · 11,596 equities · 8,370 dated prices within 24 hours
+Screen 2027-01-01T17:55:19.887402+00:00 · 11,596 equities · 8,369 dated prices within 24 hours
 
 [Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)
 
@@ -92,7 +92,7 @@ INPUTS_NOT_CURRENT, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_
 
 ## Championship 12.0 decision coverage
 
-46 issuers reviewed by the decision engine and 1479 local evidence checks, covering 1489 distinct equities.
+46 issuers reviewed by the decision engine and 1480 local evidence checks, covering 1491 distinct equities.
 
 1467 local checks matched annual filing figures. Historical scenarios cover 484 of the 2,000 target.
 
@@ -102,10 +102,10 @@ Entry alerts withheld. Check opportunities.
 
 - BUY NOW — 0
 - CONDITIONAL BUY — 0
-- DATA UNAVAILABLE — 3,226
-- FURTHER RESEARCH — 1,482
+- DATA UNAVAILABLE — 3,227
+- FURTHER RESEARCH — 1,484
 - REJECT — 5
-- UNSCREENED FOR DECISION — 6,881
+- UNSCREENED FOR DECISION — 6,878
 - WAIT FOR PRICE — 2
 
 ### Waiting for price
