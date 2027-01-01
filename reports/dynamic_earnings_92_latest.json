@@ -1,6 +1,6 @@
 {
   "schema_version": "9.2-dynamic-earnings-1",
-  "published_at_utc": "2027-01-01T13:50:47.579054+00:00",
+  "published_at_utc": "2027-01-01T17:58:26.058769+00:00",
   "mode": "scan",
   "coverage_comparison": {
     "baseline_supported": 89,
@@ -42,7 +42,7 @@
       "price": 82.19,
       "currency": "USD",
       "quote_date": "2026-12-31T00:00:00",
-      "price_source": "DATED_DAILY_BARS_NOT_LIVE",
+      "price_source": "LAST_SUCCESSFUL_DATED_SNAPSHOT_FALLBACK_NOT_LIVE",
       "historical": {
         "scenarios": null,
         "assumptions": {},
@@ -358,6 +358,7 @@
         "non_gaap_eps_not_substituted_for_gaap": true
       },
       "adjustment_and_risk_flags": [
+        "LATEST_QUOTE_REFRESH_FAILED_USING_ORIGINAL_DATED_SNAPSHOT",
         "ACQUISITIONS_REPORTED_GROWTH_NOT_ORGANIC",
         "OWNER_CASHFLOW_COMPONENTS_NOT_FULLY_RECONCILED",
         "COMPLETE_DEBT_AND_CASH_RECONCILIATION_REQUIRED",
@@ -365,6 +366,7 @@
       ],
       "credible_forward_candidate": false,
       "forward_validation_blockers": [
+        "LATEST_QUOTE_REFRESH_FAILED_USING_ORIGINAL_DATED_SNAPSHOT",
         "OWNER_CASHFLOW_COMPONENTS_NOT_FULLY_RECONCILED",
         "COMPLETE_DEBT_AND_CASH_RECONCILIATION_REQUIRED",
         "MATERIAL_DILUTION_OR_SPLIT_REVIEW_REQUIRED"
@@ -372,11 +374,11 @@
       "preferred_25_50pct_upside": false,
       "pre_recovery_candidate": false,
       "recovery_context": {
-        "status": "WITHIN_ONE_OBSERVED_DAILY_VOLATILITY_OF_LOW",
-        "pre_recovery": true,
-        "distance_from_5d_low_in_daily_sigma": 0.605748481108656,
-        "observed_daily_log_return_stddev": 0.015133438491573536,
-        "sessions_observed": 30,
+        "status": "TIMING_EVIDENCE_UNAVAILABLE",
+        "pre_recovery": false,
+        "distance_from_5d_low_in_daily_sigma": null,
+        "observed_daily_log_return_stddev": null,
+        "sessions_observed": 0,
         "basis": "Volatility-aware research timing; recovering companies remain visible in provisional and validated forward rankings."
       },
       "recovery_from_5d_low_pct": 0.9209203537700716,
@@ -419,15 +421,15 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 15.313,
-          "base": 25.1571,
-          "bull": 35.2199
+          "bear": 15.314,
+          "base": 25.1587,
+          "bull": 35.2222
         },
         "assumptions": {
           "formula": "(MEDIAN_7Y_EARNINGS + MEDIAN_7Y_FREE_CASH_FLOW)/2 \u00f7 capitalization_yield \u00f7 diluted_shares",
           "annual_years": 7,
-          "earnings_median_filed": 13922630117.65,
-          "fcf_median_filed": 18291301060.44,
+          "earnings_median_filed": 13923532167.32,
+          "fcf_median_filed": 18292486157.06,
           "capitalization_yields_pct": {
             "bear": 18,
             "base": 12,
@@ -6674,12 +6676,12 @@
             "ordinary_shares_outstanding": 1130655076.0
           },
           "facts_sha256": "a224c725c0fb673b7e86c2350ffd5028c665aba82744f385296175a517ab2836",
-          "source_document_sha256": "f653f6503af1ee38e51742df295976c7a80437804b955177a0a8b60b86ee960a",
+          "source_document_sha256": "62d0e63453d99dcc4040bb3505d647c8e6fab390a12b4847c7396e35d4421ce1",
           "extraction_method": "REVIEWED_EXISTING_COVER_PARSER",
           "source_excerpt": "Title of each class Trading Symbol Name of each exchange on which registered Common Stock, par value $0.10 per share MU Nasdaq Global Select Market Indicate by check mark whether t"
         },
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
-        "financial_hash": "3a6153ce5ddce4fc4864356af7d1d43eb07589b21157ffb3d85f3afdf04e5a70",
+        "financial_hash": "319c9753cc6b574a511510a8d015e2f67c4b62c7d71f3091606542255fefe99c",
         "counts_toward_supported_coverage": false,
         "buy_signal": false,
         "orders_enabled": false,
@@ -9614,7 +9616,7 @@
         "missing_current_statement_priority": false,
         "structured_primary_periods_recovered": true,
         "structured_source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001050446.json",
-        "structured_observation_count": 741,
+        "structured_observation_count": 734,
         "documents": [],
         "all_three_statement_sections_detected": false,
         "identity_review": null,
@@ -10211,7 +10213,7 @@
             "ticker": "PDN.AX",
             "source_url": "https://cdn.financialreports.eu/financialreports/media/filings/45616/2026/RNS/45616_rns_2026-08-25_eed0938b-a5fc-4dd8-9a1b-fa0981b5554b.pdf",
             "source_document_sha256": "e034d635c566e2b0cb84d606b501661e23d54d4e0ebc75ad02c6058ce5a698e3",
-            "observed_utc": "2026-12-27T01:08:59.469790+00:00",
+            "observed_utc": "2027-01-01T17:50:38.958678+00:00",
             "source_registration": {
               "url": "https://cdn.financialreports.eu/financialreports/media/filings/45616/2026/RNS/45616_rns_2026-08-25_eed0938b-a5fc-4dd8-9a1b-fa0981b5554b.pdf",
               "kind": "ISSUER_ANNUAL_REPRODUCED_UNMODIFIED_PDF",
@@ -11011,7 +11013,7 @@
             "ticker": "CSL.AX",
             "source_url": "https://investors.csl.com/pdf/be88bd1b-9d53-409a-9d6e-43da41dae1d5/CSL-Statutory-Accounts-for-FY2026.pdf",
             "source_document_sha256": "9fa16d9acef82304f8a63dee894ef9c58163b459af6e2b25d8df261105939035",
-            "observed_utc": "2026-12-27T01:09:05.550394+00:00",
+            "observed_utc": "2027-01-01T17:50:43.845735+00:00",
             "source_registration": {
               "url": "https://investors.csl.com/pdf/be88bd1b-9d53-409a-9d6e-43da41dae1d5/CSL-Statutory-Accounts-for-FY2026.pdf",
               "period": "2026-06-30",
@@ -16779,7 +16781,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-01-31",
-        "evaluated_at_utc": "2027-01-01T13:50:47.579054+00:00",
+        "evaluated_at_utc": "2027-01-01T17:58:26.058769+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -17300,7 +17302,7 @@
       "guidance_status": {
         "status": "EXPIRED",
         "target_period_end": "2026-11-27",
-        "evaluated_at_utc": "2027-01-01T13:50:47.579054+00:00",
+        "evaluated_at_utc": "2027-01-01T17:58:26.058769+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000147/adbeex991q326.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -19120,9 +19122,9 @@
           "forecast_status": "ANALYST_HYPOTHESIS_NOT_VERIFIED_FORWARD_GUIDANCE",
           "historical_filing_share_count_check": {
             "current_shares": 361042545.0,
-            "prior_shares": 352525971.0,
-            "prior_as_of": "2025-12-31",
-            "observed_share_basis_change_pct": 2.416
+            "prior_shares": 352576081.0,
+            "prior_as_of": "2026-02-05",
+            "observed_share_basis_change_pct": 2.401
           },
           "hypothetical_future_issuance_pct": {
             "bear": 15,
@@ -19340,12 +19342,12 @@
             "ordinary_shares_outstanding": 361042545.0
           },
           "facts_sha256": "f5d1e634481b5ccc5b7ac44d5c5ff715ff5e79d1821aee08ec70747a5523175f",
-          "source_document_sha256": "085daa60dd164216d6640454a4e987a798a57b47c23ad5190e21f89d018155aa",
+          "source_document_sha256": "9b5789fc65ca30fa5efce008fc17096468af69684dc688fd5e056492bf5bf049",
           "extraction_method": "REVIEWED_EXISTING_COVER_PARSER",
           "source_excerpt": "Title of each class Trading Symbol(s) Name of each exchange on which registered Class A common stock, par value $0.00001 per share DDOG The Nasdaq Stock Market LLC (Nasdaq Global S"
         },
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001561550.json",
-        "financial_hash": "1cdd5b57db4fe0b07f6f3f9638844dcd543fb951e5910cfcef95331247a54ce1",
+        "financial_hash": "4e16c3713b16f72c393c2ede8ce304ca558bf015479620927cce4cbe9570302d",
         "counts_toward_supported_coverage": false,
         "buy_signal": false,
         "orders_enabled": false,
@@ -19777,9 +19779,9 @@
         "assumptions": {
           "historical_filing_share_count_check": {
             "current_shares": 358392255.0,
-            "prior_shares": 351887000.0,
-            "prior_as_of": "2025-12-31",
-            "observed_share_basis_change_pct": 1.849
+            "prior_shares": 351980298.0,
+            "prior_as_of": "2026-02-12",
+            "observed_share_basis_change_pct": 1.822
           }
         },
         "missing_inputs": [
@@ -23601,7 +23603,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-07-31",
-        "evaluated_at_utc": "2027-01-01T13:50:47.579054+00:00",
+        "evaluated_at_utc": "2027-01-01T17:58:26.058769+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000043/fy27q1earningspressrelease.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -31686,7 +31688,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-01-29",
-        "evaluated_at_utc": "2027-01-01T13:50:47.579054+00:00",
+        "evaluated_at_utc": "2027-01-01T17:58:26.058769+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -32286,7 +32288,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-10-31",
-        "evaluated_at_utc": "2027-01-01T13:50:47.579054+00:00",
+        "evaluated_at_utc": "2027-01-01T17:58:26.058769+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -34257,12 +34259,12 @@
             "ordinary_shares_outstanding": 878200000.0
           },
           "facts_sha256": "40d00e53625df4e4ad8cf7bce1b68188e0679667d0be3fff3c852f536c87b95e",
-          "source_document_sha256": "6c02ccae810ce3708ed40e9d30731d99c65b97fb535dae6ff2e70d3db3dc4cb7",
+          "source_document_sha256": "90ab99691933c305af1c9b9f013fcc576fa54f053c76a3a403613676d67c0032",
           "extraction_method": "REVIEWED_EXISTING_COVER_PARSER",
           "source_excerpt": "Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, par value $0.002 per share MRVL The Nasdaq Global Select Market Indicate by check mark"
         },
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001835632.json",
-        "financial_hash": "68dd357609b886dd2507474db4818f2c2f9783c963a733252090b63a44051505",
+        "financial_hash": "6c09b413dc1e28bb7c91a12f96d5d525072870525d58c2a9bb58cdcda8c6885d",
         "counts_toward_supported_coverage": false,
         "buy_signal": false,
         "orders_enabled": false,
@@ -39874,10 +39876,10 @@
         "scenarios": null,
         "assumptions": {
           "historical_filing_share_count_check": {
-            "current_shares": 2085341456.0,
-            "prior_shares": 2082609684.0,
-            "prior_as_of": "2025-09-30",
-            "observed_share_basis_change_pct": 0.131
+            "current_shares": 2097306049.0,
+            "prior_shares": 2085341456.0,
+            "prior_as_of": "2026-03-31",
+            "observed_share_basis_change_pct": 0.574
           }
         },
         "missing_inputs": [
@@ -40256,7 +40258,7 @@
         "missing_current_statement_priority": false,
         "structured_primary_periods_recovered": true,
         "structured_source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000753308.json",
-        "structured_observation_count": 634,
+        "structured_observation_count": 628,
         "documents": [],
         "all_three_statement_sections_detected": false,
         "identity_review": null,
@@ -46729,7 +46731,7 @@
       "guidance_status": {
         "status": "EXPIRED",
         "target_period_end": "2026-12-31",
-        "evaluated_at_utc": "2027-01-01T13:50:47.579054+00:00",
+        "evaluated_at_utc": "2027-01-01T17:58:26.058769+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000255/earningsrelease3q26unh.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -69273,7 +69275,7 @@
         "missing_current_statement_priority": false,
         "structured_primary_periods_recovered": true,
         "structured_source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000012927.json",
-        "structured_observation_count": 856,
+        "structured_observation_count": 846,
         "documents": [],
         "all_three_statement_sections_detected": false,
         "identity_review": null,
@@ -77074,7 +77076,7 @@
         },
         "share_basis_evidence": null,
         "financial_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320187.json",
-        "financial_hash": "84237118f25d8e4a6197417f64f5ab4d51bcba0b88fb483963e87e4f58e3803e",
+        "financial_hash": "4411853ce3cc002c0085c9289315f5a8e0131475f5b74d8b74953ccf122adb02",
         "counts_toward_supported_coverage": false,
         "buy_signal": false,
         "orders_enabled": false,
@@ -77472,7 +77474,7 @@
         "missing_current_statement_priority": false,
         "structured_primary_periods_recovered": true,
         "structured_source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320187.json",
-        "structured_observation_count": 727,
+        "structured_observation_count": 735,
         "documents": [],
         "all_three_statement_sections_detected": false,
         "identity_review": null,
@@ -81065,17 +81067,17 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 7.4953,
-          "base": 15.0113,
-          "bull": 23.6301
+          "bear": 7.4958,
+          "base": 15.0123,
+          "bull": 23.6317
         },
         "assumptions": {
           "formula": "BLEND: 60% 5-YEAR EQUITY FCF DCF + 40% NORMALIZED EARNINGS CAPITALIZATION",
-          "cashflow_median_of_filed_years": 2277994836.57,
-          "median_annual_net_income_filed": 1869169052.42,
+          "cashflow_median_of_filed_years": 2278142428.25,
+          "median_annual_net_income_filed": 1869290156.21,
           "historical_fcf_cagr_observed_pct": 42.204,
           "assumed_forward_growth_capped_pct": 8.0,
-          "illustrative_next_year_net_income_not_issuer_guidance": 2539627963.17,
+          "illustrative_next_year_net_income_not_issuer_guidance": 2539792506.11,
           "dcf_forecast_years": 5,
           "base_discount_pct": 14,
           "bear_discount_pct": 18,
@@ -84403,17 +84405,17 @@
       "price_source": "DATED_DAILY_BARS_NOT_LIVE",
       "historical": {
         "scenarios": {
-          "bear": 38.9929,
-          "base": 78.0245,
-          "bull": 122.7638
+          "bear": 39.0556,
+          "base": 78.15,
+          "bull": 122.9612
         },
         "assumptions": {
           "formula": "BLEND: 60% 5-YEAR EQUITY FCF DCF + 40% NORMALIZED EARNINGS CAPITALIZATION",
-          "cashflow_median_of_filed_years": 5358674818.89,
-          "median_annual_net_income_filed": 4434670825.62,
+          "cashflow_median_of_filed_years": 5367291192.28,
+          "median_annual_net_income_filed": 4441801465.37,
           "historical_fcf_cagr_observed_pct": 24.714,
           "assumed_forward_growth_capped_pct": 8.0,
-          "illustrative_next_year_net_income_not_issuer_guidance": 5470455316.11,
+          "illustrative_next_year_net_income_not_issuer_guidance": 5479251424.69,
           "dcf_forecast_years": 5,
           "base_discount_pct": 14,
           "bear_discount_pct": 18,
@@ -93316,7 +93318,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-06-30",
-        "evaluated_at_utc": "2027-01-01T13:50:47.579054+00:00",
+        "evaluated_at_utc": "2027-01-01T17:58:26.058769+00:00",
         "source_url": "https://dug.com/wp-content/uploads/2026/11/261119_DUG_AGM_2026_Presentation_ASX.pdf",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -94891,7 +94893,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-06-30",
-        "evaluated_at_utc": "2027-01-01T13:50:47.579054+00:00",
+        "evaluated_at_utc": "2027-01-01T17:58:26.058769+00:00",
         "source_url": "https://bulletin.webull.com/qbd/announcement/20261023/499500766/991a8976dcfb948255a0c990b03a6398.pdf",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -101154,7 +101156,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-10-31",
-        "evaluated_at_utc": "2027-01-01T13:50:47.579054+00:00",
+        "evaluated_at_utc": "2027-01-01T17:58:26.058769+00:00",
         "source_url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -101678,7 +101680,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-06-30",
-        "evaluated_at_utc": "2027-01-01T13:50:47.579054+00:00",
+        "evaluated_at_utc": "2027-01-01T17:58:26.058769+00:00",
         "source_url": "https://bulletin.webull.com/qbd/announcement/20261023/499500766/991a8976dcfb948255a0c990b03a6398.pdf",
         "expired_guidance_is_not_forward_coverage": true
       },
@@ -102028,7 +102030,7 @@
       "guidance_status": {
         "status": "ACTIVE",
         "target_period_end": "2027-06-30",
-        "evaluated_at_utc": "2027-01-01T13:50:47.579054+00:00",
+        "evaluated_at_utc": "2027-01-01T17:58:26.058769+00:00",
         "source_url": "https://dug.com/wp-content/uploads/2026/11/261119_DUG_AGM_2026_Presentation_ASX.pdf",
         "expired_guidance_is_not_forward_coverage": true
       },
