@@ -1,6 +1,6 @@
 # Championship 12.0 · Global equity research
 
-Screen 2027-01-01T17:55:19.887402+00:00 · 11,596 equities · 8,362 dated prices within 24 hours
+Screen 2027-01-01T18:51:05.324114+00:00 · 10,671 equities · 7,666 dated prices within 24 hours
 
 [Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)
 
@@ -66,7 +66,7 @@ ENPH, SYNA, RTX, PLAB, AVGO, POWI, ADI, TXN, NVEC, RMBS, DIOD, CRUS, NVDA, AMD, 
 
 **Urgent review across all equities**
 
-476 flags. All batches are listed in the diagnostics.
+452 flags. All batches are listed in the diagnostics.
 
 - SHILY · range_gain · UNSCREENED FOR DECISION
 - DTRSY · range_gain · UNSCREENED FOR DECISION
@@ -78,30 +78,30 @@ ENPH, SYNA, RTX, PLAB, AVGO, POWI, ADI, TXN, NVEC, RMBS, DIOD, CRUS, NVDA, AMD, 
 - WTF · range_gain · UNSCREENED FOR DECISION
 - DFLI · range_gain · UNSCREENED FOR DECISION
 - AVPMF · range_gain · UNSCREENED FOR DECISION
-- BFCHD · range_gain · UNSCREENED FOR DECISION
 - SGLY · range_gain · UNSCREENED FOR DECISION
 - BRLL · range_gain · UNSCREENED FOR DECISION
-- RLFTY · range_gain · UNSCREENED FOR DECISION
 - KNRXF · range_gain · UNSCREENED FOR DECISION
+- VGES · range_gain · UNSCREENED FOR DECISION
+- SKFG · range_gain · UNSCREENED FOR DECISION
 
 **Checks**
 
-QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT
+DROP_OVER_5_PERCENT_CURRENT_QUOTES, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT
 
 ## Championship 12.0 decision coverage
 
-46 issuers reviewed by the decision engine and 1483 local evidence checks, covering 1493 distinct equities.
+46 issuers reviewed by the decision engine and 1548 local evidence checks, covering 1557 distinct equities.
 
-1467 local checks matched annual filing figures. Historical scenarios cover 484 of the 2,000 target.
+1531 local checks matched annual filing figures. Historical scenarios cover 485 of the 2,000 target.
 
 [Decision counts and holds](decisions_120.json) · [Issuer checks](issuer_checks_120.json)
 
 - BUY NOW — 0
 - CONDITIONAL BUY — 0
-- DATA UNAVAILABLE — 3,234
-- FURTHER RESEARCH — 1,486
+- DATA UNAVAILABLE — 3,005
+- FURTHER RESEARCH — 1,550
 - REJECT — 5
-- UNSCREENED FOR DECISION — 6,869
+- UNSCREENED FOR DECISION — 6,109
 - WAIT FOR PRICE — 2
 
 ### Waiting for price
