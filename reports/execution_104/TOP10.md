@@ -1,6 +1,6 @@
 # Championship 12.0 · Global equity research
 
-Screen 2027-01-01T21:52:27.690798+00:00 · 10,671 equities · 22 dated prices within 24 hours
+Screen 2027-01-01T21:52:27.690798+00:00 · 10,671 equities · 15 dated prices within 24 hours
 
 [Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)
 
@@ -10,9 +10,7 @@ Manual verification required. No automatic orders. Historical scenarios are hypo
 
 |Ticker|Reference|Decision|Entry limit|Event (UTC)|First check|
 |---|---|---|---|---|---|
-|DAR|USD 48.69|FURTHER RESEARCH|—|—|VERIFY_TTM_FINANCING_AND_DILUTION|
-|CSL|USD 392.22|FURTHER RESEARCH|—|—|VERIFY_TTM_FINANCING_AND_DILUTION|
-|CAT|USD 567.74|FURTHER RESEARCH|—|—|PRIMARY_REVIEW_REQUIRED|
+No eligible research rows.
 
 ## Delivery and follow-up
 
@@ -27,15 +25,15 @@ Shortlists prioritise research. Only conditional plans have reviewed entry limit
 
 **First three reviews**
 
-DAR, CSL, CAT
+No qualifying names
 
 **Closest 30**
 
-DAR, CSL, CAT
+No qualifying names
 
 **Active 100**
 
-DAR, CSL, CAT
+No qualifying names
 
 **value**
 
@@ -68,16 +66,16 @@ DROP_OVER_5_PERCENT_CURRENT_QUOTES, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_CO
 
 ## Championship 12.0 decision coverage
 
-46 issuers reviewed by the decision engine and 14 local evidence checks, covering 60 distinct equities.
+46 issuers reviewed by the decision engine and 8 local evidence checks, covering 54 distinct equities.
 
-2 local checks matched annual filing figures. Historical scenarios cover 485 of the 2,000 target.
+0 local checks matched annual filing figures. Historical scenarios cover 485 of the 2,000 target.
 
 [Decision counts and holds](decisions_120.json) · [Issuer checks](issuer_checks_120.json)
 
 - BUY NOW — 0
 - CONDITIONAL BUY — 0
-- DATA UNAVAILABLE — 10,642
-- FURTHER RESEARCH — 14
+- DATA UNAVAILABLE — 10,649
+- FURTHER RESEARCH — 8
 - REJECT — 7
-- UNSCREENED FOR DECISION — 8
+- UNSCREENED FOR DECISION — 7
 - WAIT FOR PRICE — 0
