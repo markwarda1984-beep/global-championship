@@ -1,6 +1,6 @@
 # Championship 12.0 · Global equity research
 
-Screen 2027-01-01T22:02:49.696200+00:00 · 10,597 equities · 15 dated prices within 24 hours
+Screen 2027-01-01T22:48:27.905615+00:00 · 10,597 equities · 15 dated prices within 24 hours
 
 [Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)
 
