@@ -1,6 +1,6 @@
 {
   "schema_version": "5.2-discovery-radar-1",
-  "published_at_utc": "2027-01-01T10:11:13.670218+00:00",
+  "published_at_utc": "2027-01-01T18:30:47.896356+00:00",
   "source_coverage": "CORE_SOURCES_AVAILABLE_WITH_FALLBACK",
   "total_discovered_ever": 17,
   "monitor_count": 0,
@@ -21,19 +21,21 @@
       "coverage": "at most latest 100 filings; not an exhaustive market screen"
     },
     "gdelt": {
-      "status": "cooldown",
-      "checked_theme": 3,
-      "next_attempt_at_utc": "2027-01-01T14:07:17.973065+00:00",
-      "reason": "Prior 429: respect provider limit across scheduled runs"
+      "status": "rate_limited",
+      "http_status": 429,
+      "checked_theme": 1,
+      "reason": "gdelt_doc: rate_limited_429",
+      "next_attempt_at_utc": "2027-01-02T18:30:47.896356+00:00",
+      "next_action": "RSS fallback; retry only after persistent cooldown"
     },
     "gdelt_control": {
-      "gdelt_retry_at_utc": "2027-01-01T14:07:17.973065+00:00",
-      "gdelt_consecutive_429": 1
+      "gdelt_retry_at_utc": "2027-01-02T18:30:47.896356+00:00",
+      "gdelt_consecutive_429": 2
     },
     "google_news": {
       "status": "ok",
-      "checked_theme": 3,
-      "article_count": 2,
+      "checked_theme": 1,
+      "article_count": 57,
       "coverage": "RSS headline sample only; source articles not independently verified"
     },
     "bing_news": {
@@ -41,8 +43,8 @@
       "reason": "GDELT/Google news source was usable"
     },
     "new_lead_coverage": {
-      "corroborated_sec_and_news": 0,
-      "secondary_only_pending": 0,
+      "corroborated_sec_and_news": 1,
+      "secondary_only_pending": 1,
       "disclosure_validated": false
     },
     "quotes": {
