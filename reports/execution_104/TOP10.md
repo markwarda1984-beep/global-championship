@@ -6,8 +6,6 @@ Screen 2027-01-02T01:47:24.923925+00:00 · 10,597 equities · 0 dated prices wit
 
 Manual verification required. No automatic orders. Historical scenarios are hypothetical.
 
-**Stale or unmatched inputs. All actionable labels withheld.**
-
 ## Top 10 research priorities
 
 |Ticker|Reference|Decision|Entry limit|Event (UTC)|First check|
@@ -64,7 +62,7 @@ No qualifying names
 
 **Checks**
 
-INPUTS_NOT_CURRENT, DROP_OVER_5_PERCENT_CURRENT_QUOTES, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT, BENCHMARK_WAITING
+QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT, BENCHMARK_WAITING
 
 ## Championship 12.0 decision coverage
 
@@ -73,8 +71,6 @@ INPUTS_NOT_CURRENT, DROP_OVER_5_PERCENT_CURRENT_QUOTES, QUOTE_COVERAGE_BELOW_99_
 0 local checks matched annual filing figures. Historical scenarios cover 484 of the 2,000 target.
 
 [Decision counts and holds](decisions_120.json) · [Issuer checks](issuer_checks_120.json)
-
-Entry alerts withheld. Check opportunities.
 
 - BUY NOW — 0
 - CONDITIONAL BUY — 0
