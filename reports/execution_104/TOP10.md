@@ -1,6 +1,6 @@
 # Championship 12.0 · Global equity research
 
-Screen 2027-01-02T03:26:45.070397+00:00 · 10,597 equities · 0 dated prices within 24 hours
+Screen 2027-01-02T08:41:20.817594+00:00 · 10,597 equities · 258 dated prices within 24 hours
 
 [Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)
 
@@ -59,8 +59,23 @@ No qualifying names
 
 **Urgent review across all equities**
 
-0 flags. All batches are listed in the diagnostics.
+23 flags. All batches are listed in the diagnostics.
 
+- TNDEF · range_gain · UNSCREENED FOR DECISION
+- ECIA · range_gain · FURTHER RESEARCH
+- VGES · range_gain · UNSCREENED FOR DECISION
+- VERTF · range_gain · UNSCREENED FOR DECISION
+- CRSF · range_gain · FURTHER RESEARCH
+- KPEA · range_gain · FURTHER RESEARCH
+- SHFH · range_gain · FURTHER RESEARCH
+- WCHD · range_gain · UNSCREENED FOR DECISION
+- PNXP · range_gain · FURTHER RESEARCH
+- SSEBF · range_gain · UNSCREENED FOR DECISION
+- APMCF · range_gain · UNSCREENED FOR DECISION
+- CLCS · range_gain · FURTHER RESEARCH
+- PPURF · range_gain · UNSCREENED FOR DECISION
+- CIRX · range_gain · FURTHER RESEARCH
+- COSG · range_gain · FURTHER RESEARCH
 
 **Checks**
 
@@ -68,18 +83,18 @@ INPUTS_NOT_CURRENT, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_
 
 ## Championship 12.0 decision coverage
 
-46 issuers reviewed by the decision engine and 0 local evidence checks, covering 46 distinct equities.
+46 issuers reviewed by the decision engine and 100 local evidence checks, covering 146 distinct equities.
 
-0 local checks matched annual filing figures. Historical scenarios cover 484 of the 2,000 target.
+2 local checks matched annual filing figures. Historical scenarios cover 484 of the 2,000 target.
 
 [Decision counts and holds](decisions_120.json) · [Issuer checks](issuer_checks_120.json)
 
-Entry alerts withheld. Check bridge.
+Entry alerts withheld. Check bridge, opportunities.
 
 - BUY NOW — 0
 - CONDITIONAL BUY — 0
-- DATA UNAVAILABLE — 10,590
-- FURTHER RESEARCH — 0
+- DATA UNAVAILABLE — 10,332
+- FURTHER RESEARCH — 100
 - REJECT — 7
-- UNSCREENED FOR DECISION — 0
+- UNSCREENED FOR DECISION — 158
 - WAIT FOR PRICE — 0
