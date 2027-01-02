@@ -1,10 +1,12 @@
 # Championship 12.0 · Global equity research
 
-Screen 2027-01-01T22:48:27.905615+00:00 · 10,597 equities · 15 dated prices within 24 hours
+Screen 2027-01-02T01:47:24.923925+00:00 · 10,597 equities · 0 dated prices within 24 hours
 
 [Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)
 
 Manual verification required. No automatic orders. Historical scenarios are hypothetical.
+
+**Stale or unmatched inputs. All actionable labels withheld.**
 
 ## Top 10 research priorities
 
@@ -62,20 +64,22 @@ No qualifying names
 
 **Checks**
 
-QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT, BENCHMARK_WAITING
+INPUTS_NOT_CURRENT, DROP_OVER_5_PERCENT_CURRENT_QUOTES, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_PERCENT, BENCHMARK_WAITING
 
 ## Championship 12.0 decision coverage
 
-46 issuers reviewed by the decision engine and 8 local evidence checks, covering 54 distinct equities.
+46 issuers reviewed by the decision engine and 0 local evidence checks, covering 46 distinct equities.
 
-0 local checks matched annual filing figures. Historical scenarios cover 485 of the 2,000 target.
+0 local checks matched annual filing figures. Historical scenarios cover 484 of the 2,000 target.
 
 [Decision counts and holds](decisions_120.json) · [Issuer checks](issuer_checks_120.json)
 
+Entry alerts withheld. Check opportunities.
+
 - BUY NOW — 0
 - CONDITIONAL BUY — 0
-- DATA UNAVAILABLE — 10,575
-- FURTHER RESEARCH — 8
+- DATA UNAVAILABLE — 10,590
+- FURTHER RESEARCH — 0
 - REJECT — 7
-- UNSCREENED FOR DECISION — 7
+- UNSCREENED FOR DECISION — 0
 - WAIT FOR PRICE — 0
