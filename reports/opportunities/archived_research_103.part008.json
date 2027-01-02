@@ -1,0 +1,727 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2027-01-02T09:34:58.131154+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "OK",
+        "count": 10
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 21
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 4
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 3
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 72,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "3cb1dbf7fc7e5c3c7a99426ad713adbeef25b9aa8aeebdb125c4973f59c8a83c",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 12,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    },
+    "supplemental_sources": {
+      "prn_financial": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
+        "query": null,
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_technology": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_biotech": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_drugs": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "prn_all": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+        "query": null,
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_press": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_official_html": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "openfda_drugsfda": {
+        "status": "LEADS_RETRIEVED",
+        "count": 100,
+        "source_url": "https://api.fda.gov/drug/drugsfda.json",
+        "dataset_last_updated": "2026-12-29",
+        "matching_applications": 218,
+        "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
+      }
+    },
+    "social_search_index": {
+      "reddit_stocks": {
+        "status": "LEADS_RETRIEVED",
+        "count": 24,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "reddit_asx": {
+        "status": "LEADS_RETRIEVED",
+        "count": 6,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "hotcopper": {
+        "status": "LEADS_RETRIEVED",
+        "count": 27,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "stocktwits": {
+        "status": "LEADS_RETRIEVED",
+        "count": 27,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "public_x": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      }
+    },
+    "social_lead_count": 40,
+    "social_lead_sample": [
+      {
+        "title": "Intel booked a $12.6B loss this year because its own stock went up - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTDE3SjRQcGVaMkUzS3JMblMwc05QTGllaV9oVXRreXJJNUlYd2hHbkRBa3lCaWtOYWdGVGJFZUpWdnhadHJWc25GTEdLWThVV19fbmZtWGp6T1d5d1JWeGdkZFVJUkptUjBQZFRlVVI0UFBFV2RKYjBRU0tsN0xGOVNUNy1XTmtJU3RvT0M1clFQbUEtUHFBNmZTRFY?oc=5",
+        "published_at_utc": "2027-01-01T08:20:57+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Dow drops nearly 500 points as tech weakness drags market to a third losing day - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOc2FZZFFFRlFlcE1NNUY5eE9mSlRSWmwzR01RTURubkZ0cEJoOFdpZFZYVjFyTzFGY3ZVSEEzd2JLemlTRDlPMnBGSGdZQkdRWmxsS1NUU005TEtKaHN1WHduTExsYWNDc0NMcWt5RTNJWnJWV0xtbnF1ajM5WFlSX2NDWTVOSVBoZHAwcFhHNEEtNG9RQmJMNXJn?oc=5",
+        "published_at_utc": "2026-12-30T21:08:55+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "GME's retail business is making way more money than I expected - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQcXd4bVoyU0dqY2NwZnp1N24yOXBWTzVDZllmcnFvUTdQVFhzbU9KbWJWLUNsVzZoVGJsbkRRX1c5MFVIbDBiVlBOeVZfS1hXdU5pWktMTG90d2JuLXFjdDhyNnlKNDV3Ukxfb08xeFBqYzJsRTZ5dWd2T1Y3RERtWlJYcTR2Y0ZVZTdMOUdUeDlILTk3OHBjd3ctOA?oc=5",
+        "published_at_utc": "2026-12-30T09:35:49+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "What are people's thoughts about home-builder stocks? (DHI, PHM, LEN, TOL,etc.) Sentiment seems to be very bearish. Value or value trap? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNC10bWJXTWpEMF9sSXV6eWhvSWxnZXZLWmU2eEJjOEN4ZFJRa1AyOXhWSV9ZOV9EdEwwOEFyckZQckpYbjlacTM3UnhJQWE2czZvQzRDY0lyam5RcGJraGp0clhwaDNnQndZckRCX2l4S0ZyUTdKY0FqeVFjbXRpWHVuUmJBaE5vdW1QbTFwTE9LdnYzV3Z5OA?oc=5",
+        "published_at_utc": "2026-12-31T20:36:29+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Anthropic\u2019s privacy problems are escalating. Could this become a serious risk to its business and valuation? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUXpMTWFnYUJCYl9reWVRcW5iVE5UVDRrNTBGS0tXeXhKVkZGT0E0M1lnVTFyakVNdnR2WUJsS3h3TnJkWXpITXdiS3RwR01aekFxcjZXSFVROEp0dXNvVGJVZ1pZWm1ReVU5RTNvNkdaQnY5Y0EzVGFFV2U0V3dDTW9vOHVNNHNOTGlERnlnQ2xRWENrVEZEcF9kZUktRTQ?oc=5",
+        "published_at_utc": "2027-01-01T11:43:12+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Goldman said the S&P would only make 3% a year for ten years. We got most of that in two. - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOY3dfM1d4YUdQQmNCMjNSOWwzUkR1NWF4dWZhSWtCUmhDNUdXSTM0VldoWHNEUnlBR1p1ODgzUUdyZHVROVpsX3k4aHRrbkdlUGZBWHZpRnBuMGw4cExBV2ZIMUkzb2Utb1pSNHZwYzlOcFVNREw5Wl9PUlFJWC0xS25Oa1hPUE1CUHVCTC1hU1RkSnhnelVlUVZmNFpUTWc?oc=5",
+        "published_at_utc": "2026-12-30T14:17:27+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      }
+    ]
+  },
+  "valuation_completion_required": false,
+  "coverage": {
+    "archived": 383
+  },
+  "candidates": [
+    {
+      "lead_id": "4db7c75e155b7c35ed3a",
+      "ticker": "JNJ",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUDcwZTQ4UE9Rb0lIX1k4MElsUnltcERQcy1EanlxcC1zMEhZUDE4aGdacktSVFpfdFlWbVRVdlBwX21kWnotbUR2d1VCc21KaGlVcEpRUHByQndYS090cGliU3RUNzBCNEJZeTgtR2FHLXlORldtTGVEb1hEMUpxdWFKX3ZSeE1adm9fd0U0QXU?oc=5",
+      "headline": "Johnson & Johnson (NYSE:JNJ) Stock Forecast & Analyst Predictions - Simply Wall St",
+      "ticker_pointers": [
+        "JNJ"
+      ],
+      "published_at_utc": "2026-12-03T08:00:00+00:00",
+      "region": "BIOTECH_READOUTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "JOHNSON & JOHNSON",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": null,
+      "first_detected_at_utc": "2026-12-06T00:21:21.459690+00:00",
+      "last_observed_at_utc": "2026-12-08T20:06:21.861068+00:00",
+      "observation_count": 10,
+      "carried_forward": true,
+      "lifecycle": "ARCHIVED_STALE_UNREVIEWED_POINTER",
+      "age_hours": 657.23,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation": null,
+      "archive_reason": "No dated material catalyst; not a rejection of investment merit",
+      "archived_at_utc": "2027-01-02T09:34:58.131154+00:00"
+    },
+    {
+      "lead_id": "91535229a5b7116e6987",
+      "ticker": "MRNA",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOYjZNN00wMEdpYjg4VVVaWjBlWWdtUHpGRWlRQmZwRlF6VU5BcHpONHNYRmt4TUFzZHhPaWdMSWNjczVBQWtMWlh5anpVY1FFemVhTk9NM0liWmJfMHVQd3dWQkVrcThyejBzNVMtYjdDd28xbUlkOHFZUUdxS0ZCbmUwYW5Ba3ZyYWc?oc=5",
+      "headline": "Moderna (NasdaqGS:MRNA) Stock Forecast & Analyst Predictions - Simply Wall St",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-03T08:00:00+00:00",
+      "region": "BIOTECH_FDA",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "Moderna, Inc.",
+      "exchange": "NASDAQ",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": null,
+      "first_detected_at_utc": "2026-12-06T00:21:21.459690+00:00",
+      "last_observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+      "observation_count": 36,
+      "carried_forward": true,
+      "lifecycle": "ARCHIVED_STALE_UNREVIEWED_POINTER",
+      "age_hours": 657.23,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation": null,
+      "archive_reason": "No dated material catalyst; not a rejection of investment merit",
+      "archived_at_utc": "2027-01-02T09:34:58.131154+00:00"
+    },
+    {
+      "lead_id": "899f771d9701358c7285",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSmdBR3Y2a05RYU9ZOE1XSmktNnVLTW1VWWg3Ymt6dGJSQmVkTGIxMUFTRXZiUzBUZG1qUWowTXB0Qk50ZHI4ZzZmWlRiRXR1akxGcVBpblpGSWlVWm02ZG5ZOWJWVGc5UGJLMEdVR01XSVhyYmJMYnY3dnMxa1VqN2ZfS0RXMk9MRkJGT0owRGtLblExSVRQUHpVQVVmUnNldVVDSndNd09qXy1OQThUMDZrbXZ1OGpa?oc=5",
+      "headline": "Opinion: Ivonescimab\u2019s changing fortunes and the future of NSCLC trial design - BioSpace",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-03T05:13:56+00:00",
+      "region": "SMMT_WATCH",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-07T16:38:47.416037+00:00",
+      "last_observed_at_utc": "2026-12-10T04:17:52.335507+00:00",
+      "observation_count": 26,
+      "carried_forward": true,
+      "lifecycle": "ARCHIVED_STALE_UNREVIEWED_POINTER",
+      "age_hours": 616.94,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null,
+      "archive_reason": "No dated material catalyst; not a rejection of investment merit",
+      "archived_at_utc": "2027-01-02T09:34:58.131154+00:00"
+    },
+    {
+      "lead_id": "15d9c17cdb3e6d9b66dd",
+      "ticker": "AZN",
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOenphRUFRZGFveFB1U3BNZzZ4VjFQcmcxYXZ0a2NGRUx1dFREbjkyLW1oX1ZZM29iOXpBYVRNeWljRjJaZ3JHREs1aE9BNXVvdGROdWgxU1lURXZ6MEh2WUpxTzZrNW9fSjl5SlFSNVd2QU5sTkptUDJCQkpPSUxOWVdYZEl1VXZFQk9nZDFSZXdXTTQ?oc=5",
+      "headline": "AstraZeneca (LSE:AZN) Stock Forecast & Analyst Predictions - Simply Wall St",
+      "ticker_pointers": [
+        "AZN"
+      ],
+      "published_at_utc": "2026-12-03T08:00:00+00:00",
+      "region": "ISSUER_EVENTS",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "issuer": "ASTRAZENECA PLC",
+      "exchange": "NYSE",
+      "identity_status": "SEC_DIRECTORY_NAME_MATCH_REVIEW_SOURCE_CLAIM",
+      "valuation_preview": null,
+      "first_detected_at_utc": "2026-12-08T19:57:05.145445+00:00",
+      "last_observed_at_utc": "2026-12-08T19:57:05.145445+00:00",
+      "observation_count": 1,
+      "carried_forward": true,
+      "lifecycle": "ARCHIVED_STALE_UNREVIEWED_POINTER",
+      "age_hours": 589.63,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation": null,
+      "archive_reason": "No dated material catalyst; not a rejection of investment merit",
+      "archived_at_utc": "2027-01-02T09:34:58.131154+00:00"
+    },
+    {
+      "lead_id": "4e73f24f3bb2cff17686",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNRmVQamhjYi14SVFUeDRldV92dEZPaTBDd2hhdlQtb2d0ek0xOEhQSjVBX05KVDlyZTZXM21PQjYzWGlLU2dWY0lUQ1pfU2hjUDJjMHE0WGtaMHYzQXNIRlFkekxwX2lSTnBMbGUzOUJIZ3FVVnBoS3EydVQzWEhrSUtIWk9GTDFuaERPcVV5YzJUQQ?oc=5",
+      "headline": "AtkinsR\u00e9alis lands first Singapore nuclear contract for safety study - Singapore Business Review",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-03T04:02:35+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-08T20:06:21.861068+00:00",
+      "last_observed_at_utc": "2026-12-09T07:15:53.903556+00:00",
+      "observation_count": 12,
+      "carried_forward": true,
+      "lifecycle": "ARCHIVED_STALE_UNREVIEWED_POINTER",
+      "age_hours": 589.48,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null,
+      "archive_reason": "No dated material catalyst; not a rejection of investment merit",
+      "archived_at_utc": "2027-01-02T09:34:58.131154+00:00"
+    },
+    {
+      "lead_id": "5bc958f412f2e1a02212",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOS3dpR19yUkNyMXhjelRnNnRrQUpuc0V3RFUxU0x5N1FrMFZUTHJJWk5CaDNMWk1BNlhWczk2MGNrbk53ZnhiSkhPVlI5NUdzUE9WUjBtMXNhZnZwSHp4Vzdkd1J5OVZxb3lidmNheHlSMmNrUVF0X0FBbTZjX0ZLd2VnRzY0Z0FZRjNwQ2hteW1XYlViVjd0b3RTNWt2aUVTNTBtcVFzZ2hNTjQ1VHdHdmtmeS1DVm53QmNaVjJNZGZ2SGdpSkN5T0lXVDFTZXRiQzd6akZB?oc=5",
+      "headline": "Blasting expert BME Mining Canada wins three-year supply contract for Vault Minerals - Mining Weekly",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-03T09:13:00+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-08T20:06:21.861068+00:00",
+      "last_observed_at_utc": "2026-12-10T07:19:21.751723+00:00",
+      "observation_count": 18,
+      "carried_forward": true,
+      "lifecycle": "ARCHIVED_STALE_UNREVIEWED_POINTER",
+      "age_hours": 589.48,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null,
+      "archive_reason": "No dated material catalyst; not a rejection of investment merit",
+      "archived_at_utc": "2027-01-02T09:34:58.131154+00:00"
+    },
+    {
+      "lead_id": "8b9b24631d4cc0e67225",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQY1FOSlZLdFNaQk1Vejh4N25kbGZtamJUa0d1LWVmZHZqYklhekROS3g3YjNoRE9GYXlDaUlBUDd3UEhVS2dYQms2TGp0NGtSWmtKZUY3UndxZWRSNV9aUHJoWFByWG9NRU51TDhYcVI1dElwNTlHeHE4eDdSVVgxVEQ1VmhHZW5aLUtwZ0pfdmdaTVBkM2dCVXRKMjhtU2Nma1R2d3JIeXcxX3d1dWFUbFRCTDNvT2RDcXhxRDk1YkpoUzZCUXdGbnF0YkhhRm5LYnp3WVFuLVRtZw?oc=5",
+      "headline": "Osteopore (ASX:OSX) Reports Positive Interim Clinical Data for PCL Membrane in Dental Socket Healing Study - Kalkine",
+      "ticker_pointers": [
+        "OSX"
+      ],
+      "published_at_utc": "2026-12-03T06:43:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-08T20:06:21.861068+00:00",
+      "last_observed_at_utc": "2026-12-10T04:17:52.335507+00:00",
+      "observation_count": 17,
+      "carried_forward": true,
+      "lifecycle": "ARCHIVED_STALE_UNREVIEWED_POINTER",
+      "age_hours": 589.48,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null,
+      "archive_reason": "No dated material catalyst; not a rejection of investment merit",
+      "archived_at_utc": "2027-01-02T09:34:58.131154+00:00"
+    },
+    {
+      "lead_id": "8e8fda91840e146b54dd",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE54TVVtZkpTeklTT0lYWW82bG55bUdYMHVvYmhvcnAxbkIyT05hMEk4dFVEakRfWkpQLTBiekwyQWZsN2REY0poMmZSTXZXRjBMa1d5YktR?oc=5",
+      "headline": "European Project AI-TRANSPWOOD Advances Transparent Wood Towards Applications in Automotive, Lighting and Interior Design - AZoM",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-03T05:00:00+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-08T20:06:21.861068+00:00",
+      "last_observed_at_utc": "2026-12-10T04:17:52.335507+00:00",
+      "observation_count": 17,
+      "carried_forward": true,
+      "lifecycle": "ARCHIVED_STALE_UNREVIEWED_POINTER",
+      "age_hours": 589.48,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null,
+      "archive_reason": "No dated material catalyst; not a rejection of investment merit",
+      "archived_at_utc": "2027-01-02T09:34:58.131154+00:00"
+    },
+    {
+      "lead_id": "a7d6b7b46988ebc9be70",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQanBXckttVzlTTWwwMkFnZjgyQWlMUTZLcTNveFZYVG1NZmpCcVFZT0JhS3l3TXE5VldiS1ZQRlYxVFo4TldsNVhpMlFieGNmU2hPTG85aGVJNHJ5b05hTWtYUDR0SWJRd0pwZjJRTUIyMHVCQmJLelltTmJqVUxIQzl5eUQ5MTA4eUVfTjFxRlJjNkx0M2tzdkdrTXRMWlltOEFGSmxucjFLa196S2RDUGNYSkpfakt6WUFTdnpRNGJRZ1BnZTIxT21lcGlXdHRaa2wxR1pxZENPVTM0NUV5RTV1OF9Ldw?oc=5",
+      "headline": "Jobs in Singapore: Meet two Singaporeans growing their careers in the fast-paced, life-changing world of MedTech - Singapore Economic Development Board (EDB)",
+      "ticker_pointers": [
+        "EDB"
+      ],
+      "published_at_utc": "2026-12-03T08:00:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-08T20:06:21.861068+00:00",
+      "last_observed_at_utc": "2026-12-10T04:17:52.335507+00:00",
+      "observation_count": 14,
+      "carried_forward": true,
+      "lifecycle": "ARCHIVED_STALE_UNREVIEWED_POINTER",
+      "age_hours": 589.48,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null,
+      "archive_reason": "No dated material catalyst; not a rejection of investment merit",
+      "archived_at_utc": "2027-01-02T09:34:58.131154+00:00"
+    },
+    {
+      "lead_id": "cbd323cd0f03d806d104",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPd0FMU1FIU3Boakl4UUk3bnJNN3pDM3ZITWVHMU1iREtCU0pKanhRMTgxOVhrbWk3dFVsZjg4X1czNUxUNk8zRnhrbHZmdEV6MThyXzFuTTF1aVR4VzJqYksyaWpVcU1ld3VKcVJRd1dKUkN2YUhyYXN5VzhBSUI3SzVkWktrZ09zZ2Rld2dkdnNfT1YwZGwyT1hMckQ1MnpIMVNaUkxYdVlLbGZXNjVxTUlTUldxQQ?oc=5",
+      "headline": "ONWARD (ONWD.BR) Expands Empower BP Pivotal SCI Study Into Europe; Expects Interim Data In 2027 - Nasdaq",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-03T08:11:00+00:00",
+      "region": "Europe",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-08T20:06:21.861068+00:00",
+      "last_observed_at_utc": "2026-12-09T22:43:32.981872+00:00",
+      "observation_count": 9,
+      "carried_forward": true,
+      "lifecycle": "ARCHIVED_STALE_UNREVIEWED_POINTER",
+      "age_hours": 589.48,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null,
+      "archive_reason": "No dated material catalyst; not a rejection of investment merit",
+      "archived_at_utc": "2027-01-02T09:34:58.131154+00:00"
+    },
+    {
+      "lead_id": "e82765555c8aa3df25f5",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWExmcWFFOC1heWZNZ3NtaGZIcjhlVy0yYUhBNG1rNFFod0s1TDN1YXhrRHVES3A0U3hhdnNjbE11Tm5FWHBwOWx5NUliaGh5MVU5UUxVTU0zcmZBT3N1TV91cG1pQjVlNXBvTmx4bTRrOHNyVElBaFdsNHh3T29jQ0pnN3FSWWdmTWc4YkcxRkVJRXF5VV82VG94SjFBTDZuS09v?oc=5",
+      "headline": "Abbott gets FDA approval for next generation AFib Amulet 360 device - Fierce Biotech",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-03T06:58:53+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-08T20:06:21.861068+00:00",
+      "last_observed_at_utc": "2026-12-10T04:17:52.335507+00:00",
+      "observation_count": 17,
+      "carried_forward": true,
+      "lifecycle": "ARCHIVED_STALE_UNREVIEWED_POINTER",
+      "age_hours": 589.48,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null,
+      "archive_reason": "No dated material catalyst; not a rejection of investment merit",
+      "archived_at_utc": "2027-01-02T09:34:58.131154+00:00"
+    },
+    {
+      "lead_id": "ea2a1b755428fbf2924c",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5IUnN5clJxVHNORERCM3h2UkhGc3h2cnRYTWJnZ2dDMjJlNW9od1BJUTJ3VFVId2Rzb0N3bF9jQ18xTXRvcF9iaC1HMzBPY3FISFZKdTFiTXNPMy1nZjNKLWdHNkNnUFZ0RmZJYW1ub2RlRmFBZWd0Uw?oc=5",
+      "headline": "Hecla Mining (BUL:HCL) - Stock Analysis - Simply Wall St",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-03T08:00:00+00:00",
+      "region": "Americas",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-08T20:06:21.861068+00:00",
+      "last_observed_at_utc": "2026-12-09T17:11:16.592152+00:00",
+      "observation_count": 11,
+      "carried_forward": true,
+      "lifecycle": "ARCHIVED_STALE_UNREVIEWED_POINTER",
+      "age_hours": 589.48,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null,
+      "archive_reason": "No dated material catalyst; not a rejection of investment merit",
+      "archived_at_utc": "2027-01-02T09:34:58.131154+00:00"
+    },
+    {
+      "lead_id": "2ff9502a4c26efa319b6",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRUFIYXNKczlQaU5TUlJKMmVRck1lME5HaC1aZE01dndJU0FnME5iZnJQckFnQWNrYUhwc1NfUWhFZHFoY3FLcEJhVUhObVk5R1lodF8xUTVYV2RvenZPVmlzQUl1aFdNUGtuLWpZclRjbnpPbVBJV0Z6WTQ3SjM5NVdyUzNMLVAtd1lrWm1VR1Zrc0dRVzlROA?oc=5",
+      "headline": "Half Yearly Results, Half yearly Earnings for Liqvd Digital India - The Economic Times",
+      "ticker_pointers": [],
+      "published_at_utc": "2026-12-03T09:33:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-08T20:09:20.430826+00:00",
+      "last_observed_at_utc": "2026-12-09T07:15:53.903556+00:00",
+      "observation_count": 8,
+      "carried_forward": true,
+      "lifecycle": "ARCHIVED_STALE_UNREVIEWED_POINTER",
+      "age_hours": 589.43,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null,
+      "archive_reason": "No dated material catalyst; not a rejection of investment merit",
+      "archived_at_utc": "2027-01-02T09:34:58.131154+00:00"
+    },
+    {
+      "lead_id": "d4c7f19df416798f5504",
+      "ticker": null,
+      "status": "RESEARCH_REQUIRED_CARRIED_FORWARD",
+      "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9pSUdDeC1mdk1MWmZvMGoyT2U5UjZ6WU5jTlprTDNhbllYcHNzNlZXVndzV0VnLVAySGNxbDNWOXRCNFBqTWs3OEw2YjVQaWViUEZ1SHJGajVIRmdjU1hCSTZHc0hKVDFTLTJuZURBTWEybXZkN29pTVNuNFZIZmc?oc=5",
+      "headline": "Worley (ASX:WOR) Stock Forecast & Analyst Predictions - Simply Wall St",
+      "ticker_pointers": [
+        "WOR"
+      ],
+      "published_at_utc": "2026-12-03T08:00:00+00:00",
+      "region": "Asia_Pacific",
+      "missing_inputs": [
+        "PRIMARY_ISSUER_AND_LISTING_CONFIRMATION"
+      ],
+      "comprehensive_valuation_dependency": false,
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false,
+      "research_priority": "STANDARD_RESEARCH",
+      "priority_reason": "STANDARD_ISSUER_IDENTITY_RESEARCH",
+      "first_detected_at_utc": "2026-12-10T07:19:21.751723+00:00",
+      "last_observed_at_utc": "2026-12-10T07:19:21.751723+00:00",
+      "observation_count": 1,
+      "carried_forward": true,
+      "lifecycle": "ARCHIVED_STALE_UNREVIEWED_POINTER",
+      "age_hours": 554.26,
+      "next_action": "Retrieve primary disclosure, reconcile economics and refresh quote",
+      "review_due_at_next_existing_check": true,
+      "quote_recheck_required": true,
+      "valuation_preview": null,
+      "valuation": null,
+      "archive_reason": "No dated material catalyst; not a rejection of investment merit",
+      "archived_at_utc": "2027-01-02T09:34:58.131154+00:00"
+    }
+  ]
+}

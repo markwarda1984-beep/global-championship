@@ -1,0 +1,1758 @@
+{
+  "schema_version": "9.6-independent-research-1",
+  "published_at_utc": "2027-01-02T09:34:58.131154+00:00",
+  "orders_enabled": false,
+  "orders_generated": 0,
+  "source_health": {
+    "Americas": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Europe": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "Asia_Pacific": {
+      "google": {
+        "status": "OK",
+        "count": 30
+      }
+    },
+    "BIOTECH_READOUTS": {
+      "google": {
+        "status": "OK",
+        "count": 10
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "BIOTECH_FDA": {
+      "google": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "ISSUER_EVENTS": {
+      "google": {
+        "status": "OK",
+        "count": 21
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "EARNINGS_CATALYSTS": {
+      "google": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "SMMT_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 4
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "NVDA_WATCH": {
+      "google": {
+        "status": "OK",
+        "count": 3
+      },
+      "bing": {
+        "status": "EMPTY_VALID_FEED",
+        "count": 0
+      }
+    },
+    "fda_calendar": {
+      "status": "UNAVAILABLE",
+      "source_url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+      "error": "HTTPError"
+    },
+    "clinicaltrials_phase3": {
+      "status": "OK",
+      "count": 72,
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "response_sha256": "3cb1dbf7fc7e5c3c7a99426ad713adbeef25b9aa8aeebdb125c4973f59c8a83c",
+      "coverage": "Bounded first page; not exhaustive; zero parsed events does not establish no events"
+    },
+    "fda_notice_fallback": {
+      "status": "OK",
+      "count": 12,
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "coverage": "Official notice pointers only; no inferred meeting or approval date"
+    },
+    "supplemental_sources": {
+      "prn_financial": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/financial-services-latest-news.rss",
+        "query": null,
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_technology": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/business-technology-latest-news/business-technology-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "prn_biotech": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
+        "query": null,
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_drugs": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/Drugs/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "prn_all": {
+        "status": "LEADS_RETRIEVED",
+        "count": 20,
+        "source_url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+        "query": null,
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "BOUNDED_LEADS_NOT_EXHAUSTIVE"
+      },
+      "fda_press": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "fda_official_html": {
+        "status": "UNAVAILABLE",
+        "count": 0,
+        "source_url": "https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs",
+        "error": "HTTPError",
+        "http_status": 404
+      },
+      "openfda_drugsfda": {
+        "status": "LEADS_RETRIEVED",
+        "count": 100,
+        "source_url": "https://api.fda.gov/drug/drugsfda.json",
+        "dataset_last_updated": "2026-12-29",
+        "matching_applications": 218,
+        "coverage": "Bounded 100 applications, post-action only; dataset latency; no PDUFA inference"
+      }
+    },
+    "social_search_index": {
+      "reddit_stocks": {
+        "status": "LEADS_RETRIEVED",
+        "count": 24,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/stocks (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "reddit_asx": {
+        "status": "LEADS_RETRIEVED",
+        "count": 6,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:reddit.com/r/ASX_Bets (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "hotcopper": {
+        "status": "LEADS_RETRIEVED",
+        "count": 27,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:hotcopper.com.au (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "stocktwits": {
+        "status": "LEADS_RETRIEVED",
+        "count": 27,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:stocktwits.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      },
+      "public_x": {
+        "status": "LEADS_RETRIEVED",
+        "count": 30,
+        "source_url": "https://news.google.com/rss/search",
+        "query": "site:x.com (stock OR shares OR contract OR biotech OR bitcoin) when:3d",
+        "observed_at_utc": "2027-01-02T09:34:58.131154+00:00",
+        "coverage": "PUBLIC_SEARCH_INDEX_ONLY"
+      }
+    },
+    "social_lead_count": 40,
+    "social_lead_sample": [
+      {
+        "title": "Intel booked a $12.6B loss this year because its own stock went up - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTDE3SjRQcGVaMkUzS3JMblMwc05QTGllaV9oVXRreXJJNUlYd2hHbkRBa3lCaWtOYWdGVGJFZUpWdnhadHJWc25GTEdLWThVV19fbmZtWGp6T1d5d1JWeGdkZFVJUkptUjBQZFRlVVI0UFBFV2RKYjBRU0tsN0xGOVNUNy1XTmtJU3RvT0M1clFQbUEtUHFBNmZTRFY?oc=5",
+        "published_at_utc": "2027-01-01T08:20:57+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Dow drops nearly 500 points as tech weakness drags market to a third losing day - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOc2FZZFFFRlFlcE1NNUY5eE9mSlRSWmwzR01RTURubkZ0cEJoOFdpZFZYVjFyTzFGY3ZVSEEzd2JLemlTRDlPMnBGSGdZQkdRWmxsS1NUU005TEtKaHN1WHduTExsYWNDc0NMcWt5RTNJWnJWV0xtbnF1ajM5WFlSX2NDWTVOSVBoZHAwcFhHNEEtNG9RQmJMNXJn?oc=5",
+        "published_at_utc": "2026-12-30T21:08:55+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "GME's retail business is making way more money than I expected - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQcXd4bVoyU0dqY2NwZnp1N24yOXBWTzVDZllmcnFvUTdQVFhzbU9KbWJWLUNsVzZoVGJsbkRRX1c5MFVIbDBiVlBOeVZfS1hXdU5pWktMTG90d2JuLXFjdDhyNnlKNDV3Ukxfb08xeFBqYzJsRTZ5dWd2T1Y3RERtWlJYcTR2Y0ZVZTdMOUdUeDlILTk3OHBjd3ctOA?oc=5",
+        "published_at_utc": "2026-12-30T09:35:49+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "What are people's thoughts about home-builder stocks? (DHI, PHM, LEN, TOL,etc.) Sentiment seems to be very bearish. Value or value trap? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNC10bWJXTWpEMF9sSXV6eWhvSWxnZXZLWmU2eEJjOEN4ZFJRa1AyOXhWSV9ZOV9EdEwwOEFyckZQckpYbjlacTM3UnhJQWE2czZvQzRDY0lyam5RcGJraGp0clhwaDNnQndZckRCX2l4S0ZyUTdKY0FqeVFjbXRpWHVuUmJBaE5vdW1QbTFwTE9LdnYzV3Z5OA?oc=5",
+        "published_at_utc": "2026-12-31T20:36:29+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Anthropic\u2019s privacy problems are escalating. Could this become a serious risk to its business and valuation? - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUXpMTWFnYUJCYl9reWVRcW5iVE5UVDRrNTBGS0tXeXhKVkZGT0E0M1lnVTFyakVNdnR2WUJsS3h3TnJkWXpITXdiS3RwR01aekFxcjZXSFVROEp0dXNvVGJVZ1pZWm1ReVU5RTNvNkdaQnY5Y0EzVGFFV2U0V3dDTW9vOHVNNHNOTGlERnlnQ2xRWENrVEZEcF9kZUktRTQ?oc=5",
+        "published_at_utc": "2027-01-01T11:43:12+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      },
+      {
+        "title": "Goldman said the S&P would only make 3% a year for ten years. We got most of that in two. - Reddit",
+        "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOY3dfM1d4YUdQQmNCMjNSOWwzUkR1NWF4dWZhSWtCUmhDNUdXSTM0VldoWHNEUnlBR1p1ODgzUUdyZHVROVpsX3k4aHRrbkdlUGZBWHZpRnBuMGw4cExBV2ZIMUkzb2Utb1pSNHZwYzlOcFVNREw5Wl9PUlFJWC0xS25Oa1hPUE1CUHVCTC1hU1RkSnhnelVlUVZmNFpUTWc?oc=5",
+        "published_at_utc": "2026-12-30T14:17:27+00:00",
+        "provider": "reddit_stocks",
+        "validation_status": "PUBLIC_SEARCH_INDEX_SOCIAL_LEAD_ONLY_NOT_DIRECT_FORUM_ACCESS"
+      }
+    ]
+  },
+  "valuation_completion_required": false,
+  "coverage": {
+    "status": "PARSED_POINTERS",
+    "count": 306,
+    "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do",
+    "source_attempts": [
+      {
+        "source_url": "https://www.asx.com.au/asx/v2/statistics/todayAnns.do",
+        "count": 0,
+        "status": "NO_PARSEABLE_ROWS_COVERAGE_UNVERIFIED"
+      },
+      {
+        "source_url": "https://www.asx.com.au/asx/v2/statistics/prevBusDayAnns.do",
+        "count": 306,
+        "status": "PARSED_POINTERS"
+      }
+    ],
+    "latest_release_at_utc": "2026-12-31T05:28:00+00:00",
+    "coverage": "Current and previous trading day pointers; documents and economics still require review."
+  },
+  "candidates": [
+    {
+      "lead_id": "5b32f4700ed492ead69c",
+      "ticker": "ROA.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183799",
+      "headline": "Monthly Factsheet - November 2026 1\n                                                        \n                                                            \n                                                            \n                                                                page 160.0KB",
+      "published_at_utc": "2026-12-31T05:28:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "2fdd25b8c1bf5d828fdd",
+      "ticker": "IGL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183798",
+      "headline": "Notification regarding unquoted securities - IGL 6\n                                                        \n                                                            pages 15.0KB",
+      "published_at_utc": "2026-12-31T05:25:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "303f19c6a206d88b1ef6",
+      "ticker": "AEU.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183797",
+      "headline": "Becoming a substantial holder 5\n                                                        \n                                                            pages 265.7KB",
+      "published_at_utc": "2026-12-31T05:25:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "878146fa445dbd81f05b",
+      "ticker": "HYD.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183795",
+      "headline": "Becoming a substantial holder 4\n                                                        \n                                                            pages 138.0KB",
+      "published_at_utc": "2026-12-31T05:24:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "8d062d532780d2d0d71c",
+      "ticker": "HYD.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183796",
+      "headline": "Becoming a substantial holder 3\n                                                        \n                                                            pages 127.3KB",
+      "published_at_utc": "2026-12-31T05:23:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "ed007b40199ec118a73b",
+      "ticker": "USL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183794",
+      "headline": "Change in substantial holding 5\n                                                        \n                                                            pages 453.0KB",
+      "published_at_utc": "2026-12-31T05:22:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "d58277fd26ef3674716b",
+      "ticker": "HYD.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183793",
+      "headline": "Change of Director's Interest Notice x 4 11\n                                                        \n                                                            pages 812.5KB",
+      "published_at_utc": "2026-12-31T05:15:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "3e3f37f02456eca28529",
+      "ticker": "PKY.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183792",
+      "headline": "Notification of cessation of securities - PKY 5\n                                                        \n                                                            pages 12.6KB",
+      "published_at_utc": "2026-12-31T05:07:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "ef9a1a18f0d66e80180a",
+      "ticker": "KAT.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183791",
+      "headline": "Update - Notification of buy-back - KAT 6\n                                                        \n                                                            pages 14.3KB",
+      "published_at_utc": "2026-12-31T05:07:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "9f3e1c869d8000e57efa",
+      "ticker": "WWG.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183790",
+      "headline": "Notification of cessation of securities - WWG 4\n                                                        \n                                                            pages 10.8KB",
+      "published_at_utc": "2026-12-31T05:04:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "d3bc557d2b7fdfc522b3",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183788",
+      "headline": "CitiFirst YMAX SFI MINIs Distribution Estimated Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.7KB",
+      "published_at_utc": "2026-12-31T05:03:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "71f3096fb91bfe889ed0",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183789",
+      "headline": "CitiFirst VHY SFI MINIs Distribution Estimated Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.4KB",
+      "published_at_utc": "2026-12-31T05:02:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "de3c844fde982927281c",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183787",
+      "headline": "CitiFirst VGE SFI MINIs Distribution Estimated Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.4KB",
+      "published_at_utc": "2026-12-31T05:02:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "87460ad4fd526dc88d0a",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183786",
+      "headline": "CitiFirst VAS SFI MINIs Distribution Estimated Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.6KB",
+      "published_at_utc": "2026-12-31T05:00:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "b88754c2bae404bd05f1",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183785",
+      "headline": "CitiFirst QLTY SFI MINIs Distribution Estimated Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.6KB",
+      "published_at_utc": "2026-12-31T05:00:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "37d1be57e14afeb68fef",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183784",
+      "headline": "CitiFirst MVW SFI MINIs Distribution 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.3KB",
+      "published_at_utc": "2026-12-31T04:59:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "a4b0bdad117cb5ae8b9e",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183782",
+      "headline": "CitiFirst HVST SFI MINIs Distribution Estimated Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.7KB",
+      "published_at_utc": "2026-12-31T04:58:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "7c8dadd71ec0842e6c64",
+      "ticker": "ALY.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183783",
+      "headline": "Notification of cessation of securities - ALY 5\n                                                        \n                                                            pages 12.9KB",
+      "published_at_utc": "2026-12-31T04:58:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "652f070d797a72f5db34",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183781",
+      "headline": "CitiFirst ETHI SFI MINIs Distribution Estimated Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.7KB",
+      "published_at_utc": "2026-12-31T04:58:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "443e583641e733405d6c",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183780",
+      "headline": "CitiFirst SFY Instalment MINIs Dividend Final Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 19.7KB",
+      "published_at_utc": "2026-12-31T04:40:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "868eae740496440ce374",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183779",
+      "headline": "CitiFirst IZZ Instalment MINIs Dividend Final Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.0KB",
+      "published_at_utc": "2026-12-31T04:40:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "1449a897ad7243963b76",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183778",
+      "headline": "CitiFirst IVV Instalment MINIs Dividend Final Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.1KB",
+      "published_at_utc": "2026-12-31T04:39:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "8b4eafa4def658a8a2b3",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183777",
+      "headline": "CitiFirst IJR Instalment MINIs Dividend Final Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.1KB",
+      "published_at_utc": "2026-12-31T04:38:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "5ef173234250e57ae301",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183776",
+      "headline": "CitiFirst IEU Instalment MINIs Dividend Final Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.1KB",
+      "published_at_utc": "2026-12-31T04:38:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "e4114937c314b843bfd8",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183775",
+      "headline": "CitiFirst IAA Instalment MINIs Dividend Final Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.1KB",
+      "published_at_utc": "2026-12-31T04:38:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "12eb109ccbb40b78eb89",
+      "ticker": "NOR.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183774",
+      "headline": "Notification regarding unquoted securities - NOR 9\n                                                        \n                                                            pages 22.9KB",
+      "published_at_utc": "2026-12-31T04:37:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "a3c90a475aeeebe7cf38",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183772",
+      "headline": "CitiFirst QRE Instalment MINIs Dividend Estimated Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 19.2KB",
+      "published_at_utc": "2026-12-31T04:36:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "ed3e609b846e3bf22a9b",
+      "ticker": "YOJ.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183773",
+      "headline": "Notice under ASX Listing Rule 3.10A 1\n                                                        \n                                                            \n                                                            \n                                                                page 96.5KB",
+      "published_at_utc": "2026-12-31T04:36:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "b605577c4c85095cbfd1",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183771",
+      "headline": "CitiFirst QOZ Instalment MINIs Dividend Estimated Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 19.0KB",
+      "published_at_utc": "2026-12-31T04:35:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "3303212a8f1172c887ff",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183770",
+      "headline": "CitiFirst YMAX Instalment MINIs Dividend Estimated Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.3KB",
+      "published_at_utc": "2026-12-31T04:34:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "73632c499360a4d57129",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183769",
+      "headline": "CitiFirst QLTY Instalment MINIs Dividend Estimated Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.2KB",
+      "published_at_utc": "2026-12-31T04:34:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "61bc4f550ff9dc905cb9",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183768",
+      "headline": "CitiFirst MVA Instalment MINIs Dividend Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.0KB",
+      "published_at_utc": "2026-12-31T04:33:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "953ce31e01fddc9eccc2",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183767",
+      "headline": "CitiFirst MVE Instalment MINIs Dividend Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.1KB",
+      "published_at_utc": "2026-12-31T04:33:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "11ce41393edb2e13dd84",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183766",
+      "headline": "CitiFirst HVST Instalment MINIs Dividend Estimated Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.3KB",
+      "published_at_utc": "2026-12-31T04:33:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "2b631a23e5337b94b41c",
+      "ticker": "AKN.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183765",
+      "headline": "Securities Issue Section 708A Notice 1\n                                                        \n                                                            \n                                                            \n                                                                page 91.7KB",
+      "published_at_utc": "2026-12-31T04:33:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "e42a90845355c2eccced",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183764",
+      "headline": "CitiFirst F100 Instalment MINIs Dividend Estimated Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.1KB",
+      "published_at_utc": "2026-12-31T04:32:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "20619ed7483495a215ba",
+      "ticker": "AKN.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183763",
+      "headline": "Application for quotation of securities - AKN 6\n                                                        \n                                                            pages 14.4KB",
+      "published_at_utc": "2026-12-31T04:31:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "86e2bd7b457d01963a74",
+      "ticker": "NOR.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183762",
+      "headline": "Application for quotation of securities - NOR 6\n                                                        \n                                                            pages 15.2KB",
+      "published_at_utc": "2026-12-31T04:12:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "160a9ccf5671d769919a",
+      "ticker": "FPH.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183761",
+      "headline": "Change in substantial holding 7\n                                                        \n                                                            pages 614.0KB",
+      "published_at_utc": "2026-12-31T04:11:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "2865d39919c8c0e0a7eb",
+      "ticker": "BMR.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183760",
+      "headline": "Application for quotation of securities - BMR 6\n                                                        \n                                                            pages 14.5KB",
+      "published_at_utc": "2026-12-31T04:07:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "1d23b8407669624eb78b",
+      "ticker": "SOM.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183759",
+      "headline": "Application for quotation of securities - SOM 7\n                                                        \n                                                            pages 15.7KB",
+      "published_at_utc": "2026-12-31T04:06:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "e41ae05f3360e4e7d9f8",
+      "ticker": "SOM.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183758",
+      "headline": "Notification of cessation of securities - SOM 6\n                                                        \n                                                            pages 15.3KB",
+      "published_at_utc": "2026-12-31T04:04:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "600c3eaa667178f110e0",
+      "ticker": "NOR.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183757",
+      "headline": "Notification regarding unquoted securities - NOR 7\n                                                        \n                                                            pages 16.2KB",
+      "published_at_utc": "2026-12-31T04:03:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "996d2692b35f3124c408",
+      "ticker": "UWC.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183756",
+      "headline": "Update - Notification of buy-back - UWC 6\n                                                        \n                                                            pages 14.4KB",
+      "published_at_utc": "2026-12-31T03:57:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "fd606a23af58016c20f3",
+      "ticker": "BET.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183755",
+      "headline": "Change in substantial holding 2\n                                                        \n                                                            pages 115.6KB",
+      "published_at_utc": "2026-12-31T03:55:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "f9b26a4bc5c660ae28e9",
+      "ticker": "MEC.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183754",
+      "headline": "NTA at 24.12.2026 Pre-tax 1.2417 Post-tax 1.2336 1\n                                                        \n                                                            \n                                                            \n                                                                page 253.1KB",
+      "published_at_utc": "2026-12-31T03:42:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "c090141d56abf1b8c197",
+      "ticker": "TML.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183753",
+      "headline": "Completion of Acquisition 1\n                                                        \n                                                            \n                                                            \n                                                                page 459.1KB",
+      "published_at_utc": "2026-12-31T03:38:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "URGENT_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "fba022abc3d7743f4127",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183752",
+      "headline": "CitiFirst Instalment MINIs Strike Changes Effective 4 Jan 27 9\n                                                        \n                                                            pages 1.3MB",
+      "published_at_utc": "2026-12-31T03:34:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "9a50aeab6022c7bb8865",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183751",
+      "headline": "CitiFirst MINIs Strike Changes Effective 4 Jan 27 30\n                                                        \n                                                            pages 2.8MB",
+      "published_at_utc": "2026-12-31T03:33:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "f660245cc0efc9243332",
+      "ticker": "PL8.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183750",
+      "headline": "Net Tangible Asset Backing 1\n                                                        \n                                                            \n                                                            \n                                                                page 198.8KB",
+      "published_at_utc": "2026-12-31T03:31:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "7a168cdfcd74100fe683",
+      "ticker": "JLL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183749",
+      "headline": "Final Director's Interest Notice 2\n                                                        \n                                                            pages 301.7KB",
+      "published_at_utc": "2026-12-31T03:28:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "233830a95272393984ec",
+      "ticker": "ESK.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183748",
+      "headline": "Notification of cessation of securities - ESK 4\n                                                        \n                                                            pages 10.8KB",
+      "published_at_utc": "2026-12-31T03:24:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "4569dce45f62e6700eda",
+      "ticker": "JLL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183747",
+      "headline": "Notification of cessation of securities - JLL 5\n                                                        \n                                                            pages 12.1KB",
+      "published_at_utc": "2026-12-31T03:20:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "8628e48d334b8dc445da",
+      "ticker": "SPX.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183746",
+      "headline": "Notification of cessation of securities - SPX 4\n                                                        \n                                                            pages 11.2KB",
+      "published_at_utc": "2026-12-31T03:19:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "84479ccb3e20ce8b146f",
+      "ticker": "ESK.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183745",
+      "headline": "Notice under section 708A of the Corporations Act 1\n                                                        \n                                                            \n                                                            \n                                                                page 317.7KB",
+      "published_at_utc": "2026-12-31T03:18:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "c485474abf27644fe574",
+      "ticker": "SEC.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183744",
+      "headline": "Net Tangible Asset Backing 1\n                                                        \n                                                            \n                                                            \n                                                                page 235.8KB",
+      "published_at_utc": "2026-12-31T03:16:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "302ec078fd3985a4f57e",
+      "ticker": "ESK.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183743",
+      "headline": "Application for quotation of securities - ESK 7\n                                                        \n                                                            pages 16.4KB",
+      "published_at_utc": "2026-12-31T03:16:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "aac61bd29722425c4831",
+      "ticker": "MQG.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183742",
+      "headline": "Becoming a substantial holder for DOW 17\n                                                        \n                                                            pages 208.0KB",
+      "published_at_utc": "2026-12-31T03:15:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "bcabafd46f4ed9539e62",
+      "ticker": "DOW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183742",
+      "headline": "Becoming a substantial holder from MQG 17\n                                                        \n                                                            pages 208.0KB",
+      "published_at_utc": "2026-12-31T03:15:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "c20f84ff4bf95f7ddf22",
+      "ticker": "AZJ.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183741",
+      "headline": "Ceasing to be a substantial holder from MQG 17\n                                                        \n                                                            pages 225.8KB",
+      "published_at_utc": "2026-12-31T03:14:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "f7f8219b5d86b3182f08",
+      "ticker": "MQG.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183741",
+      "headline": "Ceasing to be a substantial holder for AZJ 17\n                                                        \n                                                            pages 225.8KB",
+      "published_at_utc": "2026-12-31T03:14:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "4d6b2f2b02b00d74bf4f",
+      "ticker": "NAG.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183740",
+      "headline": "Replacement Announcement - Analysis of ALKs ADD007 Drillhole 30\n                                                        \n                                                            pages 6.2MB",
+      "published_at_utc": "2026-12-31T03:13:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "7bd807c38fd040843104",
+      "ticker": "SET.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183739",
+      "headline": "Net Tangible Asset Backing 1\n                                                        \n                                                            \n                                                            \n                                                                page 123.0KB",
+      "published_at_utc": "2026-12-31T03:11:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "61236856e0096a65f8ac",
+      "ticker": "WLC.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183738",
+      "headline": "Notification regarding unquoted securities - WLC 7\n                                                        \n                                                            pages 17.1KB",
+      "published_at_utc": "2026-12-31T03:10:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "2f7d94ae7293f847849f",
+      "ticker": "OLL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183737",
+      "headline": "Notification regarding unquoted securities - OLL 7\n                                                        \n                                                            pages 16.7KB",
+      "published_at_utc": "2026-12-31T03:05:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "2c0b0df06c1aa4586f14",
+      "ticker": "OLL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183736",
+      "headline": "Application for quotation of securities - OLL 7\n                                                        \n                                                            pages 16.6KB",
+      "published_at_utc": "2026-12-31T03:04:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "8a667f03770ffcea15d7",
+      "ticker": "NH3.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183735",
+      "headline": "Change of Director's Interest Notice x2 5\n                                                        \n                                                            pages 540.0KB",
+      "published_at_utc": "2026-12-31T02:57:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "92bee0741f43b1f8760e",
+      "ticker": "LBL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183734",
+      "headline": "Appendix 4G - LBL Corporate Governance Statement (Update) 10\n                                                        \n                                                            pages 441.1KB",
+      "published_at_utc": "2026-12-31T02:53:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "194144705177a6aae67e",
+      "ticker": "NH3.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183733",
+      "headline": "Notification of cessation of securities - NH3 4\n                                                        \n                                                            pages 10.7KB",
+      "published_at_utc": "2026-12-31T02:49:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "9adb964e94d14135c4f8",
+      "ticker": "LPG.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183732",
+      "headline": "Monthly Portfolio Disclosure - November 2026 1\n                                                        \n                                                            \n                                                            \n                                                                page 210.9KB",
+      "published_at_utc": "2026-12-31T02:47:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "f905ef9cf28079b4eb0d",
+      "ticker": "LPH.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183731",
+      "headline": "Monthly Portfolio Disclosure - November 2026 1\n                                                        \n                                                            \n                                                            \n                                                                page 249.8KB",
+      "published_at_utc": "2026-12-31T02:47:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "190a6e2ed7479561fb4d",
+      "ticker": "PNN.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183730",
+      "headline": "Notification of cessation of securities - PNN 4\n                                                        \n                                                            pages 10.8KB",
+      "published_at_utc": "2026-12-31T02:44:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "89c2c1a3d4ffc407d582",
+      "ticker": "WGR.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183729",
+      "headline": "Change of Venue for Extraordinary General Meeting 1\n                                                        \n                                                            \n                                                            \n                                                                page 115.4KB",
+      "published_at_utc": "2026-12-31T02:43:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "b598babf7a93fc29dbbc",
+      "ticker": "RIV.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183728",
+      "headline": "Notification of cessation of securities - RIV 4\n                                                        \n                                                            pages 10.8KB",
+      "published_at_utc": "2026-12-31T02:41:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "8ac5dc8c4862964c22b7",
+      "ticker": "WMX.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183727",
+      "headline": "Application for quotation of securities - WMX 6\n                                                        \n                                                            pages 13.7KB",
+      "published_at_utc": "2026-12-31T02:33:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "a7d4815bd31ffbd5dae7",
+      "ticker": "RWL.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183726",
+      "headline": "Rubicon Secures Major US Water Stewardship Contract 1\n                                                        \n                                                            \n                                                            \n                                                                page 248.2KB",
+      "published_at_utc": "2026-12-31T02:25:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "URGENT_RESEARCH",
+      "price_sensitive_pointer": true,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "69497ece31d2bca8732d",
+      "ticker": "GCI.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183725",
+      "headline": "Net Tangible Asset Backing 1\n                                                        \n                                                            \n                                                            \n                                                                page 319.9KB",
+      "published_at_utc": "2026-12-31T02:23:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    },
+    {
+      "lead_id": "c4720b08a737d7b2da8b",
+      "ticker": "CTW.AX",
+      "issuer": null,
+      "exchange": "ASX",
+      "source_url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03183724",
+      "headline": "CitiFirst STW SFI Dividend Final Amount 1\n                                                        \n                                                            \n                                                            \n                                                                page 24.8KB",
+      "published_at_utc": "2026-12-31T02:16:00+00:00",
+      "identity_status": "ASX_ANNOUNCEMENT_TABLE_POINTER",
+      "status": "PRIMARY_FILING_CONTENT_REVIEW_REQUIRED",
+      "research_priority": "STANDARD_RESEARCH",
+      "price_sensitive_pointer": false,
+      "missing_inputs": [
+        "READ_EXCHANGE_DISCLOSURE_AND_RECONCILE_ECONOMICS"
+      ],
+      "entry_limit": null,
+      "buy_signal": false,
+      "orders_enabled": false
+    }
+  ]
+}
