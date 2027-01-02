@@ -63,13 +63,13 @@ No qualifying names
 
 - TNDEF · range_gain · UNSCREENED FOR DECISION
 - ECIA · range_gain · FURTHER RESEARCH
-- VGES · range_gain · FURTHER RESEARCH
+- VGES · range_gain · UNSCREENED FOR DECISION
 - VERTF · range_gain · UNSCREENED FOR DECISION
 - CRSF · range_gain · FURTHER RESEARCH
 - KPEA · range_gain · FURTHER RESEARCH
-- SHFH · range_gain · UNSCREENED FOR DECISION
-- WCHD · range_gain · FURTHER RESEARCH
-- PNXP · range_gain · UNSCREENED FOR DECISION
+- SHFH · range_gain · FURTHER RESEARCH
+- WCHD · range_gain · UNSCREENED FOR DECISION
+- PNXP · range_gain · FURTHER RESEARCH
 - SSEBF · range_gain · UNSCREENED FOR DECISION
 - APMCF · range_gain · UNSCREENED FOR DECISION
 - CLCS · range_gain · FURTHER RESEARCH
@@ -89,7 +89,7 @@ INPUTS_NOT_CURRENT, QUOTE_COVERAGE_BELOW_99_PERCENT, SCENARIO_COVERAGE_BELOW_10_
 
 [Decision counts and holds](decisions_120.json) · [Issuer checks](issuer_checks_120.json)
 
-Entry alerts withheld. Check bridge, opportunities.
+Entry alerts withheld. Check bridge.
 
 - BUY NOW — 0
 - CONDITIONAL BUY — 0
