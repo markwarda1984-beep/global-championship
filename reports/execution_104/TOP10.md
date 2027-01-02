@@ -63,13 +63,13 @@ No qualifying names
 
 - TNDEF · range_gain · UNSCREENED FOR DECISION
 - ECIA · range_gain · FURTHER RESEARCH
-- VGES · range_gain · UNSCREENED FOR DECISION
+- VGES · range_gain · FURTHER RESEARCH
 - VERTF · range_gain · UNSCREENED FOR DECISION
 - CRSF · range_gain · FURTHER RESEARCH
 - KPEA · range_gain · FURTHER RESEARCH
-- SHFH · range_gain · FURTHER RESEARCH
-- WCHD · range_gain · UNSCREENED FOR DECISION
-- PNXP · range_gain · FURTHER RESEARCH
+- SHFH · range_gain · UNSCREENED FOR DECISION
+- WCHD · range_gain · FURTHER RESEARCH
+- PNXP · range_gain · UNSCREENED FOR DECISION
 - SSEBF · range_gain · UNSCREENED FOR DECISION
 - APMCF · range_gain · UNSCREENED FOR DECISION
 - CLCS · range_gain · FURTHER RESEARCH
