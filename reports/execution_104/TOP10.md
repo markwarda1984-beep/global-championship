@@ -1,6 +1,6 @@
 # Championship 12.0 · Global equity research
 
-Screen 2027-01-02T08:41:20.817594+00:00 · 10,597 equities · 258 dated prices within 24 hours
+Screen 2027-01-02T11:23:08.360698+00:00 · 10,597 equities · 258 dated prices within 24 hours
 
 [Full ranking](global_rank_110.csv) · [Evidence and alert IDs](championship_110.json)
 
@@ -63,13 +63,13 @@ No qualifying names
 
 - TNDEF · range_gain · UNSCREENED FOR DECISION
 - ECIA · range_gain · FURTHER RESEARCH
-- VGES · range_gain · UNSCREENED FOR DECISION
+- VGES · range_gain · FURTHER RESEARCH
 - VERTF · range_gain · UNSCREENED FOR DECISION
 - CRSF · range_gain · FURTHER RESEARCH
 - KPEA · range_gain · FURTHER RESEARCH
-- SHFH · range_gain · FURTHER RESEARCH
-- WCHD · range_gain · UNSCREENED FOR DECISION
-- PNXP · range_gain · FURTHER RESEARCH
+- SHFH · range_gain · UNSCREENED FOR DECISION
+- WCHD · range_gain · FURTHER RESEARCH
+- PNXP · range_gain · UNSCREENED FOR DECISION
 - SSEBF · range_gain · UNSCREENED FOR DECISION
 - APMCF · range_gain · UNSCREENED FOR DECISION
 - CLCS · range_gain · FURTHER RESEARCH
